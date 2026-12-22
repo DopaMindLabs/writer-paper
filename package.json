@@ -1,7 +1,7 @@
 {
   "name": "@dopamindlabs/writer-paper",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "lint": "eslint . --max-warnings=0",
@@ -9,15 +9,17 @@
     "test": "vitest run",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build-storybook"
+    "check": "npm run build && npm run lint && npm run typecheck && vitest run && npm run build-storybook",
+    "build": "tsc -p tsconfig.build.json && node -e \"require('node:fs').copyFileSync('src/react/styles.css','dist/react/styles.css')\"",
+    "prepack": "npm run build",
+    "pretest": "npm run build"
   },
   "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "@radix-ui/react-slot": "^1.5.3",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "tailwind-merge": "^3.7.3"
+    "ag-psd": "34.2.8",
+    "pdf-lib": "1.17.1",
+    "perfect-freehand": "^1.2.2",
+    "rbush": "^4.0.1",
+    "zod": "4.4.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -41,6 +43,44 @@
     "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/user-event": "^14.6.15",
     "@tailwindcss/postcss": "^4.3.5",
-    "tailwindcss": "^4.3.0"
-  }
+    "tailwindcss": "^4.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@radix-ui/react-slot": "^1.5.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3",
+    "@napi-rs/canvas": "1.2.1",
+    "@types/rbush": "^4.0.0"
+  },
+  "license": "UNLICENSED",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./core": "./dist/core/index.js",
+    "./brushes": "./dist/brushes/index.js",
+    "./export": "./dist/export/index.js",
+    "./react": "./dist/react/index.js",
+    "./styles.css": "./dist/react/styles.css",
+    "./drawing": "./dist/drawing/index.js",
+    "./drawing/export": "./dist/drawing/export.js"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE.md"
+  ]
 }

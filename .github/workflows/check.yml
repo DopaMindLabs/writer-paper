@@ -25,11 +25,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: npm pack --ignore-scripts
       - run: tar -czf writer-paper-storybook.tar.gz -C storybook-static .
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: writer-paper
-          path: writer-paper-storybook.tar.gz
+          path: |
+            writer-paper-storybook.tar.gz
+            dopamindlabs-writer-paper-*.tgz
           if-no-files-found: error
 
   release:
@@ -48,5 +51,6 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          sha256sum *.tar.gz > SHA256SUMS
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes *.tar.gz SHA256SUMS
+          test -f "dopamindlabs-writer-paper-${TAG#v}.tgz"
+          sha256sum *.tgz *.tar.gz > SHA256SUMS
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes *.tgz *.tar.gz SHA256SUMS

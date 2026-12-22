@@ -1,17 +1,39 @@
 # Writer Paper
 
-This repository currently contains the UI primitives and development tooling for Writer Paper.
-The application source has yet to be imported.
+Standalone handwriting controller, React surface and drawing library extracted
+from [Writer PR #307](https://github.com/DopaMindLabs/writer/tree/7e5b804e770c4dae721a028558f40e17b3a00552/packages/writer-paper).
+The host owns storage and synchronisation.
 
-## Local development
+## Development
 
-Use Node.js 24 and npm. Run `npm ci`, then `npm run storybook` to browse the
-Button and Input stories at http://localhost:6006. Run `npm run check` for
-lint, strict TypeScript, unit tests and a static Storybook build.
+Use Node.js 24 and run `npm ci` followed by `npm run check`. This compiles the
+library, lints, checks types, runs tests and builds Storybook. Run
+`npm run storybook` to try the handwriting toolbar and controls at
+http://localhost:6006. Button and Input are local examples from
+[Writer](https://github.com/DopaMindLabs/writer/tree/f34b1bf/src/components/ui)
+covered by LICENSE. See NOTICE.md for the library's licensing status.
 
-Button, Input, their tests and stories, and supporting utilities were adapted
-from [Writer](https://github.com/DopaMindLabs/writer/tree/f34b1bf/src/components/ui).
-See [LICENSE](LICENSE) for terms.
+## Use in another project
+
+Run `npm pack` here and install the generated .tgz file in the consuming project
+with npm. The archive includes JavaScript, declarations and the toolbar stylesheet.
+React and React DOM 19 are optional peers for the React entry point.
+
+```tsx
+import { Paper, PaperToolbar } from '@dopamindlabs/writer-paper/react';
+import '@dopamindlabs/writer-paper/styles.css';
+
+export function Sketchbook() {
+  return (
+    <div style={{ height: 480 }}>
+      <Paper label="Sketchbook" fingerDrawing><PaperToolbar /></Paper>
+    </div>
+  );
+}
+```
+
+The root entry point exposes createPaper for browser hosts. Use /core for
+documents, /brushes for presets and /export for PNG and SVG output.
 
 ## Contributions and delivery
 
@@ -21,6 +43,105 @@ branches explicitly so changing the default branch leaves the checks intact.
 Follow [the coding standards](CODING_STANDARDS.md).
 
 GitHub Actions checks every pull request and pushes to either branch.
-Download the static Storybook archive from the workflow run. Pushing a
-version tag such as `v0.1.0` on a reviewed main commit runs the same checks
-and publishes the tested archive and SHA-256 checksum to GitHub Releases.
+Download the package and Storybook archives from the workflow run. Pushing a
+version tag such as `v0.2.0` on a reviewed main commit runs the same checks
+and publishes the tested archives and SHA-256 checksums to GitHub Releases.
+
+## Drawing API
+
+The drawing imports below expose the tools to a host.
+The host supplies controls, input samples, fonts, camera or file access and storage.
+The new model uses `DrawingDocument` version 2. Keep these files separate from
+notebook JSON. Neither parser converts the other format.
+
+```ts
+import {
+  brush, createDrawing, newCanvas, paint, serializeDrawing, parseDrawing,
+} from '@dopamindlabs/writer-paper/drawing';
+import { renderDrawing, exportDrawing } from '@dopamindlabs/writer-paper/drawing/export';
+
+const editor = createDrawing(newCanvas({
+  width: 640, height: 480, paper: { style: 'dots', spacing: 16 },
+}));
+const ink = brush('fountain', { colour: '#254163', width: 12 });
+
+editor.edit((draft) => {
+  paint(draft.frames[0].layers[0], [
+    { x: 30, y: 80, pressure: 0.2 },
+    { x: 140, y: 20, pressure: 0.8 },
+    { x: 250, y: 90, pressure: 0.4 },
+  ], { brush: ink, paper: draft.paper, symmetry: {
+    mode: 'vertical', centre: { x: 320, y: 240 },
+  } });
+});
+
+const saved = serializeDrawing(editor.getDocument());
+const reopened = parseDrawing(saved);
+const preview = renderDrawing(reopened, { preview: true });
+const png = await exportDrawing(reopened, { format: 'png', transparent: true });
+```
+
+Use one synchronous `edit` per completed gesture. An invalid edit throws before
+commit. Unchanged drafts produce no event. `getDocument()` returns a frozen
+snapshot. `subscribe` receives `{ drawing, origin }` and returns an unsubscribe
+function. Origins are `edit`, `undo`, `redo` and `external`. Use `undo()`, `redo()`,
+`canUndo` and `canRedo` for the last 100 edits. `setReadOnly(true)` blocks local
+edits and history traversal. `applyExternal` replaces a changed drawing and clears
+history. Hosts can also use the helpers directly on a mutable `newCanvas()`.
+
+## Tools
+
+Coordinates are in drawing pixels, with the origin at top left. Angles are in
+degrees. Opacity, pressure, flow and colour tolerance use the range 0 to 1.
+Colours are six-digit hex strings. Frame, layer and mark indices start at zero.
+Layers and marks paint in array order from back to front.
+
+| Board | API and behaviour |
+| --- | --- |
+| C, X2–X8 | Spread `paperSize('A4', 300, true)` into `newCanvas` for a rotated print size. Choose blank, dots, grid or ruled paper, change spacing, snap and strength, or set a transparent background. Use `makeTemplate` for a locked guide layer and `starter` for editable warm-ups. A render `view` selects a rectangle, including negative coordinates on an infinite canvas. |
+| D, E1–E4 | `brushNames` lists presets. Override the tip, texture, pressure curves, tilt, twist, spacing, steadiness and variation in `brush`. Use `bitmap` for custom tips and textures. Pass a different unsigned 32-bit `seed` per gesture for repeatable variation. Store presets in `draft.brushes` or exchange them with `brushFile` and `importBrush`. |
+| J, K | `paint` and `strokePaths` accept a ruler, angle step, paper and symmetry. Rulers use line endpoints, two to four Bézier controls, ellipse centre and radius point, or vanishing points. `perspectiveGrid` returns guide segments. `symmetries` supports horizontal, vertical, both, angled and radial copies. |
+| F1–F6 | Use `hex`, `rgb`, `cylindrical`, `fromCylindrical` and `harmony`. The cylindrical models use degrees and two unit values. Build palettes with `paletteFromPixels`, copy a preset from `palettes` or use `importPalette` and store it in `draft.palettes`. The export module includes `pickColour` for canvas pixels. |
+| G, Y1–Y3 | Use `makeLayer`, `duplicateLayer`, `moveLayer`, `deleteLayer` and `updateGroup`. Layers carry names, labels, visibility, lock, opacity, blend, clipping and adjustment settings. `maskSelection` takes a polygon. `paint` and `addMarks` respect locks and capture alpha lock on new marks. `saveElement` copies chosen layers. Store the copy in the host library and use `placeElement` to insert a transformed copy. |
+| I, M | `select` returns mark indices for a lasso or similar colour, with add, subtract and invert modes. Pass the indices to `transform`, `editSelection` or `cropToSelection`. Use negative scale to flip, or a six-value canvas matrix to skew. Recompute indices after reordering or deleting objects. `eraseStrokes` removes whole strokes. Hard and soft eraser brushes remove pixels. |
+| M | `makeShape`, `shapeMarks`, `makeText` and `makeFill` produce marks for `addMarks`. Fill a connected area with a colour or linear or radial gradient. The all-layers option samples the current and underlying layers. `tidy: true` explicitly enables shape recognition for a gesture. Freehand input stays as drawn by default. |
+| T1–T4, S4 | Decode a browser image Blob with `readPicture` from the export module, or supply `{width, height, data}` with RGBA bytes. `scanSketch` rectifies four source corners in order from top left clockwise, with optional cleaning and monochrome. `addPicture` creates an image, annotation or tracing layer. Put `annotate` marks and handwriting on a layer above it. |
+| H | Set `layer.adjust` for colour balance, HSL, brightness, contrast, blur, sharpen, greyscale and inversion. Apply to multiple layers in one edit. The export module provides `adjustSelection` and `rasteriseSelection` to replace chosen marks with a bitmap, plus `flatten` and `mergeDown`. These operations can be undone through the editor. |
+
+## Playback and export
+
+Use `newFrame`, `duplicateFrame`, `deleteFrame` and `importFrames` to build a
+flipbook. Pass `frameAt(doc, elapsedMs)` as the render frame for loop-aware
+playback. Set `preview: true` and `onion: { before: 2, after: 1, opacity: 0.3 }`
+to show neighbouring frames. Previews include guides and tracing pictures.
+
+For a time-lapse, call `recordTimeLapse(editor)`, then `pause()`, `resume()`
+or `stop()` on the recorder. The returned timeline keeps the initial snapshot
+and up to 599 recent changes. Seek with `timeLapseAt(timeline, elapsedMs)`.
+`exportVideo` accepts a drawing or timeline. It records WebM in a browser with
+canvas capture and MediaRecorder support. Choose a target `durationMs`, use
+`realTime: true` for recorded edit intervals, or use the drawing frame rate.
+An `AbortSignal` cancels recording.
+
+`exportDrawing` resolves to a Blob. It omits trace pictures by default and
+honours the paper export setting. Set `includeTraces` or `includeGuides` to
+override these choices. Use `layers: [0, 2]` or
+`selection: { layer: 0, indices: [1, 3] }` to restrict the result.
+
+| Format | Contents |
+| --- | --- |
+| `paper` | Editable version 2 JSON with excluded marks removed. A frame or selection restricts the file to one frame. Use `serializeDrawing` for complete local saves, including references. |
+| `png`, `jpeg`, `bmp`, `svg` | One rendered image. PNG supports transparency. SVG embeds a PNG to retain brush textures. JPEG and BMP flatten to RGB. |
+| `psd`, `tiff` | PSD preserves rendered layers with blend, clipping and opacity. TIFF contains the composite followed by individual raster pages. Masks and adjustments are baked into the layer pixels. |
+| `pdf` | One raster page at the document DPI, or one per frame with `allFrames: true`. |
+
+Use `exportLayers` for separate PNG, PSD or TIFF files. It returns an array
+of `{index, name, blob}` in layer order. With `transparent: true`, `trim: true`
+crops empty edges. PDF and PSD encoders load on demand.
+
+The renderer defaults to a browser canvas. Tests can pass a compatible
+`canvas(width, height)` factory. Render at most 24 million pixels per canvas
+and 16,384 pixels per side. Use `view` or reduce `scale` for larger drawings.
+Embedded RGBA pictures are limited to 36 MiB each. JSON import and save accept
+up to 64 × 1024 × 1024 characters. The host should report file and rendering
+errors before replacing its saved copy.
