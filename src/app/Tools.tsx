@@ -5,16 +5,13 @@ import type { PaperController, PaperState } from '@dopamindlabs/writer-paper';
 import { usePaper } from '@dopamindlabs/writer-paper/react';
 import { Button } from '../components/ui/Button';
 
+import { inks } from './inks';
+
 const tools = [
   ['pen', PenTool, 'Pen'], ['pencil', Pencil, 'Pencil'], ['highlighter', Highlighter, 'Highlighter'],
   ['eraser', Eraser, 'Eraser'], ['lasso', Lasso, 'Select'], ['hand', Hand, 'Pan'],
 ] as const;
 const guides = [['off', Square, 'Blank'], ['ruled', AlignJustify, 'Ruled'], ['grid', Grid2x2, 'Grid']] as const;
-const inks = [
-  ['Graphite', '#252820'], ['Vermilion', '#ed714a'], ['Ochre', '#e6ac38'],
-  ['Moss', '#408576'], ['Indigo', '#4667b4'], ['Plum', '#945486'],
-];
-
 function Properties({api, state}: {api: PaperController; state: PaperState}) {
   const brush = state.tool;
   if (brush === 'lasso') return <div className="bar properties">

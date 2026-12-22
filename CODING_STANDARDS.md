@@ -14,6 +14,13 @@
 - Treat documents, filenames and URLs as untrusted. Never log document contents
   or commit secrets, user documents, design sources or generated builds.
 
+## Storybook
+
+Keep visual guidance in Storybook. Use real components and shared values in
+examples. Isolate storage, include failure and recovery states, and use play
+functions to exercise interactions. Check both phone and desktop layouts.
+Keep standalone design files and generated Storybook output out of Git.
+
 ## Accessibility
 
 Target WCAG 2.2 AA. Use semantic HTML, accessible names, visible keyboard focus
