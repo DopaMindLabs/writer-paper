@@ -30,7 +30,30 @@ share sheet offers export destinations. Store releases require developer signing
 Use `npm run build:package` for the library only. npm prepare runs this command
 when Writer installs a Git revision. Only dist, metadata and notices ship to
 consumers. Run `npx playwright install chromium` and `npm run test:e2e` after a
-web build to test both desktop and phone layouts.
+combined build (`npm run build:vercel`) to test desktop and phone layouts,
+offline installation and Storybook navigation.
+
+## Vercel previews
+
+Connect `DopaMindLabs/writer-paper` to its own Vercel project using the GitHub
+integration. Use the repository root, Node.js 24 and the default production
+branch `main`. Create the first **Preview** deployment from `develop`. The
+branch filter in `vercel.json` enables automatic previews on pushes to
+`develop` only. Keep the same branch URL when testing saved pages, as each
+preview origin has its own browser storage.
+
+Vercel runs `npm ci` and `npm run build:vercel`, then serves `web-dist/`.
+Run `npm run preview` after that build to check both routes locally.
+
+| Path | Content |
+| --- | --- |
+| `/` | Installable Writer Paper sketchbook |
+| `/storybook/` | Storybook components and design guides |
+| `/storybook/?path=/docs/guides-start-here--docs` | Start here guide |
+
+The web build generates the service worker before Storybook adds its files.
+Only the sketchbook is available offline. Use `npm run build` for the
+standalone PWA. The release workflow packages the two sites separately.
 
 ## Install and work offline
 
@@ -68,8 +91,9 @@ guides. Run `npm ci` with Node.js 24, then `npm run storybook` and open
 - **Sketchbook** demonstrates the app, drawing tools, library and export dialog.
   Each story starts with temporary pages. It never writes to the app database.
 
-Run `npm run check` to build the app and library, lint, type-check, run tests and
-build the static reference in `storybook-static/`. The GitHub Actions artifact
+Run `npm run check` to build the library and both sites, lint, type-check and
+run tests. Use `npm run build-storybook` to build the reference separately in
+`storybook-static/`. The GitHub Actions artifact
 contains the Storybook archive. Serve its contents over HTTP to browse it.
 Button and Input come from [Writer](https://github.com/DopaMindLabs/writer/tree/f34b1bf/src/components/ui)
 and are covered by LICENSE. See NOTICE.md for the library’s licensing status.

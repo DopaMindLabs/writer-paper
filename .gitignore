@@ -12,6 +12,7 @@ design/
 designs/
 *.tgz
 web-dist/
+.vercel/
 native-dist/
 desktop/target/
 desktop/gen/
