@@ -33,14 +33,13 @@ consumers. Run `npx playwright install chromium` and `npm run test:e2e` after a
 combined build (`npm run build:vercel`) to test desktop and phone layouts,
 offline installation and Storybook navigation.
 
-## Vercel previews
+## Vercel deployments
 
 Connect `DopaMindLabs/writer-paper` to its own Vercel project using the GitHub
 integration. Use the repository root, Node.js 24 and the default production
-branch `main`. Create the first **Preview** deployment from `develop`. The
-branch filter in `vercel.json` enables automatic previews on pushes to
-`develop` only. Keep the same branch URL when testing saved pages, as each
-preview origin has its own browser storage.
+branch `main`. Pushes to `main` deploy to production and pushes to every other
+branch, including `develop`, create a preview. Keep the same branch URL when
+testing saved pages, as each preview origin has its own browser storage.
 
 Vercel builds two public services from the repository root. Each runs
 `npm ci`. The `app` service runs `npm run build` and serves `web-dist/`.
