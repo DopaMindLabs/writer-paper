@@ -149,5 +149,16 @@ it('shows drawing errors and saves guide changes from the controller', async () 
   expect(screen.getByText('Drawing error')).toBeVisible();
   click('Grid');
   expect(await screen.findByText('Saved')).toBeVisible();
-  expect(save.mock.calls[0][0].paper.guide).toBe('grid');
+  expect(save.mock.calls[0][0].paper).toMatchObject({guide:'grid'});
+});
+
+it('opens a new layered page, saves edits and offers an editable backup', async () => {
+  const {save} = editor();
+  click('Pages');
+  click('New drawing');
+  click('Add layer');
+  expect(await screen.findByText('Saved')).toBeVisible();
+  expect(save.mock.calls.at(-1)?.[0]).toMatchObject({paper:{version:2},frame:0});
+  click('Export');
+  expect(screen.getByText('Embedded image')).toBeVisible();
 });

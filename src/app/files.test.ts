@@ -46,7 +46,7 @@ it('shares an editable backup from a unique native cache path', async () => {
   await download(item, 'json');
   expect(writeFile).toHaveBeenCalledWith({
     path:expect.stringMatching(/^[\da-f-]+\/Paper\.json$/),
-    data:btoa(serializeDocument(item.paper)), directory:'CACHE', recursive:true,
+    data:btoa(serializeDocument(createDocument('grid'))), directory:'CACHE', recursive:true,
   });
   expect(share).toHaveBeenCalledWith({files:['file:///cache/Paper.json'], title:'Paper.json'});
 });

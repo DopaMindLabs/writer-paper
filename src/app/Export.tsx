@@ -17,7 +17,7 @@ export function Export({item}: {item: Page}) {
           download(item, format).then(() => dialog.current?.close()).catch(() => setFailed(true));
         }}>
           <strong>{format.toUpperCase()}</strong>
-          {{png: 'Image', svg: 'Scalable vector', json: 'Editable Paper document'}[format]}
+          {{png: 'Image', svg: item.paper.version === 2 ? 'Embedded image' : 'Scalable vector', json: 'Editable Paper document'}[format]}
         </button>)}
       {failed && <p role="alert">Could not export this page. Try again.</p>}
     </dialog>

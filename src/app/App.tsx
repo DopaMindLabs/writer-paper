@@ -4,6 +4,7 @@ import { Paper } from '@dopamindlabs/writer-paper/react';
 import type { PaperController } from '@dopamindlabs/writer-paper';
 import { Input } from '../components/ui/input';
 import { Library } from './Library';
+import { Drawing } from './Drawing';
 import { Tools } from './Tools';
 import { Export } from './Export';
 import { page, type Page, type library } from './pages';
@@ -48,11 +49,14 @@ export function App({children, initial, store}: Props) {
       Save failed. Retry or export a backup.
     </button>}
     <section className="sheet">
-      <Paper key={item.id} ref={api} label="Drawing surface" initialDocument={item.paper} fingerDrawing
+      {item.paper.version === 2
+        ? <Drawing key={item.id} initial={item.paper} frame={item.frame}
+          save={(paper, frame) => save({...item, paper, frame})}/>
+        : <Paper key={item.id} ref={api} label="Drawing surface" initialDocument={item.paper} fingerDrawing
         onChange={() => { if (api.current) save({...item, paper: api.current.getDocument()}); }}
         onError={() => setStatus('Drawing error')}>
         <Tools/>
-      </Paper>
+      </Paper>}
     </section>
   </main>;
 }

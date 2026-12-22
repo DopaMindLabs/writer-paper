@@ -1,0 +1,14 @@
+.studio .actions { flex-wrap:wrap; }
+.drawing { display:grid; height:100%; grid-template-rows:auto minmax(0,1fr) auto; background:#efefea; }
+.drawing-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px;
+  padding:6px; background:#fafaf6; border-radius:14px; }
+.drawing-tools select { text-transform:capitalize; border:1px solid #72827b; padding:6px;
+  border-radius:8px; max-width:130px; min-height:40px; }
+.drawing-tools input { width:92px; accent-color:#243731; cursor:pointer; }
+.drawing-tools input[type=color] { width:36px; height:36px; }
+.drawing-tools output { font-size:12px; width:48px; }
+.drawing-tools button[aria-pressed=true] { background:#243731; color:white; }
+.artboard { display:grid; place-items:center; min-width:0; position:relative; container-type:size; }
+.artboard canvas { width:auto; height:auto; max-width:100cqw; max-height:96cqh; background:white;
+  box-shadow:0 1px 5px #24373133; cursor:crosshair; touch-action:none; }
+.artboard p { position:absolute; bottom:10%; background:white; padding:8px; pointer-events:none; }

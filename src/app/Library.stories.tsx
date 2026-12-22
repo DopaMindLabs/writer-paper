@@ -9,7 +9,7 @@ const meta = {
   parameters: {
     ...studio,
     docs: { description: {
-      component: 'Open Pages to create, import or select a page. Delete asks for confirmation and stays disabled for the last page. Import accepts Paper v1 JSON files up to 32 MB. Escape closes the dialog.',
+      component: 'Open Pages to create, import or select a page. Delete asks for confirmation and stays disabled for the last page. Import accepts Paper v1 or v2 JSON files up to 32 MB. Escape closes the dialog.',
     } },
   },
   render: () => <StoryPages/>,
@@ -42,6 +42,6 @@ export const InvalidImport: Story = {
     await userEvent.click(canvas.getByRole('button', {name: 'Pages'}));
     await userEvent.upload(canvas.getByLabelText('Import JSON'),
       new File(['{}'], 'invalid.json', { type: 'application/json' }));
-    await expect(await canvas.findByRole('alert')).toHaveTextContent('valid Paper v1 JSON');
+    await expect(await canvas.findByRole('alert')).toHaveTextContent('valid Paper v1 or v2 JSON');
   },
 };
