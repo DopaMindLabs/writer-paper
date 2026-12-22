@@ -1,0 +1,39 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Interactions" />
+
+# Interaction and accessibility
+
+## Draw and navigate
+
+- Pen, pencil and highlighter each keep their own colour and width. Change the [highlighter](?path=/story/sketchbook-tools--highlighter), switch to Pen, then return to check the settings.
+- Eraser removes complete strokes. Draw a closed loop with [Select](?path=/story/sketchbook-tools--lasso) to enable deletion. Undo restores the previous edit.
+- Pan, zoom and Fit drawing change the view. Changing between blank, ruled and grid paper edits the document and enables [Undo](?path=/story/sketchbook-tools--grid-and-history).
+- Turn off finger drawing when using a stylus to avoid drawing with a finger. Test actual touch and pen input on a device.
+
+## Manage pages
+
+Check the [last-page rule](?path=/story/sketchbook-library--last-page), [deletion confirmation](?path=/story/sketchbook-library--confirm-deletion) and [invalid import](?path=/story/sketchbook-library--invalid-import).
+Cancel must keep the original page. Close a dialog with Escape and check that focus returns to its trigger.
+
+A [save failure](?path=/story/sketchbook-app--save-failed) must leave the drawing available for retry or export. JSON preserves editable v1 ink. PNG and SVG share the rendered result. The [export dialog](?path=/story/sketchbook-export--formats) uses downloads on the web and the system share sheet on mobile.
+
+[Retry the save](?path=/story/sketchbook-app--retry-save) and check that the latest edit shows **Saved**. If an earlier write finishes late, its result must leave that status unchanged.
+
+## Installation and offline use
+
+The web app shows [offline status](?path=/story/sketchbook-installation--installed) inside Pages.
+Use the install button when the browser provides one. Otherwise, expand
+[How to install](?path=/story/sketchbook-installation--manual-installation) for Safari and browser menu instructions.
+Storybook simulates these states and does not register a service worker.
+
+Before going offline, open the installed copy online and check for **Ready to use offline**.
+A browser and its home screen app can use separate storage. Export JSON to move a drawing between them.
+When [an update is ready](?path=/story/sketchbook-installation--update-ready), finish drawing and confirm the page is saved.
+Close every tab and app window, then reopen. An update must never reload an active drawing.
+
+## Keyboard and screen readers
+
+Follow the tab order through the header, tools, paper guides and zoom controls. Press Space or Enter to activate buttons. Adjust sliders with arrow keys. Check that the selected tool announces its pressed state and that disabled actions cannot be invoked. Verify changes in save status without moving focus.
+
+Aim for WCAG 2.2 AA. Use at least 4.5:1 contrast for normal text and 3:1 for control boundaries. Verify reduced motion, high contrast and 200% zoom. Automated checks supplement a manual pass through these tasks.

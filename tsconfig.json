@@ -6,6 +6,7 @@
     "jsx": "react-jsx",
     "strict": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "skipLibCheck": true,
@@ -13,5 +14,5 @@
     "paths": { "@/*": ["./src/*"] },
     "types": ["node", "vitest/globals", "vite/client"]
   },
-  "include": ["src", "test", ".storybook/*.ts", "vite.config.ts"]
+  "include": ["src", "test", ".storybook/*.ts", "vite.config.ts", "playwright*.config.ts", "e2e"]
 }

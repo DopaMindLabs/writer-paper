@@ -2,16 +2,139 @@
 
 Standalone handwriting controller, React surface and drawing library extracted
 from [Writer PR #307](https://github.com/DopaMindLabs/writer/tree/7e5b804e770c4dae721a028558f40e17b3a00552/packages/writer-paper).
-The host owns storage and synchronisation.
+The standalone sketchbook uses the same public API as Writer. Each installation
+saves pages locally in IndexedDB. Start a blank page with + or edit the example.
+Use Pages to reopen, delete or import a page. Export JSON for editable backups
+and PNG or SVG for sharing. Clearing app data removes local pages. There is no
+account or automatic sync between installations.
 
-## Development
+## Standalone apps
 
-Use Node.js 24 and run `npm ci` followed by `npm run check`. This compiles the
-library, lints, checks types, runs tests and builds Storybook. Run
-`npm run storybook` to try the handwriting toolbar and controls at
-http://localhost:6006. Button and Input are local examples from
-[Writer](https://github.com/DopaMindLabs/writer/tree/f34b1bf/src/components/ui)
-covered by LICENSE. See NOTICE.md for the library's licensing status.
+Use Node.js 24 and npm ci. All targets share src/app and src/main.tsx.
+The sketchbook edits version 1 handwriting pages. The version 2 drawing API
+remains available separately to library consumers.
+
+| Target | Commands | Output |
+| --- | --- | --- |
+| Web | `npm run dev` or `npm run build` then `npm run preview` | Serve web-dist at the site root on HTTPS or localhost |
+| Desktop | `npm run desktop:dev` or `npm run desktop:build` | Tauri 2 bundles under desktop/target/release/bundle |
+| Android | `npm run mobile:android` then `cd android && ./gradlew assembleDebug` | Debug APK in app/build/outputs/apk/debug |
+| iOS | `npm run mobile:ios` then `npx cap open ios` | Run the App scheme in Xcode on a simulator |
+
+Desktop requires [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
+Android uses JDK 21 and SDK 36. iOS requires macOS and Xcode 26 or later.
+The mobile commands generate or sync Capacitor 8 projects and bundle the local
+web files. Keep reproducible native changes in scripts/mobile.mjs. The native
+share sheet offers export destinations. Store releases require developer signing.
+
+Use `npm run build:package` for the library only. npm prepare runs this command
+when Writer installs a Git revision. Only dist, metadata and notices ship to
+consumers. Run `npx playwright install chromium` and `npm run test:e2e` after a
+combined build (`npm run build:vercel`) to test desktop and phone layouts,
+offline installation and Storybook navigation.
+
+## Vercel previews
+
+Connect `DopaMindLabs/writer-paper` to its own Vercel project using the GitHub
+integration. Use the repository root, Node.js 24 and the default production
+branch `main`. Create the first **Preview** deployment from `develop`. The
+branch filter in `vercel.json` enables automatic previews on pushes to
+`develop` only. Keep the same branch URL when testing saved pages, as each
+preview origin has its own browser storage.
+
+Vercel builds two public services from the repository root. Each runs
+`npm ci`. The `app` service runs `npm run build` and serves `web-dist/`.
+The `storybook` service runs `npm run build:storybook:service` and serves
+`storybook-static/`. Its files live under `storybook/` because Vercel
+forwards the full request path. The more specific rewrite comes first.
+Each service sets its own response headers. The sketchbook's content
+security policy applies only to `app` so Storybook can render its previews.
+
+| Path | Content |
+| --- | --- |
+| `/` | Installable Writer Paper sketchbook |
+| `/storybook/` | Storybook components and design guides |
+| `/storybook/?path=/docs/guides-start-here--docs` | Start here guide |
+
+Run `vercel dev --local` to build both sites and check the routing locally.
+Restart it after edits. Use `npm run dev` and `npm run storybook` for hot
+reload. For the combined browser tests, `npm run build:vercel` puts both
+sites in `web-dist/` and `npm run preview` serves them together.
+
+Only the sketchbook is available offline. Both frontends run in the browser
+and need no service bindings. Tauri and Capacitor package the native apps.
+The release workflow packages the two sites separately.
+
+## Install and work offline
+
+Serve the contents of `web-dist/` at the root of a dedicated HTTPS origin.
+For local testing run `npm run build` then `npm run preview` on localhost.
+Serve `sw.js` as JavaScript, and let browsers revalidate it and index.html.
+The development server and Storybook do not register a service worker.
+
+1. Open Pages while online and wait for **Ready to use offline**.
+2. Select **Install Writer Paper** when offered. On Android and desktop the
+   browser menu can also offer installation. In Safari on iOS, tap Share and
+   Add to Home Screen. On macOS choose File → Add to Dock.
+3. Launch the installed copy online once and verify offline readiness there.
+   Browser profiles and home screen apps can have separate storage. Use a
+   JSON export to move editable pages between them.
+
+The service worker caches only the built app files. The browser stores drawings
+separately in IndexedDB. An update waits until all open Paper windows close.
+Finish editing, confirm the header says Saved and close all windows to apply it.
+Export a backup if a save fails. Clearing site data removes local drawings.
+
+Desktop and mobile commands use `npm run build:native` to populate
+`native-dist/` without a web manifest or service worker. CI checks the native
+output and exercises installation, offline drawing and update timing in Chromium.
+
+## Coverage checks
+
+Run `npm ci` with Node.js 24 and `npx playwright install chromium` first.
+GitHub Actions runs both checks on pull requests, pushes to `develop` and
+`main`, and release tags. It keeps both coverage reports for 14 days.
+
+| Command | Scope | Local report |
+| --- | --- | --- |
+| `npm run test:coverage` | Vitest and V8 across the library, shared UI and app | `coverage/index.html` |
+| `npm run test:e2e:coverage` | Playwright and Monocart across the standalone web app and shared UI | `e2e-coverage/index.html` |
+
+`npm run check` includes the unit check. Vitest maps the package entry points
+to TypeScript. CI separately installs the compiled package from Git. Writer's
+unit minimums are 98.2% lines, 97.09% statements, 96.73% functions and 92.01%
+branches. The standalone `src/app` files must also reach 95% on each measure.
+
+The browser check builds the PWA and Storybook in `coverage-web/` with web
+source maps. Release archives and Vercel use a separate build. The report
+measures the web UI exercised in Chromium. Tests simulate the Capacitor
+bridge for file sharing. Storybook, the generated service worker and native
+platform code are outside the browser coverage totals.
+
+`npm run coverage:ratchet` checks the most recent browser report against
+`coverage-baseline.json`. A drop below any floor fails. When a result leaves
+room to raise a floor by at least five points with two points to spare, the
+local check updates the baseline. Commit the raised floors with the tests.
+CI rejects uncommitted increases and never rewrites the baseline.
+
+## Storybook design reference
+
+Storybook is the source of truth for components, visual foundations and interaction
+guides. Run `npm ci` with Node.js 24, then `npm run storybook` and open
+[Start here](http://localhost:6006/?path=/docs/guides-start-here--docs).
+
+- **Guides** covers typography, ink colours, responsive layouts and accessibility.
+- **Primitives** shows button and input variants, sizes and disabled states.
+- **Paper** documents the reusable handwriting surface and embedded toolbar.
+- **Sketchbook** demonstrates the app, drawing tools, library and export dialog.
+  Each story starts with temporary pages. It never writes to the app database.
+
+Run `npm run check` to build the library and both sites, lint, type-check and
+run tests. Use `npm run build-storybook` to build the reference separately in
+`storybook-static/`. The GitHub Actions artifact
+contains the Storybook archive. Serve its contents over HTTP to browse it.
+Button and Input come from [Writer](https://github.com/DopaMindLabs/writer/tree/f34b1bf/src/components/ui)
+and are covered by LICENSE. See NOTICE.md for the library’s licensing status.
 
 ## Use in another project
 
@@ -52,7 +175,7 @@ branches explicitly so changing the default branch leaves the checks intact.
 Follow [the coding standards](CODING_STANDARDS.md).
 
 GitHub Actions checks every pull request and pushes to either branch.
-Download the package and Storybook archives from the workflow run. Pushing a
+Download the package, web, Storybook, desktop, Android debug and iOS simulator builds from the workflow run. Pushing a
 version tag such as `v0.2.0` on a reviewed main commit runs the same checks
 and publishes the tested archives and SHA-256 checksums to GitHub Releases.
 

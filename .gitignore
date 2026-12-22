@@ -1,6 +1,8 @@
 node_modules/
 dist/
 coverage/
+e2e-coverage/
+coverage-web/
 storybook-static/
 *.log
 .env*
@@ -11,3 +13,16 @@ storybook-static/
 design/
 designs/
 *.tgz
+web-dist/
+.vercel/
+native-dist/
+desktop/target/
+desktop/gen/
+/android/
+/ios/
+test-results/
+playwright-report/
+desktop/icons/Square*
+desktop/icons/StoreLogo.png
+desktop/icons/ios/*
+!desktop/icons/ios/AppIcon-512@2x.png
