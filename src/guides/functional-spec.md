@@ -432,7 +432,7 @@ Single letters do nothing while someone is typing.
 | | Computer | Tablet | Phone |
 | --- | --- | --- | --- |
 | Screens drawn at | 1440 × 880 | 1194 × 834, and upright | 390 × 844 |
-| Tools | Bar at the bottom | One column on the side of the drawing hand, with size and opacity in it | Bar at the bottom: Brush, Eraser, More tools, Colour, Layers, Undo, Redo |
+| Tools | Bar at the bottom | One column on the left, with size and opacity in it. It moves to the right when Drawing hand is Left | Bar at the bottom: Brush, Eraser, More tools, Colour, Layers, Undo, Redo |
 | Panels | Beside the canvas or floating | Beside the column | Sheets that rise from the bottom |
 | Targets | 28 px | 44 px | 44 px |
 | Turning the device | Not needed | Tools keep their side | Upright only. **Proposed** |
