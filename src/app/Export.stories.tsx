@@ -9,7 +9,7 @@ const meta = {
   parameters: {
     ...studio,
     docs: { description: {
-      component: 'PNG produces an image and SVG keeps paths scalable. Both include paper guides. JSON preserves editable handwriting. Choosing a format downloads a file here and opens the share sheet on native mobile.',
+      component: 'PNG produces an image. SVG keeps handwriting paths scalable and embeds layered drawings as images. Both include paper guides. JSON preserves editable pages and drawings. Choosing a format downloads a file here and opens the share sheet on native mobile.',
     } },
   },
   render: () => <StoryPages/>,
@@ -20,5 +20,14 @@ export const Formats: StoryObj = {
   play: async ({canvas, userEvent}) => {
     await userEvent.click(canvas.getByRole('button', {name: 'Export'}));
     await expect(canvas.getByRole('dialog', {name: 'Export page'})).toBeVisible();
+  },
+};
+
+export const DrawingFormats: StoryObj = {
+  play: async ({canvas, userEvent}) => {
+    await userEvent.click(canvas.getByRole('button',{name:'Pages'}));
+    await userEvent.click(canvas.getByRole('button',{name:'New drawing'}));
+    await userEvent.click(canvas.getByRole('button',{name:'Export'}));
+    await expect(canvas.getByText('Embedded image')).toBeVisible();
   },
 };

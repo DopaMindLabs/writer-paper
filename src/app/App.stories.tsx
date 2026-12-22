@@ -9,7 +9,7 @@ const meta = {
   parameters: {
     ...studio,
     docs: { description: {
-      component: 'The web, desktop and mobile apps share this editor. Try changing pages, drawing and editing a title. These examples keep edits in memory. Use the viewport menu to check the compact layout.',
+      component: 'The web, desktop and mobile apps share this editor. Try creating a layered drawing from Pages, changing pages, drawing and editing a title. These examples keep edits in memory. Use the viewport menu to check the compact layout.',
     } },
   },
   render: () => <StoryPages/>,

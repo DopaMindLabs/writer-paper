@@ -1,15 +1,28 @@
 import { createStore, entries, set, del } from 'idb-keyval';
 import { createDocument, parseDocument, serializeDocument, type PaperDocument } from '@dopamindlabs/writer-paper/core';
+import { validateDrawing, serializeDrawing, type DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
 import { landscape } from './example';
+
+type Content = PaperDocument | DrawingDocument;
+
+export function decode(json: string): Content {
+  const value: unknown = JSON.parse(json);
+  return value && typeof value === 'object' && 'version' in value && value.version === 2
+    ? validateDrawing(value) : parseDocument(json);
+}
+
+export const encode = (paper: Content) =>
+  paper.version === 2 ? serializeDrawing(paper) : serializeDocument(paper);
 
 export interface Page {
   id: string;
   title: string;
-  paper: PaperDocument;
+  paper: Content;
   modified: number;
+  frame?: number;
 }
 
-export function page(title = 'Untitled', paper = createDocument()): Page {
+export function page(title = 'Untitled', paper: Content = createDocument()): Page {
   return { id: crypto.randomUUID(), title, paper, modified: Date.now() };
 }
 
@@ -22,10 +35,15 @@ export function library() {
         if (typeof data.title !== 'string' || !Number.isFinite(data.modified)) {
           throw new Error('Invalid page metadata');
         }
-        return { ...data, id, paper: parseDocument(data.paper) };
+        const paper = decode(data.paper);
+        const frame = data.frame;
+        if (frame !== undefined && (paper.version !== 2 || !Number.isInteger(frame) || !paper.frames[frame])) {
+          throw new Error('Invalid frame');
+        }
+        return { ...data, id, paper };
       }).sort((a,b) => b.modified - a.modified);
     },
-    save: (item: Page) => set(item.id, { ...item, paper: serializeDocument(item.paper) }, store),
+    async save(item: Page) { await set(item.id, { ...item, paper: encode(item.paper) }, store); },
     remove: (id: string) => del(id, store),
   };
 }

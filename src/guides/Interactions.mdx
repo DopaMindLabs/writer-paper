@@ -11,6 +11,18 @@ import { Meta } from '@storybook/addon-docs/blocks';
 - Pan, zoom and Fit drawing change the view. Changing between blank, ruled and grid paper edits the document and enables [Undo](?path=/story/sketchbook-tools--grid-and-history).
 - Turn off finger drawing when using a stylus to avoid drawing with a finger. Test actual touch and pen input on a device.
 
+## Paint in layers
+
+Choose **Pages → New drawing** for [layered painting](?path=/story/sketchbook-drawing--painting).
+Choose a brush, colour and width. A completed stroke creates one undo step.
+Use **Add layer** to draw over existing marks. Hide the layer to check the original.
+A [locked layer](?path=/story/sketchbook-drawing--locked-layer) prevents painting and deletion.
+Unlock it or choose another visible layer to continue. Undo restores a deleted layer.
+
+When importing a multi-frame drawing, select a frame before painting or exporting.
+[Drawing exports](?path=/story/sketchbook-export--drawing-formats) use an embedded image for SVG.
+Choose JSON to keep every frame and layer editable.
+
 ## Manage pages
 
 Check the [last-page rule](?path=/story/sketchbook-library--last-page), [deletion confirmation](?path=/story/sketchbook-library--confirm-deletion) and [invalid import](?path=/story/sketchbook-library--invalid-import).

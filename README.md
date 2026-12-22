@@ -11,8 +11,13 @@ account or automatic sync between installations.
 ## Standalone apps
 
 Use Node.js 24 and npm ci. All targets share src/app and src/main.tsx.
-The sketchbook edits version 1 handwriting pages. The version 2 drawing API
-remains available separately to library consumers.
+Choose **Pages → New drawing** for a 1200 × 900 layered canvas. Choose **New page**
+for version 1 handwriting. Drawing mode supports brush presets, colour, width,
+paper guides, layer visibility and locking, and undo and redo. On multi-frame
+imports, choose a frame to edit or export. PNG and SVG render the selected
+frame with guides. Drawing SVGs embed a bitmap. JSON preserves all frames and
+layers. The app accepts JSON imports up to 32 MB. The library also exposes
+advanced tools such as animation creation and image adjustments.
 
 | Target | Commands | Output |
 | --- | --- | --- |
