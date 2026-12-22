@@ -1,0 +1,188 @@
+# Design guide
+
+How the standalone Paper app looks and behaves, in numbers you can build from. What each feature does is in the [functional spec](./functional-spec.md).
+
+- **Source:** the 101 approved screens in `src/screens/html`. If this guide and a screen disagree, the screen wins.
+- **State:** approved on 22 December 2026.
+- The Sketchbook keeps its older look until the new app replaces it.
+
+## 1. The idea
+
+The drawing is the only colourful thing on screen. Everything around it is black, white and grey, and steps back.
+
+1. **One job at a time.** One panel open. At most two bars at the bottom: the tools, and options for the tool in use.
+2. **One thin line.** Never two lines side by side, never a box inside a box.
+3. **Black means chosen.** Grey means not chosen.
+4. **Same thing, same place.** The top bar and the More menu keep their order on every device.
+5. **No notes on the screen.** No "Grid: on", no hints, no counters while drawing. If a button needs a sentence to explain it, change the button.
+
+## 2. Colour
+
+| Use | HTML | React | Light | Dark |
+| --- | --- | --- | --- | --- |
+| Page, bars, panels | `--paper` | `bg-paper` | `#ffffff` | `#111111` |
+| Side lists | `--paper-2` | `bg-paper-2` | `#fafafa` | `#1a1a1a` |
+| Behind the canvas | `--desk` | `--desk` | `#f4f4f4` | `#0a0a0a` |
+| Chosen row in a list | `--rule-s` | `--chosen` | `#f0f0f0` | `#1f1f1f` |
+| Lines | `--rule` | `border-rule` | `#e5e5e5` | `#2c2c2c` |
+| Icons, captions | `--ink-3` | `text-ink-3` | `#737373` | `#9a9a9a` |
+| Body text | `--ink-2` | `text-ink-2` | `#404040` | `#c8c8c8` |
+| Main text, chosen button | `--ink` | `text-ink` | `#111111` | `#f5f5f5` |
+| Saved | `--success-deep` | `--saved` | `#17695a` | `#5fcf96` |
+
+- The canvas starts white in both themes. Dark changes the app, never the drawing.
+- `--ink-3` on `--desk` falls just short of the contrast text needs. Put captions on `--paper`, or use `--ink-2`.
+- No brown or beige backgrounds.
+- Pictures and colour swatches carry their own colours. Nothing else does.
+
+## 3. Type
+
+| Use | Font | Computer | Tablet | Phone |
+| --- | --- | --- | --- | --- |
+| First open title | Source Serif 4 | 40 | 36 | 30 |
+| Page title | Source Serif 4 | 24 | 24 | 18 |
+| Window title | Source Serif 4 | 17 | 17 | 18 |
+| Panel and canvas title | Source Serif 4 | 15 | 17 | 18 |
+| Heading inside a list | Source Serif 4 | 16 | 16 | 16 |
+| Body, buttons, menu rows | Geist | 13 / 18 | 13 / 18 | 14, or 15 in lists |
+| Captions, chips, numbers | Geist | 12 / 16 | 12 / 16 | 12 / 16 |
+
+- Titles have weight 400. Geist is 400, or 500 for the chosen or main item.
+- Handwriting on a canvas uses Caveat, at the size the drawing sets.
+- App text is never smaller than 12 px. Number marks on a picture are part of the drawing and can be.
+- Sentence case everywhere: "New canvas", not "New Canvas" or "NEW CANVAS".
+- Numbers that change while dragging use figures of equal width, so they don't jump.
+
+## 4. Sizes and space
+
+| Thing | Computer | Tablet | Phone |
+| --- | --- | --- | --- |
+| Icon button | 28 × 28 | 44 × 44 | 44 × 44 |
+| Icon | 16 | 20 | 20 |
+| Button, field | 32 high | 44 high | 44 high |
+| Top bar | 44 high | 52 high | 52 high |
+| Drawing tools | 38 high | 54 wide, as a column | 72 high, full width |
+| Layers | 288 wide | 328 wide | Not drawn |
+| Colour | 328 × 480 | 400 × 522 | Sheet |
+| Brushes | 720 × 458 | 760 × 546 | Sheet |
+| Guides | 224 wide | 320 wide | Sheet |
+| More menu | 216 wide | 260 wide | Sheet |
+
+- Space goes in steps of 4: 4, 8, 12, 16, 24.
+- Corners are square. Only switches, slider knobs and colour dots are round, and the top of a phone sheet has a 16 px corner.
+- The size and opacity bar is drawn 22 px wide. Its touch area is still 44 px.
+- Lines are 1 px in `--rule`. Bars have a line and no shadow. Panels and menus have the same line and a soft shadow: `0 8px 28px rgb(17 17 17 / 9%), 0 1px 3px rgb(17 17 17 / 5%)`.
+
+## 5. Icons
+
+[Lucide](https://lucide.dev/icons) icons, drawn as lines. These are the names to import.
+
+| Where | Icons |
+| --- | --- |
+| Tools | Brush `brush`, Eraser `eraser`, Select `lasso`, Shapes `shapes`, Fill `paint-bucket`, Text `type`, Annotate `message-square-text`, Undo `undo-2`, Redo `redo-2`, Pick colour `pipette` |
+| Top bar | Gallery `chevron-left`, Guides `ruler`, Adjust `sliders-horizontal`, Layers `layers`, Full screen `expand`, Export `share`, More `ellipsis` |
+| Zoom | Out `minus`, In `plus`, Fit canvas `scan` |
+| Layers | Show `eye`, Hidden `eye-off`, Lock `lock`, Mask `circle-dashed`, Clip to layer below `corner-left-down`, New group `folder-plus`, Picture as layer `image-plus`, Save as element `blocks` |
+| Annotate | Freehand `signature`, Label `tag`, Arrow `move-up-right`, Box `square`, Highlight `highlighter`, Scale bar `ruler-dimension-line` |
+| Gallery | Search `search`, Tag `tag`, Album `folder`, Favourite `star`, Select several `circle-check`, Sort `arrow-up-down`, Slideshow `play` |
+| More menu | Preferences `settings`, Arrange buttons `move`, Focus `focus`, Time-lapse `clapperboard`, Flip view `flip-vertical-2` |
+
+- Symmetry is `asterisk`. Colour label is `palette`.
+- Give a new action a new icon. Don't borrow one from this table.
+- Common tools are icons only, each with a name for screen readers and a tooltip.
+- Actions that end something keep their words: Create, Export, Apply, Done, Cancel.
+- Mix icons and words in a row only when each row has both, as in a menu.
+
+## 6. States
+
+| State | Look |
+| --- | --- |
+| Normal | Grey icon, no box |
+| Pointer over | Icon turns black |
+| Chosen tool or choice | Black fill, white icon or text |
+| Chosen picture tile | 2 px black outline |
+| Chosen row in a list | `--rule-s` fill, main text |
+| Keyboard focus | 2 px outline in `--ink`, 2 px away from the edge |
+| Can't be used | Lighter, and its name still reads out |
+| Busy | The button keeps its size. Its words change, such as Saving… |
+| Failed | Words beside the thing that failed, with Try again |
+
+An empty list says what it will hold and gives one button to start. An empty canvas offers something to draw on, never a blank box with a paragraph.
+
+## 7. Devices
+
+| | Computer | Tablet | Phone |
+| --- | --- | --- | --- |
+| Example | [A](../screens/html/a-drawing.html) | [R1](../screens/html/r1-tablet-drawing.html) | [S2](../screens/html/s2-phone-drawing.html) |
+| Tools | One bar at the bottom | One column on the left | One bar at the bottom |
+| Size and opacity | Bar on the left edge | In the tool column | Bar on the left edge |
+| Panels | Float beside their button, or sit on the right | Open beside the column | Rise from the bottom as a sheet |
+| Options for the tool | Bar above the tools | Bar at the bottom | Row above the tools |
+
+- On tablets, the most used controls sit under one hand and never move from screen to screen.
+- Left hand swaps the sides. The top row stays. See [O9](../screens/html/o9-left-hand-sides-swapped.html).
+- Keep phone controls clear of the notch and the home bar.
+- Dark has the same layout. See [P](../screens/html/p-full-screen-dark.html).
+
+## 8. Movement
+
+- Panels fade in within 150 ms. Sheets slide up within 200 ms. **Proposed**, as screens can't show it.
+- Nothing moves while a stroke is being drawn.
+- When the device asks for less movement, show things at once.
+
+## 9. Words
+
+- British English, short, no jargon. A button says what happens: Save this layout, Pick colour, Clear search.
+- Use these names everywhere:
+
+| Say | Not |
+| --- | --- |
+| Canvas | Document, file, artboard |
+| Frame | Page, cel |
+| Flipbook | Animation |
+| Arrange buttons | Customise toolbar |
+| Pick colour | Eyedropper |
+| Scan a sketch | Import scan |
+| Ready-made, Saved by you | Presets, Custom |
+| Frames before and after | Onion skin |
+| Straight gradient, Round gradient | Linear, Radial |
+| See-through | Alpha, transparent |
+
+- Errors say what happened and what to do: "That file isn't a Paper drawing. Nothing was added."
+
+## 10. Access
+
+The aim is **WCAG** (Web Content Accessibility Guidelines) 2.2, level AA.
+
+- Text has a contrast of at least 4.5 to 1. Edges that show where a control is have 3 to 1.
+- Touch targets are 44 px. With a mouse, 28 px.
+- Every control has a name. Toggles say whether they are pressed.
+- Tab follows the order on screen. Arrow keys move inside a group such as the tool bar.
+- Escape closes the top panel. Focus goes back to the button that opened it.
+- Colour is never the only sign. A chosen thing also has a fill or an outline.
+- Every drag has another way: arrow keys, Move up and Move down, or a number.
+
+## 11. From HTML to React
+
+Each file in `src/screens/html` is one screen. They share `screens.css`. The React parts are in `src/workspace`.
+
+| In the HTML | React part |
+| --- | --- |
+| `.tk`, `.dark`, `.lg` | `Surface`, with `theme` and `touch` |
+| `.g`, chosen `.g.on` | `IconButton` |
+| `.pri`, `.sec` | `Action` |
+| `.chip` in a group | `Chips` |
+| `.bar` | `.bar`, or `Toolbar`, `OptionBar`, `SizeBar`, `ZoomBar`, `ColourStrip` |
+| `.pop` as a menu | `Menu` |
+| `.pop` as a window | `Modal`, `Window` |
+| `.pk` | `PaperPicker` |
+| `.st` | `StarterStrip` |
+| `.ttl`, `.t`, `.cap` | Text styles in section 3 |
+| `role="switch"` | `Switch` |
+| `role="slider"`, range inputs | `Slider`, `UprightSlider` |
+
+1. Open the screen in Storybook, under Screens. The code panel names its HTML file.
+2. Look for the part under Drawing app. If it is there, use it. The functional spec lists where it still differs.
+3. If not, look under Parts to build. That story shows the part alone, at its real size.
+4. Build it from tokens and existing controls. Leave the inline styles and fixed positions in the HTML behind.
+5. Move the story to Drawing app and delete it from Parts to build.
