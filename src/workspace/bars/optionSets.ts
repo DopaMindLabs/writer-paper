@@ -1,5 +1,5 @@
 import {
-  ArrowUpRight, BoxSelect, Brush, Check, Circle, CircleDashed, CircleDot, Copy, Crop, Eye, FlipHorizontal2,
+  ArrowUpRight, BoxSelect, Brush, Check, Circle, CircleDashed, CircleDot, Copy, Crop, FlipHorizontal2,
   FlipVertical2, Highlighter, ImagePlus, Lasso, Layers, MoveRight, PaintBucket, Pen, RulerDimensionLine, Scissors,
   Signature, Slash, Square, SquaresSubtract, SquaresUnite, SquaresIntersect, Tag, Trash2, WandSparkles, Bold,
   Italic, Underline, CircleDotDashed, Scaling, type LucideIcon,
@@ -16,16 +16,16 @@ type Groups = readonly (readonly Option[])[];
 /** The second bar at the bottom. It appears only for the tool in use. */
 export const optionSets = {
   eraser: [[
-    { icon: Circle, label: 'Hard eraser' }, { icon: CircleDashed, label: 'Soft eraser' },
-    { icon: Pen, label: 'Whole stroke' },
+    { icon: Circle, label: 'Hard edge' }, { icon: CircleDashed, label: 'Soft edge' },
+    { icon: Pen, label: 'Whole strokes' },
   ]],
   select: [
     [
       { icon: BoxSelect, label: 'Rectangle' }, { icon: CircleDashed, label: 'Ellipse' },
-      { icon: Lasso, label: 'Freehand' }, { icon: WandSparkles, label: 'Similar colour' },
+      { icon: Lasso, label: 'Draw around' }, { icon: WandSparkles, label: 'Similar colour' },
     ],
     [
-      { icon: SquaresUnite, label: 'Add to selection' }, { icon: SquaresSubtract, label: 'Take away' },
+      { icon: SquaresUnite, label: 'Add to selection' }, { icon: SquaresSubtract, label: 'Take from selection' },
       { icon: SquaresIntersect, label: 'Invert' },
     ],
   ],
@@ -33,7 +33,7 @@ export const optionSets = {
     [
       { icon: FlipVertical2, label: 'Flip across', once: true },
       { icon: FlipHorizontal2, label: 'Flip down', once: true },
-      { icon: Scaling, label: 'Resize', once: true }, { icon: Crop, label: 'Crop to selection', once: true },
+      { icon: Scaling, label: 'Resize', once: true }, { icon: Crop, label: 'Crop canvas to this', once: true },
     ],
     [
       { icon: Copy, label: 'Duplicate', once: true }, { icon: Scissors, label: 'Cut', once: true },
@@ -46,12 +46,12 @@ export const optionSets = {
       { icon: Slash, label: 'Line' }, { icon: Square, label: 'Rectangle' }, { icon: Circle, label: 'Ellipse' },
       { icon: MoveRight, label: 'Arrow' },
     ],
-    [{ icon: Brush, label: 'Draw with brush' }, { icon: PaintBucket, label: 'Fill shape' }],
+    [{ icon: BoxSelect, label: 'Keep square' }, { icon: Brush, label: 'Draw with current brush' }, { icon: PaintBucket, label: 'Fill inside' }],
   ],
   fill: [
     [
-      { icon: PaintBucket, label: 'One colour' }, { icon: MoveRight, label: 'Straight blend' },
-      { icon: CircleDot, label: 'Round blend' },
+      { icon: PaintBucket, label: 'Flat colour' }, { icon: MoveRight, label: 'Straight gradient' },
+      { icon: CircleDot, label: 'Round gradient' },
     ],
     [{ icon: Layers, label: 'Look at all layers' }],
   ],
@@ -60,14 +60,14 @@ export const optionSets = {
   ],
   annotate: [
     [
-      { icon: Signature, label: 'Freehand' }, { icon: Tag, label: 'Label' }, { icon: ArrowUpRight, label: 'Arrow' },
+      { icon: Signature, label: 'Draw around' }, { icon: Tag, label: 'Label' }, { icon: ArrowUpRight, label: 'Arrow' },
       { icon: CircleDotDashed, label: 'Number' },
     ],
     [
       { icon: Square, label: 'Box' }, { icon: Highlighter, label: 'Highlight' },
       { icon: RulerDimensionLine, label: 'Scale bar' },
     ],
-    [{ icon: Eye, label: 'Show annotations' }, { icon: ImagePlus, label: 'Add picture', once: true }],
+    [{ icon: ImagePlus, label: 'Add picture', once: true }],
   ],
 } as const satisfies Record<string, Groups>;
 

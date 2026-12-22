@@ -39,6 +39,7 @@ export const LayersPanel = ({ drawing, selected, onSelect, onEdit, onClose, clas
     let next = selected;
     openMenu(false);
     try {
+      if (layer.locked && label !== 'Duplicate') throw new Error('Locked');
       onEdit((draft) => { next = layerEdits[label](draft, selected); });
       refuse('');
       onSelect(next);
@@ -52,18 +53,18 @@ export const LayersPanel = ({ drawing, selected, onSelect, onEdit, onClose, clas
   };
   return (
     <Window title="Layers" onClose={onClose} className={cn('relative', className)}
-      actions={<IconButton icon={Plus} label="New layer" onClick={add} />}>
+      actions={<IconButton icon={Plus} label="New layer" disabled={layers.length >= 256} onClick={add} />}>
       <div className="flex flex-none flex-col gap-3.5 border-b border-rule py-3.5 pr-3 pl-4">
         <div className="flex items-center gap-2">
-          <Choice label="Blend" options={blendNames} className="flex-1"
+          <Choice label="Blend" disabled={layer.locked} options={blendNames} className="flex-1"
             value={blendNames.find((name) => blends[name] === layer.blend) ?? 'Normal'}
             onChange={(name) => { change(selected, { blend: blends[name] }); }} />
-          <IconButton icon={Grid2x2Check} label="Lock transparency" pressed={layer.alphaLock}
+          <IconButton icon={Grid2x2Check} label="Lock transparency" disabled={layer.locked} pressed={layer.alphaLock}
             onClick={() => { change(selected, { alphaLock: !layer.alphaLock }); }} />
           <IconButton icon={Lock} label="Lock layer" pressed={layer.locked}
             onClick={() => { change(selected, { locked: !layer.locked }); }} />
         </div>
-        <Slider label="Opacity" value={Math.round(layer.opacity * 100)} format={(n) => `${n}%`}
+        <Slider label="Opacity" disabled={layer.locked} value={Math.round(layer.opacity * 100)} format={(n) => `${n}%`}
           onChange={(value) => { change(selected, { opacity: value / 100 }); }} />
       </div>
       {refused && <p role="alert" className="px-4 pt-3 text-ink">{refused}</p>}
@@ -76,7 +77,7 @@ export const LayersPanel = ({ drawing, selected, onSelect, onEdit, onClose, clas
         ))}
       </ul>
       {menu && (
-        <div className="float absolute right-3 bottom-3 z-1 w-60">
+        <div className="float absolute right-3 bottom-3 z-1 max-h-[calc(100%-24px)] w-60 overflow-y-auto">
           <Menu label={`${layer.name} options`} groups={layerMenu} onSelect={run} />
         </div>
       )}

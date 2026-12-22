@@ -22,6 +22,7 @@ export interface BrushesPanelProps {
   stroke: StrokeSettings;
   onStroke: (stroke: StrokeSettings) => void;
   /** One column with the sets across the top, for phones. */
+  saved?: BrushPreset[];
   narrow?: boolean;
 }
 
@@ -30,17 +31,17 @@ const modes = [
 ] as const;
 const presets = new Map(brushesIn('Recent').concat(brushSets.flatMap(brushesIn)).map(([id]) => [id, brush(id)]));
 
-export const BrushesPanel = ({ value, onChange, onEdit, stroke, onStroke, narrow }: BrushesPanelProps) => {
-  const [set, open] = useState<BrushSet>('Recent');
+export const BrushesPanel = ({ value, onChange, onEdit, stroke, onStroke, narrow, saved = [] }: BrushesPanelProps) => {
+  const [set, open] = useState<BrushSet | 'My brushes'>('Recent');
   const [query, search] = useState<string | null>(null);
   const shown = query
-    ? [...presets.values()].filter(({ name }) => brushLabel(name).toLowerCase().includes(query.trim().toLowerCase()))
-    : brushesIn(set).flatMap(([id]) => presets.get(id) ?? []);
+    ? [...presets.values(), ...saved].filter(({ name }) => brushLabel(name).toLowerCase().includes(query.trim().toLowerCase()))
+    : set === 'My brushes' ? saved : brushesIn(set).flatMap(([id]) => presets.get(id) ?? []);
   return (
     <div className={cn('flex min-h-0 min-w-0 flex-1', narrow && 'flex-col')}>
       <Sections
         label="Brush sets"
-        items={brushSets}
+        items={saved.length ? [...brushSets,'My brushes'] : brushSets}
         value={set}
         onChange={(next) => { search(null); open(next); }}
         across={narrow}

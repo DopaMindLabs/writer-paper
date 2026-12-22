@@ -4,7 +4,7 @@ What the standalone Paper app does, screen by screen. Use it next to the [design
 
 - **Covers:** Paper as its own app on computers, tablets and phones.
 - **Leaves out:** the version inside Writer. Screen [Q](../screens/html/q-inside-writer.html) shows the idea, and it needs its own spec.
-- **State:** 22 December 2026. The design is approved. The functions below are still to be built, except where section 3 says otherwise.
+- **State:** 22 December 2026. The design is approved. Section 3 tracks the running app. Section 6 describes the target behaviour.
 - **Screen letters** such as B or S1 are links. In Storybook they open the screen. On GitHub they open its HTML.
 - **Proposed** marks a choice to confirm before building. Smaller details that a still picture can't show, such as what a key does or what happens after an error, were written for this spec and can change too.
 
@@ -42,10 +42,21 @@ These change what gets built. Each has a proposal, so work can start.
 | Part | State |
 | --- | --- |
 | Drawing engine, `src/drawing` | Works, with tests. Section 6 names what each feature can use and what is missing |
-| React parts, `src/workspace` | 36 parts under Drawing app. They hold no saved data yet |
-| Parts to build, `src/screens/parts` | 54 approved parts as HTML, waiting to become React components |
+| React parts, `src/workspace` | The editor connects the controls to the active drawing, layer and frame. Preferences and the last starter are stored on this device |
+| Parts to build, `src/screens/parts` | 54 HTML references for individual parts |
 | Screens, `src/screens/html` | All 101 approved screens as HTML |
-| Sketchbook, `src/app` | The simple handwriting app people can open now. The new app takes its place |
+| Standalone app, `src/app` | First open starts with the moth. Drawing and handwriting documents share one local library. Existing handwriting stays editable in its original format |
+
+### Running workflows
+
+- Draw immediately, use a starter or one of eight templates, or choose a paper size. Search the gallery by name, layer, typed text, album and tags. Open, duplicate, organise and delete canvases, or import Paper files.
+- Draw and erase, make shapes, place text, fill an area, select and transform marks. Change brushes, palettes, paper and symmetry. Adjust the active layer and undo changes.
+- Add a picture for tracing or annotation. Scan a sketch cleans up a chosen image using its full bounds. Use the frame strip for playback, timing, onion skins and frame edits. Export a drawing or layer, including multi-page PDF.
+- Start a focus session or customise drawing hand, tools and pen preferences. The phone moves additional tools to a sheet. The tablet mirrors its side controls for left-handed use.
+
+### Work still open
+
+The HTML screens describe a larger product. Gallery bulk actions and saved searches, reusable elements, custom layouts, time-lapse recording, camera capture, four-corner scan correction, perspective tools and animation video export are still open. Circles currently adds a starter without a timed warm-up. Flipbooks use a single frame strip. Merge down flattens two layers with their effects. Join marks keeps the original marks editable.
 
 ### React parts that differ from the screens
 
@@ -53,13 +64,12 @@ The screens win. Bring these in line when you next touch the part.
 
 | Part | On the screen, missing or different in React |
 | --- | --- |
-| Tool options | Names: Hard edge, Soft edge, Whole strokes, Draw around, Take from selection, Flat colour, Straight gradient, Round gradient, Fill inside, Crop canvas to this. Missing: Point by point, Line by points, Keep square, Distort, Fill a drawn area, font size, Turn into drawing |
 | Layers | Groups, New group, Picture as layer, Mask, Background row, Rename, Colour label, Save as element, Export layer, choosing several, the Elements tab |
-| Flipbook | Says "page" where the screens say "frame". Missing: rows for each layer, Import pictures as frames |
-| Brushes | Import brushes, New brush, and the sets Erasers and My brushes |
+| Flipbook | Rows for each layer and Import pictures as frames |
+| Brushes | Import brushes, New brush and the Erasers set. Duplicate in the brush editor adds a copy to My brushes |
 | Colour, palettes | The Mine choice, options for each palette, the way into the palette library |
 | New canvas | Save this size, choosing any paper colour |
-| Export | Chosen layers, Selection, Share |
+| Export | Choosing multiple layers and a separate Share action |
 | Focus | Size and Colour strip as things to keep on screen |
 | Preferences | Shortcuts, Appearance, Storage, Backup, and the full bar and menu editors |
 

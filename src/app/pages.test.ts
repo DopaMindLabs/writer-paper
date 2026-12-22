@@ -8,8 +8,9 @@ import { fromFile } from './files';
 
 it('opens the latest editable page and preserves other pages on deletion', async () => {
   const store = library();
-  const [first] = await initialPages(store);
-  expect(first.paper.version === 1 && first.paper.strokes.length).toBeGreaterThan(0);
+  const first = page('Notes');
+  await store.save(first);
+  expect(first.paper.version).toBe(1);
   const next = {...page('Notes'), modified: first.modified + 100};
   await store.save(next);
   expect(await initialPages(library())).toEqual([next, first]);

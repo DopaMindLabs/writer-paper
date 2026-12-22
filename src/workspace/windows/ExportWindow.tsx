@@ -12,6 +12,8 @@ export interface ExportWindowProps {
   drawing: DrawingDocument;
   /** The layer in use, for exporting it alone. */
   layer: number;
+  frame?: number;
+  selection?: number[];
   /** Rejects when the file could not be made, so the window can offer another try. */
   onExport: (settings: DrawingExport) => Promise<void>;
   onClose: () => void;
@@ -19,27 +21,34 @@ export interface ExportWindowProps {
 
 const formats = [
   ['paper', 'Paper file', 'Keeps layers'], ['png', 'PNG', 'Clear background'], ['jpeg', 'JPEG', 'Smaller picture'],
-  ['svg', 'SVG', 'For web pages'], ['psd', 'PSD', 'Layers for other apps'], ['tiff', 'TIFF', 'Layers, for print'],
+  ['svg', 'SVG', 'Embedded image'], ['psd', 'PSD', 'Layers for other apps'], ['tiff', 'TIFF', 'Layers, for print'],
   ['pdf', 'PDF', 'One or many pages'], ['bmp', 'BMP', 'No layers'],
 ] as const satisfies readonly (readonly [DrawingFormat, string, string])[];
 const sizes = ['1×', '2×', '3×'] as const;
-const parts = ['Whole drawing', 'This layer'] as const;
+const parts = ['Whole drawing', 'This layer','Selection'] as const;
 
-export const ExportWindow = ({ drawing, layer, onExport, onClose }: ExportWindowProps) => {
+function target(part:typeof parts[number],layer:number,indices:number[]) {
+  const only = part === 'This layer' ? layer : undefined;
+  const chosen = part === 'Selection' ? {layer,indices} : undefined;
+  return {only,chosen,options:indices.length ? parts : parts.slice(0,2)};
+}
+
+export const ExportWindow = ({ drawing, layer, frame = 0, selection = [], onExport, onClose }: ExportWindowProps) => {
   const [format, choose] = useState<DrawingFormat>('png');
   const [size, scaleTo] = useState<(typeof sizes)[number]>('1×');
   const [part, pick] = useState<(typeof parts)[number]>('Whole drawing');
+  const [all, setAll] = useState(false);
   const [clear, setClear] = useState(true);
   const [withoutTraces, setTraces] = useState(true);
   const [state, report] = useState<'ready' | 'working' | 'failed'>('ready');
   const scale = Number(size[0]);
   const seeThrough = format === 'png' || format === 'psd' || format === 'tiff';
-  const only = part === 'This layer' ? layer : undefined;
+  const {only,chosen,options} = target(part,layer,selection);
   const save = () => {
     report('working');
     onExport({
-      format, scale, transparent: seeThrough && clear, includeTraces: !withoutTraces,
-      layers: only === undefined ? undefined : [only],
+      format, scale, ...(format === 'pdf' && all && !chosen ? {allFrames:true} : {}), transparent: seeThrough && clear, includeTraces: !withoutTraces,
+      layers: only === undefined ? undefined : [only], selection:chosen,
     }).then(() => { report('ready'); }, () => { report('failed'); });
   };
   return (
@@ -57,14 +66,15 @@ export const ExportWindow = ({ drawing, layer, onExport, onClose }: ExportWindow
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-4 px-7 py-6">
           <div className="grid h-[150px] place-items-center overflow-hidden border border-rule" style={{ background: 'var(--check)' }}>
-            <DrawingImage drawing={drawing} width={222} layer={only} label={`${part} preview`} className="w-[222px]" />
+            <DrawingImage drawing={drawing} frame={frame} width={222} layer={only} selection={chosen} label={`${part} preview`} className="w-[222px]" />
           </div>
-          <Chips label="Include" options={parts} value={part} onChange={pick} />
-          <Chips label="Size" options={sizes} value={size} onChange={scaleTo} />
-          <div>
-            <Switch label="Clear background" checked={seeThrough && clear} disabled={!seeThrough} onChange={setClear} />
+          <Chips label="Include" options={options} value={part} onChange={pick} />
+          {format === 'pdf' && !chosen && <Switch label="All frames" checked={all} onChange={setAll}/>}
+          {format !== 'paper' && <Chips label="Size" options={sizes} value={size} onChange={scaleTo} />}
+          {format !== 'paper' && <div>
+            <Switch label="Clear background"  checked={seeThrough && clear} disabled={!seeThrough} onChange={setClear} />
             <Switch label="Leave out traced pictures" checked={withoutTraces} onChange={setTraces} />
-          </div>
+          </div>}
           <p className="caption">{drawing.width * scale} × {drawing.height * scale} px</p>
           {state === 'failed' && <p role="alert">Could not save this file. Nothing was lost. Try again or choose another type.</p>}
         </div>

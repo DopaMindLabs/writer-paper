@@ -26,7 +26,7 @@ export const Dots: Story = {
     await fireEvent.change(spacing, { target: { value: '7.5' } });
     await expect(spacing).toHaveAttribute('aria-valuetext', '7.5 mm');
     await fireEvent.change(canvas.getByRole('slider', { name: 'Strength' }), { target: { value: '70' } });
-    await userEvent.click(canvas.getByRole('switch'));
+    for (const toggle of canvas.getAllByRole('switch')) await userEvent.click(toggle);
     await userEvent.click(canvas.getByRole('menuitem', { name: 'Symmetry' }));
     await expect(args.onGuide).toHaveBeenCalledWith('Symmetry');
   },

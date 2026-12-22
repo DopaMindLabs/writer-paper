@@ -53,3 +53,11 @@ export const Phone: Story = {
   args: { narrow: true },
   parameters: { surface: { touch: true, className: 'float flex h-[560px] w-[390px]' } },
 };
+export const Saved: Story = {
+  args:{saved:[brush('graphite',{name:'Notebook',width:8})]},
+  play:async ({canvas,userEvent}) => {
+    await userEvent.click(canvas.getByRole('button',{name:'My brushes'}));
+    await userEvent.click(canvas.getByRole('button',{name:'Notebook'}));
+    await expect(canvas.getByRole('button',{name:'Edit Notebook'})).toBeVisible();
+  },
+};

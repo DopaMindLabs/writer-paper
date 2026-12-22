@@ -27,6 +27,7 @@ export const Desktop: Story = {
   },
 };
 export const Tablet: Story = { args: { upright: true }, parameters: touch };
-export const Phone: Story = { args: { tools: phoneTools }, parameters: touch };
+export const Phone: Story = { args: { tools: phoneTools, onMore:fn(), onLayers:fn() }, parameters: touch };
 export const ColourOpen: Story = { args: { colourOpen: true } };
 export const Dark: Story = { parameters: dark };
+export const Focus: Story = {args:{tools:['brush','eraser'],hideColour:true,hideHistory:true}};

@@ -9,7 +9,7 @@ const meta = {
   parameters: {
     ...studio,
     docs: { description: {
-      component: 'PNG produces an image. SVG keeps handwriting paths scalable and embeds layered drawings as images. Both include paper guides. JSON preserves editable pages and drawings. Choosing a format downloads a file here and opens the share sheet on native mobile.',
+      component: 'PNG produces an image. SVG keeps handwriting paths scalable and embeds layered drawings as images. Handwriting includes guides. Drawings follow the Show in exports preference. JSON preserves editable pages and drawings. Choosing a format downloads a file here and opens the share sheet on native mobile.',
     } },
   },
   render: () => <StoryPages/>,

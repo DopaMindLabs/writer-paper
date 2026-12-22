@@ -1,12 +1,12 @@
 import type { Page } from '@playwright/test';
-import { expect, reload, test } from './test';
+import { handwriting, expect, reload, test } from './test';
 
 function button(page: Page, name: string) {
   return page.getByRole('button', {name, exact:true});
 }
 
 async function newPage(page: Page) {
-  await page.goto('/');
+  await handwriting(page);
   await button(page, 'New page').click();
   await expect(page.getByText('Saved', {exact:true})).toBeVisible();
 }
@@ -59,7 +59,7 @@ test('customises a brush, lassos a stroke and restores deleted ink', async ({pag
 });
 
 test('rejects invalid imports and keeps pages on cancellation or deletion failure', async ({page}) => {
-  await page.goto('/');
+  await handwriting(page);
   await button(page, 'Pages').click();
   const dialog = page.getByRole('dialog');
   await expect(button(page, 'Delete Alpine study')).toBeDisabled();
@@ -130,7 +130,7 @@ test('shows a recovery message for corrupt local metadata without replacing the 
 });
 
 test('keeps an untitled page intact when a backup exceeds the import limit', async ({page}) => {
-  await page.goto('/');
+  await handwriting(page);
   await page.getByLabel('Page title').fill('');
   await expect(page.getByText('Saved', {exact:true})).toBeVisible();
   await button(page, 'Pages').click();
@@ -147,7 +147,7 @@ test('keeps an untitled page intact when a backup exceeds the import limit', asy
 });
 
 test('allows an editable backup when a canvas redraw fails', async ({page}) => {
-  await page.goto('/');
+  await handwriting(page);
   await expect(button(page, 'Zoom in')).toBeVisible();
   await page.evaluate(() => {
     const original = CanvasRenderingContext2D.prototype.resetTransform;

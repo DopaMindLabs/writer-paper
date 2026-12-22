@@ -10,7 +10,7 @@ const ids = Object.keys(allTools) as ToolId[];
 /** The bar keeps at least one tool. Preferences itself can never be hidden. */
 export const ButtonPreferences = ({ value, onChange }: PreferenceSectionProps) => {
   const { tools } = value;
-  const spare = ids.filter((id) => !tools.includes(id));
+  const spare = ids.filter((id) => id !== 'elements' && !tools.includes(id));
   const row = (id: ToolId, action: 'add' | 'remove') => {
     const { icon: Icon, label } = allTools[id];
     const index = tools.indexOf(id);

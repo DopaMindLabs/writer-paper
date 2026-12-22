@@ -4,7 +4,7 @@ How the standalone Paper app looks and behaves, in numbers you can build from. W
 
 - **Source:** the 101 approved screens in `src/screens/html`. If this guide and a screen disagree, the screen wins.
 - **State:** approved on 22 December 2026.
-- The Sketchbook keeps its older look until the new app replaces it.
+- The drawing workspace uses the shared bars, windows and panels. Handwriting pages keep their existing controls. The phone uses bottom sheets and the tablet places the tools opposite the drawing hand.
 
 ## 1. The idea
 

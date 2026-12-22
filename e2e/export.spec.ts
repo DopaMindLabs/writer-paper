@@ -1,7 +1,7 @@
-import { expect, test } from './test';
+import { handwriting, expect, test } from './test';
 
 test('recovers from an export error and downloads valid SVG and PNG backups', async ({page}) => {
-  await page.goto('/');
+  await handwriting(page);
   await page.getByLabel('Page title').fill('?!');
   await page.evaluate(() => {
     const create = URL.createObjectURL;
@@ -48,7 +48,7 @@ test('hands an editable backup to the Capacitor share sheet through the cache', 
       },
     });
   });
-  await page.goto('/');
+  await handwriting(page);
   await page.getByRole('button', {name:'Export'}).click();
   await page.getByText('JSON', {exact:true}).click();
   await expect(page.getByRole('dialog')).toBeHidden();
@@ -72,7 +72,7 @@ test('reports file reading failures before opening the native share sheet', asyn
       this.dispatchEvent(new ProgressEvent('error'));
     };
   });
-  await page.goto('/');
+  await handwriting(page);
   await page.getByRole('button', {name:'Export'}).click();
   await page.getByText('JSON', {exact:true}).click();
   await expect(page.getByRole('alert')).toContainText('Could not export');

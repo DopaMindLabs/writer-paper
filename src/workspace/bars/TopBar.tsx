@@ -22,6 +22,7 @@ export const topActions = {
 
 export interface TopBarProps {
   title: string;
+  onTitle?: (value: string) => void;
   /** Leave out until the first change is stored. */
   status?: 'Saving…' | 'Saved' | 'Save failed';
   show?: readonly TopAction[];
@@ -30,10 +31,13 @@ export interface TopBarProps {
   onAction: (action: TopAction) => void;
 }
 
-export const TopBar = ({ title, status, show = topActions.desktop, open, onBack, onAction }: TopBarProps) => (
+export const TopBar = ({ title, onTitle, status, show = topActions.desktop, open, onBack, onAction }: TopBarProps) => (
   <header className="flex min-h-11 flex-none items-center gap-0.5 border-b border-rule bg-paper px-3 py-1">
     <IconButton icon={ChevronLeft} label="Gallery" onClick={onBack} />
-    <h1 className="title ml-1.5 truncate text-[15px]">{title}</h1>
+    {onTitle
+      ? <input className="title ml-1.5 min-w-0 truncate text-[15px]" aria-label="Canvas title" value={title}
+          maxLength={80} placeholder="Untitled" onChange={event => onTitle(event.target.value)} />
+      : <h1 className="title ml-1.5 truncate text-[15px]">{title}</h1>}
     <span
       role="status"
       className={`ml-3 flex flex-1 items-center gap-1.5 text-xs font-medium ${

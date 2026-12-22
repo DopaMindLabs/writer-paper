@@ -8,6 +8,7 @@ export interface RenderSettings {
   width: number;
   frame?: number;
   layer?: number;
+  selection?: {layer:number;indices:number[]};
   onion?: boolean;
 }
 
@@ -17,17 +18,17 @@ const fontsIn = (drawing: DrawingDocument) => new Set(
 );
 
 /** Paints a drawing with the engine, then again if a typeface it uses arrives late. */
-export const useRendered = ({ drawing, width, frame = 0, layer, onion }: RenderSettings) => {
+export const useRendered = ({ drawing, width, frame = 0, layer, selection, onion }: RenderSettings) => {
   const node = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     let live = true;
     const draw = () => {
       const canvas = node.current;
       if (!live || !canvas) return;
-      const scale = Math.min(4, (width * Math.min(2, window.devicePixelRatio)) / drawing.width);
+      const scale = Math.min(4, 2048 / drawing.height, (width * Math.min(2, window.devicePixelRatio)) / drawing.width);
       const image = renderDrawing(drawing, {
         scale, frame, preview: true,
-        layers: layer === undefined ? undefined : [layer],
+        selection, layers: layer === undefined ? undefined : [layer],
         transparent: layer !== undefined,
         onion: onion ? { before: 1, after: 1, opacity: 0.25 } : undefined,
       });
@@ -37,9 +38,9 @@ export const useRendered = ({ drawing, width, frame = 0, layer, onion }: RenderS
     };
     draw();
     const fonts = [...fontsIn(drawing)].map((font) => `20px "${font}"`)
-      .filter((font) => !document.fonts.check(font));
+      .filter((font) => document.fonts && !document.fonts.check(font));
     if (fonts.length) Promise.all(fonts.map((font) => document.fonts.load(font))).then(draw, () => undefined);
     return () => { live = false; };
-  }, [drawing, width, frame, layer, onion]);
+  }, [drawing, width, frame, layer, selection, onion]);
   return node;
 };

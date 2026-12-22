@@ -17,6 +17,7 @@ test('loads the editor and installs the offline worker under the deployed policy
   const response = await page.goto('/');
   expect(response?.ok()).toBe(true);
   expect(response?.headers()['content-security-policy']).toContain("default-src 'self'");
+  await page.getByRole('button', {name:'See a sample'}).click();
   await expect(page.getByLabel('Page title')).toBeVisible();
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/manifest.webmanifest');
   await page.getByRole('button', { name: 'Pages', exact: true }).click();

@@ -38,3 +38,10 @@ export const Failed: Story = {
     await expect(await canvas.findByRole('alert')).toHaveTextContent('Nothing was lost');
   },
 };
+export const Selection: Story = {
+  args:{selection:[0]},
+  play:async ({canvas,userEvent}) => {
+    await userEvent.click(canvas.getByRole('button',{name:'Selection'}));
+    await expect(canvas.getByRole('img',{name:'Selection preview'})).toBeVisible();
+  },
+};
