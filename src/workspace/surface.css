@@ -1,0 +1,129 @@
+@import '@fontsource/geist/400.css';
+@import '@fontsource/geist/500.css';
+@import '@fontsource/geist/600.css';
+@import '@fontsource/source-serif-4/400.css';
+@import '@fontsource/caveat/400.css';
+
+/* The shared Tailwind colours are scoped here, so Button and Input follow the theme. */
+.paper-ui {
+  --color-paper: #fff;
+  --color-paper-2: #fafafa;
+  --color-ink: #111;
+  --color-ink-2: #404040;
+  --color-ink-3: #737373;
+  --color-ink-4: #737373;
+  --color-rule: #e5e5e5;
+  --chosen: #f0f0f0;
+  --desk: #f4f4f4;
+  --saved: #17695a;
+  --edge: #737373;
+  --hit: 28px;
+  --glyph: 16px;
+  --control: 32px;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --check: conic-gradient(#ececec 25%, #fff 0 50%, #ececec 0 75%, #fff 0) 0 0 / 8px 8px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 13px/18px Geist, system-ui, sans-serif;
+}
+.paper-ui[data-theme='dark'] {
+  --color-paper: #111;
+  --color-paper-2: #1a1a1a;
+  --color-ink: #f5f5f5;
+  --color-ink-2: #c8c8c8;
+  --color-ink-3: #9a9a9a;
+  --color-ink-4: #9a9a9a;
+  --color-rule: #2c2c2c;
+  --chosen: #1f1f1f;
+  --desk: #0a0a0a;
+  --saved: #5fcf96;
+  --edge: #9a9a9a;
+  color-scheme: dark;
+}
+.paper-ui[data-touch] { --hit: 44px; --glyph: 20px; --control: 44px; }
+
+.paper-ui :is(button, select, a, summary):not(:disabled) { cursor: pointer; }
+.paper-ui :is(button, select, a, input:not([type='range'])):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.paper-ui .title { font-family: var(--serif); font-weight: 400; letter-spacing: -0.2px; }
+.paper-ui .caption { font-size: 12px; line-height: 16px; color: var(--color-ink-3); }
+.paper-ui.float,
+.paper-ui .float {
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  box-shadow: 0 8px 28px rgb(17 17 17 / 0.09), 0 1px 3px rgb(17 17 17 / 0.05);
+}
+.paper-ui .bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  width: max-content;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+}
+.paper-ui .bar[data-upright] { flex-direction: column; }
+.paper-ui .divider { flex: none; width: 1px; height: 16px; margin: 0 6px; background: var(--color-rule); }
+.paper-ui [data-upright] > .divider { width: 12px; height: 1px; margin: 6px 0; }
+
+/* Range inputs keep native keyboard and touch behaviour. Tracks are drawn behind them. */
+.paper-ui input[type='range'] {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.paper-ui[data-touch] input[type='range'] { height: 44px; }
+.paper-ui input[type='range']:disabled { cursor: default; }
+.paper-ui input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 10px;
+  height: 20px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-ink);
+  border-radius: 0;
+}
+.paper-ui input[type='range']::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 10px;
+  height: 20px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-ink);
+  border-radius: 0;
+}
+.paper-ui input[type='range']:focus-visible { outline: none; }
+.paper-ui input[type='range']:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+.paper-ui input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+/* The drawn bar is 22 px wide. Its touch area is wider. */
+.paper-ui input[type='range'].upright {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 24px;
+  height: 100%;
+}
+.paper-ui[data-touch] input[type='range'].upright { width: 44px; height: 100%; }
+.paper-ui input[type='range'].upright::-webkit-slider-thumb { width: 14px; height: 6px; }
+.paper-ui input[type='range'].upright::-moz-range-thumb { width: 14px; height: 6px; }
+
+.paper-ui dialog {
+  margin: auto;
+  padding: 0;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  color: inherit;
+  background: var(--color-paper);
+}
+.paper-ui dialog::backdrop { background: rgb(17 17 17 / 0.3); }
+.paper-ui dialog[data-sheet] {
+  margin: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: calc(100dvh - 104px);
+  border-radius: 16px 16px 0 0;
+}

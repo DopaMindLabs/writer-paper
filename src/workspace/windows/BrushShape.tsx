@@ -1,0 +1,21 @@
+import { Chips } from '../controls/Chips';
+import { Slider } from '../controls/Slider';
+import { Switch } from '../controls/Switch';
+import type { BrushSectionProps } from './BrushEditor';
+
+const tips = { Round: 'round', Flat: 'flat', Bristle: 'bristle', Speckle: 'speckle', Glow: 'glow' } as const;
+type Tip = keyof typeof tips;
+const tipNames = Object.keys(tips) as Tip[];
+const percent = (value: number) => `${value}%`;
+
+export const BrushShape = ({ preset, onChange }: BrushSectionProps) => <>
+  <Chips label="Tip" options={tipNames} value={tipNames.filter((name) => tips[name] === preset.tip)}
+    onChange={(name) => { onChange({ tip: tips[name] }); }} />
+  <Slider label="Size" kind="taper" min={1} value={Math.round(preset.width)} format={(n) => `${n} px`} onChange={(width) => { onChange({ width }); }} />
+  {([['hardness', 'Hardness'], ['flow', 'Flow'], ['spacing', 'Spacing'], ['roundness', 'Roundness']] as const).map(([key, label]) => (
+    <Slider key={key} label={label} min={1} value={Math.round(preset[key] * 100)} format={percent}
+      onChange={(value) => { onChange({ [key]: value / 100 }); }} />
+  ))}
+  <Slider label="Rotation" kind="middle" min={-90} max={90} value={preset.angle} format={(n) => `${n}°`} onChange={(angle) => { onChange({ angle }); }} />
+  <Switch label="Turn with the stroke" checked={preset.follow} onChange={(follow) => { onChange({ follow }); }} />
+</>;

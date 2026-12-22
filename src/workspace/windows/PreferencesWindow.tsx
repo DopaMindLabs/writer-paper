@@ -1,0 +1,30 @@
+import { useState } from 'react';
+import { Sections } from '../controls/Sections';
+import { Window } from '../controls/Window';
+import { ButtonPreferences } from './ButtonPreferences';
+import { CanvasPreferences } from './CanvasPreferences';
+import { PenPreferences } from './PenPreferences';
+import type { PreferenceSectionProps } from './preferences';
+
+const sections = { Canvas: CanvasPreferences, 'Buttons and menus': ButtonPreferences, 'Pen and touch': PenPreferences };
+export type PreferenceSection = keyof typeof sections;
+const names = Object.keys(sections) as PreferenceSection[];
+
+export interface PreferencesWindowProps extends PreferenceSectionProps {
+  section?: PreferenceSection;
+  onClose: () => void;
+}
+
+/** Changes apply at once, so there is no Save button. */
+export const PreferencesWindow = ({ value, onChange, section = 'Canvas', onClose }: PreferencesWindowProps) => {
+  const [open, show] = useState(section);
+  const Body = sections[open];
+  return (
+    <Window title="Preferences" onClose={onClose} className="h-[610px] w-[820px] max-w-full">
+      <div className="flex min-h-0 flex-1">
+        <Sections label="Preferences" items={names} value={open} onChange={show} className="w-44 flex-none border-r border-rule" />
+        <div className="min-w-0 flex-1 overflow-y-auto px-8 py-6"><Body value={value} onChange={onChange} /></div>
+      </div>
+    </Window>
+  );
+};
