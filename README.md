@@ -42,8 +42,13 @@ branch filter in `vercel.json` enables automatic previews on pushes to
 `develop` only. Keep the same branch URL when testing saved pages, as each
 preview origin has its own browser storage.
 
-Vercel runs `npm ci` and `npm run build:vercel`, then serves `web-dist/`.
-Run `npm run preview` after that build to check both routes locally.
+Vercel builds two public services from the repository root. Each runs
+`npm ci`. The `app` service runs `npm run build` and serves `web-dist/`.
+The `storybook` service runs `npm run build:storybook:service` and serves
+`storybook-static/`. Its files live under `storybook/` because Vercel
+forwards the full request path. The more specific rewrite comes first.
+Each service sets its own response headers. The sketchbook's content
+security policy applies only to `app` so Storybook can render its previews.
 
 | Path | Content |
 | --- | --- |
@@ -51,9 +56,14 @@ Run `npm run preview` after that build to check both routes locally.
 | `/storybook/` | Storybook components and design guides |
 | `/storybook/?path=/docs/guides-start-here--docs` | Start here guide |
 
-The web build generates the service worker before Storybook adds its files.
-Only the sketchbook is available offline. Use `npm run build` for the
-standalone PWA. The release workflow packages the two sites separately.
+Run `vercel dev --local` to build both sites and check the routing locally.
+Restart it after edits. Use `npm run dev` and `npm run storybook` for hot
+reload. For the combined browser tests, `npm run build:vercel` puts both
+sites in `web-dist/` and `npm run preview` serves them together.
+
+Only the sketchbook is available offline. Both frontends run in the browser
+and need no service bindings. Tauri and Capacitor package the native apps.
+The release workflow packages the two sites separately.
 
 ## Install and work offline
 

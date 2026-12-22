@@ -28,7 +28,7 @@ export default defineConfig({
     ['monocart-reporter', { outputFile: 'playwright-report/index.html', coverage }],
   ],
   webServer: {
-    command: 'npm run build:e2e && npm run preview -- --outDir coverage-web --host 127.0.0.1 --strictPort --bypass-lock',
+    command: 'npm run build:e2e && npm run preview -- --outDir ../coverage-web --host 127.0.0.1 --strictPort --bypass-lock',
     port: 4173,
     timeout: 180_000,
   },

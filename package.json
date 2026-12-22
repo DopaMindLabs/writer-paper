@@ -10,6 +10,7 @@
     "test:coverage": "vitest run --coverage",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
+    "build:storybook:service": "storybook build --output-dir storybook-static/storybook",
     "check": "npm run build:vercel && npm run lint && npm run typecheck && npm run test:coverage",
     "build": "npm run build:package && vite build --mode web",
     "build:vercel": "npm run build && npm run build-storybook -- --output-dir web-dist/storybook",
@@ -27,7 +28,7 @@
     "pretest:e2e:coverage": "node -e \"require('node:fs').rmSync('e2e-coverage/coverage-summary.json', {force:true})\"",
     "test:e2e:coverage": "playwright test --config playwright.coverage.config.ts && npm run coverage:ratchet",
     "coverage:ratchet": "node scripts/coverage-ratchet.mjs",
-    "build:e2e": "npm run build:package && vite build --mode web --sourcemap --outDir coverage-web && npm run build-storybook -- --output-dir coverage-web/storybook",
+    "build:e2e": "npm run build:package && vite build --mode web --sourcemap --outDir ../coverage-web && npm run build-storybook -- --output-dir coverage-web/storybook",
     "build:native": "npm run build:package && vite build --mode native && node scripts/check-native.mjs"
   },
   "dependencies": {

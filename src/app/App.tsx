@@ -34,7 +34,7 @@ export function App({children, initial, store}: Props) {
   };
   return <main className="studio">
     <header className="top">
-      <div className="brand"><img src="/mark.svg" alt=""/> <span>Writer Paper</span></div>
+      <div className="brand"><img src="./mark.svg" alt=""/> <span>Writer Paper</span></div>
       <Library pages={pages} select={save} remove={remove}>{children}</Library>
       <button title="New page" aria-label="New page" onClick={() => save(page())}><Plus/></button>
       <Input aria-label="Page title" maxLength={80} placeholder="Untitled" value={item.title}

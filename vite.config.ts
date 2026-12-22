@@ -4,6 +4,8 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 import pkg from './package.json' with { type: 'json' };
 
+const sourceDir = fileURLToPath(new URL('./src', import.meta.url));
+
 // Vitest measures TypeScript directly. The Git install check exercises dist.
 const sourceAliases = Object.entries(pkg.exports)
   .sort(([a], [b]) => b.length - a.length)
@@ -13,10 +15,14 @@ const sourceAliases = Object.entries(pkg.exports)
   }));
 
 export default defineConfig(({ mode }) => ({
+  // Keep the HTML source out of the project root so vercel dev routes / to Vite.
+  root: 'web',
+  publicDir: '../public',
   plugins: [react(), ...(mode === 'web' ? webPlugins() : [])],
-  build: { outDir: mode === 'native' ? 'native-dist' : 'web-dist' },
-  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  build: { outDir: mode === 'native' ? '../native-dist' : '../web-dist', emptyOutDir: true },
+  resolve: { alias: { '@': sourceDir, '/src': sourceDir } },
   test: {
+    root: import.meta.dirname,
     alias: sourceAliases,
     include: ['src/**/*.test.{ts,tsx}', 'test/**/*.test.ts'],
     globals: true,

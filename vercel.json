@@ -1,36 +1,61 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "vite",
-  "installCommand": "npm ci",
-  "buildCommand": "npm run build:vercel",
-  "outputDirectory": "web-dist",
-  "git": {
-    "deploymentEnabled": { "**": false, "develop": true }
-  },
-  "trailingSlash": true,
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" }
-      ]
-    },
-    {
-      "source": "/((?!storybook/).*)",
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "vite",
+      "installCommand": "npm ci",
+      "buildCommand": "npm run build",
+      "devCommand": "npm run build && vite preview --port $PORT --strictPort --bypass-lock",
+      "outputDirectory": "web-dist",
       "headers": [
         {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+          "source": "/(.*)",
+          "headers": [
+            { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" },
+            { "key": "X-Content-Type-Options", "value": "nosniff" },
+            { "key": "Referrer-Policy", "value": "no-referrer" },
+            { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+            { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+            }
+          ]
+        },
+        {
+          "source": "/((?:index\\.html|sw\\.js|manifest\\.webmanifest)?)",
+          "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
         }
       ]
     },
-    {
-      "source": "/((?:index\\.html|sw\\.js|manifest\\.webmanifest)?)",
-      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    "storybook": {
+      "root": ".",
+      "framework": "storybook",
+      "installCommand": "npm ci",
+      "buildCommand": "npm run build:storybook:service",
+      "devCommand": "npm run build:storybook:service && vite preview --outDir ../storybook-static --port $PORT --strictPort --bypass-lock",
+      "outputDirectory": "storybook-static",
+      "headers": [
+        {
+          "source": "/(.*)",
+          "headers": [
+            { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" },
+            { "key": "X-Content-Type-Options", "value": "nosniff" },
+            { "key": "Referrer-Policy", "value": "no-referrer" },
+            { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+            { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" }
+          ]
+        }
+      ]
     }
-  ]
+  },
+  "rewrites": [
+    { "source": "/storybook/(.*)", "destination": { "service": "storybook" } },
+    { "source": "/(.*)", "destination": { "service": "app" } }
+  ],
+  "git": {
+    "deploymentEnabled": { "**": false, "develop": true }
+  },
+  "trailingSlash": true
 }
