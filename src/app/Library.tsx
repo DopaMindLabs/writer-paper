@@ -2,7 +2,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { newCanvas } from '@dopamindlabs/writer-paper/drawing';
 import { Layers, FilePlus2, Upload, Trash2, X, Files, FilePenLine } from 'lucide-react';
 import { Button } from '../components/ui/Button';
-import { fromFile } from './files';
+import { fromFile, maxImportMB } from './files';
 import { page, type Page } from './pages';
 
 type Props = { children?: ReactNode; pages: Page[]; select: (p: Page) => void; remove: (id: string) => Promise<void> };
@@ -30,7 +30,7 @@ export function Library({children, pages, select, remove}: Props) {
           <input type="file" aria-label="Import JSON" accept=".json,application/json" onChange={event => {
             const file = event.target.files?.[0];
             event.target.value = '';
-            if (file) fromFile(file).then(open).catch(() => report('Choose a valid Paper v1 or v2 JSON file up to 32 MB.'));
+            if (file) fromFile(file).then(open).catch(() => report('Choose a valid Paper v1 or v2 JSON file up to '+maxImportMB+' MB.'));
           }}/>
         </label>
       </div>

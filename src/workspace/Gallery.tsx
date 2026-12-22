@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Copy, Trash2, X } from 'lucide-react';
-import { fromFile } from '../app/files';
+import { fromFile, maxImportMB } from '../app/files';
 import { page, type Page } from '../app/pages';
 import { landscape } from '../app/example';
 import { CanvasTile } from './gallery/CanvasTile';
@@ -51,7 +51,7 @@ export function Gallery({w}:{w:Workspace}) {
             onChange={event => {
               const file = event.target.files?.[0];
               event.target.value = '';
-              if (file) fromFile(file).then(open).catch(() => report('Could not open '+file.name+'. Choose a Paper JSON file.'));
+              if (file) fromFile(file).then(open).catch(() => report('Could not open '+file.name+'. Choose a Paper JSON file up to '+maxImportMB+' MB.'));
             }}/>
         </label>
         <IconButton icon={X} label="Close" onClick={w.close}/>

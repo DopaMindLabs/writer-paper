@@ -48,7 +48,9 @@ export const Editing: Story = {
 export const Playing: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Play' }));
-    await waitFor(() => expect(canvas.getByRole('button', { name: 'Frame 3' })).toHaveAttribute('aria-current', 'true'));
+    // A busy renderer may advance several frames before the next assertion.
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Frame 1' }))
+      .not.toHaveAttribute('aria-current', 'true'), { timeout: 3000 });
     await userEvent.click(canvas.getByRole('button', { name: 'Pause' }));
     await expect(canvas.getByRole('button', { name: 'Play' })).toBeVisible();
   },

@@ -395,3 +395,10 @@ it('changes brush size and opacity with keys and duplicates the active layer', (
   const layers = save.mock.calls.at(-1)?.[0].frames[0].layers;
   expect(layers).toMatchObject([{name:'Ink'},{name:'Ink copy'}]);
 });
+
+it('keeps the first page editable if there is no canvas context for the example', async () => {
+  vi.stubGlobal('Image',class { decode() { return Promise.resolve(); } });
+  vi.spyOn(HTMLCanvasElement.prototype,'getContext').mockReturnValueOnce(null);
+  const [item] = await initialPages({...library(),read:async () => []});
+  expect(item).toMatchObject({welcome:true,paper:{version:2,frames:[{layers:[{name:'Ink',marks:[]}]}]}});
+});
