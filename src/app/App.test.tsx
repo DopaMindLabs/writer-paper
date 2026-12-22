@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterAll, beforeAll, expect, it, vi } from 'vitest';
 import { createDocument, serializeDocument } from '@dopamindlabs/writer-paper/core';
 import { frame, setupSurface } from '../../test/surface';
@@ -6,7 +6,9 @@ import { App } from './App';
 import { page, type Page } from './pages';
 import * as files from './files';
 
+vi.mock('@dopamindlabs/writer-paper/drawing/export', () => ({renderDrawing:() => document.createElement('canvas')}));
 const draw = setupSurface();
+Object.assign(draw, {drawImage:vi.fn()});
 
 // jsdom lacks the two modal methods. Browser tests use the native dialog.
 beforeAll(() => {
@@ -80,7 +82,7 @@ it('removes a background page without resaving or switching the current one', as
   click('Pages');
   click('Delete Draft');
   click('Delete');
-  expect(await screen.findByRole('button', {name:'Delete Notes'})).toBeDisabled();
+  await waitFor(() => expect(screen.getByRole('button', {name:'Delete Notes'})).toBeDisabled());
   expect(remove).toHaveBeenCalledWith(initial[1].id);
   expect(save).not.toHaveBeenCalled();
   expect(title()).toHaveValue('Notes');
@@ -156,7 +158,7 @@ it('opens a new layered page, saves edits and offers an editable backup', async 
   const {save} = editor();
   click('Pages');
   click('New drawing');
-  click('Add layer');
+  click('Layers'); click('New layer'); click('Close');
   expect(await screen.findByText('Saved')).toBeVisible();
   expect(save.mock.calls.at(-1)?.[0]).toMatchObject({paper:{version:2},frame:0});
   click('Export');

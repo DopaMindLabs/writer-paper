@@ -1,7 +1,7 @@
 body { color:#243731; background:#efefea; font: 14px/1.4 system-ui,sans-serif; }
 .studio { height:100dvh; display:flex; flex-direction:column; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .studio svg { height:19px; width:19px; stroke-width:1.8; flex:none; }
-.studio :is(button,.import,.custom), .brand, .status, .actions, .row, .studio header, .bar {
+.studio :is(button,.import,.custom), .brand, .status, .actions, .row, .studio header, .studio .bar {
   display:flex; align-items:center; gap:8px;
 }
 .studio :is(button,.import,.custom) { cursor:pointer; min-height:40px; min-width:40px; justify-content:center; border-radius:9px; }
@@ -21,9 +21,9 @@ body { color:#243731; background:#efefea; font: 14px/1.4 system-ui,sans-serif; }
 .sheet { position:relative; flex:1; min-height:0; margin:24px; background:#fffefa; border-radius:16px; box-shadow:0 1px 5px #2437311a,0 0 0 1px #24373112; }
 .sheet [role=region] { border-radius:16px; cursor:crosshair; }
 .sheet canvas { border-radius:inherit; }
-.bar { position:absolute; z-index:1; background:white; border-radius:15px; padding:5px; box-shadow:0 3px 15px #20352d0e,0 1px 3px #20352d0a; border:1px solid #dee1d9; gap:2px; }
-.bar i { width:1px; height:20px; background:#dadfd7; margin:0 5px; }
-.bar button[aria-pressed=true] { background:#e7efe7; color:#1c4d3b; }
+.studio .bar { position:absolute; z-index:1; background:white; border-radius:15px; padding:5px; box-shadow:0 3px 15px #20352d0e,0 1px 3px #20352d0a; border:1px solid #dee1d9; gap:2px; }
+.studio .bar i { width:1px; height:20px; background:#dadfd7; margin:0 5px; }
+.studio .bar button[aria-pressed=true] { background:#e7efe7; color:#1c4d3b; }
 .instruments { left:50%; transform:translateX(-50%); top:18px; }
 .instruments button[aria-pressed=true]:not(:last-child) { background:#243731; color:white; }
 .history { left:18px; top:18px; }
@@ -81,6 +81,6 @@ body { color:#243731; background:#efefea; font: 14px/1.4 system-ui,sans-serif; }
   .zoom { bottom:7px; right:6px; }
   .history,.guides,.instruments { top:6px; bottom:auto; }
   .properties { bottom:7px; left:7px; transform:none; }
-  .bar :is(button,.custom) { min-width:32px; min-height:32px; }
+  .studio .bar :is(button,.custom) { min-width:32px; min-height:32px; }
   .properties output { display:none; }
 }

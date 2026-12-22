@@ -4,7 +4,7 @@ import { brush, type BrushPreset } from '@dopamindlabs/writer-paper/drawing';
 import { IconButton } from '../controls/IconButton';
 import { Sections } from '../controls/Sections';
 import { Window } from '../controls/Window';
-import { brushLabel, type DrawingBrush } from '../brushCatalogue';
+import { brushCatalogue, brushLabel } from '../brushCatalogue';
 import { BrushPreview } from '../panels/BrushPreview';
 import { BrushPen } from './BrushPen';
 import { BrushShape } from './BrushShape';
@@ -31,10 +31,12 @@ export interface BrushEditorProps {
 export const BrushEditor = ({ preset, onChange, onDuplicate, onClose, section = 'Shape' }: BrushEditorProps) => {
   const [open, show] = useState(section);
   const Body = brushSections[open];
+  const [original] = useState(preset);
+  const presetName = brushCatalogue.find(([id]) => id === preset.name)?.[0];
   return (
     <Window title={brushLabel(preset.name)} onClose={onClose} className="h-[600px] w-[900px] max-w-full" actions={<>
       <IconButton icon={Copy} label="Duplicate" onClick={onDuplicate} />
-      <IconButton icon={RotateCcw} label="Reset" onClick={() => { onChange(brush(preset.name as DrawingBrush)); }} />
+      <IconButton icon={RotateCcw} label="Reset" onClick={() => { onChange(presetName ? brush(presetName) : original); }} />
     </>}>
       <div className="flex min-h-0 flex-1 overflow-auto">
         <Sections label="Brush settings" items={names} value={open} onChange={show} className="w-36 flex-none border-r border-rule" />

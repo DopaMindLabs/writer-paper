@@ -8,14 +8,15 @@ export interface ChoiceProps<T extends string> {
   onChange: (value: T) => void;
   /** Leave out the underline where the row already has one. */
   plain?: boolean;
+  disabled?: boolean;
   className?: string;
 }
 
 /** A native menu, so phones show their own picker. */
-export const Choice = <T extends string>({ label, options, value, onChange, plain, className }: ChoiceProps<T>) => (
+export const Choice = <T extends string>({ label, options, value, onChange, plain, disabled, className }: ChoiceProps<T>) => (
   <span className={cn('relative flex items-center', !plain && 'border-b border-rule', className)}>
     <select
-      aria-label={label}
+      aria-label={label} disabled={disabled}
       value={value}
       onChange={(event) => {
         const next = options.find((option) => option === event.currentTarget.value);

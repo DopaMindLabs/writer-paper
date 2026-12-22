@@ -2,22 +2,30 @@
 
 Standalone handwriting controller, React surface and drawing library extracted
 from [Writer PR #307](https://github.com/DopaMindLabs/writer/tree/7e5b804e770c4dae721a028558f40e17b3a00552/packages/writer-paper).
-The standalone sketchbook uses the same public API as Writer. Each installation
-saves pages locally in IndexedDB. Start a blank page with + or edit the example.
-Use Pages to reopen, delete or import a page. Export JSON for editable backups
-and PNG or SVG for sharing. Clearing app data removes local pages. There is no
-account or automatic sync between installations.
+The standalone app and Writer use the same public drawing and handwriting APIs.
+Each installation saves canvases and pages in IndexedDB. Clearing app data removes
+these local copies. Export a Paper file (JSON) for an editable backup before
+clearing data or moving to another device.
 
 ## Standalone apps
 
 Use Node.js 24 and npm ci. All targets share src/app and src/main.tsx.
-Choose **Pages → New drawing** for a 1200 × 900 layered canvas. Choose **New page**
-for version 1 handwriting. Drawing mode supports brush presets, colour, width,
-paper guides, layer visibility and locking, and undo and redo. On multi-frame
-imports, choose a frame to edit or export. PNG and SVG render the selected
-frame with guides. Drawing SVGs embed a bitmap. JSON preserves all frames and
-layers. The app accepts JSON imports up to 32 MB. The library also exposes
-advanced tools such as animation creation and image adjustments.
+On first open, draw on the moth or choose **Blank canvas**. The first mark
+reveals the editor. Open **Gallery** to switch canvases, search typed text
+and tags, import JSON or start a handwriting page. Existing pages open in
+the handwriting editor. Use **Pages → New drawing** to return to drawing.
+
+- Use the drawing tools for brush strokes, shapes, fills, selection and text.
+  Open **More** for pictures, annotations, focus, preferences and flipbooks.
+  Phones put additional drawing tools in **More tools**.
+- **Layers** and **Adjust** affect the current frame. The guide panel controls
+  paper, snapping, symmetry and whether paper lines appear in exports.
+- **Export** offers Paper, PNG, JPEG, SVG, PSD, TIFF, PDF and BMP. A drawing
+  SVG embeds an image. PDF can include all frames. JSON imports are limited
+  to 64 MB. Handwriting keeps its own JSON, PNG and vector SVG exports.
+
+Section 3 of the [functional spec](src/guides/functional-spec.md) records
+what is connected and which approved designs still need implementation.
 
 | Target | Commands | Output |
 | --- | --- | --- |

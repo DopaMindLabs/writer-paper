@@ -14,6 +14,7 @@ import { canvasPresets, longestSide, toPixels, type CanvasPreset } from './canva
 import { CanvasSizes } from './CanvasSizes';
 
 export interface NewCanvasWindowProps {
+  paper?: Paper;
   onCreate: (drawing: DrawingDocument, kind: 'Drawing' | 'Flipbook') => void;
   onClose: () => void;
 }
@@ -23,11 +24,11 @@ const backgrounds = [
 ] as const;
 const kinds = ['Drawing', 'Flipbook'] as const;
 
-export const NewCanvasWindow = ({ onCreate, onClose }: NewCanvasWindowProps) => {
+export const NewCanvasWindow = ({ onCreate, onClose, paper }: NewCanvasWindowProps) => {
   const [size, resize] = useState<CanvasPreset>(canvasPresets[2]);
   const [dpi, setDpi] = useState(300);
   const [kind, choose] = useState<(typeof kinds)[number]>('Drawing');
-  const [style, rule] = useState<Paper['style']>('blank');
+  const [style, rule] = useState<Paper['style']>(paper?.style ?? 'blank');
   const [background, fill] = useState<string>('#ffffff');
   const width = toPixels(size.width, size.unit, dpi);
   const height = toPixels(size.height, size.unit, dpi);
@@ -40,7 +41,7 @@ export const NewCanvasWindow = ({ onCreate, onClose }: NewCanvasWindowProps) => 
     <Window title="New canvas" onClose={onClose} className="w-[820px] max-w-full"
       footer={<><Action onClick={onClose}>Cancel</Action>
         <Action kind="primary" disabled={!valid} onClick={() => {
-          onCreate(newCanvas({ width, height, dpi, background, paper: { style, spacing: (7.5 * dpi) / 25.4 } }), kind);
+          onCreate(newCanvas({ width, height, dpi, background, paper: { ...paper, style, spacing: paper ? paper.spacing*dpi/96 : (7.5*dpi)/25.4 } }), kind);
         }}>Create</Action></>}>
       <div className="flex min-h-0 flex-1 overflow-auto">
         <CanvasSizes value={size.name} onChange={resize} />

@@ -39,6 +39,9 @@ export const Sheet: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Open' }));
     await fireEvent.click(canvas.getByRole('dialog'));
+    await expect(canvas.getByRole('dialog')).toBeVisible();
+    await fireEvent.pointerDown(canvas.getByRole('dialog'));
+    await fireEvent.click(canvas.getByRole('dialog'));
     await expect(canvas.queryByRole('dialog')).toBeNull();
     await userEvent.click(canvas.getByRole('button', { name: 'Open' }));
     await fireEvent(canvas.getByRole('dialog'), new Event('cancel', { cancelable: true }));

@@ -19,9 +19,9 @@ it('limits the title and rejects oversized files before reading their contents',
   const paper = createDocument('ruled');
   const file = new File([serializeDocument(paper)], 'A'.repeat(90) + '.JSON');
   expect(await fromFile(file)).toMatchObject({title:'A'.repeat(80), paper});
-  Object.defineProperty(file, 'size', {value:32 * 1024 * 1024 + 1});
+  Object.defineProperty(file, 'size', {value:64 * 1024 * 1024 + 1});
   const read = vi.spyOn(file, 'text');
-  await expect(fromFile(file)).rejects.toThrow('32 MB');
+  await expect(fromFile(file)).rejects.toThrow('64 MB');
   expect(read).not.toHaveBeenCalled();
 });
 

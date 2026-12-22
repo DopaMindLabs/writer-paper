@@ -25,15 +25,16 @@ const everything: readonly (readonly MenuEntry[])[] = [
 export interface MoreMenuProps {
   onSelect: (label: string) => void;
   /** Labels with a button elsewhere on screen, such as Export in the top bar. */
+  extra?: readonly MenuEntry[];
   hide?: readonly string[];
   className?: string;
 }
 
 /** The box on top finds a tool by name. Preferences is always here, whatever else is hidden. */
-export const MoreMenu = ({ onSelect, hide = [], className }: MoreMenuProps) => {
+export const MoreMenu = ({ onSelect, hide = [], extra = [], className }: MoreMenuProps) => {
   const [query, search] = useState('');
   const wanted = query.trim().toLowerCase();
-  const groups = everything.map((group) => group.filter(({ label }) => (
+  const groups = [...everything,extra].map((group) => group.filter(({ label }) => (
     !hide.includes(label) && label.toLowerCase().includes(wanted)
   )));
   return (

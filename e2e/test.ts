@@ -31,3 +31,11 @@ export const test = base.extend({
     await flush(page);
   },
 });
+
+// Exercise the handwriting editor from the sample, including when a second tab reopens it.
+export async function handwriting(page: Page) {
+  await page.goto('/');
+  const sample = page.getByRole('button',{name:'See a sample'});
+  await sample.or(page.getByLabel('Page title')).waitFor();
+  if (await sample.isVisible()) await sample.click();
+}

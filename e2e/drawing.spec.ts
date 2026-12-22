@@ -6,13 +6,20 @@ for (const width of [375, 1280]) {
     await page.setViewportSize({width, height:800});
     await page.goto('/');
     const click = (name:string) => page.getByRole('button',{name,exact:true}).click();
-    await click('Pages');
-    await click('New drawing');
-    await click('Add layer');
-    await page.getByLabel('Brush', {exact:true}).selectOption('marker');
-    await page.getByLabel('Ink colour').fill('#cc0000');
-    await page.getByLabel('Width',{exact:true}).press('End');
-    const canvas = page.locator('canvas');
+    await click('Blank canvas');
+    await click('Layers');
+    await click('New layer');
+    await click('Close');
+    await click('Brush');
+    await click('Markers');
+    await click('Marker');
+    await click('Close');
+    await click('Colour');
+    await page.getByLabel('Hex').fill('#cc0000');
+    await page.getByLabel('Hex').press('Enter');
+    await click('Close');
+    await page.getByRole('slider',{name:'Size',exact:true}).press('End');
+    const canvas = page.getByLabel('Drawing surface');
     const rect = await canvas.boundingBox();
     if (!rect) throw new Error('Missing canvas');
     expect(rect.width).toBeLessThanOrEqual(width);
@@ -29,15 +36,21 @@ for (const width of [375, 1280]) {
     await expect(page.getByText('Saved',{exact:true})).toBeVisible();
     await reload(page);
     await expect.poll(red).toBeLessThan(200);
-    await page.getByLabel('Active layer').selectOption('1');
-    await click('Layer visible');
+    await click('Layers');
+    await click('Layer 2');
+    await click('Hide Layer 2');
+    await click('Close');
     await expect.poll(red).toBe(255);
     await click('Undo');
-    await click('Export');
+    if (width < 640) {
+      await click('More');
+      await page.getByRole('menuitem',{name:'Export'}).click();
+    } else await click('Export');
+    await page.getByRole('button',{name:/^Paper file/}).click();
     const download = page.waitForEvent('download');
-    await page.getByText('JSON',{exact:true}).click();
+    await click('Save');
     const path = await (await download).path();
-    await click('Pages');
+    await click('Gallery');
     await page.getByLabel('Import JSON').setInputFiles(path);
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect.poll(red).toBeLessThan(200);
@@ -49,20 +62,22 @@ test('edits the second frame and exports the selected frame after reload', async
   drawing.frames.push(newFrame());
   await page.goto('/');
   const click = (name:string) => page.getByRole('button',{name,exact:true}).click();
-  await click('Pages');
+  await click('Blank canvas');
+  await click('Gallery');
   await page.getByLabel('Import JSON').setInputFiles({
     name:'Frames.json', mimeType:'application/json', buffer:Buffer.from(serializeDrawing(drawing)),
   });
-  const frame = page.getByLabel('Frame',{exact:true});
-  await frame.selectOption('1');
-  await page.locator('canvas').click();
+  const frame = page.getByRole('button',{name:'Frame 2'});
+  await frame.click();
+  await page.getByLabel('Drawing surface').click();
   await expect(page.getByText('Saved',{exact:true})).toBeVisible();
   await reload(page);
-  await expect(frame).toHaveValue('1');
+  await expect(frame).toHaveAttribute('aria-current','true');
   for (const format of ['PNG','SVG','JSON']) {
     await click('Export');
     const pending = page.waitForEvent('download');
-    await page.getByText(format,{exact:true}).click();
+    await page.getByRole('button',{name:new RegExp('^'+(format==='JSON'?'Paper file':format))}).click();
+    await click('Save');
     const bytes = Buffer.concat(await (await (await pending).createReadStream()).toArray());
     if (format === 'JSON') {
       const file = JSON.parse(bytes.toString());

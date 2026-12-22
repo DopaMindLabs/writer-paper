@@ -1,7 +1,7 @@
 import { createStore, entries, set, del } from 'idb-keyval';
 import { createDocument, parseDocument, serializeDocument, type PaperDocument } from '@dopamindlabs/writer-paper/core';
 import { validateDrawing, serializeDrawing, type DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
-import { landscape } from './example';
+import { firstCanvas } from './firstCanvas';
 
 type Content = PaperDocument | DrawingDocument;
 
@@ -20,6 +20,10 @@ export interface Page {
   paper: Content;
   modified: number;
   frame?: number;
+  welcome?: boolean;
+  flipbook?: boolean;
+  tags?: string[];
+  album?: string;
 }
 
 export function page(title = 'Untitled', paper: Content = createDocument()): Page {
@@ -51,7 +55,5 @@ export function library() {
 export async function initialPages(store: ReturnType<typeof library>) {
   const pages = await store.read();
   if (pages.length) return pages;
-  const first = page('Alpine study', landscape());
-  await store.save(first);
-  return [first];
+  return [{...page('Moth', await firstCanvas()), welcome:true}];
 }

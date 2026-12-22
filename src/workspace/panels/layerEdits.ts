@@ -4,6 +4,7 @@ import {
 import {
   deleteLayer, duplicateLayer, moveLayer, transform, type DrawingDocument,
 } from '@dopamindlabs/writer-paper/drawing';
+import { mergeDown } from '@dopamindlabs/writer-paper/drawing/export';
 import type { MenuEntry } from '../controls/Menu';
 
 export const layerMenu = [
@@ -13,7 +14,8 @@ export const layerMenu = [
   ],
   [
     { icon: CornerLeftDown, label: 'Clip to layer below' },
-    { icon: ArrowDownToLine, label: 'Join marks to layer below', shortcut: '⌘E' },
+    { icon: ArrowDownToLine, label: 'Merge down', shortcut: '⌘E' },
+    { icon: ArrowDownToLine, label: 'Join marks to layer below' },
   ],
   [{ icon: FlipVertical2, label: 'Flip across' }, { icon: FlipHorizontal2, label: 'Flip down' }],
   [{ icon: Eraser, label: 'Clear' }, { icon: Trash2, label: 'Delete' }],
@@ -38,8 +40,10 @@ export const layerEdits: Record<string, Edit> = {
     layer.clip = !layer.clip;
     return index;
   },
+  'Merge down': (draft,index) => { mergeDown(draft,index); return index - 1; },
   'Join marks to layer below': (draft, index) => {
     const { layers } = draft.frames[0];
+    if (layers[index - 1].locked) throw new Error('Locked');
     layers[index - 1].marks.push(...layers[index].marks);
     deleteLayer(draft.frames[0], index);
     return index - 1;

@@ -3,7 +3,7 @@ import type { BrushName } from '@dopamindlabs/writer-paper/drawing';
 /** Names people see for the engine's presets, and the set each one sits in. */
 export const brushCatalogue = [
   ['graphite', 'Graphite 2B', 'Pencils'], ['softPencil', 'Soft pencil', 'Pencils'],
-  ['technical', 'Technical pen', 'Pens'], ['fountain', 'Fountain pen', 'Pens'], ['ballpoint', 'Ballpoint', 'Pens'],
+  ['pen', 'Pen', 'Pens'], ['technical', 'Technical pen', 'Pens'], ['fountain', 'Fountain pen', 'Pens'], ['ballpoint', 'Ballpoint', 'Pens'],
   ['marker', 'Marker', 'Markers'], ['highlighter', 'Highlighter', 'Markers'],
   ['watercolour', 'Watercolour', 'Paint'], ['bristle', 'Bristle brush', 'Paint'],
   ['dryCanvas', 'Dry canvas', 'Texture'], ['airbrush', 'Soft airbrush', 'Airbrush'],

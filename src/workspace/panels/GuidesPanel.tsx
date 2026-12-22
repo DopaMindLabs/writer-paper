@@ -42,6 +42,9 @@ export const GuidesPanel = ({ paper, onPaper, onGuide, dpi = 96, className }: Gu
           onChange={(value) => { onPaper({ ...paper, strength: value / 100 }); }} />
         <Switch label="Scale with the canvas" checked={paper.scale} disabled={blank}
           onChange={(scale) => { onPaper({ ...paper, scale }); }} />
+        <Switch label="Snap to the lines" checked={paper.snap} disabled={blank} onChange={snap => onPaper({...paper, snap})}/>
+        <Switch label="Show in exports" checked={paper.includeInExport} disabled={blank}
+          onChange={includeInExport => onPaper({...paper, includeInExport})}/>
       </div>
       {onGuide && <Menu label="Guides" groups={guides} onSelect={onGuide} className="border-t border-rule" />}
     </div>

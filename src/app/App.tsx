@@ -15,12 +15,12 @@ export function App({children, initial, store}: Props) {
   const [pages, replace] = useState(initial);
   const item = pages[0];
   const api = useRef<PaperController>(null);
-  const [status, setStatus] = useState('Saved');
+  const [status, setStatus] = useState<'Saving…' | 'Saved' | 'Save failed' | 'Drawing error'>('Saved');
   const revision = useRef(0);
   const save = (next: Page) => {
     const token = ++revision.current;
-    const updated = {...next, modified: Date.now()};
-    replace(current => [updated, ...current.filter(p => p.id !== updated.id)]);
+    const updated = {...next, welcome:undefined, modified: Date.now()};
+    replace(current => [updated, ...current.filter(p => !p.welcome && p.id !== updated.id)]);
     setStatus('Saving…');
     store.save(updated).then(() => {
       if (token === revision.current) setStatus('Saved');
@@ -33,6 +33,9 @@ export function App({children, initial, store}: Props) {
     replace(current => current.filter(p => p.id !== id));
     if (id === item.id) save(pages[1]);
   };
+  if (item.paper.version === 2) return <Drawing key={item.id} initial={item.paper} frame={item.frame}
+    item={item} pages={pages} select={save} remove={remove} status={status === 'Drawing error' ? undefined : status}
+    save={(paper, frame) => save({...item, paper, frame})}>{children}</Drawing>;
   return <main className="studio">
     <header className="top">
       <div className="brand"><img src="./mark.svg" alt=""/> <span>Writer Paper</span></div>
@@ -49,14 +52,11 @@ export function App({children, initial, store}: Props) {
       Save failed. Retry or export a backup.
     </button>}
     <section className="sheet">
-      {item.paper.version === 2
-        ? <Drawing key={item.id} initial={item.paper} frame={item.frame}
-          save={(paper, frame) => save({...item, paper, frame})}/>
-        : <Paper key={item.id} ref={api} label="Drawing surface" initialDocument={item.paper} fingerDrawing
+      <Paper key={item.id} ref={api} label="Drawing surface" initialDocument={item.paper} fingerDrawing
         onChange={() => { if (api.current) save({...item, paper: api.current.getDocument()}); }}
         onError={() => setStatus('Drawing error')}>
         <Tools/>
-      </Paper>}
+      </Paper>
     </section>
   </main>;
 }

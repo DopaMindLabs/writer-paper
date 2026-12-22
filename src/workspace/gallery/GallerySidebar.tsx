@@ -10,7 +10,7 @@ export interface GallerySidebarProps {
   albums: readonly SidebarItem[];
   tags: readonly SidebarItem[];
   canvases: number;
-  elements: number;
+  elements?: number;
   current: string;
   onOpen: (name: string) => void;
   query: string;
@@ -47,7 +47,7 @@ export const GallerySidebar = (props: GallerySidebarProps) => {
       <div className="min-h-0 flex-1 overflow-y-auto">
         {query && filters ? filters : <>
           {list(Image, [{ name: 'All canvases', count: canvases }])}
-          {list(Blocks, [{ name: 'Elements', count: elements }])}
+          {elements !== undefined && list(Blocks, [{ name: 'Elements', count: elements }])}
           <h2 className="caption flex items-center justify-between pt-4 pr-3 pl-5">Albums
             <IconButton icon={FolderPlus} label="New album" onClick={() => { onAction('New album'); }} /></h2>
           {list(Folder, albums)}

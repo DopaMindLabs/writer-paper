@@ -10,25 +10,25 @@ const meta = {
   component: OptionBar,
   decorators: [onSurface],
   parameters: { ...about('One extra bar above the tools, only for the tool in use. Never show more than two bars at the bottom.') },
-  args: { set: 'select', label: 'Select options', pressed: ['Freehand'], onOption: fn() },
+  args: { set: 'select', label: 'Select options', pressed: ['Draw around'], onOption: fn() },
 } satisfies Meta<typeof OptionBar>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Eraser: Story = {
   args: {
-    set: 'eraser', label: 'Eraser options', pressed: ['Hard eraser'],
+    set: 'eraser', label: 'Eraser options', pressed: ['Hard edge'],
     children: <Slider bare label="Hardness" value={90} onChange={fn()} className="w-24 px-2" />,
   },
   play: async ({ canvas, userEvent, args }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Soft eraser' }));
-    await expect(args.onOption).toHaveBeenCalledWith('Soft eraser');
+    await userEvent.click(canvas.getByRole('button', { name: 'Soft edge' }));
+    await expect(args.onOption).toHaveBeenCalledWith('Soft edge');
   },
 };
 export const Select: Story = {};
 export const Transform: Story = { args: { set: 'transform', label: 'Selection', pressed: [] } };
-export const Shapes: Story = { args: { set: 'shapes', label: 'Shape options', pressed: ['Rectangle', 'Draw with brush'] } };
-export const Fill: Story = { args: { set: 'fill', label: 'Fill options', pressed: ['Straight blend'] } };
+export const Shapes: Story = { args: { set: 'shapes', label: 'Shape options', pressed: ['Rectangle', 'Draw with current brush'] } };
+export const Fill: Story = { args: { set: 'fill', label: 'Fill options', pressed: ['Straight gradient'] } };
 export const Text: Story = {
   args: {
     set: 'text', label: 'Text options', pressed: ['Bold'],
