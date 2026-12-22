@@ -3,7 +3,7 @@ import ts from 'typescript-eslint';
 import hooks from 'eslint-plugin-react-hooks';
 
 export default [
-  { ignores: ['dist/**', 'storybook-static/**', 'coverage/**'] },
+  { ignores: ['android/**', 'ios/**', 'desktop/**', 'web-dist/**', 'playwright-report/**', 'dist/**', 'storybook-static/**', 'coverage/**'] },
   js.configs.recommended,
   ...ts.configs.recommended,
   {

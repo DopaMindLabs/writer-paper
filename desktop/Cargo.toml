@@ -1,0 +1,12 @@
+[package]
+name = "writer-paper"
+version = "0.2.0"
+edition = "2021"
+publish = false
+license-file = "../NOTICE.md"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
