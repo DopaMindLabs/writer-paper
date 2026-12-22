@@ -15,8 +15,17 @@ covered by LICENSE. See NOTICE.md for the library's licensing status.
 
 ## Use in another project
 
-Run `npm pack` here and install the generated .tgz file in the consuming project
-with npm. The archive includes JavaScript, declarations and the toolbar stylesheet.
+Writer installs this package directly from GitHub with npm. Pin the full
+commit SHA of a tested revision and commit the resulting lockfile.
+
+```sh
+npm install "git+https://github.com/DopaMindLabs/writer-paper.git#<commit-sha>"
+```
+
+Use Node.js 24 and allow the npm prepare script to compile the library.
+Run `bash scripts/check-git-install.sh` here to test the current commit in
+a temporary project. For offline distribution, `npm pack` produces an archive
+with JavaScript, declarations and the toolbar stylesheet.
 React and React DOM 19 are optional peers for the React entry point.
 
 ```tsx
