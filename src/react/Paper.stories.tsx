@@ -8,7 +8,12 @@ import './styles.css';
 const meta = {
   title: 'Paper/Handwriting',
   component: Paper,
-  parameters: { layout: 'fullscreen' },
+  parameters: {
+    layout: 'fullscreen',
+    docs: { description: {
+      component: 'Give Paper a named, explicitly sized container. Supply initialDocument on mount and use a new key when switching pages. The host owns saving. Change theme or readOnly in Controls to check how embedded handwriting responds.',
+    } },
+  },
   args: { label: 'Sketchbook', fingerDrawing: true, theme: 'light', readOnly: false },
   argTypes: {
     theme: { control: 'select', options: ['light', 'dark', 'hc-light', 'hc-dark'] },
@@ -24,6 +29,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Draw: Story = {};
+export const Ruled: Story = { args: { initialDocument: createDocument('ruled') } };
+export const Grid: Story = { args: { initialDocument: createDocument('grid') } };
+export const Dark: Story = { args: { theme: 'dark' } };
+export const HighContrastLight: Story = { args: { theme: 'hc-light' } };
 export const HighContrast: Story = { args: { theme: 'hc-dark' } };
 export const ReadOnly: Story = {
   args: {

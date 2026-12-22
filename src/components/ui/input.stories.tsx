@@ -2,9 +2,14 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Input } from './input';
 
 const meta = {
-  title: 'Atoms/Input',
+  title: 'Primitives/Input',
   component: Input,
-  parameters: { layout: 'padded' },
+  parameters: {
+    layout: 'padded',
+    docs: { description: {
+      component: 'Pair the field with a visible label or an accessible name. A placeholder is a hint. In the sketchbook, the page title is editable in place and limited to 80 characters.',
+    } },
+  },
   args: { 'aria-label': 'Title', placeholder: 'Type here…' },
 } satisfies Meta<typeof Input>;
 

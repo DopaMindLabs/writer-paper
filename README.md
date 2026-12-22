@@ -32,14 +32,23 @@ when Writer installs a Git revision. Only dist, metadata and notices ship to
 consumers. Run `npx playwright install chromium` and `npm run test:e2e` after a
 web build to test both desktop and phone layouts.
 
-## Development
+## Storybook design reference
 
-Use Node.js 24 and run `npm ci` followed by `npm run check`. This compiles the
-library, lints, checks types, runs tests and builds Storybook. Run
-`npm run storybook` to try the handwriting toolbar and controls at
-http://localhost:6006. Button and Input are local examples from
-[Writer](https://github.com/DopaMindLabs/writer/tree/f34b1bf/src/components/ui)
-covered by LICENSE. See NOTICE.md for the library's licensing status.
+Storybook is the source of truth for components, visual foundations and interaction
+guides. Run `npm ci` with Node.js 24, then `npm run storybook` and open
+[Start here](http://localhost:6006/?path=/docs/guides-start-here--docs).
+
+- **Guides** covers typography, ink colours, responsive layouts and accessibility.
+- **Primitives** shows button and input variants, sizes and disabled states.
+- **Paper** documents the reusable handwriting surface and embedded toolbar.
+- **Sketchbook** demonstrates the app, drawing tools, library and export dialog.
+  Each story starts with temporary pages. It never writes to the app database.
+
+Run `npm run check` to build the app and library, lint, type-check, run tests and
+build the static reference in `storybook-static/`. The GitHub Actions artifact
+contains the Storybook archive. Serve its contents over HTTP to browse it.
+Button and Input come from [Writer](https://github.com/DopaMindLabs/writer/tree/f34b1bf/src/components/ui)
+and are covered by LICENSE. See NOTICE.md for the library’s licensing status.
 
 ## Use in another project
 
