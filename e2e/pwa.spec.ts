@@ -67,6 +67,9 @@ test('opens Storybook alongside the installed app without caching the stories', 
   await preview.getByRole('link', {name:'Sketchbook', exact:true}).click();
   await expect(page).toHaveURL(/\/storybook\/\?path=\/story\/sketchbook-app--desktop$/);
   await expect(preview.getByLabel('Page title')).toHaveValue('Alpine study');
+  const mark = preview.locator('img[src$="mark.svg"]');
+  await expect(mark).toHaveJSProperty('src', new URL('/storybook/mark.svg', page.url()).href);
+  await expect.poll(() => mark.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
 });
 
 test('draws offline, restores local ink on a cold launch and exports it', async ({page, context}) => {
