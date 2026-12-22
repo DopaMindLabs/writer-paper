@@ -1,0 +1,104 @@
+name: E2E smoke (Vercel preview)
+
+on:
+  deployment_status:
+  repository_dispatch:
+    types: [vercel.deployment.success]
+  workflow_dispatch:
+    inputs:
+      preview_url:
+        description: HTTPS origin of a writer-paper Vercel preview
+        required: true
+        type: string
+  # GitHub only delivers deployment events to workflows on the default branch.
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+  statuses: read
+
+concurrency:
+  group: preview-${{ github.event.client_payload.git.sha || github.event.deployment.sha || inputs.preview_url || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.event.repository.default_branch != 'develop') ||
+      (github.event_name == 'repository_dispatch' && github.event.client_payload.environment == 'preview') ||
+      (github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Preview')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      enabled: ${{ steps.protection.outputs.enabled }}
+    steps:
+      - name: Check preview access
+        id: protection
+        env:
+          HAS_ACCESS: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET != '' }}
+        run: |
+          echo "enabled=$HAS_ACCESS" >> "$GITHUB_OUTPUT"
+          if [[ "$HAS_ACCESS" != true ]]; then
+            echo "::notice::Set VERCEL_AUTOMATION_BYPASS_SECRET for this project to enable preview tests."
+            echo "Preview tests skipped. The Vercel automation secret is missing." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  smoke:
+    needs: guard
+    if: needs.guard.outputs.enabled == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HUSKY: '0'
+    steps:
+      # Run trusted test code even when a preview was deployed from a pull request.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: develop
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npx playwright install --with-deps chromium
+
+      - name: Wait for the develop preview when deployment events are unavailable
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for _ in {1..60}; do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/status" \
+              --jq '.statuses[] | select(.context == "Vercel") | .state')
+            case "$state" in
+              success) exit 0 ;;
+              error|failure) echo "::error::Vercel deployment failed" && exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo "::error::Timed out waiting for Vercel"
+          exit 1
+
+      - name: Test the deployed preview
+        env:
+          E2E_BASE_URL: >-
+            ${{ inputs.preview_url || github.event.client_payload.url ||
+                github.event.deployment_status.environment_url || github.event.deployment_status.target_url ||
+                (github.event_name == 'push' && 'https://writer-paper-git-develop-shavindra.vercel.app') }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: npm run test:preview
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: failure()
+        with:
+          name: playwright-preview-report
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 14

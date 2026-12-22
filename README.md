@@ -64,6 +64,28 @@ Only the sketchbook is available offline. Both frontends run in the browser
 and need no service bindings. Tauri and Capacitor package the native apps.
 The release workflow packages the two sites separately.
 
+### Preview smoke tests
+
+[E2E smoke (Vercel preview)](.github/workflows/e2e-preview.yml) runs Chromium
+against successful previews. It checks the deployed content security policy,
+the sketchbook's offline worker and the interactive Storybook guide. Browser
+policy violations fail the run. These tests are separate from local coverage.
+
+Set `VERCEL_AUTOMATION_BYPASS_SECRET` in GitHub Actions using this project's
+Vercel **Protection Bypass for Automation** value. The workflow reports a
+skip if it is missing. Only a validated Paper preview receives the initial
+request header. The temporary cookie file is removed after the run.
+
+GitHub delivers deployment events and manual runs once the workflow is on
+the default branch. While `main` is the default, pushes to `develop` also
+wait for the commit's Vercel status and test its branch URL. After switching
+the GitHub default to `develop`, keep Vercel's production branch set to `main`.
+
+To retest, use **Run workflow** with the full HTTPS preview origin. Locally,
+install Chromium and set the automation secret in your environment for a
+protected preview, then run
+`E2E_BASE_URL=https://writer-paper-git-develop-shavindra.vercel.app npm run test:preview`.
+
 ## Install and work offline
 
 Serve the contents of `web-dist/` at the root of a dedicated HTTPS origin.
