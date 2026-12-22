@@ -1,0 +1,13 @@
+@import 'tailwindcss' source('./');
+@theme {
+  --color-paper: #fff;
+  --color-paper-2: #fafafa;
+  --color-ink: #111;
+  --color-ink-2: #404040;
+  --color-ink-3: #666;
+  --color-ink-4: #666;
+  --color-rule: #888;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
