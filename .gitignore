@@ -12,6 +12,7 @@ design/
 designs/
 *.tgz
 web-dist/
+native-dist/
 desktop/target/
 desktop/gen/
 /android/
