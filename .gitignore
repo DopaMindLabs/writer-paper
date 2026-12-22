@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+storybook-static/
+*.log
+.env*
+*.fig
+*.sketch
+*.psd
+*.xd
+design/
+designs/
