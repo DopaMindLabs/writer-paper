@@ -1,0 +1,153 @@
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterAll, beforeAll, expect, it, vi } from 'vitest';
+import { createDocument, serializeDocument } from '@dopamindlabs/writer-paper/core';
+import { frame, setupSurface } from '../../test/surface';
+import { App } from './App';
+import { page, type Page } from './pages';
+import * as files from './files';
+
+const draw = setupSurface();
+
+// jsdom lacks the two modal methods. Browser tests use the native dialog.
+beforeAll(() => {
+  Object.assign(HTMLDialogElement.prototype, {
+    showModal(this: HTMLDialogElement) { this.open = true; },
+    close(this: HTMLDialogElement) {
+      this.open = false;
+      this.dispatchEvent(new Event('close'));
+    },
+  });
+});
+afterAll(() => {
+  Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal');
+  Reflect.deleteProperty(HTMLDialogElement.prototype, 'close');
+});
+
+function editor() {
+  const initial = [page('Notes'), page('Draft')];
+  const store = {
+    read: async () => initial,
+    save: vi.fn<(item: Page) => Promise<void>>().mockResolvedValue(undefined),
+    remove: vi.fn<(id: string) => Promise<void>>().mockResolvedValue(undefined),
+  };
+  render(<App initial={initial} store={store}/>);
+  return {initial, ...store};
+}
+
+const click = (name: string) => fireEvent.click(screen.getByRole('button', {name}));
+const title = () => screen.getByLabelText('Page title');
+const rename = (value: string) => fireEvent.change(title(), {target:{value}});
+
+it('keeps unsaved changes editable and retries the same page', async () => {
+  const {save, initial} = editor();
+  save.mockRejectedValueOnce(new Error('quota'));
+  rename('Unsaved');
+  fireEvent.click(await screen.findByRole('button', {name:/Retry or export/}));
+  expect(await screen.findByText('Saved')).toBeVisible();
+  expect(save).toHaveBeenLastCalledWith(expect.objectContaining({title:'Unsaved', id:initial[0].id}));
+  click('New page');
+  expect(title()).toHaveValue('Untitled');
+  expect(await screen.findByText('Saved')).toBeVisible();
+});
+
+it('does not replace the current save status with an earlier failed write', async () => {
+  const {save} = editor();
+  const first = Promise.withResolvers<void>();
+  save.mockReturnValueOnce(first.promise);
+  rename('First');
+  expect(screen.getByText('Saving…')).toBeVisible();
+  rename('Latest');
+  expect(await screen.findByText('Saved')).toBeVisible();
+  await act(async () => { first.reject(new Error('late failure')); });
+  expect(screen.getByText('Saved')).toBeVisible();
+  expect(title()).toHaveValue('Latest');
+});
+
+it('keeps unsaved status if a previous write finishes after the latest failure', async () => {
+  const {save} = editor();
+  const first = Promise.withResolvers<void>();
+  save.mockReturnValueOnce(first.promise).mockRejectedValueOnce(new Error('quota'));
+  rename('First');
+  rename('Latest');
+  const retry = await screen.findByRole('button', {name:/Retry or export/});
+  await act(async () => { first.resolve(); });
+  expect(retry).toBeVisible();
+  expect(title()).toHaveValue('Latest');
+});
+
+it('removes a background page without resaving or switching the current one', async () => {
+  const {initial, remove, save} = editor();
+  click('Pages');
+  click('Delete Draft');
+  click('Delete');
+  expect(await screen.findByRole('button', {name:'Delete Notes'})).toBeDisabled();
+  expect(remove).toHaveBeenCalledWith(initial[1].id);
+  expect(save).not.toHaveBeenCalled();
+  expect(title()).toHaveValue('Notes');
+});
+
+it('keeps the active page on cancellation or failure and selects the next after deletion', async () => {
+  const {initial, remove} = editor();
+  click('Pages');
+  click('Delete Notes');
+  click('Cancel');
+  expect(remove).not.toHaveBeenCalled();
+  remove.mockRejectedValueOnce(new Error('storage unavailable'));
+  click('Delete Notes');
+  click('Delete');
+  expect(await screen.findByRole('alert')).toHaveTextContent('Could not delete');
+  expect(title()).toHaveValue('Notes');
+  click('Delete');
+  expect(await screen.findByRole('button', {name:'Delete Draft'})).toBeDisabled();
+  expect(remove).toHaveBeenLastCalledWith(initial[0].id);
+  expect(title()).toHaveValue('Draft');
+  click('Close');
+  click('Pages');
+  expect(screen.queryByRole('alert')).toBeNull();
+  click('Draft');
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(await screen.findByText('Saved')).toBeVisible();
+});
+
+it('cancels empty imports, rejects bad JSON and opens a valid page', async () => {
+  const {save} = editor();
+  click('Pages');
+  const input = screen.getByLabelText('Import JSON');
+  fireEvent.change(input, {target:{files:[]}});
+  fireEvent.change(input, {target:{files:[new File(['{}'], 'bad.json')]}});
+  expect(await screen.findByRole('alert')).toHaveTextContent('valid Paper');
+  expect(save).not.toHaveBeenCalled();
+  const file = new File([serializeDocument(createDocument('ruled'))], 'Reading.json');
+  fireEvent.change(input, {target:{files:[file]}});
+  expect(await screen.findByDisplayValue('Reading')).toBeVisible();
+  expect(screen.getByRole('button', {name:'Ruled'})).toHaveAttribute('aria-pressed', 'true');
+  rename('');
+  click('Pages');
+  expect(screen.getByRole('button', {name:'Untitled'})).toBeVisible();
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', {name:'New page'}));
+  expect(await screen.findByText('Saved')).toBeVisible();
+});
+
+it('keeps the export dialog open after failure and clears its warning on close', async () => {
+  const {initial} = editor();
+  const download = vi.spyOn(files, 'download').mockRejectedValueOnce(new Error('failed')).mockResolvedValue(undefined);
+  click('Export');
+  fireEvent.click(screen.getByText('PNG'));
+  expect(await screen.findByRole('alert')).toHaveTextContent('Could not export');
+  click('Close');
+  click('Export');
+  expect(screen.queryByRole('alert')).toBeNull();
+  await act(async () => { fireEvent.click(screen.getByText('SVG')); });
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(download).toHaveBeenLastCalledWith(initial[0], 'svg');
+});
+
+it('shows drawing errors and saves guide changes from the controller', async () => {
+  const {save} = editor();
+  draw.resetTransform.mockImplementationOnce(() => { throw new Error('lost context'); });
+  await act(async () => { frame(); });
+  expect(screen.getByText('Drawing error')).toBeVisible();
+  click('Grid');
+  expect(await screen.findByText('Saved')).toBeVisible();
+  expect(save.mock.calls[0][0].paper.guide).toBe('grid');
+});

@@ -79,6 +79,34 @@ Desktop and mobile commands use `npm run build:native` to populate
 `native-dist/` without a web manifest or service worker. CI checks the native
 output and exercises installation, offline drawing and update timing in Chromium.
 
+## Coverage checks
+
+Run `npm ci` with Node.js 24 and `npx playwright install chromium` first.
+GitHub Actions runs both checks on pull requests, pushes to `develop` and
+`main`, and release tags. It keeps both coverage reports for 14 days.
+
+| Command | Scope | Local report |
+| --- | --- | --- |
+| `npm run test:coverage` | Vitest and V8 across the library, shared UI and app | `coverage/index.html` |
+| `npm run test:e2e:coverage` | Playwright and Monocart across the standalone web app and shared UI | `e2e-coverage/index.html` |
+
+`npm run check` includes the unit check. Vitest maps the package entry points
+to TypeScript. CI separately installs the compiled package from Git. Writer's
+unit minimums are 98.2% lines, 97.09% statements, 96.73% functions and 92.01%
+branches. The standalone `src/app` files must also reach 95% on each measure.
+
+The browser check builds the PWA and Storybook in `coverage-web/` with web
+source maps. Release archives and Vercel use a separate build. The report
+measures the web UI exercised in Chromium. Tests simulate the Capacitor
+bridge for file sharing. Storybook, the generated service worker and native
+platform code are outside the browser coverage totals.
+
+`npm run coverage:ratchet` checks the most recent browser report against
+`coverage-baseline.json`. A drop below any floor fails. When a result leaves
+room to raise a floor by at least five points with two points to spare, the
+local check updates the baseline. Commit the raised floors with the tests.
+CI rejects uncommitted increases and never rewrites the baseline.
+
 ## Storybook design reference
 
 Storybook is the source of truth for components, visual foundations and interaction
