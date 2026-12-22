@@ -54,8 +54,5 @@
     { "source": "/storybook/(.*)", "destination": { "service": "storybook" } },
     { "source": "/(.*)", "destination": { "service": "app" } }
   ],
-  "git": {
-    "deploymentEnabled": { "**": false, "develop": true }
-  },
   "trailingSlash": true
 }
