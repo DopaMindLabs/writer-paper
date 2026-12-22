@@ -137,11 +137,11 @@ test('keeps an untitled page intact when a backup exceeds the import limit', asy
   await page.getByLabel('Import JSON').evaluate(input => {
     if (!(input instanceof HTMLInputElement)) throw new Error('Missing file input');
     const transfer = new DataTransfer();
-    transfer.items.add(new File([new ArrayBuffer(32 * 1024 * 1024 + 1)], 'large.json'));
+    transfer.items.add(new File([new ArrayBuffer(64 * 1024 * 1024 + 1)], 'large.json'));
     input.files = transfer.files;
     input.dispatchEvent(new Event('change', {bubbles:true}));
   });
-  await expect(page.getByRole('alert')).toContainText('32 MB');
+  await expect(page.getByRole('alert')).toContainText('64 MB');
   await button(page, 'Untitled').click();
   await expect(page.getByLabel('Page title')).toHaveValue('');
 });

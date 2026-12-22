@@ -51,7 +51,7 @@ These change what gets built. Each has a proposal, so work can start.
 
 - Draw immediately, use a starter or one of eight templates, or choose a paper size. Search the gallery by name, layer, typed text, album and tags. Open, duplicate, organise and delete canvases, or import Paper files.
 - Draw and erase, make shapes, place text, fill an area, select and transform marks. Change brushes, palettes, paper and symmetry. Adjust the active layer and undo changes.
-- Add a picture for tracing or annotation. Scan a sketch cleans up a chosen image using its full bounds. Use the frame strip for playback, timing, onion skins and frame edits. Export a drawing or layer, including multi-page PDF.
+- Add a picture for tracing or annotation. Scan a sketch cleans up a chosen image using its full bounds. Use the frame strip for playback, timing, onion skins and frame edits. Export a drawing, layer or selection. PDFs can include all frames.
 - Start a focus session or customise drawing hand, tools and pen preferences. The phone moves additional tools to a sheet. The tablet mirrors its side controls for left-handed use.
 
 ### Work still open

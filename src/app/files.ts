@@ -3,8 +3,10 @@ import { exportPNG, exportSVG } from '@dopamindlabs/writer-paper/export';
 import { exportDrawing, type DrawingExport } from '@dopamindlabs/writer-paper/drawing/export';
 import { decode, encode, page, type Page } from './pages';
 
+export const maxImportMB = 64;
+
 export async function fromFile(file: File) {
-  if (file.size > 64 * 1024 * 1024) throw new Error('File exceeds 64 MB');
+  if (file.size > maxImportMB * 1024 * 1024) throw new Error('File exceeds '+maxImportMB+' MB');
   return page(file.name.replace(/\.json$/i, '').slice(0, 80), decode(await file.text()));
 }
 
