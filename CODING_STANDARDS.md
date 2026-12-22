@@ -19,7 +19,8 @@
 Keep visual guidance in Storybook. Use real components and shared values in
 examples. Isolate storage, include failure and recovery states, and use play
 functions to exercise interactions. Check both phone and desktop layouts.
-Keep standalone design files and generated Storybook output out of Git.
+Keep standalone design files and generated Storybook output out of Git. The
+approved HTML screens in `src/screens` are the one exception.
 
 ## Accessibility
 
