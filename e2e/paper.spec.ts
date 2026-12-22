@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, reload, test } from './test';
 
 for (const [width, height] of [[1280, 800], [390, 844]]) {
   test('draw, reopen, export and import at ' + width, async ({ page }) => {
@@ -19,7 +19,7 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
     await button('Undo').click();
     await button('Redo').click();
     await expect(page.getByText('Saved', {exact: true})).toBeVisible();
-    await page.reload();
+    await reload(page);
     await expect(page.getByLabel('Page title')).toHaveValue('My study');
     await expect(button('Grid')).toHaveAttribute('aria-pressed','true');
     await button('Export').click();

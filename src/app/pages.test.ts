@@ -1,5 +1,6 @@
 // @vitest-environment node
 import 'fake-indexeddb/auto';
+import { createStore, set } from 'idb-keyval';
 import { expect, it } from 'vitest';
 import { initialPages, library, page } from './pages';
 import { fromFile } from './files';
@@ -19,3 +20,14 @@ it('rejects invalid handwriting documents before adding a page', async () => {
   const file = new File(['{"version":2}'], 'drawing.json');
   await expect(fromFile(file)).rejects.toThrow();
 });
+
+it.each([{title: null, modified: 1}, {title: 'Notes', modified: NaN}])(
+  'rejects invalid page metadata %j without replacing saved pages', async metadata => {
+    const store = library();
+    const before = await store.read();
+    await set('broken', metadata, createStore('writer-paper', 'pages'));
+    await expect(initialPages(store)).rejects.toThrow('Invalid page metadata');
+    await store.remove('broken');
+    expect(await store.read()).toEqual(before);
+  },
+);

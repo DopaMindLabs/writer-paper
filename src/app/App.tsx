@@ -23,7 +23,9 @@ export function App({children, initial, store}: Props) {
     setStatus('Saving…');
     store.save(updated).then(() => {
       if (token === revision.current) setStatus('Saved');
-    }).catch(() => setStatus('Save failed'));
+    }).catch(() => {
+      if (token === revision.current) setStatus('Save failed');
+    });
   };
   const remove = async (id: string) => {
     await store.remove(id);
