@@ -25,6 +25,7 @@
     "mobile:android": "npm run build:native && node scripts/mobile.mjs android",
     "mobile:ios": "npm run build:native && node scripts/mobile.mjs ios",
     "test:e2e": "playwright test",
+    "test:preview": "playwright test --config playwright.preview.config.ts",
     "pretest:e2e:coverage": "node -e \"require('node:fs').rmSync('e2e-coverage/coverage-summary.json', {force:true})\"",
     "test:e2e:coverage": "playwright test --config playwright.coverage.config.ts && npm run coverage:ratchet",
     "coverage:ratchet": "node scripts/coverage-ratchet.mjs",

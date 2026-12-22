@@ -24,6 +24,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: node --test scripts/preview-origin.test.mjs
       - name: Build, lint, type-check and enforce unit coverage
         run: npm run check
       - if: always()
