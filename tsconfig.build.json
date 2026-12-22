@@ -1,7 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "rootDir": "src", "outDir": "dist", "declaration": true, "noEmit": false,
+    "rootDir": "src", "outDir": "dist", "declaration": true, "noEmit": false, "allowImportingTsExtensions": false,
     "noEmitOnError": true, "types": []
   },
   "include": ["src/index.ts", "src/drawing/export.ts", "src/react/index.ts", "src/drawing/index.ts", "src/core/index.ts", "src/brushes/index.ts", "src/export/index.ts"]

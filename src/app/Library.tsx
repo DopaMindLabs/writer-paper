@@ -1,12 +1,12 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { FilePlus2, Upload, Trash2, X, Files, FilePenLine } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { fromFile } from './files';
 import { page, type Page } from './pages';
 
-type Props = { pages: Page[]; select: (p: Page) => void; remove: (id: string) => Promise<void> };
+type Props = { children?: ReactNode; pages: Page[]; select: (p: Page) => void; remove: (id: string) => Promise<void> };
 
-export function Library({pages, select, remove}: Props) {
+export function Library({children, pages, select, remove}: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [error, report] = useState('');
   const [confirm, request] = useState('');
@@ -42,6 +42,7 @@ export function Library({pages, select, remove}: Props) {
           onClick={() => request(item.id)}><Trash2/></button>}
       </div>)}
       <small>Saved on this device. Export JSON to keep an editable backup.</small>
+      {children}
     </dialog>
   </>;
 }

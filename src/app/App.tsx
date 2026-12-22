@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { Check, Plus } from 'lucide-react';
 import { Paper } from '@dopamindlabs/writer-paper/react';
 import type { PaperController } from '@dopamindlabs/writer-paper';
@@ -8,9 +8,9 @@ import { Tools } from './Tools';
 import { Export } from './Export';
 import { page, type Page, type library } from './pages';
 
-type Props = { initial: Page[]; store: ReturnType<typeof library> };
+type Props = { children?: ReactNode; initial: Page[]; store: ReturnType<typeof library> };
 
-export function App({initial, store}: Props) {
+export function App({children, initial, store}: Props) {
   const [pages, replace] = useState(initial);
   const item = pages[0];
   const api = useRef<PaperController>(null);
@@ -33,7 +33,7 @@ export function App({initial, store}: Props) {
   return <main className="studio">
     <header className="top">
       <div className="brand"><img src="/mark.svg" alt=""/> <span>Writer Paper</span></div>
-      <Library pages={pages} select={save} remove={remove}/>
+      <Library pages={pages} select={save} remove={remove}>{children}</Library>
       <button title="New page" aria-label="New page" onClick={() => save(page())}><Plus/></button>
       <Input aria-label="Page title" maxLength={80} placeholder="Untitled" value={item.title}
         onChange={e => save({...item, title: e.target.value})}/>

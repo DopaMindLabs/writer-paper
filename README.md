@@ -32,6 +32,30 @@ when Writer installs a Git revision. Only dist, metadata and notices ship to
 consumers. Run `npx playwright install chromium` and `npm run test:e2e` after a
 web build to test both desktop and phone layouts.
 
+## Install and work offline
+
+Serve the contents of `web-dist/` at the root of a dedicated HTTPS origin.
+For local testing run `npm run build` then `npm run preview` on localhost.
+Serve `sw.js` as JavaScript, and let browsers revalidate it and index.html.
+The development server and Storybook do not register a service worker.
+
+1. Open Pages while online and wait for **Ready to use offline**.
+2. Select **Install Writer Paper** when offered. On Android and desktop the
+   browser menu can also offer installation. In Safari on iOS, tap Share and
+   Add to Home Screen. On macOS choose File → Add to Dock.
+3. Launch the installed copy online once and verify offline readiness there.
+   Browser profiles and home screen apps can have separate storage. Use a
+   JSON export to move editable pages between them.
+
+The service worker caches only the built app files. The browser stores drawings
+separately in IndexedDB. An update waits until all open Paper windows close.
+Finish editing, confirm the header says Saved and close all windows to apply it.
+Export a backup if a save fails. Clearing site data removes local drawings.
+
+Desktop and mobile commands use `npm run build:native` to populate
+`native-dist/` without a web manifest or service worker. CI checks the native
+output and exercises installation, offline drawing and update timing in Chromium.
+
 ## Storybook design reference
 
 Storybook is the source of truth for components, visual foundations and interaction

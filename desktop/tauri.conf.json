@@ -6,8 +6,8 @@
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://127.0.0.1:1422",
-    "beforeBuildCommand": "npm run build",
-    "frontendDist": "../web-dist"
+    "beforeBuildCommand": "npm run build:native",
+    "frontendDist": "../native-dist"
   },
   "app": {
     "windows": [{
