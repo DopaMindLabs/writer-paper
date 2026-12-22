@@ -2,7 +2,35 @@
 
 Standalone handwriting controller, React surface and drawing library extracted
 from [Writer PR #307](https://github.com/DopaMindLabs/writer/tree/7e5b804e770c4dae721a028558f40e17b3a00552/packages/writer-paper).
-The host owns storage and synchronisation.
+The standalone sketchbook uses the same public API as Writer. Each installation
+saves pages locally in IndexedDB. Start a blank page with + or edit the example.
+Use Pages to reopen, delete or import a page. Export JSON for editable backups
+and PNG or SVG for sharing. Clearing app data removes local pages. There is no
+account or automatic sync between installations.
+
+## Standalone apps
+
+Use Node.js 24 and npm ci. All targets share src/app and src/main.tsx.
+The sketchbook edits version 1 handwriting pages. The version 2 drawing API
+remains available separately to library consumers.
+
+| Target | Commands | Output |
+| --- | --- | --- |
+| Web | `npm run dev` or `npm run build` then `npm run preview` | Serve web-dist at the site root on HTTPS or localhost |
+| Desktop | `npm run desktop:dev` or `npm run desktop:build` | Tauri 2 bundles under desktop/target/release/bundle |
+| Android | `npm run mobile:android` then `cd android && ./gradlew assembleDebug` | Debug APK in app/build/outputs/apk/debug |
+| iOS | `npm run mobile:ios` then `npx cap open ios` | Run the App scheme in Xcode on a simulator |
+
+Desktop requires [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
+Android uses JDK 21 and SDK 36. iOS requires macOS and Xcode 26 or later.
+The mobile commands generate or sync Capacitor 8 projects and bundle the local
+web files. Keep reproducible native changes in scripts/mobile.mjs. The native
+share sheet offers export destinations. Store releases require developer signing.
+
+Use `npm run build:package` for the library only. npm prepare runs this command
+when Writer installs a Git revision. Only dist, metadata and notices ship to
+consumers. Run `npx playwright install chromium` and `npm run test:e2e` after a
+web build to test both desktop and phone layouts.
 
 ## Development
 
@@ -52,7 +80,7 @@ branches explicitly so changing the default branch leaves the checks intact.
 Follow [the coding standards](CODING_STANDARDS.md).
 
 GitHub Actions checks every pull request and pushes to either branch.
-Download the package and Storybook archives from the workflow run. Pushing a
+Download the package, web, Storybook, desktop, Android debug and iOS simulator builds from the workflow run. Pushing a
 version tag such as `v0.2.0` on a reviewed main commit runs the same checks
 and publishes the tested archives and SHA-256 checksums to GitHub Releases.
 

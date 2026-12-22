@@ -1,0 +1,47 @@
+import { useRef, useState } from 'react';
+import { FilePlus2, Upload, Trash2, X, Files, FilePenLine } from 'lucide-react';
+import { Button } from '../components/ui/Button';
+import { fromFile } from './files';
+import { page, type Page } from './pages';
+
+type Props = { pages: Page[]; select: (p: Page) => void; remove: (id: string) => Promise<void> };
+
+export function Library({pages, select, remove}: Props) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [error, report] = useState('');
+  const [confirm, request] = useState('');
+  const open = (item: Page) => {
+    select(item);
+    dialog.current?.close();
+  };
+  return <>
+    <button aria-label="Pages" title="Pages" className="pages" onClick={() => dialog.current?.showModal()}>
+      <Files/> <span>Pages</span>
+    </button>
+    <dialog ref={dialog} aria-label="Your pages" onClose={() => { report(''); request(''); }}>
+      <header><h2>Your pages</h2><button aria-label="Close" onClick={() => dialog.current?.close()}><X/></button></header>
+      <div className="actions">
+        <Button kind="bare" className="solid" onClick={() => open(page())}><FilePlus2/> New page</Button>
+        <label className="import"><Upload/> Import JSON
+          <input type="file" aria-label="Import JSON" accept=".json,application/json" onChange={event => {
+            const file = event.target.files?.[0];
+            event.target.value = '';
+            if (file) fromFile(file).then(open).catch(() => report('Choose a valid Paper v1 JSON file up to 32 MB.'));
+          }}/>
+        </label>
+      </div>
+      {error && <p role="alert">{error}</p>}
+      {pages.map(item => <div className="row" key={item.id}>
+        <button onClick={() => open(item)}><FilePenLine/><span>{item.title || 'Untitled'}</span></button>
+        {confirm === item.id ? <>
+          <button onClick={() => request('')}>Cancel</button>
+          <button className="danger" onClick={() => {
+            remove(item.id).then(() => request('')).catch(() => report('Could not delete this page.'));
+          }}>Delete</button>
+        </> : <button aria-label={'Delete ' + item.title} disabled={pages.length === 1}
+          onClick={() => request(item.id)}><Trash2/></button>}
+      </div>)}
+      <small>Saved on this device. Export JSON to keep an editable backup.</small>
+    </dialog>
+  </>;
+}
