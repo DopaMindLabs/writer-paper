@@ -3,7 +3,7 @@ import { newCanvas, serializeDrawing } from '@dopamindlabs/writer-paper/drawing'
 import 'fake-indexeddb/auto';
 import { createStore, get, set } from 'idb-keyval';
 import { expect, it } from 'vitest';
-import { decode, duplicatePage, encode, initialPages, library, page } from './pages';
+import { copyTitle, decode, encode, initialPages, library, page } from './pages';
 import { fromFile } from './files';
 
 it('opens the latest editable page and preserves other pages on deletion', async () => {
@@ -54,9 +54,7 @@ it('rejects a non-page key even if the record is valid', async () => {
 
 it('keeps the ID in the key and the welcome state out of saved drawings', async () => {
   const store = library();
-  const item = {...page('A'.repeat(80), newCanvas()), frame:0, tags:['Wings'], album:'Birds', flipbook:true};
-  const copy = duplicatePage(item);
-  expect(copy.id).not.toEqual(item.id);
+  const copy = {...page(copyTitle('A'.repeat(80)), newCanvas()), frame:0, tags:['Wings'], album:'Birds', flipbook:true};
   expect(copy.title).toEqual('A'.repeat(75)+' copy');
   await store.save({...copy, welcome:true});
   const data = await get<unknown>(copy.id, createStore('writer-paper', 'pages'));

@@ -302,6 +302,21 @@ it('searches and organises the gallery and handles deletion and import errors', 
   expect(surface).toBeInTheDocument();
 });
 
+it('copies just the drawing from More and preserves organisation when copying a gallery tile', () => {
+  const item = {...page('Panels',newCanvas()), album:'Journal', tags:['Study']};
+  mount({item, pages:[item]});
+  menu('Duplicate');
+  const drawing = host.select.mock.lastCall?.[0];
+  expect(drawing).toMatchObject({title:'Panels copy', paper:item.paper});
+  expect(drawing).not.toHaveProperty('album');
+  expect(drawing).not.toHaveProperty('tags');
+  menu('Gallery');
+  click('Duplicate Panels');
+  expect(host.select).toHaveBeenLastCalledWith(expect.objectContaining({
+    title:'Panels copy', album:'Journal', tags:['Study'],
+  }));
+});
+
 it('previews focus on a phone, starts flipbooks and reopens preferences', async () => {
   vi.stubGlobal('innerWidth',390);
   vi.useFakeTimers();
