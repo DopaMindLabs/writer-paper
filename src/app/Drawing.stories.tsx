@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fireEvent, waitFor, within } from 'storybook/test';
-import { newCanvas } from '@dopamindlabs/writer-paper/drawing';
+import { makeLayer, newCanvas, transform } from '@dopamindlabs/writer-paper/drawing';
 import { DeviceContext } from '../editor/useWorkspace';
-import { firstCanvas } from './firstCanvas';
+import { firstCanvas, paintedWings } from './firstCanvas';
 import { bird, cell, hills } from '../workspace/samples.fixture';
 import { gallery } from '../workspace/gallery/gallery.fixture';
 import { StoryPages, studio, notes } from './storyPages';
@@ -57,6 +57,25 @@ export const PhoneWelcome: Story = {
   ...Welcome,
   globals:{viewport:{value:'phone',isRotated:false}},
   decorators:[Story => <DeviceContext value="phone"><Story/></DeviceContext>],
+};
+
+/** A completed example. Both sides are editable and the tracing guide is absent. */
+export const Butterfly:Story={
+  render:()=>{
+    const paper=firstCanvas();
+    const right=makeLayer('Right wings',paintedWings(0));
+    transform(right,right.marks.map((_,i)=>i),{sx:-1,origin:{x:paper.width/2,y:0}});
+    paper.frames[0].layers.unshift(right);
+    return <StoryPages initial={[{...notes,title:'Monarch butterfly',paper}]}/>;
+  },
+};
+
+export const BlueButterfly:Story={
+  ...Welcome,
+  play:async ({canvas,userEvent})=>{
+    await userEvent.click(canvas.getByRole('button',{name:'Another drawing'}));
+    await expect(canvas.getByText('Draw the other half')).toBeVisible();
+  },
 };
 
 export const Brushes: Story = {

@@ -129,7 +129,7 @@
 
 /* S2. Keep the centre of the desk free of sliders and button labels. */
 .drawing[data-device=phone] {
-  --dock:72px; --inset:30px; --welcome-space:clamp(228px,38dvh,344px);
+  --dock:72px; --inset:30px; --welcome-space:clamp(236px,38dvh,344px);
   font-size:14px; line-height:20px;
 }
 .drawing[data-device=phone] :is(.paper-header,.opening-header) { padding-inline:8px; font-size:18px; }
@@ -144,7 +144,7 @@
 .drawing[data-device=phone] .tool-list:not([data-minimal]) button { flex:1 0 44px; }
 .drawing[data-device=phone] .artboard { top:0; bottom:calc(var(--dock) + min(30px,4dvh)); }
 .drawing[data-device=phone][data-example=true][data-full=false] .artboard {
-  --inset:0px; inset:0 -23% var(--welcome-space);
+  --inset:0px; inset:0 0 var(--welcome-space);
 }
 .drawing[data-device=phone][data-example=true] :is(.drawing-page,.wing-guide) { max-width:570px; }
 .drawing[data-device=phone] .welcome { padding-top:0; }
