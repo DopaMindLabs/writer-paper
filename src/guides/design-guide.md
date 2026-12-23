@@ -2,7 +2,7 @@
 
 How the standalone Paper app looks and behaves, in numbers you can build from. What each feature does is in the [functional spec](./functional-spec.md).
 
-The 114 screens in `src/screens/html` are the visual reference.
+The 128 screens in `src/screens/html` are the visual reference.
 Compare them with **Drawing app** in Storybook to check individual React
 controls in `src/workspace`. **Sketchbook → Drawing** uses the same controls
 with the editor and an in-memory gallery. Make changes to the shared React
@@ -103,17 +103,23 @@ One button, not two sliders on the canvas. See [A2](../screens/html/a2-size-and-
 | Tools | Brush `brush`, Eraser `eraser`, Select `lasso`, Shapes `shapes`, Fill `paint-bucket`, Text `type`, Annotate `message-square-text`, Undo `undo-2`, Redo `redo-2`, Pick colour `pipette` |
 | Top bar, in this order | Gallery `chevron-left`, Guides `ruler`, Adjust `sliders-horizontal`, Layers `layers`, Full screen `expand`, Export `share`, More `ellipsis` |
 | Zoom | Out `minus`, In `plus`, Fit canvas `scan` |
-| Layers | Show `eye`, Hidden `eye-off`, Lock `lock`, Mask `circle-dashed`, Clip to layer below `corner-left-down`, New group `folder-plus`, Picture as layer `image-plus`, Save as element `blocks` |
-| Annotate | Freehand `signature`, Label `tag`, Arrow `move-up-right`, Box `square`, Highlight `highlighter`, Scale bar `ruler-dimension-line` |
-| Gallery | Search `search`, Tag `tag`, Album `folder`, Favourite `star`, Select several `circle-check`, Sort `arrow-up-down`, Reset `rotate-ccw` |
+| Layers | Show `eye`, Hidden `eye-off`, Lock `lock`, Mask `eclipse`, Clip to layer below `corner-left-down`, New group `folder-plus`, Picture as layer `image-plus`, Colour label `palette`, Save as element `blocks` |
+| Tool options | Soft edge `circle-dot-dashed`, Whole strokes `pen-line`, Ellipse `ellipse`, Keep square `square-equal`, Look at all layers `scan-eye`, Draw around an area `lasso`, Similar colour `wand` |
+| Brushes | Steady `anchor`, Tidy shapes `vector-square`, Edit brush `square-pen` |
+| Guides | Symmetry `asterisk`, One-point perspective `square-square`, French curve `line-squiggle` |
+| Annotate | Freehand `signature`, Label `case-sensitive`, Arrow `move-up-right`, Box `square`, Highlight `highlighter`, Scale bar `ruler-dimension-line` |
+| Gallery | Search `search`, Tag `tag`, Album `folder`, Favourite `star`, Select several `circle-check`, Sort `arrow-up-down`, Import `import`, Albums and tags on a phone `panel-left` |
 | More menu | Preferences `settings`, Arrange buttons `move`, Focus `focus`, Time-lapse `clapperboard`, Flip view `flip-vertical-2` |
 
 - Size and opacity has no Lucide icon. Draw the stroke from the panel's button in the HTML, with a line 1.5 to 8.5 wide on a 24 grid.
-- Symmetry is `asterisk`. Colour label is `palette`.
-- Give a new action a new icon. Don't borrow one from this table.
+- One icon has one meaning, on every screen and device. Give a new action a new icon. Don't borrow one from this table.
+- One exception: the first choice inside a tool may show the tool's own icon, because it means the plain version of that tool. These are Draw with current brush, Draw around, Flat colour and Straight ruler.
+- `palette` means choosing a colour for a thing: a colour label, the paper or its lines. The colour in use is always a swatch, never an icon.
+- `layout-grid` shows all of something: all elements, all palettes, all canvases.
+- `plus` makes something new. Keeping what is there, such as Save this layout, is `bookmark-plus`.
 - Common tools are icons only, each with a name for screen readers and a tooltip.
 - Actions that end something keep their words: Create, Export, Apply, Use four panels.
-- Reset is always the icon beside the title of what it resets, never a word at the bottom.
+- Reset is always the icon `rotate-ccw` beside the title of what it resets, never a word at the bottom.
 - Mix icons and words in a row only when each row has both, as in a menu.
 
 ## 6. States
@@ -143,9 +149,22 @@ There is one kind of notice: what happened in a few words, then one white button
 
 ### Windows
 
+A window opens over the drawing on a computer. On a tablet only quick questions do: Add picture, Focus, Tags, Save as element, Rename and Canvas size. On a phone those are sheets. Anything bigger is a page, below.
+
 - The X at the top right leaves without changing anything. There is no Cancel button and no Done button. Done is only for a mode on the canvas: a selection and Arrange buttons.
 - The foot has at most two buttons at the right: one black, one white. Preferences apply at once, so they have no black button.
 - A settings window keeps its other actions as icons in the title row.
+
+### Pages
+
+**Proposed.** On a tablet or phone, anything with its own list of sections or big choices fills the screen: Preferences ([R24](../screens/html/r24-tablet-preferences.html)), New canvas ([R30](../screens/html/r30-tablet-new-canvas-size.html)), the brush editor ([R31](../screens/html/r31-tablet-brush-editor.html)), Export ([R32](../screens/html/r32-tablet-export.html)), the palette library ([R33](../screens/html/r33-tablet-palette-library.html)), Templates ([R34](../screens/html/r34-tablet-templates.html)) and Layouts ([R8](../screens/html/r8-tablet-layouts.html)).
+
+- The top row has a back arrow, then the title, then the actions at the right: at most one black and one white. There is no X, no foot and no drawing behind.
+- Sections are a list at the left, 208 px wide, with rows 48 px high. The content sits in the middle, up to 720 px wide.
+- Text is 14 px. A box to type in is 16 px, because an iPad zooms the whole page in on anything smaller.
+- Held upright, the list stays and the content gets narrower: [R29](../screens/html/r29-tablet-preferences-upright.html). A third column opens as its own page.
+- A phone shows the list first, then one page for each row: [S23](../screens/html/s23-phone-preferences.html), [S24](../screens/html/s24-phone-preferences-canvas.html).
+- Changes apply at once. Back goes to where the person was, with the drawing as they left it.
 
 An empty list says what it will hold and gives one button to start. An empty canvas offers something to draw on, never a blank box with a paragraph.
 
@@ -159,12 +178,13 @@ An empty list says what it will hold and gives one button to start. An empty can
 | Minimal layout | [O10](../screens/html/o10-minimal-layout-in-use.html) | [R20](../screens/html/r20-tablet-minimal-layout.html) | [S21](../screens/html/s21-phone-minimal-layout.html) |
 | Panels | Hang from the top row, float above the tools, or sit on the right | Open beside the column. Guides and More hang from the top row | Two kinds, below |
 | Options for the tool | Bar above the tools | Bar at the bottom | Row above the tools |
+| Preferences, New canvas, Export, brush editor, palette library, Templates, Layouts | Window | Page | Page, or a sheet where that is what is drawn |
 
 - On tablets, the most used controls sit under one hand and never move from screen to screen.
 - The tool column starts at the same height on every tablet screen, Minimal and Focus included.
 - When a layout or mode hides the top row, the buttons that stay keep the exact place they have in it. Back is always top left, More or X always top right.
 - The top row reads Guides, Adjust, Layers, Full screen, Export, More. A narrow screen drops buttons but never changes the order. On a phone it is Guides, Layers, More, and the rest are icons at the top of the More menu.
-- A phone has two kinds of panel. Guides and Size and opacity sit right above the tools with no title, no X and no dimming, because the drawing has to stay in view: [S19](../screens/html/s19-phone-paper.html), [S20](../screens/html/s20-phone-size-and-opacity.html). Everything else is a sheet with a title, an X and the drawing dimmed behind it.
+- A phone has two kinds of panel. Guides and Size and opacity sit right above the tools with no title, no X and no dimming, because the drawing has to stay in view: [S19](../screens/html/s19-phone-paper.html), [S20](../screens/html/s20-phone-size-and-opacity.html). Everything else that opens over the drawing is a sheet with a title, an X and the drawing dimmed behind it. Pages (section 6) replace the drawing.
 - Left hand swaps the sides. The top row stays. See [O9](../screens/html/o9-left-hand-sides-swapped.html).
 - Keep phone controls clear of the notch and the home bar.
 - Dark has the same layout. See [P](../screens/html/p-full-screen-dark.html).
@@ -222,12 +242,12 @@ Each file in `src/screens/html` is one screen. They share `screens.css`. The Rea
 | `.bar` | `.bar`, or `Toolbar`, `OptionBar`, `ZoomBar`, `ColourStrip` |
 | `.pop` as a menu | `Menu` |
 | `.pop` as a window | `Modal`, `Window` |
-| `role="alert"`, `role="status"` | Not built. See Parts to build, Notices |
+| `role="alert"`, `role="status"` | `Notice` with Try again, Dismiss or Undo |
 | `.pk` | `PaperPicker` |
 | `.st` | `StarterStrip` |
 | `.ttl`, `.t`, `.cap` | Text styles in section 3 |
 | `role="switch"` | `Switch` |
-| `role="slider"`, range inputs | `Slider`. `SizeBar` and `UprightSlider` are no longer in the design |
+| `role="slider"`, range inputs | `Slider`, including the two controls in `SizePanel` |
 
 1. Open the screen in Storybook, under Screens. The code panel names its HTML file.
 2. Look for the part under Drawing app. If it is there, use it. The functional spec lists where it still differs.

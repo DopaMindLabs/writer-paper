@@ -270,3 +270,14 @@ a:hover {
   color: var(--ink);
   font-weight: 500;
 }
+.pg .t,
+.pg .chip {
+  font-size: 14px;
+  line-height: 20px;
+}
+.pg input {
+  font-size: 16px !important;
+}
+.pg [aria-haspopup='listbox'] {
+  font-size: 14px !important;
+}

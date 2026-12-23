@@ -31,3 +31,6 @@ export const Paper: Story = { name: 'S19 · Paper', args: { screen: 's19-phone-p
 export const SizePanel: Story = { name: 'S20 · Size and opacity', args: { screen: 's20-phone-size-and-opacity' } };
 export const Minimal: Story = { name: 'S21 · Minimal layout', args: { screen: 's21-phone-minimal-layout' } };
 export const SaveFailed: Story = { name: 'S22 · A change could not be saved', args: { screen: 's22-phone-a-change-could-not-be-saved' } };
+export const Preferences: Story = { name: 'S23 · Preferences', args: { screen: 's23-phone-preferences' } };
+export const Canvas: Story = { name: 'S24 · Preferences, canvas', args: { screen: 's24-phone-preferences-canvas' } };
+export const Pen: Story = { name: 'S25 · Preferences, pen and touch', args: { screen: 's25-phone-preferences-pen-and-touch' } };

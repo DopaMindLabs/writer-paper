@@ -33,8 +33,8 @@
         ><span aria-hidden="true" class="vr"></span
         ><a class="g" href="./p-full-screen-dark.html" aria-label="Full screen" title="Full screen"
           ><svg aria-hidden="true"><use href="#i-expand"></use></svg></a
-        ><button class="g" aria-label="Export" title="Export">
-          <svg aria-hidden="true"><use href="#i-share"></use></svg></button
+        ><a class="g" href="./r32-tablet-export.html" aria-label="Export" title="Export"
+          ><svg aria-hidden="true"><use href="#i-share"></use></svg></a
         ><a class="g" href="./r18-tablet-more-menu.html" aria-label="More" title="More"
           ><svg aria-hidden="true"><use href="#i-ellipsis"></use></svg
         ></a>
@@ -318,8 +318,8 @@
                       "
                     /><span class="t b" style="display: block; margin-top: 4px">Watercolour</span></button
                   ><span style="position: absolute; right: 4px; bottom: 6px"
-                    ><a class="g" href="./e1-brush-editor-shape.html" aria-label="Edit brush" title="Edit brush"
-                      ><svg aria-hidden="true"><use href="#i-sliders-horizontal"></use></svg></a
+                    ><a class="g" href="./r31-tablet-brush-editor.html" aria-label="Edit brush" title="Edit brush"
+                      ><svg aria-hidden="true"><use href="#i-square-pen"></use></svg></a
                   ></span>
                 </div>
                 <div style="position: relative; width: 100%">
@@ -422,9 +422,9 @@
                 <button class="g" aria-label="Freehand" title="Freehand">
                   <svg aria-hidden="true"><use href="#i-signature"></use></svg></button
                 ><button class="g on" aria-label="Steady" title="Steady" aria-pressed="true">
-                  <svg aria-hidden="true"><use href="#i-spline"></use></svg></button
+                  <svg aria-hidden="true"><use href="#i-anchor"></use></svg></button
                 ><button class="g" aria-label="Tidy shapes" title="Tidy shapes">
-                  <svg aria-hidden="true"><use href="#i-shapes"></use></svg></button
+                  <svg aria-hidden="true"><use href="#i-vector-square"></use></svg></button
                 ><span aria-hidden="true" class="vr"></span
                 ><span class="r" style="gap: 12px; padding: 0 6px"
                   ><span class="cap">Steadiness</span>
@@ -457,6 +457,20 @@
     <!-- Lucide icons used above -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
+        <symbol
+          id="i-anchor"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 6v16"></path>
+          <path d="m19 13 2-1a9 9 0 0 1-18 0l2 1"></path>
+          <path d="M9 11h6"></path>
+          <circle cx="12" cy="4" r="2"></circle>
+        </symbol>
         <symbol
           id="i-brush"
           viewBox="0 0 24 24"
@@ -713,7 +727,7 @@
           <path d="M8 12H3"></path>
         </symbol>
         <symbol
-          id="i-spline"
+          id="i-square-pen"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -721,9 +735,10 @@
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <circle cx="19" cy="5" r="2"></circle>
-          <circle cx="5" cy="19" r="2"></circle>
-          <path d="M5 17A12 12 0 0 1 17 5"></path>
+          <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+          <path
+            d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"
+          ></path>
         </symbol>
         <symbol
           id="i-type"
@@ -749,6 +764,24 @@
         >
           <path d="M9 14 4 9l5-5"></path>
           <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"></path>
+        </symbol>
+        <symbol
+          id="i-vector-square"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M17.055 4.533a24 24 0 0 0-10.11 0"></path>
+          <path d="M19.467 17.055a24 24 0 0 0 0-10.11"></path>
+          <path d="M4.533 6.945a24 24 0 0 0 0 10.11"></path>
+          <path d="M6.945 19.467a24 24 0 0 0 10.11 0"></path>
+          <circle cx="19" cy="19" r="2"></circle>
+          <circle cx="19" cy="5" r="2"></circle>
+          <circle cx="5" cy="19" r="2"></circle>
+          <circle cx="5" cy="5" r="2"></circle>
         </symbol>
       </defs>
     </svg>
