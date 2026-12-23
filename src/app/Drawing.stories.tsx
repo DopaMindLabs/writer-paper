@@ -59,16 +59,20 @@ export const PhoneWelcome: Story = {
   decorators:[Story => <DeviceContext value="phone"><Story/></DeviceContext>],
 };
 
-/** A completed example. Both sides are editable and the tracing guide is absent. */
-export const Butterfly:Story={
-  render:()=>{
-    const paper=firstCanvas();
-    const right=makeLayer('Right wings',paintedWings(0));
+// Each finished illustration has two editable sides and a fresh ink layer.
+function completeButterfly(variation:number,title:string):Story {
+  return {render:()=>{
+    const paper=firstCanvas(variation);
+    const right=makeLayer('Right wings',paintedWings(variation));
     transform(right,right.marks.map((_,i)=>i),{sx:-1,origin:{x:paper.width/2,y:0}});
     paper.frames[0].layers.unshift(right);
-    return <StoryPages initial={[{...notes,title:'Monarch butterfly',paper}]}/>;
-  },
-};
+    return <StoryPages initial={[{...notes,title,paper}]}/>;
+  }};
+}
+
+export const Butterfly=completeButterfly(0,'Sunset garden');
+export const MoonlitButterfly=completeButterfly(1,'Moonlit garden');
+export const PinkButterfly=completeButterfly(2,'Rose garden');
 
 export const BlueButterfly:Story={
   ...Welcome,

@@ -18,9 +18,10 @@ The canvas and its controls fit in the remaining space.
 
 Give the drawing the strongest colours. Use quiet neutral controls with a clear active state.
 
-The welcome butterfly has orange and gold wings, dark veins, cream spots and two clubbed antennae.
-Fit both wing tips on screen at every size. Use the same curves for the painted side and the pale
-tracing guide. Keep the centre of the body still when the first stroke hides the guide.
+The welcome butterfly has a landscape in its upper wings and a flower garden in the lower wings.
+Use gold, pink, turquoise and deep blue together. Keep the swallowtails and both wing tips in view.
+Mirror the main curves in the pale dotted guide, leaving out the finer details. The first stroke
+hides the guide and keeps the centre of the butterfly still.
 
 1. **One job at a time.** One panel open. At most two bars at the bottom: the tools, and options for the tool in use.
 2. **One thin line.** Never two lines side by side, never a box inside a box.

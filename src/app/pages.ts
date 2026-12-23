@@ -38,6 +38,7 @@ export type Page = Omit<z.infer<typeof storedPage>, 'paper'> & {
   readonly id: string;
   readonly paper: Content;
   readonly welcome?: boolean;
+  readonly welcomeVariation?: number;
 };
 
 export const page = (title = 'Untitled', paper: Content = createDocument()): Page => ({
@@ -84,7 +85,9 @@ export const library = () => {
   };
 };
 
-export const welcomePage = (variation=0) => ({...page('Butterfly',firstCanvas(variation)),welcome:true});
+export const welcomePage = (variation=0) => ({
+  ...page('Butterfly',firstCanvas(variation)),welcome:true,welcomeVariation:variation,
+});
 
 export const initialPages = async (store: ReturnType<typeof library>) => {
   const pages = await store.read();
