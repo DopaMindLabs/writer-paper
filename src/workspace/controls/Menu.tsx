@@ -2,18 +2,18 @@ import type { KeyboardEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-export interface MenuEntry {
-  icon: LucideIcon;
-  label: string;
-  shortcut?: string;
+export interface MenuEntry<Label extends string = string> {
+  readonly icon: LucideIcon;
+  readonly label: Label;
+  readonly shortcut?: string;
 }
 
-export interface MenuProps {
-  label: string;
+export interface MenuProps<Label extends string = string> {
+  readonly label: string;
   /** A thin line separates the groups. */
-  groups: readonly (readonly MenuEntry[])[];
-  onSelect: (label: string) => void;
-  className?: string;
+  readonly groups: readonly (readonly MenuEntry<Label>[])[];
+  readonly onSelect: (label: Label) => void;
+  readonly className?: string;
 }
 
 const steps: Record<string, (index: number, last: number) => number> = {
@@ -31,7 +31,7 @@ const move = (event: KeyboardEvent<HTMLElement>) => {
   items[step(items.findIndex((item) => item === document.activeElement), items.length - 1)]?.focus();
 };
 
-export const Menu = ({ label, groups, onSelect, className }: MenuProps) => (
+export const Menu = <Label extends string>({ label, groups, onSelect, className }: MenuProps<Label>) => (
   <div role="menu" tabIndex={-1} aria-label={label} onKeyDown={move} className={cn('py-1.5', className)}>
     {groups.filter((group) => group.length).map((group, index) => (
       <div role="group" key={group[0].label} className={index ? 'mt-1.5 border-t border-rule pt-1.5' : ''}>
