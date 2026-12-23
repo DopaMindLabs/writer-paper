@@ -1,7 +1,8 @@
 import { Capacitor } from '@capacitor/core';
 import { afterEach, expect, it, vi } from 'vitest';
 import { createDocument, serializeDocument } from '@dopamindlabs/writer-paper/core';
-import { download, fromFile } from './files';
+import { newCanvas } from '@dopamindlabs/writer-paper/drawing';
+import { download, exportCanvas, fromFile } from './files';
 import { page } from './pages';
 
 const {writeFile, share} = vi.hoisted(() => ({writeFile: vi.fn(), share: vi.fn()}));
@@ -66,4 +67,11 @@ it('rejects a failed PNG render before requesting a download', async () => {
   const click = vi.spyOn(HTMLAnchorElement.prototype, 'click');
   await expect(download(page(), 'png')).rejects.toThrow('working browser canvas');
   expect(click).not.toHaveBeenCalled();
+});
+
+it('sends the editable canvas to the web share sheet',async ()=>{
+  const send=vi.fn();
+  vi.stubGlobal('navigator',{share:send});
+  await exportCanvas(page('Hills!',newCanvas()),{format:'paper'},true);
+  expect(send).toHaveBeenCalledWith({title:'Hills!',files:[expect.objectContaining({name:'Hills.json',type:'application/json'})]});
 });

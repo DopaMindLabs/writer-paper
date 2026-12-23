@@ -30,8 +30,10 @@ function preview(size: CanvasPreset, background: string, paper: Paper) {
   return <div className="grid h-32 place-items-center bg-[var(--desk)]" aria-hidden="true">
     <span className="outline outline-rule" style={{
       width: size.width * previewScale, height: size.height * previewScale,
-      background: background === 'transparent' ? 'var(--check)' : background, ...paperPattern(paper.style, 9),
-    }} />
+      background:background==='transparent'?'var(--check)':background,
+    }}>
+      <span className="block size-full" style={paperPattern(paper.style,9)}/>
+    </span>
   </div>;
 }
 
@@ -50,10 +52,9 @@ export const NewCanvasWindow = ({ onCreate, onClose, paper }: NewCanvasWindowPro
   const turn = () => { resize({ ...size, width: size.height, height: size.width }); };
   return (
     <Window title="New canvas" onClose={onClose} className="w-[820px] max-w-full"
-      footer={<><Action onClick={onClose}>Cancel</Action>
-        <Action kind="primary" disabled={!valid} onClick={() => {
+      footer={<Action kind="primary" disabled={!valid} onClick={() => {
           onCreate(newCanvas({ width, height, dpi, background, paper: settings }), kind);
-        }}>Create</Action></>}>
+        }}>Create</Action>}>
       <div className="flex min-h-0 flex-1 overflow-auto max-md:flex-col">
         <CanvasSizes value={size.name} onChange={resize} />
         <div className="flex min-w-0 flex-1 flex-col gap-5 px-4 py-4 sm:px-7 sm:py-6">
@@ -81,6 +82,8 @@ export const NewCanvasWindow = ({ onCreate, onClose, paper }: NewCanvasWindowPro
                 {backgrounds.map(([colour, name]) => (
                   <Swatch key={colour} colour={colour} label={name} selected={colour === background} onSelect={() => { fill(colour); }} />
                 ))}
+                <input aria-label="Custom paper colour" type="color" className="size-[var(--hit)] cursor-pointer"
+                  value={background==='transparent'?'#ffffff':background} onChange={e=>fill(e.currentTarget.value)}/>
               </div>
             </div>
           </div>

@@ -12,17 +12,40 @@
         role="dialog"
         aria-label="Colour"
         class="c"
-        style="height: 100%; box-sizing: border-box; border: 1px solid var(--rule); padding: 14px 20px 16px; gap: 18px"
+        style="height: 100%; box-sizing: border-box; border: 1px solid var(--rule); padding: 0 20px 16px; gap: 18px"
       >
-        <nav aria-label="Colour views" class="r" style="gap: 18px; border-bottom: 1px solid var(--rule)">
-          <a href="./f1-colour-wheel.html" class="t" style="padding: 0 0 8px">Wheel</a
-          ><a href="./f2-colour-sliders.html" class="t" style="padding: 0 0 8px">Sliders</a
-          ><a href="./f3-colour-harmony.html" class="t" style="padding: 0 0 8px">Harmony</a
+        <nav
+          aria-label="Colour views"
+          class="r"
+          style="gap: 18px; margin: 0 -20px; padding: 0 20px; border-bottom: 1px solid var(--rule)"
+        >
+          <a
+            href="./f1-colour-wheel.html"
+            class="t"
+            style="display: flex; align-items: center; height: 44px; color: var(--ink-3)"
+            >Wheel</a
+          ><a
+            href="./f2-colour-sliders.html"
+            class="t"
+            style="display: flex; align-items: center; height: 44px; color: var(--ink-3)"
+            >Sliders</a
+          ><a
+            href="./f3-colour-harmony.html"
+            class="t"
+            style="display: flex; align-items: center; height: 44px; color: var(--ink-3)"
+            >Harmony</a
           ><a
             href="./f4-colour-palettes.html"
             aria-current="page"
             class="t"
-            style="padding: 0 0 8px; color: var(--ink); font-weight: 500; box-shadow: 0 1px var(--ink)"
+            style="
+              display: flex;
+              align-items: center;
+              height: 44px;
+              color: var(--ink);
+              font-weight: 500;
+              box-shadow: 0 1px var(--ink);
+            "
             >Palettes</a
           >
         </nav>
@@ -39,8 +62,17 @@
             ><svg aria-hidden="true"><use href="#i-layout-grid"></use></svg
           ></a>
         </div>
-        <div class="c" style="gap: 12px">
-          <div>
+        <div class="c" style="gap: 2px; margin-top: -8px">
+          <div
+            style="
+              margin: 0 -20px;
+              padding: 2px 20px 10px;
+              background: var(--rule-s);
+              color: var(--ink);
+              font-weight: 500;
+              box-shadow: inset 1px 0 var(--ink);
+            "
+          >
             <div class="r" style="height: 28px">
               <span class="t b" style="flex: 1">Cell stains</span
               ><button
@@ -64,7 +96,7 @@
               ><button aria-label="#161616" style="flex: 1; height: 28px; background: #161616"></button>
             </div>
           </div>
-          <div>
+          <div style="margin: 0 -20px; padding: 2px 20px 10px">
             <div class="r" style="height: 28px">
               <span class="t" style="flex: 1">Dusk</span
               ><button
@@ -88,7 +120,7 @@
               ><button aria-label="#c98a3c" style="flex: 1; height: 28px; background: #c98a3c"></button>
             </div>
           </div>
-          <div>
+          <div style="margin: 0 -20px; padding: 2px 20px 10px">
             <div class="r" style="height: 28px">
               <span class="t" style="flex: 1">Okabe-Ito</span
               ><button
@@ -114,7 +146,7 @@
               ><button aria-label="#cc79a7" style="flex: 1; height: 28px; background: #cc79a7"></button>
             </div>
           </div>
-          <div>
+          <div style="margin: 0 -20px; padding: 2px 20px 10px">
             <div class="r" style="height: 28px">
               <span class="t" style="flex: 1">Thesis figures</span
               ><button

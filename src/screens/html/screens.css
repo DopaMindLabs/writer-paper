@@ -207,6 +207,7 @@ a:hover {
   color: var(--paper) !important;
 }
 .sec {
+  background: var(--paper);
   border-color: var(--rule) !important;
 }
 /* Handwriting on the canvas. */

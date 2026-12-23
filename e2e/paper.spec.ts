@@ -18,7 +18,7 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
     await page.mouse.up();
     await button('Undo').click();
     await button('Redo').click();
-    await expect(page.getByText('Saved', {exact: true})).toBeVisible();
+    await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
     await reload(page);
     await expect(page.getByLabel('Page title')).toHaveValue('My study');
     await expect(button('Grid')).toHaveAttribute('aria-pressed','true');

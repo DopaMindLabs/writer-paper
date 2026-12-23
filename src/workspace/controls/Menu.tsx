@@ -13,6 +13,7 @@ export interface MenuProps<Label extends string = string> {
   /** A thin line separates the groups. */
   readonly groups: readonly (readonly MenuEntry<Label>[])[];
   readonly onSelect: (label: Label) => void;
+  readonly current?: string;
   readonly className?: string;
 }
 
@@ -31,7 +32,7 @@ const move = (event: KeyboardEvent<HTMLElement>) => {
   items[step(items.findIndex((item) => item === document.activeElement), items.length - 1)]?.focus();
 };
 
-export const Menu = <Label extends string>({ label, groups, onSelect, className }: MenuProps<Label>) => (
+export const Menu = <Label extends string>({ label, groups, onSelect, current, className }: MenuProps<Label>) => (
   <div role="menu" tabIndex={-1} aria-label={label} onKeyDown={move} className={cn('py-1.5', className)}>
     {groups.filter((group) => group.length).map((group, index) => (
       <div role="group" key={group[0].label} className={index ? 'mt-1.5 border-t border-rule pt-1.5' : ''}>
@@ -39,11 +40,11 @@ export const Menu = <Label extends string>({ label, groups, onSelect, className 
           <button
             key={name}
             type="button"
-            role="menuitem"
+            role="menuitem" aria-current={name===current || undefined}
             onClick={() => { onSelect(name); }}
-            className="flex min-h-[max(32px,var(--hit))] w-full items-center gap-2.5 px-3.5 text-left text-ink-2 hover:bg-[var(--chosen)] hover:text-ink"
+            className={cn('flex min-h-[max(32px,var(--hit))] w-full items-center gap-2.5 px-3.5 text-left text-ink-2 hover:bg-[var(--chosen)] hover:text-ink', name===current && 'chosen-row')}
           >
-            <Icon aria-hidden="true" strokeWidth={1.5} className="size-3.5" />
+            <Icon aria-hidden="true" strokeWidth={1.5} className="size-[var(--glyph)]" />
             <span className="flex-1">{name}</span>
             {shortcut && <span aria-hidden="true" className="text-xs">{shortcut}</span>}
           </button>

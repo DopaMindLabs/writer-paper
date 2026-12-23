@@ -14,12 +14,14 @@ export function StoryPages({ initial = [study, notes], fail = false }: {initial?
   const [memory] = useState(() => new Map<string,string>());
   return <SettingsStorage value={{getItem:key => memory.get(key) ?? null,setItem:(key,value) => memory.set(key,value)}}>
     <App initial={initial} store={{
-    read: async () => initial,
-    save: async () => {
-      if (fail) throw new Error('Simulated storage error');
-    },
-    remove: async () => undefined,
-  }}/></SettingsStorage>;
+      batch:async () => undefined,
+      read: async () => initial,
+      save: async () => {
+        if (fail) throw new Error('Simulated storage error');
+      },
+      remove: async () => undefined,
+    }}/>
+  </SettingsStorage>;
 }
 
 export const studio = { layout: 'fullscreen', controls: { disable: true } };

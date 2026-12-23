@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 import { IconButton } from './IconButton';
 
 export interface WindowProps {
-  title: string;
+  title: ReactNode;
   onClose: () => void;
   /** Icon buttons beside the close button. */
   actions?: ReactNode;
@@ -25,7 +25,7 @@ export const Window = ({ title, onClose, actions, footer, children, className }:
       </header>
       {children}
       {footer && (
-        <footer className="flex flex-none justify-end gap-2.5 border-t border-rule px-5 py-3.5">{footer}</footer>
+        <footer className="flex flex-none flex-wrap items-center justify-end gap-2.5 border-t border-rule px-5 py-3.5">{footer}</footer>
       )}
     </section>
   );

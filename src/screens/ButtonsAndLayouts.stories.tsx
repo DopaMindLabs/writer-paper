@@ -17,4 +17,5 @@ export const Arrange: Story = { name: 'O5 · Arrange buttons', args: { screen: '
 export const MoreMenu: Story = { name: 'O6 · More menu', args: { screen: 'o6-more-menu' } };
 export const Layouts: Story = { name: 'O7 · Layouts', args: { screen: 'o7-layouts' } };
 export const PaintingLayout: Story = { name: 'O8 · Painting layout in use', args: { screen: 'o8-painting-layout-in-use' } };
+export const MinimalLayout: Story = { name: 'O10 · Minimal layout in use', args: { screen: 'o10-minimal-layout-in-use' } };
 export const LeftHand: Story = { name: 'O9 · Left hand, sides swapped', args: { screen: 'o9-left-hand-sides-swapped' } };

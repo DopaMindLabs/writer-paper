@@ -1,7 +1,38 @@
+import { useState } from 'react';
+import { newCanvas, placeElement, saveElement, type DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
 import { LayersPanel } from '../workspace/panels/LayersPanel';
+import { ElementsPanel } from '../workspace/panels/ElementsPanel';
+import { Notice } from '../workspace/controls/Notice';
+import { writeElements } from './elements';
 import type { Workspace } from './useWorkspace';
 
-export function Layers({w}:{w:Workspace}) {
+export const Layers = ({w}:{readonly w:Workspace}) => {
+  const [error,report]=useState('');
+  const place=(item:DrawingDocument)=>{
+    try {
+      w.edit(doc=>placeElement(doc.frames[w.frame],item.frames[0].layers));
+      w.pickLayer(w.doc.frames[w.frame].layers.length);
+      w.start(false);
+      w.close();
+    } catch { report('Could not place this element'); }
+  };
+  const save=()=>{
+    const {width,height,frames}=w.doc;
+    const item=newCanvas({width,height,background:'transparent'});
+    item.frames[0].layers=saveElement(frames[w.frame],[w.active]);
+    const next=[item,...w.elements];
+    try {
+      writeElements(w.storage,next);
+      w.setElements(next);
+      report('');
+    } catch { report('Could not save this element'); }
+  };
   return <LayersPanel drawing={w.doc} frame={w.frame} selected={w.active} onSelect={w.pickLayer}
-    onEdit={w.edit} onClose={w.close} onChangeLayers={()=>w.start(false)}/>;
-}
+    onEdit={w.edit} onClose={w.close} onChangeLayers={()=>w.start(false)}
+    panel={w.panel==='elements'?'Elements':'Layers'} onPanel={name=>w.open(name==='Layers'?'layers':'elements')}
+    onPicture={()=>w.open('picture')}
+    elements={<>
+      {error && <Notice message={error} action={{label:'Dismiss',run:()=>report('')}}/>}
+      <ElementsPanel elements={w.elements} onPlace={place} onSave={save}/>
+    </>}/>;
+};

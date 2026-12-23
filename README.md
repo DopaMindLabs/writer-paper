@@ -13,18 +13,26 @@ Use Node.js 24 and npm ci. All targets share src/app and src/main.tsx.
 On first open, finish the butterfly or choose **Blank canvas**. The wing
 and your ink are separate editable layers. The first stroke saves the drawing
 without moving the paper. Open **Gallery** to switch canvases, search typed text
-and tags, import JSON or start a handwriting page. Existing pages open in
+and tags or import JSON. **Gallery options** includes handwritten pages and installation. Existing pages open in
 the handwriting editor. Use **Pages → New drawing** to return to drawing.
 
-- On tablets, choose a brush from the top bar or tap the active **Brush** for more
-  settings. Use **Finger** to switch between finger drawing and panning.
+- Tap the active **Brush** to choose a preset. Open **Size and opacity** beside
+  **Colour** to see a sample stroke as you adjust it. On tablets the labelled
+  tools sit opposite your drawing hand. Change finger input in **Preferences**.
   Pinch around a detail to enlarge it. **Fit canvas** brings the page back.
   **Starters** offers templates and pictures on a blank page.
 - Use the drawing tools for brush strokes, shapes, fills, selection and text.
   Open **More** for pictures, annotations, focus, preferences and flipbooks.
   Phones put additional drawing tools in **More tools**.
 - **Layers** and **Adjust** affect the current frame. The guide panel controls
-  paper, snapping, symmetry and whether paper lines appear in exports.
+  paper, rulers and symmetry. **More → Canvas size → Paper settings** sets
+  line colour, snapping and export visibility on the open canvas.
+  **Preferences** sets the paper defaults for new canvases.
+- In **Gallery**, use **Select several** to tag, move, duplicate, export or delete
+  canvases. Undo a deletion in the gallery within ten seconds.
+- Choose **More → Layouts → Minimal** for Pen, Eraser, Colour and Undo.
+  Press the active Pen again for Pencil, Marker, Size and Opacity.
+  Other tools remain available in **More**.
 - **Export** offers Paper, PNG, JPEG, SVG, PSD, TIFF, PDF and BMP. A drawing
   SVG embeds an image. PDF can include all frames. JSON imports are limited
   to 64 MB. Handwriting keeps its own JSON, PNG and vector SVG exports.
@@ -121,7 +129,7 @@ The development server and Storybook do not register a service worker.
 
 The service worker caches only the built app files. The browser stores drawings
 separately in IndexedDB. An update waits until all open Paper windows close.
-Finish editing, confirm the header says Saved and close all windows to apply it.
+Finish editing, resolve any save failure and close all windows to apply the update.
 Export a backup if a save fails. Clearing site data removes local drawings.
 
 Desktop and mobile commands use `npm run build:native` to populate
@@ -170,7 +178,7 @@ Run `npm ci` with Node.js 24, then `npm run storybook` and open
 - **Guides** covers typography, ink colours, responsive layouts and accessibility.
   It also holds the [functional spec](src/guides/functional-spec.md) and
   [design guide](src/guides/design-guide.md) of the new standalone drawing app.
-- **Screens** shows its 101 approved screens as HTML, from `src/screens/html`.
+- **Screens** shows its 114 approved screens as HTML, from `src/screens/html`.
 - **Parts to build** shows the parts of those screens that have no React version yet.
 - **Drawing app** shows the shared React components in `src/workspace`.
 - **Primitives** shows button and input variants, sizes and disabled states.

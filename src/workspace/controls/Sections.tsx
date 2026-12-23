@@ -13,7 +13,7 @@ export interface SectionsProps<T extends string> {
 export const Sections = <T extends string>({ label, items, value, onChange, across, className }: SectionsProps<T>) => (
   <nav
     aria-label={label}
-    className={cn(across ? 'flex gap-[18px] overflow-x-auto border-b border-rule' : 'bg-paper-2 py-2', className)}
+    className={cn(across ? 'flex gap-[18px] overflow-x-auto shadow-[inset_0_-1px_var(--color-rule)]' : 'bg-paper-2 py-2', className)}
   >
     {items.map((item) => (
       <button
@@ -27,7 +27,7 @@ export const Sections = <T extends string>({ label, items, value, onChange, acro
           item === value ? 'font-medium text-ink' : 'text-ink-2',
           item === value && (across
             ? 'shadow-[inset_0_-1px_var(--color-ink)]'
-            : 'bg-paper shadow-[inset_1px_0_var(--color-ink)]'),
+            : 'chosen-row'),
         )}
       >
         {item}

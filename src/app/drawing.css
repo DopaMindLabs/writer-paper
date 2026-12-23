@@ -15,13 +15,11 @@
   overflow:hidden;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
-.drawing .paper-header input { max-width:45%; }
 .drawing :is(input,select) { min-width:0; accent-color:var(--color-ink); }
 .drawing :is(button,input,select) { touch-action:manipulation; }
 .drawing button:disabled { cursor:default; }
-.drawing [role=alert] { padding:8px; text-align:center; color:light-dark(#992c20,#ffb4a1); }
-.drawing :is([role=alert],.panel-body) > button { padding:0 12px; min-height:var(--control); }
-.drawing [role=alert] button { text-decoration:underline; }
+.drawing .panel-body > button { padding:0 12px; min-height:var(--control); }
+.drawing > .notice { justify-content:center; padding:4px; }
 .drawing button.primary { background:var(--color-ink); color:var(--color-paper); }
 
 .drawing .desk { position:relative; flex:1; min-height:0; background:var(--desk); overflow:hidden; }
@@ -66,7 +64,7 @@
 .drawing .desk:has(.tool-options) .welcome { display:none; }
 
 /* A and X2. The option or starter row sits just above the tools. */
-.drawing :is(.tool-list,.pen-values,.zoom-tools,.tool-options,.desk>.starters) { position:absolute; }
+.drawing :is(.tool-list,.zoom-tools,.tool-options,.desk>.starters) { position:absolute; }
 .drawing :is(.tool-list,.tool-options,.desk>.starters) {
   left:50%; transform:translateX(-50%); bottom:16px; max-width:calc(100% - 24px);
 }
@@ -74,42 +72,46 @@
 .drawing :is(.tool-options,.desk>.starters) { bottom:var(--dock); }
 .drawing .tool-options > * { flex:none; }
 .drawing .tool-options :is(input,select) { height:var(--hit); padding:0 8px; border-bottom:1px solid var(--color-rule); }
-.drawing .pen-values { top:50%; left:16px; transform:translateY(-50%); }
-.drawing[data-hand=Left] .pen-values { right:16px; left:auto; }
 .drawing .zoom-tools { right:16px; bottom:16px; font-variant-numeric:tabular-nums; }
 .drawing[data-device=desktop] .desk:has(>.starters) .artboard { bottom:calc(var(--dock) + 120px); }
 .drawing[data-device=desktop] .desk:has(.tool-options) .artboard { bottom:calc(var(--dock) + 48px); }
-@media(max-width:720px) {
+@media(max-width:800px) {
   .drawing .zoom-tools { bottom:var(--dock); }
   .drawing .desk:has(:is(.tool-options,.starters)) .zoom-tools { top:8px; bottom:auto; }
 }
 
 /* R1. A fixed gutter keeps the paper clear of the labelled tablet controls. */
 .drawing[data-device=tablet] { --rail:70px; --dock:0px; --welcome-space:clamp(128px,22dvh,186px); }
-.drawing[data-device=tablet] .paper-header { padding-inline:8px; }
-.drawing[data-device=tablet] .paper-header input { font-size:17px; max-width:22vw; }
-.drawing .brush-preset { width:clamp(96px,14vw,176px); height:var(--hit); }
-.drawing .tablet-zoom { padding:0; border:0; margin-inline:auto; }
-.drawing[data-device=tablet] .artboard { top:0; }
-.drawing[data-device=tablet][data-hand=Left][data-example=false][data-full=false] .artboard { left:0; right:var(--rail); }
-.drawing[data-device=tablet] .instruments-dock {
+.drawing[data-upright=true] .artboard { top:0; }
+.drawing[data-upright=true][data-hand=Left][data-example=false][data-full=false] .artboard { left:0; right:var(--rail); }
+.drawing[data-upright=true] .instruments-dock {
   position:absolute; inset:0 auto 0 0; width:var(--rail); display:flex; align-items:center;
-  flex-direction:column; padding:4px 0; gap:4px; overflow-y:auto; overscroll-behavior:contain;
+  flex-direction:column; padding:clamp(8px,calc(50dvh - 330px),118px) 0 4px; gap:4px; overflow-y:auto; overscroll-behavior:contain;
 }
-.drawing[data-device=tablet][data-hand=Left] .instruments-dock { right:0; left:auto; }
-.drawing[data-device=tablet] :is(.tool-list,.pen-values) { position:static; flex:none; transform:none; }
-.drawing[data-device=tablet] .tool-list { width:100%; max-width:none; gap:0; }
+.drawing[data-upright=true][data-hand=Left] .instruments-dock { right:0; left:auto; }
+.drawing[data-upright=true] .tool-list { position:static; flex:none; transform:none; max-width:none; gap:0; }
+.drawing[data-device=tablet] .tool-list:not([data-minimal]) { width:100%; }
 .drawing[data-device=tablet] .tool-list .divider { margin:2px 0; }
-.drawing[data-device=tablet] .pen-values { --track-height:clamp(44px,calc(50dvh - 340px),64px); padding-block:2px; gap:4px; }
 .drawing[data-device=tablet] .tool-list button { width:100%; }
-.drawing[data-device=tablet] .tool-options { bottom:12px; max-width:calc(100% - 160px); }
+.drawing[data-upright=true] .tool-options { bottom:12px; max-width:calc(100% - 160px); }
 .drawing[data-device=tablet] .instruments-dock > button { width:100%; background:var(--color-paper); }
-@media(max-width:920px) {
-  .drawing .tablet-zoom button:is(:first-child,:nth-child(3)), .drawing .tablet-zoom .divider { display:none; }
-}
-@media(max-width:760px) {
-  .drawing .brush-preset { display:none; }
-  .drawing .paper-header .divider { margin-inline:2px; }
+.drawing[data-device=desktop][data-upright=true] { --rail:54px; --dock:0px; }
+.drawing[data-layout=Painting][data-device=desktop][data-hand=Right] .instruments-dock { left:auto; right:0; }
+.drawing[data-layout=Painting][data-device=desktop][data-hand=Left] .instruments-dock { left:0; right:auto; }
+.drawing[data-layout=Painting][data-device=desktop][data-hand=Right][data-full=false] .artboard { left:0; right:var(--rail); }
+.drawing[data-layout=Painting][data-device=desktop][data-hand=Left][data-full=false] .artboard { left:var(--rail); right:0; }
+.drawing[data-layout=Diagrams][data-device=desktop] .tool-list { top:12px; bottom:auto; }
+.drawing .palette-strip { position:absolute; bottom:16px; left:50%; transform:translateX(-50%); width:min(45%,400px); }
+.drawing .desk:has(.tool-options) .palette-strip { display:none; }
+.drawing[data-device=phone] .palette-strip { bottom:var(--dock); width:100%; }
+.drawing[data-device=desktop][data-hand=Left] .zoom-tools { right:auto; left:16px; }
+.drawing[data-layout=Minimal] .desk { background:white; }
+.drawing[data-layout=Minimal] .desk .artboard { inset:0; --inset:0px; }
+.drawing[data-layout=Minimal] .artboard canvas { outline:none; }
+.drawing[data-layout=Minimal][data-device=tablet] .instruments-dock { top:var(--header); }
+.drawing[data-layout=Minimal][data-device=phone] { --dock:84px; }
+.drawing[data-layout=Minimal][data-device=phone] .tool-list {
+  bottom:24px; width:auto; height:auto; left:50%; transform:translateX(-50%); border:1px solid var(--color-rule);
 }
 
 /* S2. Keep the centre of the desk free of sliders and button labels. */
@@ -125,8 +127,6 @@
   justify-content:safe space-evenly; gap:0; border:0; border-top:1px solid var(--color-rule);
 }
 .drawing[data-device=phone] .tool-list .divider { margin-inline:clamp(0px,1vw,6px); }
-.drawing[data-device=phone] .pen-values { left:10px; top:calc(50% - var(--dock)/2); }
-.drawing[data-device=phone][data-hand=Left] .pen-values { right:10px; left:auto; }
 .drawing[data-device=phone] .artboard { top:0; }
 .drawing[data-device=phone][data-example=true] .artboard { --inset:0px; }
 .drawing[data-device=phone] .welcome { padding-top:0; }
@@ -134,7 +134,7 @@
 .drawing[data-device=phone] .desk:has(>.starters) .artboard { bottom:calc(var(--dock) + 124px); }
 @media(max-width:360px) {
   .drawing[data-device=phone] .tool-list .divider { display:none; }
-  .drawing[data-device=phone] .paper-header [role=status] { margin-left:4px; }
+  .drawing[data-device=phone] .tool-list { padding-inline:0; }
 }
 @media(max-height:520px) {
   .drawing { --dock:52px; --welcome-space:96px; }
@@ -157,48 +157,68 @@
   width:480px; max-height:calc(100dvh - 40px); overscroll-behavior:contain;
 }
 .drawing dialog[aria-label=editor] { width:900px; }
-.drawing dialog:is([aria-label=preferences],[aria-label=new]) { width:820px; }
+.drawing dialog:is([aria-label=preferences],[aria-label=arrange],[aria-label=new]) { width:820px; }
 .drawing dialog[aria-label=export] { width:760px; }
 .drawing dialog[aria-label=focus] { width:520px; }
 .drawing dialog[data-dock] {
   position:absolute; margin:0; z-index:2; inset:var(--panel-top) 12px auto auto;
   max-height:calc(100dvh - var(--panel-top) - 12px - env(safe-area-inset-bottom));
 }
-.drawing dialog[aria-label=more] { width:216px; }
-.drawing dialog[aria-label=guides] { width:224px; }
-.drawing dialog[aria-label=guides] .panel-body { padding:0 0 16px; gap:8px; }
-.drawing dialog[aria-label=guides] :is(h3,[aria-label=Symmetry]) { padding-inline:12px; }
+.drawing dialog[aria-label=layouts] { width:600px; }
+.drawing dialog[aria-label=more], .drawing dialog[aria-label=guides] { width:248px; }
+.drawing dialog[aria-label=size] { width:288px; }
+.drawing dialog[aria-label=more] .panel-body { padding:0; }
+.drawing dialog[aria-label=more] .panel-body > div { flex:1; }
+.drawing dialog[aria-label=more] > div { max-height:inherit; }
 .drawing dialog[aria-label=colour] { width:328px; height:480px; }
 .drawing dialog[aria-label=colour] > div { height:100%; }
 .drawing dialog[aria-label=brushes] { width:720px; height:458px; }
-.drawing[data-device=desktop] dialog:is([aria-label=brushes],[aria-label=colour]) {
+.drawing[data-device=desktop] dialog:is([aria-label=brushes],[aria-label=colour],[aria-label=size]) {
   top:auto; bottom:calc(var(--dock) + env(safe-area-inset-bottom)); max-height:calc(100dvh - var(--panel-top) - var(--dock));
   left:50%; right:auto; transform:translateX(-50%);
 }
-.drawing dialog:is([aria-label=layers],[aria-label=adjust]) { width:288px; }
-.drawing[data-device=desktop] dialog:is([aria-label=layers],[aria-label=adjust]) {
+.drawing dialog:is([aria-label=layers],[aria-label=elements],[aria-label=adjust]) { width:288px; }
+.drawing[data-device=desktop] dialog:is([aria-label=layers],[aria-label=elements],[aria-label=adjust]) {
   top:calc(var(--panel-top) - 8px); right:0; bottom:0; height:auto; max-height:none;
   border-width:0 0 0 1px; box-shadow:none;
 }
-.drawing dialog:is([aria-label=layers],[aria-label=adjust]) > section { height:100%; }
+.drawing dialog:is([aria-label=layers],[aria-label=elements],[aria-label=adjust]) > section { height:100%; }
 @media(min-width:1040px) {
-  .drawing[data-device=desktop]:has(dialog:is([aria-label=layers],[aria-label=adjust])) .zoom-tools { right:304px; }
+  .drawing[data-device=desktop]:has(dialog:is([aria-label=layers],[aria-label=elements],[aria-label=adjust])) .zoom-tools { right:304px; }
 }
-.drawing[data-device=tablet] dialog[data-dock] {
+.drawing[data-device=desktop][data-hand=Left] dialog:is([aria-label=layers],[aria-label=elements],[aria-label=adjust]) {
+  right:auto; left:0; border-width:0 1px 0 0;
+}
+.drawing[data-device=tablet] dialog[data-dock] { width:328px; }
+.drawing[data-device=tablet] dialog:is([aria-label=layers],[aria-label=elements],[aria-label=adjust]) {
+  top:calc(env(safe-area-inset-top) + clamp(60px, calc(50dvh - 278px), 170px));
+  height:min(620px,calc(100dvh - 184px)); right:12px;
+}
+.drawing[data-device=tablet][data-hand=Left] dialog:is([aria-label=layers],[aria-label=elements],[aria-label=adjust]) {
+  left:12px; right:auto;
+}
+.drawing[data-device=tablet] dialog:is([aria-label=brushes],[aria-label=colour],[aria-label=size],[aria-label=starters]) {
   inset:var(--panel-top) auto auto calc(var(--rail) + 8px + env(safe-area-inset-left));
   width:328px; max-width:calc(100% - var(--rail) - 16px);
 }
-.drawing[data-device=tablet][data-hand=Left] dialog[data-dock] { left:auto; right:calc(var(--rail) + 8px + env(safe-area-inset-right)); }
+.drawing[data-device=tablet][data-hand=Left] dialog:is([aria-label=brushes],[aria-label=colour],[aria-label=size],[aria-label=starters]) { left:auto; right:calc(var(--rail) + 8px + env(safe-area-inset-right)); }
 .drawing[data-device=tablet] dialog[aria-label=brushes] { width:400px; height:546px; }
 .drawing[data-device=tablet] dialog[aria-label=colour] { width:400px; height:522px; }
-.drawing[data-device=tablet] dialog[aria-label=guides] { width:320px; }
-.drawing[data-device=tablet] dialog[aria-label=more] { width:260px; }
+.drawing[data-device=tablet] dialog:is([aria-label=guides],[aria-label=more]) { width:280px; }
+.drawing[data-device=tablet] dialog[aria-label=size] { top:clamp(60px,calc(50dvh + 86px),calc(100dvh - 250px)); }
+.drawing[data-device=tablet][data-layout=Minimal] dialog[aria-label=size] { top:clamp(60px,calc(50dvh - 278px),170px); }
+.drawing[data-device=phone] dialog[data-dock] {
+  inset:auto 0 calc(var(--dock) + env(safe-area-inset-bottom)); border-width:1px 0 0;
+  width:100%; max-width:none; max-height:calc(100dvh - var(--panel-top) - var(--dock) - env(safe-area-inset-bottom));
+  box-shadow:none;
+}
+.drawing[data-device=phone] dialog[aria-label=guides] { max-height:min(310px,calc(100dvh - var(--panel-top) - var(--dock))); }
 .drawing[data-device=tablet] dialog[aria-label=starters] { width:600px; }
-.drawing dialog[data-sheet] {
+.drawing[data-device=phone] dialog[data-sheet] {
   width:100%; border-width:0; padding-bottom:env(safe-area-inset-bottom);
   max-height:calc(100dvh - var(--header) - env(safe-area-inset-top));
 }
-.drawing dialog[data-sheet]:is([aria-label=layers],[aria-label=adjust],[aria-label=brushes],[aria-label=colour]) { height:min(76dvh,680px); }
+.drawing dialog[data-sheet]:is([aria-label=layers],[aria-label=elements],[aria-label=adjust],[aria-label=brushes],[aria-label=colour]) { height:min(76dvh,680px); }
 .drawing dialog[data-sheet] h2 { font-size:18px; }
 .drawing .panel-body { display:flex; flex-direction:column; padding:16px; gap:12px; overflow:auto; }
 .drawing .panel-body > * { flex:none; }
@@ -221,15 +241,21 @@
   display:grid; grid-template-columns:repeat(auto-fill,minmax(min(224px,100%),1fr));
   flex:1; align-content:start; overflow:auto; gap:28px 20px; padding:24px;
 }
-.drawing .gallery footer { max-height:30%; overflow:auto; }
+.drawing .gallery-options { max-width:min(380px,calc(100vw - 24px)); max-height:70%; overflow:auto; }
+.paper-ui .gallery-heading .notice { margin-right:auto; max-width:50%; }
 @media(width < 40rem) {
   .drawing .gallery { flex-direction:column; }
-  .drawing .gallery nav { width:100%; height:auto; flex-direction:row; flex-wrap:wrap; padding:12px; gap:8px; border:none; }
-  .drawing .gallery nav > :is(label,button) { margin:0; }
-  .drawing .gallery nav > label { flex:1; min-width:90px; }
+  .drawing .gallery-main { display:contents; }
+  .drawing .gallery nav { width:100%; height:auto; flex:none; padding:8px 12px; gap:8px; border:none; background:var(--color-paper); }
+  .drawing .gallery nav > * { margin:0; }
   .drawing .gallery nav > p { display:none; }
-  .drawing .gallery nav > div { flex:1 0 100%; max-height:24dvh; }
-  .drawing .gallery[data-expanded=false] nav > :is(div,button:last-child) { display:none; }
-  .drawing .gallery header h1 { order:-1; padding-left:6px; }
-  .drawing .gallery .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); padding:12px; gap:16px 12px; }
+  .drawing .gallery nav > div:not(.paper-search) { flex:auto; max-height:24dvh; }
+  .drawing .gallery[data-expanded=false] nav > div:not(.paper-search) { display:none; }
+  .drawing .gallery nav > button { position:absolute; bottom:12px; left:12px; width:calc(100% - 24px); }
+  .drawing .gallery .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); padding:12px; margin-bottom:68px; gap:16px 12px; }
+  .paper-ui .gallery-heading { order:-1; }
+  .paper-ui .gallery-heading h1 { font-size:18px; }
+  .paper-ui .gallery-heading .notice { order:1; width:100%; max-width:100%; justify-content:center; }
+  .paper-ui .gallery-actions { position:absolute; top:100%; right:8px; z-index:1; padding:4px; background:var(--color-paper); border:1px solid var(--color-rule); }
+  .paper-ui .gallery-actions[data-open=false] { display:none; }
 }

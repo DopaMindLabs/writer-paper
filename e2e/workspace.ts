@@ -10,7 +10,11 @@ export async function workspace(page:Page, welcome=false) {
   const toggle = async (...names:string[]) => {
     for (const name of names) await page.getByRole('switch',{name,exact:true}).click();
   };
-  const saved = () => expect(page.getByText('Saved',{exact:true})).toBeVisible();
+  const saved = async () => {
+    await expect(page.locator('main')).toHaveAttribute('aria-busy','false');
+    await expect(page.getByText("Couldn't save your last changes")).toHaveCount(0);
+    await expect(page.getByText('Saved',{exact:true})).toHaveCount(0);
+  };
   const menu = async (name:string) => {
     await click('More');
     await page.getByRole('menuitem',{name,exact:true}).click();

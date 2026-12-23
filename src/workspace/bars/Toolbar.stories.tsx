@@ -9,7 +9,7 @@ const meta = {
   component: Toolbar,
   decorators: [onSurface],
   parameters: { ...about('Sits at the bottom on desktop. On tablets it stands in one column on the left, or on the right for left-handed drawing. Long tool lists can be changed in Preferences.') },
-  args: { tool: 'brush', colour: '#a85c44', canUndo: true, onTool: fn(), onColour: fn(), onUndo: fn(), onRedo: fn() },
+  args: { size:{width:12,open:false,onClick:fn()}, tool: 'brush', colour: '#a85c44', canUndo: true, onTool: fn(), onColour: fn(), onUndo: fn(), onRedo: fn() },
   render: (args) => (
     <Held start={args.tool}>{(tool, set) => <Toolbar {...args} tool={tool} onTool={set} />}</Held>
   ),
@@ -30,8 +30,14 @@ export const Desktop: Story = {
     await expect(canvas.getByRole('button', { name: 'Undo' })).toHaveFocus();
   },
 };
-export const Tablet: Story = { args: { upright: true, labelled:true, tools:[...standardTools,'hand'], finger:true, onFinger:fn(), className:'w-[70px]' }, parameters: touch };
-export const Phone: Story = { args: { tools: phoneTools, onMore:fn(), onLayers:fn() }, parameters: touch };
-export const ColourOpen: Story = { args: { colourOpen: true } };
+export const Tablet: Story = { args: { upright: true, labelled:true, tools:[...standardTools,'hand'], className:'w-[70px]' }, parameters: touch };
+export const Phone: Story = { args: { tools: phoneTools, onMore:fn(), className:'h-[72px] w-[390px] justify-evenly' }, parameters: touch };
+export const ColourOpen: Story = { args: { colourOpen: true,activePanel:true } };
 export const Dark: Story = { parameters: dark };
-export const Focus: Story = {args:{tools:['brush','eraser'],hideColour:true,hideHistory:true}};
+export const Focus: Story = {args:{tools:['brush','eraser'],hideColour:true,hideHistory:true,size:undefined}};
+export const SizeOpen: Story = {args:{size:{width:12,open:true,onClick:fn()},activePanel:true}};
+export const Painting:Story={
+  args:{upright:true,tools:['brush','eraser','fill','select'],hideColour:true,
+    painting:{picking:false,smudging:true,onPick:fn(),onSmudge:fn()}},
+};
+export const Minimal: Story = {args:{tools:phoneTools,size:undefined,minimal:true}};

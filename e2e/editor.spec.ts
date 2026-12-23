@@ -8,7 +8,7 @@ function button(page: Page, name: string) {
 async function newPage(page: Page) {
   await handwriting(page);
   await button(page, 'New page').click();
-  await expect(page.getByText('Saved', {exact:true})).toBeVisible();
+  await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
 }
 
 test('customises a brush, lassos a stroke and restores deleted ink', async ({page}) => {
@@ -102,8 +102,8 @@ test('retries a failed save and recovers the new title after reopening', async (
     };
   });
   await page.getByLabel('Page title').fill('Recovery');
-  await page.getByRole('button', {name:/Retry or export/}).click();
-  await expect(page.getByText('Saved', {exact:true})).toBeVisible();
+  await page.getByRole('button', {name:'Try again'}).click();
+  await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
   await reload(page);
   await expect(page.getByLabel('Page title')).toHaveValue('Recovery');
 });
@@ -132,7 +132,7 @@ test('shows a recovery message for corrupt local metadata without replacing the 
 test('keeps an untitled page intact when a backup exceeds the import limit', async ({page}) => {
   await handwriting(page);
   await page.getByLabel('Page title').fill('');
-  await expect(page.getByText('Saved', {exact:true})).toBeVisible();
+  await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
   await button(page, 'Pages').click();
   await page.getByLabel('Import JSON').evaluate(input => {
     if (!(input instanceof HTMLInputElement)) throw new Error('Missing file input');

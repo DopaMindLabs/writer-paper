@@ -1,4 +1,4 @@
-import { createStore, entries, set, del } from 'idb-keyval';
+import { createStore, entries, set, del, setMany, delMany } from 'idb-keyval';
 import { z } from 'zod';
 import { createDocument, validateDocument, serializeDocument, type PaperDocument } from '@dopamindlabs/writer-paper/core';
 import { validateDrawing, serializeDrawing, type DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
@@ -62,22 +62,32 @@ const readPage = ([key, value]: [IDBValidKey, unknown]): Page => {
   return { ...metadata, id: id.data, paper };
 };
 
+export type Batch = (operation:'save'|'remove', items:Page[])=>Promise<void>;
+
+const entry = ({id,title,modified,paper,frame,flipbook,album,tags}:Page):[string,unknown] =>
+  [id,storedPage.parse({title,modified,paper:encode(paper),frame,flipbook,album,tags})];
+
 export const library = () => {
   const store = createStore('writer-paper', 'pages');
+  const batch:Batch = async (operation,items) => {
+    if (operation==='remove') await delMany(items.map(item=>item.id),store);
+    else await setMany(items.map(entry),store);
+  };
   return {
+    batch,
     read: async () => {
       const rows = await entries<IDBValidKey, unknown>(store);
       return rows.map(readPage).sort((a,b) => b.modified - a.modified);
     },
-    save: async ({id, title, modified, paper, frame, flipbook, album, tags}: Page) => {
-      await set(id, {title, modified, paper:encode(paper), frame, flipbook, album, tags}, store);
-    },
+    save: async (item:Page) => set(...entry(item),store),
     remove: (id: string) => del(id, store),
   };
 };
 
+export const welcomePage = () => ({...page('Butterfly',firstCanvas()),welcome:true});
+
 export const initialPages = async (store: ReturnType<typeof library>) => {
   const pages = await store.read();
   if (pages.length) return pages;
-  return [{...page('Butterfly',firstCanvas()), welcome:true}];
+  return [welcomePage()];
 };

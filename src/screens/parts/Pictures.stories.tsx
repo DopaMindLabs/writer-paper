@@ -10,7 +10,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const AddPicture: Story = {
-  name: 'Add a picture', args: { screen: 't1-add-a-picture' },
+  name: 'Add picture', args: { screen: 't1-add-picture' },
   parameters: { docs: { description: { story: 'The choice between Trace, Annotate and Just add it sets sensible defaults, which can be changed below it.' } } },
 };
 export const PictureOptions: Story = {

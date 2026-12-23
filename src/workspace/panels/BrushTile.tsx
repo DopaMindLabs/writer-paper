@@ -18,7 +18,7 @@ export const BrushTile = ({ preset, selected, onSelect, onEdit, row }: BrushTile
   <div className={cn(
     'relative flex',
     row ? 'items-center border-b border-rule' : 'items-end',
-    selected && (row ? 'bg-[var(--chosen)]' : 'outline-2 outline-ink'),
+    selected && (row ? 'chosen-row' : 'outline-2 outline-ink'),
   )}>
     <button
       type="button"

@@ -28,22 +28,42 @@
               box-sizing: border-box;
             "
           >
-            <button aria-pressed="false" class="r" style="width: 100%; padding: 10px 20px; text-align: left">
+            <button
+              aria-pressed="false"
+              class="r"
+              style="width: 100%; padding: 10px 20px; text-align: left; color: var(--ink-2)"
+            >
               <span style="font-size: 13px; flex: 1">Paper file</span
-              ><span style="font-size: 12px; opacity: 0.75">Keeps slices</span></button
+              ><span class="cap" style="font-weight: 400">Keeps slices</span></button
             ><button
               aria-pressed="true"
               class="r"
-              style="width: 100%; padding: 10px 20px; text-align: left; background: var(--ink); color: var(--paper)"
+              style="
+                width: 100%;
+                padding: 10px 20px;
+                text-align: left;
+                background: var(--paper);
+                color: var(--ink);
+                font-weight: 500;
+                box-shadow: inset 1px 0 var(--ink);
+              "
             >
               <span style="font-size: 13px; flex: 1">Turning film</span
-              ><span style="font-size: 12px; opacity: 0.75">MP4 or GIF</span></button
-            ><button aria-pressed="false" class="r" style="width: 100%; padding: 10px 20px; text-align: left">
+              ><span class="cap" style="font-weight: 400">MP4 or GIF</span></button
+            ><button
+              aria-pressed="false"
+              class="r"
+              style="width: 100%; padding: 10px 20px; text-align: left; color: var(--ink-2)"
+            >
               <span style="font-size: 13px; flex: 1">This view</span
-              ><span style="font-size: 12px; opacity: 0.75">PNG</span></button
-            ><button aria-pressed="false" class="r" style="width: 100%; padding: 10px 20px; text-align: left">
+              ><span class="cap" style="font-weight: 400">PNG</span></button
+            ><button
+              aria-pressed="false"
+              class="r"
+              style="width: 100%; padding: 10px 20px; text-align: left; color: var(--ink-2)"
+            >
               <span style="font-size: 13px; flex: 1">Every slice</span
-              ><span style="font-size: 12px; opacity: 0.75">PNG, one each</span>
+              ><span class="cap" style="font-weight: 400">PNG, one each</span>
             </button>
           </div>
           <div class="c" style="flex: 1; padding: 24px 28px; box-sizing: border-box; gap: 16px">
@@ -364,7 +384,7 @@
           </div>
         </div>
         <div class="r" style="gap: 10px; padding: 14px 20px; border-top: 1px solid var(--rule)">
-          <span style="flex: 1"></span><button class="sec">Share</button><button class="pri">Save</button>
+          <span style="flex: 1"></span><button class="sec">Share</button><button class="pri">Export</button>
         </div>
       </div>
     </div>

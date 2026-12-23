@@ -21,14 +21,6 @@ export const LayerMenuEditor: Story = {
   name: 'Change the layer menu', args: { screen: 'o4-preferences-layer-menu' },
   parameters: { docs: { description: { story: 'Items can be reordered, taken out and put back.' } } },
 };
-export const Layouts: Story = {
-  name: 'Layouts', args: { screen: 'o7-layouts' },
-  parameters: { docs: { description: { story: 'Ready-made and saved layouts, with a picture of each.' } } },
-};
-export const LayoutsPhone: Story = {
-  name: 'Layouts, phone', args: { screen: 's7-phone-layouts' },
-  parameters: { docs: { description: { story: 'The same choices in two columns.' } } },
-};
 export const Arrange: Story = {
   name: 'Arrange buttons', args: { screen: 'o5-arrange-buttons' },
   parameters: { docs: { description: { story: 'Drag bars and buttons on the drawing screen itself. Dashed boxes show where a bar can go.' } } },

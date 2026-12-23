@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import { expect, it, vi } from 'vitest';
 import { newCanvas, type DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
-import { renderDrawing, readPicture, exportDrawing } from '@dopamindlabs/writer-paper/drawing/export';
+import { renderDrawing, readPicture, exportDrawing, exportVideo } from '@dopamindlabs/writer-paper/drawing/export';
 import { setupSurface, frame } from '../../test/surface';
 import { Drawing } from './Drawing';
 import { page,initialPages,library } from './pages';
@@ -10,6 +10,7 @@ import { download,exportCanvas } from './files';
 import { type DrawingProps } from '../editor/useWorkspace';
 
 vi.mock('@dopamindlabs/writer-paper/drawing/export', () => ({
+  exportVideo:vi.fn(async () => new Blob(['video'])),
   pickColour:() => '#4499ff',
   readPicture:vi.fn(),
   exportDrawing:vi.fn(async () => new Blob(['drawing'])),
@@ -17,12 +18,12 @@ vi.mock('@dopamindlabs/writer-paper/drawing/export', () => ({
   renderDrawing:vi.fn(() => document.createElement('canvas')),
 }));
 const ctx = setupSurface();
-const host = {item:page('Study',newCanvas()),select:vi.fn(),remove:vi.fn(),status:'Saved'} as const;
+const host = {item:page('Study',newCanvas()),select:vi.fn(),batch:vi.fn(),status:'Saved'} as const;
 const pixels:ImageData = {colorSpace:'srgb',width:8,height:8,data:new Uint8ClampedArray(256)};
 beforeEach(() => {
   localStorage.clear();
   host.select.mockClear();
-  host.remove.mockResolvedValue(undefined);
+  host.batch.mockResolvedValue(undefined);
   vi.mocked(readPicture).mockResolvedValue(pixels);
   Object.assign(ctx, {drawImage:vi.fn(),getImageData:() => pixels});
   Object.assign(HTMLDialogElement.prototype,{
@@ -58,11 +59,13 @@ it('paints a pressure stroke in the chosen layer and stores one edit per gesture
   const {surface, save} = mount();
   await act(frame);
   click('Layers'); click('New layer'); click('Close');
-  click('Guides'); click('Dots'); click('Close');
+  click('Guides','Dots'); fireEvent.keyDown(window,{key:'Escape'});
   click('Brush'); click('Graphite 2B'); click('Close');
   click('Colour'); change('Hex','#123456');
   fireEvent.keyDown(screen.getByLabelText('Hex'),{key:'Enter'}); click('Close');
+  click('Size and opacity');
   change('Size','15');
+  fireEvent.keyDown(window,{key:'Escape'});
   save.mockClear();
   fireEvent.pointerDown(surface,{clientX:20,clientY:40,pressure:0.6,pointerId:1});
   fireEvent.pointerDown(surface,{pointerId:2});
@@ -258,10 +261,14 @@ it('interrupts drawing for pinch, wheel zoom and panning', () => {
 
 it('previews adjustments and saves customised brushes and palettes on a drawing', () => {
   const {surface,save} = mount();
-  click('Guides','vertical','vertical','radial','Close');
+  click('Guides');
+  fireEvent.click(screen.getByRole('menuitem',{name:'Symmetry'}));
+  click('Vertical','Vertical','Radial');
+  fireEvent.keyDown(window,{key:'Escape'});
   click('Brush','Steady','Edit Fountain pen','Flat','Duplicate','My brushes','Brush 1','Close');
   click('Colour','Palettes','New palette','Pick colour');
   stroke(surface);
+  click('Size and opacity');
   change('Opacity','65');
   stroke(surface);
   click('Adjust','Invert','Apply');
@@ -275,19 +282,21 @@ it('searches and organises the gallery and handles deletion and import errors', 
   const {surface} = mount();
   change('Canvas title','Figure');
   menu('Rename');
+  change('Name','New name');
+  click('Apply');
   await act(frame);
   menu('Duplicate');
   menu('Tags');
   change('Album','  Notes ');
   change('Tags, separated by commas','Ink,ink, Diagram');
-  click('Done');
+  click('Apply');
   expect(host.select).toHaveBeenLastCalledWith(expect.objectContaining({tags:['ink','Diagram'],album:'Notes'}));
   menu('Gallery');
-  click('Sort by name');
+  click('Sort');
   change('Search','empty');
   expect(screen.getByText(/No matching/)).toBeVisible();
-  click('Clear search',/^All canvases/,'Delete Study','Cancel','Delete Notes');
-  host.remove.mockRejectedValueOnce(new Error('disk'));
+  click('Clear search',/^All canvases/,'Select several',/^Study /,'Stop selecting','Select several','Notes');
+  host.batch.mockRejectedValueOnce(new Error('disk'));
   await act(async () => click('Delete'));
   expect(screen.getByText(/Could not delete/)).toBeVisible();
   await act(async () => click('Delete'));
@@ -295,14 +304,18 @@ it('searches and organises the gallery and handles deletion and import errors', 
     fireEvent.change(screen.getByLabelText('Import JSON'),{target:{files:[new File(['{}'],'bad.json')]}});
   });
   expect(screen.getByText(/Could not open/)).toBeVisible();
-  click('Duplicate Study');
-  click('Gallery','Notes','Gallery',/^Study/,'Gallery','See a sample','Gallery','New handwriting page');
-  click('Gallery',/^Organise/,'Close','Gallery','New canvas','Create');
+  click('Dismiss');
+  await act(async ()=>click('Undo'));
+  click('Select several',/^Study /);
+  await act(async ()=>click('Duplicate'));
+  click('Close');
+  click('Gallery','Notes','Gallery',/^Study/,'Gallery','Gallery options','See a sample','Gallery','Gallery options','New handwriting page');
+  click('Gallery','New canvas','Create');
   expect(host.select).toHaveBeenCalledWith(expect.objectContaining({flipbook:false}));
   expect(surface).toBeInTheDocument();
 });
 
-it('copies just the drawing from More and preserves organisation when copying a gallery tile', () => {
+it('copies just the drawing from More and preserves organisation when copying a gallery tile', async () => {
   const item = {...page('Panels',newCanvas()), album:'Journal', tags:['Study']};
   mount({item, pages:[item]});
   menu('Duplicate');
@@ -311,10 +324,11 @@ it('copies just the drawing from More and preserves organisation when copying a 
   expect(drawing).not.toHaveProperty('album');
   expect(drawing).not.toHaveProperty('tags');
   menu('Gallery');
-  click('Duplicate Panels');
-  expect(host.select).toHaveBeenLastCalledWith(expect.objectContaining({
+  click('Select several',/^Panels /);
+  await act(async ()=>click('Duplicate'));
+  expect(host.batch).toHaveBeenLastCalledWith('save',[expect.objectContaining({
     title:'Panels copy', album:'Journal', tags:['Study'],
-  }));
+  })]);
 });
 
 it('previews focus on a phone, starts flipbooks and reopens preferences', async () => {
@@ -330,9 +344,7 @@ it('previews focus on a phone, starts flipbooks and reopens preferences', async 
   click('Pause');
   menu('Flipbook');
   click('More tools','Text');
-  menu('Adjust');
-  click('Cancel');
-  menu('Full screen');
+  click('More','Adjust','Close','More','Full screen');
   click('Exit full screen');
   menu('Preferences');
   click('Buttons and menus','Left','Pen and touch');
@@ -355,13 +367,19 @@ it('previews focus on a phone, starts flipbooks and reopens preferences', async 
 it('recovers unsaved work and sends drawing and layer backups to the download target', async () => {
   vi.stubGlobal('URL',{createObjectURL:() => 'blob:paper',revokeObjectURL:vi.fn()});
   const link = vi.spyOn(HTMLAnchorElement.prototype,'click').mockImplementation(() => {});
+  const share=vi.fn();
+  vi.stubGlobal('navigator',{share});
   mount({status:'Save failed'});
-  click('Try again','Export backup');
-  await act(async () => click('Save'));
+  click('Gallery');
+  expect(screen.queryByRole('dialog')).toBeNull();
+  click('Try again','Export');
+  await act(async ()=>click('Share'));
+  expect(share).toHaveBeenCalledWith({title:'Study',files:[expect.objectContaining({name:'Study.png'})]});
+  await act(async () => click('Export'));
   expect(exportDrawing).toHaveBeenCalledWith(host.item.paper,expect.objectContaining({format:'png'}));
   click('Export');
   click(/^Paper file/);
-  await act(async () => click('Save'));
+  await act(async () => click('Export'));
   await exportCanvas(host.item,{format:'paper',layers:[0]});
   await download(host.item,'svg');
   await expect(exportCanvas(page(),{format:'png'})).rejects.toThrow('Choose a drawing');
@@ -404,7 +422,9 @@ it('uses pen and touch preferences to undo, redo and open tools without drawing 
 it('changes brush size and opacity with keys and duplicates the active layer', () => {
   const {surface,save} = mount();
   for (const key of [']','[','0','4']) fireEvent.keyDown(window,{key});
+  click('Size and opacity');
   expect(screen.getByLabelText('Opacity')).toHaveValue('40');
+  fireEvent.keyDown(window,{key:'Escape'});
   fireEvent.keyDown(window,{key:'e',ctrlKey:true});
   expect(screen.getByRole('alert')).toHaveTextContent('editable layer');
   stroke(surface);
@@ -461,10 +481,11 @@ function slide(name:string,n:number) {
 it('keeps canvas controls live beside a tablet panel and dismisses without dropping the pen', async () => {
   vi.stubGlobal('navigator',{...navigator,maxTouchPoints:5});
   const {surface,save}=mount();
-  click('Starters','Blot','Finger drawing','Finger drawing','Brush','Graphite 2B');
+  expect(screen.queryByRole('button',{name:'Finger drawing'})).toBeNull();
+  expect(screen.queryByLabelText('Brush preset')).toBeNull();
+  click('Starters','Blot','Brush','Graphite 2B');
   expect(screen.queryByRole('dialog')).toBeNull();
-  change('Brush preset','marker');
-  click('Zoom out','80%, back to 100%','Full screen','Exit full screen');
+  click('Brush','Marker','Full screen','Exit full screen');
   click('More');
   const search=screen.getByLabelText('Find a tool');
   fireEvent.change(search,{target:{value:'Flip'}});
@@ -616,11 +637,17 @@ it('uses the same tool positions and controls as the drawing stories', () => {
   const {surface}=mount();
   const tools=screen.getByRole('group',{name:'Drawing tools'});
   expect(within(tools).getByRole('button',{name:'Undo'})).toBeDisabled();
+  expect(screen.queryByText('Saved')).toBeNull();
+  expect(screen.queryByRole('slider',{name:'Size'})).toBeNull();
+  const button=within(tools).getByRole('button',{name:'Size and opacity'});
+  fireEvent.click(button);
+  expect(button).toHaveAttribute('aria-expanded','true');
   const size=screen.getByRole('slider',{name:'Size'});
-  expect(size).toHaveAttribute('aria-orientation','vertical');
+  expect(size).not.toHaveAttribute('aria-orientation','vertical');
+  expect(screen.getByRole('img',{name:'Stroke at this size and opacity'})).toBeVisible();
   slide('Size',7.5);
   expect(size).toHaveAttribute('aria-valuetext','7.5 px');
-  click('Colour');
+  fireEvent.click(within(tools).getByRole('button',{name:'Colour'}));
   expect(screen.getByRole('button',{name:'Wheel'})).toHaveAttribute('aria-current','true');
   fireEvent.keyDown(screen.getByRole('slider',{name:'Shade'}),{key:'ArrowRight'});
   click('Close');
@@ -637,4 +664,102 @@ it('stops previewing frames when full screen hides playback controls', () => {
   expect(save).toHaveBeenCalledOnce();
   click('Exit full screen');
   expect(screen.getByRole('button',{name:'Play'})).toBeVisible();
+});
+
+it('keeps a four-button Minimal bar and exposes the other tools through More', () => {
+  const {surface,save}=mount();
+  menu('Layouts');
+  click('Left','Minimal','Use Minimal');
+  const bar=screen.getByRole('group',{name:'Drawing tools'});
+  expect(within(bar).getAllByRole('button').map(b=>b.getAttribute('aria-label')))
+    .toEqual(['Pen','Eraser','Colour','Undo']);
+  expect(screen.queryByLabelText('Canvas title')).toBeNull();
+  click('Pen','Pencil');
+  slide('Opacity',50);
+  stroke(surface);
+  expect(save.mock.lastCall?.[0].frames[0].layers[0].marks[0]).toMatchObject({brush:{name:'graphite',opacity:0.5}});
+  click('Undo','More','Redo','More','Shapes');
+  menu('Layouts');
+  click('Painting','Use Painting');
+  expect(screen.getByRole('group',{name:'Colour strip'})).toBeVisible();
+  click('Smudge');
+  expect(screen.getByRole('button',{name:'Smudge'})).toHaveAttribute('aria-pressed','true');
+  click('Pick colour');
+  stroke(surface);
+  menu('Layouts');
+  click('Change buttons','Close');
+  menu('Arrange buttons');
+  click('Close');
+  menu('Layouts');
+  click('Standard','Use Standard');
+  expect(screen.getByLabelText('Canvas title')).toBeVisible();
+});
+
+it('resizes the canvas, stores a layer and inserts a separate editable copy', () => {
+  const {surface,save}=mount();
+  menu('Canvas size');
+  fireEvent.change(screen.getByRole('spinbutton',{name:/Width/}),{target:{value:'640'}});
+  fireEvent.change(screen.getByRole('spinbutton',{name:/Height/}),{target:{value:'480'}});
+  fireEvent.click(screen.getByText('Paper settings'));
+  click('Grid','Blue lines');
+  toggle('Snap to the lines');
+  toggle('Show in exports');
+  click('Apply');
+  expect(save.mock.lastCall?.[0]).toMatchObject({
+    width:640,height:480,paper:{style:'grid',snap:true,includeInExport:true,colour:'#537dad'},
+  });
+  stroke(surface);
+  menu('Elements');
+  click('Layers','Elements','Save layer as element','Ink');
+  const layers=save.mock.lastCall?.[0].frames[0].layers;
+  expect(layers).toHaveLength(2);
+  expect(layers?.[1].marks).toHaveLength(1);
+  click('Undo','Layers','Picture as layer','Close');
+  expect(save.mock.lastCall?.[0].frames[0].layers).toHaveLength(1);
+});
+
+it('records edits, pauses and retries a failed video export', async () => {
+  const {surface}=mount();
+  vi.spyOn(HTMLAnchorElement.prototype,'click').mockImplementation(()=>undefined);
+  vi.stubGlobal('URL',{createObjectURL:vi.fn(),revokeObjectURL:vi.fn()});
+  stroke(surface);
+  menu('Time-lapse');
+  toggle('Keep recording');
+  click('Close');
+  stroke(surface);
+  menu('Time-lapse');
+  vi.mocked(exportVideo).mockRejectedValueOnce(new Error('encoder'));
+  click('30 seconds');
+  await act(async ()=>click('Export video'));
+  expect(screen.getByRole('alert')).toHaveTextContent('Could not export video');
+  expect(vi.mocked(exportVideo).mock.lastCall?.[0]).toHaveLength(2);
+  expect(vi.mocked(exportVideo).mock.lastCall?.[1]).toMatchObject({durationMs:30000});
+  click('Real time');
+  await act(async ()=>click('Try again'));
+  expect(vi.mocked(exportVideo).mock.lastCall?.[1]).toMatchObject({realTime:true});
+  expect(screen.queryByRole('alert')).toBeNull();
+});
+
+it.each(['Straight ruler','Curved ruler','French curve','Ellipse','One-point perspective',
+  'Two-point perspective','Three-point perspective','Fisheye perspective'])('draws with %s and switches it off',name=>{
+  const {surface,save}=mount();
+  const choose=()=>{
+    click('Guides');
+    fireEvent.click(scope().getByRole('menuitem',{name}));
+  };
+  choose();
+  stroke(surface);
+  expect(save).toHaveBeenCalledOnce();
+  choose();
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+it('toggles symmetrical strokes',()=>{
+  const {surface,save}=mount();
+  click('Guides');
+  fireEvent.click(scope().getByRole('menuitem',{name:'Symmetry'}));
+  click('Both');
+  stroke(surface);
+  expect(save.mock.lastCall?.[0].frames[0].layers[0].marks.length).toBeGreaterThan(1);
+  click('Guides','Both');
 });

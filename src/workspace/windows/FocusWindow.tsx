@@ -1,4 +1,4 @@
-import { Brush, Eraser, Layers, Lasso, Palette, Undo2 } from 'lucide-react';
+import { Brush, Eraser, Layers, Lasso, Palette, Paintbrush, SwatchBook, Undo2 } from 'lucide-react';
 import { useState } from 'react';
 import { Action } from '../controls/Action';
 import { Chips } from '../controls/Chips';
@@ -9,7 +9,7 @@ import { optionNames } from '../options';
 
 const durations = { 'No limit': null, '5 min': 5, '15 min': 15, '25 min': 25, '30 min': 30, '45 min': 45, '60 min': 60 };
 const times = optionNames(durations);
-const icons = { Brush, Eraser, Colour: Palette, Undo: Undo2, Layers, Select: Lasso };
+const icons = { Brush, Eraser, Colour: Palette, Size: Paintbrush, 'Colour strip':SwatchBook, Undo: Undo2, Layers, Select: Lasso };
 const tools = optionNames(icons);
 
 export interface FocusPlan {
@@ -36,10 +36,9 @@ export const FocusWindow = ({ goal: first = '', onStart, onClose }: FocusWindowP
   const [showTime, show] = useState(true);
   return (
     <Window title="Focus" onClose={onClose} className="w-[520px] max-w-full"
-      footer={<><Action onClick={onClose}>Cancel</Action>
-        <Action kind="primary" onClick={() => {
+      footer={<Action kind="primary" onClick={() => {
           onStart({ goal: goal.trim(), minutes: durations[time], tools: kept, fadeLayers, showTime });
-        }}>Start</Action></>}>
+        }}>Start</Action>}>
       <div className="flex flex-col gap-6 overflow-y-auto p-6">
         <Field label="One thing to draw" value={goal} maxLength={120} onChange={aim} />
         <div><h3 className="caption mb-2">For</h3><Chips label="For" options={times} value={time} onChange={limit} /></div>

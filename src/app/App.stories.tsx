@@ -26,13 +26,14 @@ export const SaveFailed: Story = {
   render: () => <StoryPages fail/>,
   play: async ({canvas, userEvent}) => {
     await userEvent.click(canvas.getByRole('button', {name: 'New page'}));
-    await expect(await canvas.findByRole('button', {name:/Retry or export/})).toBeVisible();
+    await expect(await canvas.findByRole('button', {name:'Try again'})).toBeVisible();
   },
 };
 export const RetrySave: Story = {
   render: () => {
     let attempts = 0;
     return <App initial={[notes]} store={{
+      batch:async () => undefined,
       read: async () => [notes],
       save: async () => {
         if (++attempts === 1) throw new Error('Temporary storage error');
@@ -42,7 +43,7 @@ export const RetrySave: Story = {
   },
   play: async ({canvas, userEvent}) => {
     await userEvent.click(canvas.getByRole('button', {name:'New page'}));
-    await userEvent.click(await canvas.findByRole('button', {name:/Retry or export/}));
-    await expect(await canvas.findByText('Saved')).toBeVisible();
+    await userEvent.click(await canvas.findByRole('button', {name:'Try again'}));
+    await expect(canvas.queryByRole('alert')).toBeNull();
   },
 };

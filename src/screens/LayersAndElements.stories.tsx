@@ -16,3 +16,4 @@ export const ElementsLibrary: Story = { name: 'Y3 · Elements library', args: { 
 export const Adjust: Story = { name: 'H · Adjust colour', args: { screen: 'h-adjust-colour' } };
 export const ExportLayers: Story = { name: 'Y4 · Export chosen layers', args: { screen: 'y4-export-chosen-layers' } };
 export const Export: Story = { name: 'N · Export', args: { screen: 'n-export' } };
+export const ExportFailed: Story = { name: 'N2 · Export, not enough space', args: { screen: 'n2-export-not-enough-space' } };
