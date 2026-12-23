@@ -16,14 +16,13 @@ type Props = { children?: ReactNode; initial: Page[]; store: ReturnType<typeof l
 // Keep the open canvas mounted behind the gallery until the user leaves or undoes a deletion.
 function usePages({initial,store}:Props) {
   const [pages,replace]=useState(initial);
-  const variation=useRef(0);
-  const shuffle=()=>{
-    const next=welcomePage(++variation.current);
-    replace(current=>[next,...current.filter(item=>!item.welcome)]);
-  };
   const [detached,hold]=useState<Page>();
   const [busy,wait]=useState(false);
   const item=detached ?? pages[0];
+  const shuffle=()=>{
+    const next=welcomePage((item.welcomeVariation ?? 0)+1);
+    replace(current=>[next,...current.filter(item=>!item.welcome)]);
+  };
   const batch:Batch=async (operation,items)=>{
     wait(true);
     try {
@@ -53,7 +52,7 @@ export function App(props: Props) {
   const save = (next: Page) => {
     leave();
     const token = ++revision.current;
-    const updated = {...next, welcome:undefined, modified: Date.now()};
+    const updated = {...next, welcome:undefined, welcomeVariation:undefined, modified: Date.now()};
     replace(current => [updated, ...current.filter(p => !p.welcome && p.id !== updated.id)]);
     setStatus('Saving…');
     store.save(updated).then(() => {

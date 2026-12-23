@@ -94,7 +94,7 @@ test('opens the quick menu at the pen and keeps the pen button independent of pa
   await expect(button('Colour')).toHaveAttribute('title',/ffffff/i);
 });
 
-test('shows both wing tips on a phone with a vivid painted wing and a removable tracing guide',async ({page})=>{
+test('fits the colourful butterfly illustration and its removable tracing guide on a phone',async ({page})=>{
   await page.setViewportSize({width:390,height:844});
   const {canvas,click,draw}=await workspace(page,true);
   const guide=page.locator('.wing-guide');
@@ -104,17 +104,27 @@ test('shows both wing tips on a phone with a vivid painted wing and a removable 
     const ctx=node.getContext('2d');
     if (!ctx) throw new Error('Missing canvas');
     const pixels=ctx.getImageData(0,0,node.width/2,node.height).data;
-    let warm=0,blue=0;
-    for (let i=0;i<pixels.length;i+=4) {
-      const [r,g,b]=[pixels[i],pixels[i+1],pixels[i+2]];
-      if (r>225 && g>45 && g<204 && b<55) warm++;
-      if (b>205 && r<75) blue++;
-    }
-    return {warm:4*warm/pixels.length,blue:4*blue/pixels.length};
+    const fraction=(matches:(r:number,g:number,b:number)=>boolean)=>{
+      let count=0;
+      for (let i=0;i<pixels.length;i+=4) {
+        if (matches(pixels[i],pixels[i+1],pixels[i+2])) count++;
+      }
+      return 4*count/pixels.length;
+    };
+    return {
+      gold:fraction((r,g,b)=>r>230 && g>135 && b<110),
+      blue:fraction((r,g,b)=>b>185 && r<85 && g<170),
+      pink:fraction((r,g,b)=>r>215 && g<105 && b>80),
+      turquoise:fraction((r,g,b)=>r<100 && g>170 && b>145),
+    };
   });
-  await expect.poll(async ()=>(await colour()).warm).toBeGreaterThan(0.15);
+  // All four colours should be clearly visible together on the first wing.
+  await expect.poll(async ()=>Math.min(...Object.values(await colour()))).toBeGreaterThan(0.01);
+  const first=await colour();
   await click('Another drawing');
-  await expect.poll(async ()=>(await colour()).blue).toBeGreaterThan(0.15);
+  await expect.poll(async ()=>(await colour()).blue).toBeGreaterThan(first.blue+0.03);
+  await click('Another drawing');
+  await expect.poll(async ()=>(await colour()).pink).toBeGreaterThan(first.pink+0.03);
   const before=await canvas.boundingBox();
   await draw(0.7,0.8);
   await expect(guide).toHaveCount(0);

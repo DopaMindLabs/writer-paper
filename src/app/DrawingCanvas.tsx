@@ -161,7 +161,7 @@ export function DrawingCanvas({w}:{w:Workspace}) {
         onLostPointerCapture={finish} onPointerCancel={finish}/>
     </div>
     {w.settings.ruler && <RulerOverlay ruler={w.settings.ruler} doc={w.doc} style={fit}/>}
-    {w.props.item.welcome && !w.painting && <WingGuide style={fit}/>}
+    {w.props.item.welcome && !w.painting && <WingGuide style={fit} variation={w.props.item.welcomeVariation}/>}
     {w.prefs.brushOutline && <span ref={ring} hidden aria-hidden="true" className="brush-outline"/>}
     {error && <p role="alert">Could not draw. Try undoing the last edit.</p>}
     {(!w.layer.visible || w.layer.locked) && <p role="status">Choose a visible, unlocked layer to draw.</p>}

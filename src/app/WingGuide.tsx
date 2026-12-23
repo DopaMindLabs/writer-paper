@@ -1,19 +1,30 @@
 import type { CSSProperties } from 'react';
-import { forewing, hindwing } from './butterflyWings';
+import { bed, flowers, petals, plume } from './butterflyGarden';
+import { forewing, hills, hindwing, moon, palette, river, sky, sun } from './butterflyWings';
 
 const path=([x,y,...points]:number[])=>'M'+x+' '+y+'C'+points.join(' ')+'Z';
+const blooms=flowers.map(flower=>petals(flower).map(p=>path(p.contour)).join(''));
+const edge={stroke:'#84799d',strokeWidth:3.2,strokeDasharray:'0.3 9',fill:'#e1deee'};
 
-// Mirror the actual wing contours. The pale half never enters the drawing or an export.
-export function WingGuide({style}:{style:CSSProperties}) {
+// Trace the large shapes, leaving the smaller brush marks for the artist.
+// The guide is an overlay and never enters a saved drawing or export.
+export function WingGuide({style,variation=0}:{style:CSSProperties;variation?:number}) {
+  const {night}=palette(variation);
   return <svg viewBox="0 0 1160 780" style={style} className="wing-guide" aria-hidden="true">
-    <g transform="translate(1160 0) scale(-1 1)" strokeLinecap="round">
-      {[hindwing,forewing].map((wing,i)=><g key={i}>
-        <path d={path(wing.rim)} fill="#e1dfdf" stroke="#847d83" strokeWidth="3" strokeDasharray="0.5 9"/>
-        <path d={wing.cells.map(path).join('')} fill="white" stroke="#aaa2a3" strokeWidth="2" strokeDasharray="0.5 8"/>
-        {wing.spots.map(([x,y,rx,ry,a])=><ellipse key={x+','+y} cx={x} cy={y} rx={rx} ry={ry}
-          transform={`rotate(${a} ${x} ${y})`} fill="#fff"/>)}
+    <g transform="translate(1160 0) scale(-1 1)" strokeLinecap="round" stroke="#ada5bb"
+      strokeWidth="2.4" strokeDasharray="0.2 7" fill="#ffffff">
+      <path d={path(hindwing)} {...edge}/>
+      <path d={path(bed)} fill="#f3fafa"/>
+      <path d={path(plume)}/>
+      {flowers.map(([x,y,r],i)=><g key={x}>
+        <path d={blooms[i]} fill={i?'#fffdf5':'#fff4f3'}/>
+        <circle cx={x} cy={y} r={r*0.265} fill="#e1deee"/>
       </g>)}
-      <path d={forewing.windows.map(path).join('')} fill="white"/>
+      <path d={path(forewing)} {...edge}/>
+      <path d={path(sky)} fill="#faf6ff"/>
+      {night?<path d={path(moon)}/>:<circle cx={sun[0]} cy={sun[1]} r={sun[2]} fill="#fffbed"/>}
+      {hills.map((hill,i)=><path key={i} d={path(hill)} fill={i%2?'#ffffff':'#fff4f5'}/>)}
+      <path d={path(river)} fill="#f1fbff"/>
     </g>
   </svg>;
 }

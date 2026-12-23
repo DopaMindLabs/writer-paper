@@ -53,7 +53,19 @@ it('shuffles the welcome drawing without adding unused butterflies to the galler
   const start=welcomePage();
   const save=vi.fn<(item:Page)=>Promise<void>>().mockResolvedValue(undefined);
   render(<App initial={[start]} store={{save,read:async()=>[],remove:vi.fn(),batch:vi.fn()}}/>);
+  const guide=()=>document.querySelector('.wing-guide')?.innerHTML;
+  const sunset=guide();
+  expect(sunset).toBeTruthy();
   click('Another drawing');
+  const moonlight=guide();
+  expect(moonlight).toBeTruthy();
+  expect(moonlight).not.toEqual(sunset);
+  click('Another drawing');
+  expect(guide()).toEqual(sunset);
+  click('Another drawing');
+  expect(guide()).toEqual(sunset);
+  click('Another drawing');
+  expect(guide()).toEqual(moonlight);
   expect(screen.getByText('Draw the other half')).toBeVisible();
   expect(save).not.toHaveBeenCalled();
   const surface=screen.getByLabelText('Drawing surface');
@@ -63,6 +75,8 @@ it('shuffles the welcome drawing without adding unused butterflies to the galler
   fireEvent.pointerUp(surface,{clientX:820,clientY:200,pointerId:1});
   await saved();
   expect(save).toHaveBeenCalledTimes(1);
+  expect(save.mock.calls[0][0].welcomeVariation).toBeUndefined();
+  expect(guide()).toBeUndefined();
   const doc=save.mock.calls[0][0].paper;
   if (doc.version!==2 || start.paper.version!==2) throw new Error('Expected editable illustrations');
   expect(doc.frames[0].layers[0].marks[0]).not.toEqual(start.paper.frames[0].layers[0].marks[0]);
