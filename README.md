@@ -234,6 +234,9 @@ The drawing imports below expose the tools to a host.
 The host supplies controls, input samples, fonts, camera or file access and storage.
 The new model uses `DrawingDocument` version 2. Keep these files separate from
 notebook JSON. Neither parser converts the other format.
+For already decoded JSON, use `validateDocument` from `/core` for handwriting
+(version 1) and `validateDrawing` from `/drawing` for layered drawings
+(version 2). The gallery rejects missing and unknown versions.
 
 ```ts
 import {
