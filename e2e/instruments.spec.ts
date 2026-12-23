@@ -41,7 +41,9 @@ test('combines selections and transforms or cuts only the selected marks', async
   const {click,button,draw,canvas} = await workspace(page);
   await draw(0.22,0.29);
   await draw(0.52,0.61);
-  await click('Select','Rectangle');
+  await click('Select');
+  await draw(0.82,0.9);
+  await click('Rectangle');
   await draw(0.15,0.35);
   await click('Add to selection');
   await draw(0.4,0.7);
@@ -68,7 +70,7 @@ test('edits a brush, saves a copy and paints with it', async ({page}) => {
   await click('Graphite 2B','Find a brush','Steady','Snap angles');
   await slide('Steadiness');
   await click('Edit Graphite 2B','Reset','Flat');
-  await slide('Size','Rotation','Flow');
+  await slide('Size','Rotation','Flow','Hardness','Spacing','Roundness');
   await toggle('Turn with the stroke');
   await click('Texture','Wood');
   await slide('Scale','Depth');

@@ -211,3 +211,42 @@ test('can export or retry after a failed save without losing the open canvas', a
   await reload(page);
   await expect(page.getByLabel('Canvas title')).toHaveValue('Recovery');
 });
+
+test('keeps unsaved settings in memory and lets a failed export be retried', async ({page}) => {
+  const {click,menu,saved,draw,button} = await workspace(page);
+  await page.evaluate(() => {
+    const store = Storage.prototype.setItem;
+    Storage.prototype.setItem = function () {
+      Storage.prototype.setItem = store;
+      throw new DOMException('Full','QuotaExceededError');
+    };
+  });
+  await menu('Preferences');
+  await click('Grid','Close');
+  await expect(page.getByRole('alert')).toContainText('Preferences could not be saved');
+  await menu('New canvas');
+  await expect(button('Grid')).toHaveAttribute('aria-pressed','true');
+  await click('Clear','Create');
+  await saved();
+  await menu('Annotate');
+  await click('Number');
+  await draw();
+  await click('Adjust','Apply');
+  await page.getByLabel('Canvas title').clear();
+  await saved();
+  await click('Gallery');
+  await expect(button(/^Untitled/).first()).toBeVisible();
+  await click('Close','Export');
+  await page.evaluate(() => {
+    const encode = HTMLCanvasElement.prototype.toDataURL;
+    HTMLCanvasElement.prototype.toDataURL = function () {
+      HTMLCanvasElement.prototype.toDataURL = encode;
+      throw new Error('Image encoding failed');
+    };
+  });
+  await click('Save');
+  await expect(page.getByRole('alert')).toContainText('Could not save this file');
+  const pending = page.waitForEvent('download');
+  await click(/^Paper file/,'Save');
+  expect((await pending).suggestedFilename()).toEqual('Paper.json');
+});

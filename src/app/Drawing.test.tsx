@@ -402,3 +402,14 @@ it('keeps the first page editable if there is no canvas context for the example'
   const [item] = await initialPages({...library(),read:async () => []});
   expect(item).toMatchObject({welcome:true,paper:{version:2,frames:[{layers:[{name:'Ink',marks:[]}]}]}});
 });
+
+it('keeps a gallery shortcut pending while the latest edit is saving', () => {
+  const view = (status:DrawingProps['status']) =>
+    <Drawing {...host} initial={newCanvas()} pages={[host.item]} status={status} save={vi.fn()}/>;
+  const {rerender} = render(view('Saving…'));
+  fireEvent.keyDown(window,{key:'k',ctrlKey:true});
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(screen.queryByRole('alert')).toBeNull();
+  rerender(view('Saved'));
+  expect(screen.getByRole('dialog',{name:'gallery'})).toBeVisible();
+});

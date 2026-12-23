@@ -89,7 +89,9 @@ export function useWorkspace(props:DrawingProps) {
   const drawing = useDrawing(props);
   const tools = useInstruments();
   const device = useSyncExternalStore(listen,viewport);
-  const [panel, show] = useState<Panel>(null);
+  const [requested, show] = useState<Panel>(null);
+  // A shortcut right after undo can arrive before IndexedDB has committed the edit.
+  const panel = requested === 'gallery' && props.status !== 'Saved' ? null : requested;
   const [full, expand] = useState(false);
   const [view, move] = useState(fit);
   const [focus, concentrate] = useState<FocusPlan | null>(null);
@@ -100,7 +102,7 @@ export function useWorkspace(props:DrawingProps) {
   const [painting, mark] = useState(false);
   function open(next:Panel) {
     drawing.compare(undefined);
-    if (next === 'gallery' && props.status !== 'Saved') return drawing.report('Save the drawing before leaving.');
+    if (next === 'gallery' && props.status === 'Save failed') return drawing.report('Save the drawing before leaving.');
     if (next === 'adjust' && drawing.layer.locked) return drawing.report('Unlock this layer to adjust it.');
     if (next === 'fullScreen') expand(!full);
     else show(next === panel ? null : next);
