@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="./screens.css" />
   </head>
   <body>
-    <div class="tk" style="width: 390px; height: 844px">
+    <div class="tk touch phone" style="width: 390px; height: 844px">
       <header
         class="r lg"
         style="
@@ -19,7 +19,7 @@
         "
       >
         <a class="g" href="./s1-phone-gallery.html" aria-label="Gallery" title="Gallery"
-          ><svg aria-hidden="true"><use href="#i-chevron-left"></use></svg
+          ><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg
         ></a>
         <h1 class="ttl" style="font-size: 18px; margin-left: 4px">Pyramidal cell</h1>
         <span style="flex: 1"></span
@@ -70,7 +70,8 @@
           overflow: hidden;
         "
       >
-        <div class="r lg" style="padding: 8px 6px 0 16px">
+        <div aria-hidden="true" class="grab"></div>
+        <div class="r lg" style="padding: 0 6px 0 16px">
           <h2 class="ttl" style="font-size: 18px">Brushes</h2>
           <span style="flex: 1"></span
           ><button class="g" aria-label="Search brushes" title="Search brushes">
@@ -130,10 +131,12 @@
                   object-fit: contain;
                   filter: grayscale(1) brightness(0.4);
                 " /></span
-            ><span class="t b">Watercolour</span></button
+            ><span class="t b" style="font-size: 16px; line-height: 20px">Watercolour</span></button
           ><span class="lg"
             ><button class="g" aria-label="Edit brush" title="Edit brush">
-              <svg aria-hidden="true"><use href="#i-square-pen"></use></svg></button
+              <svg aria-hidden="true">
+                <use href="#i-square-pen"></use>
+              </svg></button
           ></span>
         </div>
         <div class="r" style="height: 62px; border-bottom: 1px solid var(--rule-s); gap: 14px; padding: 0 6px 0 16px">
@@ -149,7 +152,7 @@
                   object-fit: contain;
                   filter: grayscale(1) brightness(0.4);
                 " /></span
-            ><span class="t">Graphite 2B</span>
+            ><span class="t" style="font-size: 16px; line-height: 20px">Graphite 2B</span>
           </button>
         </div>
         <div class="r" style="height: 62px; border-bottom: 1px solid var(--rule-s); gap: 14px; padding: 0 6px 0 16px">
@@ -165,7 +168,7 @@
                   object-fit: contain;
                   filter: grayscale(1) brightness(0.4);
                 " /></span
-            ><span class="t">Fountain pen</span>
+            ><span class="t" style="font-size: 16px; line-height: 20px">Fountain pen</span>
           </button>
         </div>
         <div class="r" style="height: 62px; border-bottom: 1px solid var(--rule-s); gap: 14px; padding: 0 6px 0 16px">
@@ -181,7 +184,7 @@
                   object-fit: contain;
                   filter: grayscale(1) brightness(0.4);
                 " /></span
-            ><span class="t">Marker</span>
+            ><span class="t" style="font-size: 16px; line-height: 20px">Marker</span>
           </button>
         </div>
         <div class="r" style="height: 62px; border-bottom: 1px solid var(--rule-s); gap: 14px; padding: 0 6px 0 16px">
@@ -197,7 +200,7 @@
                   object-fit: contain;
                   filter: grayscale(1) brightness(0.4);
                 " /></span
-            ><span class="t">Bristle brush</span>
+            ><span class="t" style="font-size: 16px; line-height: 20px">Bristle brush</span>
           </button>
         </div>
         <div class="r" style="height: 62px; border-bottom: 1px solid var(--rule-s); gap: 14px; padding: 0 6px 0 16px">
@@ -213,7 +216,7 @@
                   object-fit: contain;
                   filter: grayscale(1) brightness(0.4);
                 " /></span
-            ><span class="t">Soft airbrush</span>
+            ><span class="t" style="font-size: 16px; line-height: 20px">Soft airbrush</span>
           </button>
         </div>
         <div class="r" style="height: 62px; border-bottom: 1px solid var(--rule-s); gap: 14px; padding: 0 6px 0 16px">
@@ -229,7 +232,7 @@
                   object-fit: contain;
                   filter: grayscale(1) brightness(0.4);
                 " /></span
-            ><span class="t">Splatter</span>
+            ><span class="t" style="font-size: 16px; line-height: 20px">Splatter</span>
           </button>
         </div>
       </section>
@@ -238,7 +241,7 @@
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
         <symbol
-          id="i-chevron-left"
+          id="i-arrow-left"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -246,7 +249,8 @@
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <path d="m15 18-6-6 6-6"></path>
+          <path d="m12 19-7-7 7-7"></path>
+          <path d="M19 12H5"></path>
         </symbol>
         <symbol
           id="i-ellipsis"

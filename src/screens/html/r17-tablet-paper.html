@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="./screens.css" />
   </head>
   <body>
-    <div class="tk" style="width: 1194px; height: 834px">
+    <div class="tk touch" style="width: 1194px; height: 834px">
       <header
         class="r lg"
         style="
@@ -20,171 +20,187 @@
         "
       >
         <a class="g" href="./r2-tablet-gallery.html" aria-label="Gallery" title="Gallery"
-          ><svg aria-hidden="true"><use href="#i-chevron-left"></use></svg
+          ><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg
         ></a>
         <h1 class="ttl" style="font-size: 17px; margin-left: 4px">Pyramidal cell</h1>
         <span style="flex: 1"></span
         ><a class="g on" href="./r17-tablet-paper.html" aria-label="Guides" title="Guides"
           ><svg aria-hidden="true"><use href="#i-ruler"></use></svg></a
         ><button class="g" aria-label="Adjust" title="Adjust">
-          <svg aria-hidden="true"><use href="#i-sliders-horizontal"></use></svg></button
+          <svg aria-hidden="true">
+            <use href="#i-sliders-horizontal"></use>
+          </svg></button
         ><a class="g" href="./r3-tablet-layers.html" aria-label="Layers" title="Layers"
           ><svg aria-hidden="true"><use href="#i-layers"></use></svg></a
         ><span aria-hidden="true" class="vr"></span
         ><a class="g" href="./p-full-screen-dark.html" aria-label="Full screen" title="Full screen"
-          ><svg aria-hidden="true"><use href="#i-expand"></use></svg></a
+          ><svg aria-hidden="true"><use href="#i-maximize-2"></use></svg></a
         ><a class="g" href="./r32-tablet-export.html" aria-label="Export" title="Export"
           ><svg aria-hidden="true"><use href="#i-share"></use></svg></a
         ><a class="g" href="./r18-tablet-more-menu.html" aria-label="More" title="More"
           ><svg aria-hidden="true"><use href="#i-ellipsis"></use></svg
         ></a>
       </header>
-      <main style="position: relative; height: 782px; background: var(--desk); overflow: hidden">
-        <div
-          style="
-            position: absolute;
-            left: 110px;
-            top: 41px;
-            width: 1040px;
-            height: 700px;
-            background: #fff;
-            box-shadow: 0 0 0 1px var(--rule);
-            transform: scale(1);
-            transform-origin: 50% 54%;
-          "
-        >
+      <div class="lg" style="display: flex; height: 782px">
+        <main style="position: relative; flex: 1; background: var(--desk); overflow: hidden">
           <div
             style="
               position: absolute;
-              left: 0;
-              top: 0;
-              width: 100%;
-              height: 100%;
+              left: 90px;
+              top: 138px;
+              width: 752px;
+              height: 506px;
+              background: #fff;
+              box-shadow: 0 0 0 1px var(--rule);
               transform: scale(1);
-              transform-origin: 0 0;
-              display: block;
-              background-image: radial-gradient(circle, #b4bcc6 1.43px, transparent 1.93px);
-              background-size: 26px 26px;
+              transform-origin: 50% 54%;
             "
-          ></div>
-          <div
-            style="
-              position: absolute;
-              left: 0;
-              top: 0;
-              width: 100%;
-              height: 100%;
-              transform: scale(1);
-              transform-origin: 0 0;
-              display: none;
-              background-image:
-                linear-gradient(#b4bcc688 1px, transparent 1px), linear-gradient(90deg, #b4bcc688 1px, transparent 1px);
-              background-size: 26px 26px;
-              background-position: -1px -1px;
-            "
-          ></div>
-          <div
-            style="
-              position: absolute;
-              left: 0;
-              top: 0;
-              width: 100%;
-              height: 100%;
-              transform: scale(1);
-              transform-origin: 0 0;
-              display: none;
-              background-image: linear-gradient(#b4bcc6 1px, transparent 1px);
-              background-size: 100% 26px;
-              background-position: 0 25px;
-            "
-          ></div>
-          <img
-            src="../images/neuron-clear.svg"
-            alt="Drawing of a nerve cell"
-            style="display: block; position: absolute; left: 0; top: 0; width: 100%; height: 100%"
-          /><span class="hand" style="left: 640px; top: 96px; font-size: 34px; color: #2b2b2b">apical tuft</span
-          ><span class="hand" style="left: 735px; top: 560px; font-size: 34px; color: #2b2b2b">basal dendrites</span
-          ><span class="hand" style="left: 545px; top: 640px; font-size: 34px; color: #2b2b2b">axon</span
-          ><span class="hand" style="left: 652px; top: 374px; font-size: 32px; color: #2b2b2b">soma</span>
-        </div>
-        <div
-          style="
-            position: absolute;
-            left: 12px;
-            top: 118px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-          "
-        >
-          <div
-            role="toolbar"
-            aria-label="Drawing tools"
-            class="bar lg"
-            style="position: relative; flex-direction: column"
           >
-            <a class="g on" href="./r4-tablet-brushes.html" aria-label="Brush" title="Brush"
-              ><svg aria-hidden="true"><use href="#i-brush"></use></svg></a
-            ><button class="g" aria-label="Eraser" title="Eraser">
-              <svg aria-hidden="true"><use href="#i-eraser"></use></svg></button
-            ><a class="g" href="#" aria-label="Select" title="Select"
-              ><svg aria-hidden="true"><use href="#i-lasso"></use></svg></a
-            ><a class="g" href="#" aria-label="Shapes" title="Shapes"
-              ><svg aria-hidden="true"><use href="#i-shapes"></use></svg></a
-            ><a class="g" href="#" aria-label="Fill" title="Fill"
-              ><svg aria-hidden="true"><use href="#i-paint-bucket"></use></svg></a
-            ><a class="g" href="#" aria-label="Text" title="Text"
-              ><svg aria-hidden="true"><use href="#i-type"></use></svg></a
-            ><span aria-hidden="true" style="width: 16px; height: 1px; background: var(--rule); margin: 6px 0"></span
-            ><a class="g" href="./r5-tablet-colour-palettes.html" aria-label="Colour" title="Colour"
-              ><span
-                style="
-                  width: 22px;
-                  height: 22px;
-                  background: #a85c44;
-                  border: 1px solid rgb(0 0 0/0.15);
-                  box-sizing: border-box;
-                "
-              ></span></a
-            ><a
-              class="g"
-              href="./r19-tablet-size-and-opacity.html"
-              aria-label="Size and opacity"
-              title="Size and opacity"
-              aria-expanded="false"
-              style="color: var(--ink)"
-              ><svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-width="4.7"
-              >
-                <path d="M4 16C6 6 10 6 12 12S18 18 20 8"></path></svg></a
-            ><span aria-hidden="true" style="width: 16px; height: 1px; background: var(--rule); margin: 6px 0"></span
-            ><button class="g" aria-label="Undo" title="Undo">
-              <svg aria-hidden="true"><use href="#i-undo-2"></use></svg></button
-            ><button class="g" aria-label="Redo" title="Redo">
-              <svg aria-hidden="true"><use href="#i-redo-2"></use></svg>
-            </button>
+            <div
+              style="
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                transform: scale(1);
+                transform-origin: 0 0;
+                display: block;
+                background-image: radial-gradient(circle, #b4bcc6 1.43px, transparent 1.93px);
+                background-size: 26px 26px;
+              "
+            ></div>
+            <div
+              style="
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                transform: scale(1);
+                transform-origin: 0 0;
+                display: none;
+                background-image:
+                  linear-gradient(#b4bcc688 1px, transparent 1px),
+                  linear-gradient(90deg, #b4bcc688 1px, transparent 1px);
+                background-size: 26px 26px;
+                background-position: -1px -1px;
+              "
+            ></div>
+            <div
+              style="
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                transform: scale(1);
+                transform-origin: 0 0;
+                display: none;
+                background-image: linear-gradient(#b4bcc6 1px, transparent 1px);
+                background-size: 100% 26px;
+                background-position: 0 25px;
+              "
+            ></div>
+            <img
+              src="../images/neuron-clear.svg"
+              alt="Drawing of a nerve cell"
+              style="display: block; position: absolute; left: 0; top: 0; width: 100%; height: 100%"
+            /><span class="hand" style="left: 463px; top: 69px; font-size: 25px; color: #2b2b2b">apical tuft</span
+            ><span class="hand" style="left: 531px; top: 405px; font-size: 25px; color: #2b2b2b">basal dendrites</span
+            ><span class="hand" style="left: 394px; top: 463px; font-size: 25px; color: #2b2b2b">axon</span
+            ><span class="hand" style="left: 471px; top: 270px; font-size: 23px; color: #2b2b2b">soma</span>
           </div>
-        </div>
+          <div
+            style="
+              position: absolute;
+              left: 12px;
+              top: 118px;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 10px;
+            "
+          >
+            <div
+              role="toolbar"
+              aria-label="Drawing tools"
+              class="bar lg"
+              style="position: relative; flex-direction: column"
+            >
+              <a class="g on" href="./r4-tablet-brushes.html" aria-label="Brush" title="Brush"
+                ><svg aria-hidden="true"><use href="#i-brush"></use></svg></a
+              ><button class="g" aria-label="Eraser" title="Eraser">
+                <svg aria-hidden="true">
+                  <use href="#i-eraser"></use>
+                </svg></button
+              ><a class="g" href="#" aria-label="Select" title="Select"
+                ><svg aria-hidden="true"><use href="#i-lasso"></use></svg></a
+              ><a class="g" href="#" aria-label="Shapes" title="Shapes"
+                ><svg aria-hidden="true"><use href="#i-shapes"></use></svg></a
+              ><a class="g" href="#" aria-label="Fill" title="Fill"
+                ><svg aria-hidden="true">
+                  <use href="#i-paint-bucket"></use></svg></a
+              ><a class="g" href="#" aria-label="Text" title="Text"
+                ><svg aria-hidden="true"><use href="#i-type"></use></svg></a
+              ><span aria-hidden="true" style="width: 16px; height: 1px; background: var(--rule); margin: 6px 0"></span
+              ><a class="g" href="./r5-tablet-colour-palettes.html" aria-label="Colour" title="Colour"
+                ><span
+                  style="
+                    width: 22px;
+                    height: 22px;
+                    background: #a85c44;
+                    border: 1px solid rgb(0 0 0/0.15);
+                    box-sizing: border-box;
+                  "
+                ></span></a
+              ><a
+                class="g"
+                href="./r19-tablet-size-and-opacity.html"
+                aria-label="Size and opacity"
+                title="Size and opacity"
+                aria-expanded="false"
+                style="color: var(--ink)"
+                ><svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="4.7"
+                >
+                  <path d="M4 16C6 6 10 6 12 12S18 18 20 8"></path></svg></a
+              ><span aria-hidden="true" style="width: 16px; height: 1px; background: var(--rule); margin: 6px 0"></span
+              ><button class="g" aria-label="Undo" title="Undo">
+                <svg aria-hidden="true">
+                  <use href="#i-undo-2"></use>
+                </svg></button
+              ><button class="g" aria-label="Redo" title="Redo">
+                <svg aria-hidden="true"><use href="#i-redo-2"></use></svg>
+              </button>
+            </div>
+          </div>
+        </main>
         <section
           role="dialog"
           aria-label="Guides"
-          class="pop"
-          style="position: absolute; right: 12px; top: 8px; width: 280px"
+          style="
+            background: var(--paper);
+            border-left: 1px solid var(--rule);
+            box-sizing: border-box;
+            flex-shrink: 0;
+            overflow: hidden;
+            width: 328px;
+          "
         >
           <div style="padding: 14px 14px 12px">
             <div role="group" aria-label="Paper" style="display: flex; gap: 8px">
-              <button class="pk" style="width: 57px">
+              <button class="pk" style="width: 69px">
                 <span class="th" style="height: 56px"></span
                 ><span class="cap" style="display: block">Blank</span></button
-              ><button class="pk on" style="width: 57px">
+              ><button class="pk on" style="width: 69px">
                 <span
                   class="th"
                   style="
@@ -194,7 +210,7 @@
                   "
                 ></span
                 ><span class="cap" style="display: block">Dots</span></button
-              ><button class="pk" style="width: 57px">
+              ><button class="pk" style="width: 69px">
                 <span
                   class="th"
                   style="
@@ -207,7 +223,7 @@
                   "
                 ></span
                 ><span class="cap" style="display: block">Grid</span></button
-              ><button class="pk" style="width: 57px">
+              ><button class="pk" style="width: 69px">
                 <span
                   class="th"
                   style="
@@ -222,7 +238,7 @@
             </div>
             <div style="display: block">
               <div style="margin-top: 14px">
-                <div style="width: 252px">
+                <div style="width: 300px">
                   <div class="r" style="justify-content: space-between; margin-bottom: 4px">
                     <span class="cap" style="color: var(--ink-2)">Spacing</span
                     ><span class="cap" style="color: var(--ink)">7.5 mm</span>
@@ -236,16 +252,16 @@
                     aria-valuenow="38"
                     aria-valuetext="7.5 mm"
                   >
-                    <svg width="252" height="24" aria-hidden="true" style="display: block">
-                      <rect x="0" y="11.5" width="252" height="1" fill="var(--ink-3)"></rect>
-                      <rect x="0" y="10.5" width="96" height="3" fill="var(--ink)"></rect>
-                      <rect x="91.5" y="2.5" width="9" height="19" fill="var(--paper)" stroke="var(--ink)"></rect>
+                    <svg width="300" height="24" aria-hidden="true" style="display: block">
+                      <rect x="0" y="11.5" width="300" height="1" fill="var(--ink-3)"></rect>
+                      <rect x="0" y="10.5" width="114" height="3" fill="var(--ink)"></rect>
+                      <rect x="109.5" y="2.5" width="9" height="19" fill="var(--paper)" stroke="var(--ink)"></rect>
                     </svg>
                   </div>
                 </div>
               </div>
               <div style="margin: 8px 0 6px">
-                <div style="width: 252px">
+                <div style="width: 300px">
                   <div class="r" style="justify-content: space-between; margin-bottom: 4px">
                     <span class="cap" style="color: var(--ink-2)">Strength</span
                     ><span class="cap" style="color: var(--ink)">45%</span>
@@ -259,41 +275,18 @@
                     aria-valuenow="45"
                     aria-valuetext="45%"
                   >
-                    <svg width="252" height="24" aria-hidden="true" style="display: block">
-                      <rect x="0" y="11.5" width="252" height="1" fill="var(--ink-3)"></rect>
-                      <rect x="0" y="10.5" width="113" height="3" fill="var(--ink)"></rect>
-                      <rect x="108.5" y="2.5" width="9" height="19" fill="var(--paper)" stroke="var(--ink)"></rect>
+                    <svg width="300" height="24" aria-hidden="true" style="display: block">
+                      <rect x="0" y="11.5" width="300" height="1" fill="var(--ink-3)"></rect>
+                      <rect x="0" y="10.5" width="135" height="3" fill="var(--ink)"></rect>
+                      <rect x="130.5" y="2.5" width="9" height="19" fill="var(--paper)" stroke="var(--ink)"></rect>
                     </svg>
                   </div>
                 </div>
               </div>
               <div class="r" style="justify-content: space-between; gap: 12px; min-height: 32px; min-height: 44px">
-                <span class="t">Scale with the canvas</span
-                ><button
-                  role="switch"
-                  aria-checked="true"
-                  aria-label="Scale with the canvas"
-                  style="
-                    position: relative;
-                    width: 28px;
-                    height: 16px;
-                    border-radius: 99px;
-                    border: 1px solid var(--ink);
-                    background: var(--ink);
-                    flex-shrink: 0;
-                  "
-                >
-                  <span
-                    style="
-                      position: absolute;
-                      top: 1px;
-                      width: 12px;
-                      height: 12px;
-                      border-radius: 99px;
-                      left: 13px;
-                      background: var(--paper);
-                    "
-                  ></span>
+                <span class="t swl">Scale with the canvas</span
+                ><button role="switch" aria-checked="true" aria-label="Scale with the canvas" class="sw on">
+                  <span></span>
                 </button>
               </div>
             </div>
@@ -304,60 +297,89 @@
               class="r t"
               style="gap: 10px; width: 100%; box-sizing: border-box; padding: 13px 14px; text-align: left"
             >
-              <svg width="14" height="14" aria-hidden="true"><use href="#i-ruler"></use></svg>Straight ruler</button
+              <svg width="14" height="14" aria-hidden="true">
+                <use href="#i-ruler"></use></svg
+              >Straight ruler</button
             ><button
               class="r t"
               style="gap: 10px; width: 100%; box-sizing: border-box; padding: 13px 14px; text-align: left"
             >
-              <svg width="14" height="14" aria-hidden="true"><use href="#i-spline"></use></svg>Curved ruler</button
+              <svg width="14" height="14" aria-hidden="true">
+                <use href="#i-spline"></use></svg
+              >Curved ruler</button
             ><button
               class="r t"
               style="gap: 10px; width: 100%; box-sizing: border-box; padding: 13px 14px; text-align: left"
             >
-              <svg width="14" height="14" aria-hidden="true"><use href="#i-line-squiggle"></use></svg>French curve</button
+              <svg width="14" height="14" aria-hidden="true">
+                <use href="#i-line-squiggle"></use></svg
+              >French curve</button
             ><button
               class="r t"
               style="gap: 10px; width: 100%; box-sizing: border-box; padding: 13px 14px; text-align: left"
             >
-              <svg width="14" height="14" aria-hidden="true"><use href="#i-ellipse"></use></svg>Ellipse
+              <svg width="14" height="14" aria-hidden="true">
+                <use href="#i-ellipse"></use></svg
+              >Ellipse
             </button>
             <div role="separator" style="height: 1px; background: var(--rule); margin: 6px 0"></div>
             <button
               class="r t"
               style="gap: 10px; width: 100%; box-sizing: border-box; padding: 13px 14px; text-align: left"
             >
-              <svg width="14" height="14" aria-hidden="true"><use href="#i-square-square"></use></svg>One-point
-              perspective</button
+              <svg width="14" height="14" aria-hidden="true">
+                <use href="#i-square-square"></use></svg
+              >One-point perspective</button
             ><a
               href="#"
               class="r t"
               style="gap: 10px; width: 100%; box-sizing: border-box; padding: 13px 14px; text-align: left"
-              ><svg width="14" height="14" aria-hidden="true"><use href="#i-box"></use></svg>Two-point perspective</a
+              ><svg width="14" height="14" aria-hidden="true">
+                <use href="#i-box"></use></svg
+              >Two-point perspective</a
             ><button
               class="r t"
               style="gap: 10px; width: 100%; box-sizing: border-box; padding: 13px 14px; text-align: left"
             >
-              <svg width="14" height="14" aria-hidden="true"><use href="#i-pyramid"></use></svg>Three-point perspective</button
+              <svg width="14" height="14" aria-hidden="true">
+                <use href="#i-pyramid"></use></svg
+              >Three-point perspective</button
             ><button
               class="r t"
               style="gap: 10px; width: 100%; box-sizing: border-box; padding: 13px 14px; text-align: left"
             >
-              <svg width="14" height="14" aria-hidden="true"><use href="#i-globe"></use></svg>Fisheye perspective
+              <svg width="14" height="14" aria-hidden="true">
+                <use href="#i-globe"></use></svg
+              >Fisheye perspective
             </button>
             <div role="separator" style="height: 1px; background: var(--rule); margin: 6px 0"></div>
             <a
               href="#"
               class="r t"
               style="gap: 10px; width: 100%; box-sizing: border-box; padding: 13px 14px; text-align: left"
-              ><svg width="14" height="14" aria-hidden="true"><use href="#i-asterisk"></use></svg>Symmetry</a
+              ><svg width="14" height="14" aria-hidden="true">
+                <use href="#i-asterisk"></use></svg
+              >Symmetry</a
             >
           </div>
         </section>
-      </main>
+      </div>
     </div>
     <!-- Lucide icons used above -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
+        <symbol
+          id="i-arrow-left"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m12 19-7-7 7-7"></path>
+          <path d="M19 12H5"></path>
+        </symbol>
         <symbol
           id="i-asterisk"
           viewBox="0 0 24 24"
@@ -400,17 +422,6 @@
           <path d="M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031"></path>
         </symbol>
         <symbol
-          id="i-chevron-left"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="m15 18-6-6 6-6"></path>
-        </symbol>
-        <symbol
           id="i-ellipse"
           viewBox="0 0 24 24"
           fill="none"
@@ -447,24 +458,6 @@
             d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"
           ></path>
           <path d="m5.082 11.09 8.828 8.828"></path>
-        </symbol>
-        <symbol
-          id="i-expand"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="m15 15 6 6"></path>
-          <path d="m15 9 6-6"></path>
-          <path d="M21 16v5h-5"></path>
-          <path d="M21 8V3h-5"></path>
-          <path d="M3 16v5h5"></path>
-          <path d="m3 21 6-6"></path>
-          <path d="M3 8V3h5"></path>
-          <path d="M9 9 3 3"></path>
         </symbol>
         <symbol
           id="i-globe"
@@ -517,6 +510,20 @@
           stroke-linejoin="round"
         >
           <path d="M7 3.5c5-2 7 2.5 3 4C1.5 10 2 15 5 16c5 2 9-10 14-7s.5 13.5-4 12c-5-2.5.5-11 6-2"></path>
+        </symbol>
+        <symbol
+          id="i-maximize-2"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M15 3h6v6"></path>
+          <path d="m21 3-7 7"></path>
+          <path d="m3 21 7-7"></path>
+          <path d="M9 21H3v-6"></path>
         </symbol>
         <symbol
           id="i-paint-bucket"

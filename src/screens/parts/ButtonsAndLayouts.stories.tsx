@@ -10,19 +10,19 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Buttons: Story = {
-  name: 'Change a bar', args: { screen: 'o2-preferences-buttons' },
+  name: 'Change a bar', args: { screen: 'o2-settings-buttons' },
   parameters: { docs: { description: { story: 'Pick a bar or menu on the left, change it on the right. The small picture follows.' } } },
 };
 export const QuickMenuEditor: Story = {
-  name: 'Change the quick menu', args: { screen: 'o3-preferences-quick-menu' },
+  name: 'Change the quick menu', args: { screen: 'o3-settings-quick-menu' },
   parameters: { docs: { description: { story: 'Choose a spot, then the button that goes there.' } } },
 };
 export const LayerMenuEditor: Story = {
-  name: 'Change the layer menu', args: { screen: 'o4-preferences-layer-menu' },
+  name: 'Change the layer menu', args: { screen: 'o4-settings-layer-menu' },
   parameters: { docs: { description: { story: 'Items can be reordered, taken out and put back.' } } },
 };
 export const Layouts: Story = {
-  name: 'Layouts', args: { screen: 'o7-layouts' },
+  name: 'Layouts', args: { screen: 'o7-settings-layouts' },
   parameters: { docs: { description: { story: 'Ready-made and saved layouts, with a picture of each.' } } },
 };
 export const LayoutsPhone: Story = {

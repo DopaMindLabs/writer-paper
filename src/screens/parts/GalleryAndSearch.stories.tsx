@@ -58,6 +58,6 @@ export const SearchPhone: Story = {
   parameters: { docs: { description: { story: 'One row for each result.' } } },
 };
 export const FindTool: Story = {
-  name: 'Find a tool', args: { screen: 'w4-find-a-tool-inside-the-more-menu', part: 'main > section' },
+  name: 'Find a tool', args: { screen: 'w4-find-a-tool-inside-the-more-menu', part: 'section[role=dialog]' },
   parameters: { docs: { description: { story: 'Says where a tool lives, and can add it to a bar.' } } },
 };

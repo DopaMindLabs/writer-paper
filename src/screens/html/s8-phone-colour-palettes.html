@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="./screens.css" />
   </head>
   <body>
-    <div class="tk" style="width: 390px; height: 844px">
+    <div class="tk touch phone" style="width: 390px; height: 844px">
       <header
         class="r lg"
         style="
@@ -19,7 +19,7 @@
         "
       >
         <a class="g" href="./s1-phone-gallery.html" aria-label="Gallery" title="Gallery"
-          ><svg aria-hidden="true"><use href="#i-chevron-left"></use></svg
+          ><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg
         ></a>
         <h1 class="ttl" style="font-size: 18px; margin-left: 4px">Pyramidal cell</h1>
         <span style="flex: 1"></span
@@ -70,7 +70,8 @@
           overflow: hidden;
         "
       >
-        <div class="r lg" style="padding: 8px 6px 0 16px">
+        <div aria-hidden="true" class="grab"></div>
+        <div class="r lg" style="padding: 0 6px 0 16px">
           <h2 class="ttl" style="font-size: 18px">Colour</h2>
           <span style="flex: 1"></span
           ><a class="g" href="./s2-phone-drawing.html" aria-label="Close" title="Close"
@@ -143,7 +144,7 @@
           "
         >
           <button aria-label="Use Cell stains" aria-pressed="true" style="flex: 1; text-align: left; min-width: 0">
-            <span style="display: block; font-size: 14px; line-height: 18px; margin-bottom: 8px; font-weight: 500"
+            <span style="display: block; font-size: 16px; line-height: 20px; margin-bottom: 6px; font-weight: 500"
               >Cell stains</span
             ><span style="display: flex"
               ><span style="flex: 1; height: 28px; background: #a85c44"></span
@@ -165,7 +166,7 @@
         </div>
         <div class="r lg" style="height: 80px; border-bottom: 1px solid var(--rule-s); padding: 0 4px 0 16px; gap: 4px">
           <button aria-label="Use Dusk" aria-pressed="false" style="flex: 1; text-align: left; min-width: 0">
-            <span style="display: block; font-size: 14px; line-height: 18px; margin-bottom: 8px">Dusk</span
+            <span style="display: block; font-size: 16px; line-height: 20px; margin-bottom: 6px">Dusk</span
             ><span style="display: flex"
               ><span style="flex: 1; height: 28px; background: #a9b6c6"></span
               ><span style="flex: 1; height: 28px; background: #7f93ab"></span
@@ -186,7 +187,7 @@
         </div>
         <div class="r lg" style="height: 80px; border-bottom: 1px solid var(--rule-s); padding: 0 4px 0 16px; gap: 4px">
           <button aria-label="Use Okabe-Ito" aria-pressed="false" style="flex: 1; text-align: left; min-width: 0">
-            <span style="display: block; font-size: 14px; line-height: 18px; margin-bottom: 8px">Okabe-Ito</span
+            <span style="display: block; font-size: 16px; line-height: 20px; margin-bottom: 6px">Okabe-Ito</span
             ><span style="display: flex"
               ><span style="flex: 1; height: 28px; background: #000000"></span
               ><span style="flex: 1; height: 28px; background: #e69f00"></span
@@ -209,7 +210,7 @@
         </div>
         <div class="r lg" style="height: 80px; border-bottom: 1px solid var(--rule-s); padding: 0 4px 0 16px; gap: 4px">
           <button aria-label="Use Thesis figures" aria-pressed="false" style="flex: 1; text-align: left; min-width: 0">
-            <span style="display: block; font-size: 14px; line-height: 18px; margin-bottom: 8px">Thesis figures</span
+            <span style="display: block; font-size: 16px; line-height: 20px; margin-bottom: 6px">Thesis figures</span
             ><span style="display: flex"
               ><span style="flex: 1; height: 28px; background: #1f3a5f"></span
               ><span style="flex: 1; height: 28px; background: #4f7cac"></span
@@ -230,7 +231,7 @@
         </div>
         <div class="r lg" style="height: 80px; border-bottom: 1px solid var(--rule-s); padding: 0 4px 0 16px; gap: 4px">
           <button aria-label="Use From jellyfish" aria-pressed="false" style="flex: 1; text-align: left; min-width: 0">
-            <span style="display: block; font-size: 14px; line-height: 18px; margin-bottom: 8px">From jellyfish</span
+            <span style="display: block; font-size: 16px; line-height: 20px; margin-bottom: 6px">From jellyfish</span
             ><span style="display: flex"
               ><span style="flex: 1; height: 28px; background: #f6f4f8"></span
               ><span style="flex: 1; height: 28px; background: #c9a9c0"></span
@@ -283,7 +284,7 @@
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
         <symbol
-          id="i-chevron-left"
+          id="i-arrow-left"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -291,7 +292,8 @@
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <path d="m15 18-6-6 6-6"></path>
+          <path d="m12 19-7-7 7-7"></path>
+          <path d="M19 12H5"></path>
         </symbol>
         <symbol
           id="i-ellipsis"

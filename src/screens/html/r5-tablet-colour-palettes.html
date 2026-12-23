@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="./screens.css" />
   </head>
   <body>
-    <div class="tk" style="width: 1194px; height: 834px">
+    <div class="tk touch" style="width: 1194px; height: 834px">
       <header
         class="r lg"
         style="
@@ -20,19 +20,21 @@
         "
       >
         <a class="g" href="./r2-tablet-gallery.html" aria-label="Gallery" title="Gallery"
-          ><svg aria-hidden="true"><use href="#i-chevron-left"></use></svg
+          ><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg
         ></a>
         <h1 class="ttl" style="font-size: 17px; margin-left: 4px">Pyramidal cell</h1>
         <span style="flex: 1"></span
         ><a class="g" href="./r17-tablet-paper.html" aria-label="Guides" title="Guides"
           ><svg aria-hidden="true"><use href="#i-ruler"></use></svg></a
         ><button class="g" aria-label="Adjust" title="Adjust">
-          <svg aria-hidden="true"><use href="#i-sliders-horizontal"></use></svg></button
+          <svg aria-hidden="true">
+            <use href="#i-sliders-horizontal"></use>
+          </svg></button
         ><a class="g" href="./r3-tablet-layers.html" aria-label="Layers" title="Layers"
           ><svg aria-hidden="true"><use href="#i-layers"></use></svg></a
         ><span aria-hidden="true" class="vr"></span
         ><a class="g" href="./p-full-screen-dark.html" aria-label="Full screen" title="Full screen"
-          ><svg aria-hidden="true"><use href="#i-expand"></use></svg></a
+          ><svg aria-hidden="true"><use href="#i-maximize-2"></use></svg></a
         ><a class="g" href="./r32-tablet-export.html" aria-label="Export" title="Export"
           ><svg aria-hidden="true"><use href="#i-share"></use></svg></a
         ><a class="g" href="./r18-tablet-more-menu.html" aria-label="More" title="More"
@@ -86,7 +88,8 @@
             ><a class="g" href="#" aria-label="Shapes" title="Shapes"
               ><svg aria-hidden="true"><use href="#i-shapes"></use></svg></a
             ><a class="g" href="#" aria-label="Fill" title="Fill"
-              ><svg aria-hidden="true"><use href="#i-paint-bucket"></use></svg></a
+              ><svg aria-hidden="true">
+                <use href="#i-paint-bucket"></use></svg></a
             ><a class="g" href="#" aria-label="Text" title="Text"
               ><svg aria-hidden="true"><use href="#i-type"></use></svg></a
             ><span aria-hidden="true" style="width: 16px; height: 1px; background: var(--rule); margin: 6px 0"></span
@@ -199,7 +202,7 @@
             "
           >
             <button aria-label="Use Cell stains" aria-pressed="true" style="flex: 1; text-align: left; min-width: 0">
-              <span style="display: block; font-size: 14px; line-height: 18px; margin-bottom: 8px; font-weight: 500"
+              <span style="display: block; font-size: 16px; line-height: 20px; margin-bottom: 6px; font-weight: 500"
                 >Cell stains</span
               ><span style="display: flex"
                 ><span style="flex: 1; height: 28px; background: #a85c44"></span
@@ -224,7 +227,7 @@
             style="height: 80px; border-bottom: 1px solid var(--rule-s); padding: 0 4px 0 16px; gap: 4px"
           >
             <button aria-label="Use Dusk" aria-pressed="false" style="flex: 1; text-align: left; min-width: 0">
-              <span style="display: block; font-size: 14px; line-height: 18px; margin-bottom: 8px">Dusk</span
+              <span style="display: block; font-size: 16px; line-height: 20px; margin-bottom: 6px">Dusk</span
               ><span style="display: flex"
                 ><span style="flex: 1; height: 28px; background: #a9b6c6"></span
                 ><span style="flex: 1; height: 28px; background: #7f93ab"></span
@@ -248,7 +251,7 @@
             style="height: 80px; border-bottom: 1px solid var(--rule-s); padding: 0 4px 0 16px; gap: 4px"
           >
             <button aria-label="Use Okabe-Ito" aria-pressed="false" style="flex: 1; text-align: left; min-width: 0">
-              <span style="display: block; font-size: 14px; line-height: 18px; margin-bottom: 8px">Okabe-Ito</span
+              <span style="display: block; font-size: 16px; line-height: 20px; margin-bottom: 6px">Okabe-Ito</span
               ><span style="display: flex"
                 ><span style="flex: 1; height: 28px; background: #000000"></span
                 ><span style="flex: 1; height: 28px; background: #e69f00"></span
@@ -278,7 +281,7 @@
               aria-pressed="false"
               style="flex: 1; text-align: left; min-width: 0"
             >
-              <span style="display: block; font-size: 14px; line-height: 18px; margin-bottom: 8px">Thesis figures</span
+              <span style="display: block; font-size: 16px; line-height: 20px; margin-bottom: 6px">Thesis figures</span
               ><span style="display: flex"
                 ><span style="flex: 1; height: 28px; background: #1f3a5f"></span
                 ><span style="flex: 1; height: 28px; background: #4f7cac"></span
@@ -307,7 +310,9 @@
               style="width: 96px; font-size: 16px; height: 44px; border-bottom: 1px solid var(--rule)"
             /><span style="flex: 1"></span
             ><button class="g" aria-label="Random colour" title="Random colour">
-              <svg aria-hidden="true"><use href="#i-shuffle"></use></svg></button
+              <svg aria-hidden="true">
+                <use href="#i-shuffle"></use>
+              </svg></button
             ><button class="g" aria-label="Pick colour" title="Pick colour">
               <svg aria-hidden="true"><use href="#i-pipette"></use></svg>
             </button>
@@ -318,6 +323,18 @@
     <!-- Lucide icons used above -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
+        <symbol
+          id="i-arrow-left"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m12 19-7-7 7-7"></path>
+          <path d="M19 12H5"></path>
+        </symbol>
         <symbol
           id="i-brush"
           viewBox="0 0 24 24"
@@ -330,17 +347,6 @@
           <path d="m11 10 3 3"></path>
           <path d="M6.5 21A3.5 3.5 0 1 0 3 17.5a2.62 2.62 0 0 1-.708 1.792A1 1 0 0 0 3 21z"></path>
           <path d="M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031"></path>
-        </symbol>
-        <symbol
-          id="i-chevron-left"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="m15 18-6-6 6-6"></path>
         </symbol>
         <symbol
           id="i-ellipsis"
@@ -368,24 +374,6 @@
             d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"
           ></path>
           <path d="m5.082 11.09 8.828 8.828"></path>
-        </symbol>
-        <symbol
-          id="i-expand"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="m15 15 6 6"></path>
-          <path d="m15 9 6-6"></path>
-          <path d="M21 16v5h-5"></path>
-          <path d="M21 8V3h-5"></path>
-          <path d="M3 16v5h5"></path>
-          <path d="m3 21 6-6"></path>
-          <path d="M3 8V3h5"></path>
-          <path d="M9 9 3 3"></path>
         </symbol>
         <symbol
           id="i-lasso"
@@ -428,6 +416,20 @@
           <rect width="7" height="7" x="14" y="3" rx="1"></rect>
           <rect width="7" height="7" x="14" y="14" rx="1"></rect>
           <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+        </symbol>
+        <symbol
+          id="i-maximize-2"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M15 3h6v6"></path>
+          <path d="m21 3-7 7"></path>
+          <path d="m3 21 7-7"></path>
+          <path d="M9 21H3v-6"></path>
         </symbol>
         <symbol
           id="i-paint-bucket"

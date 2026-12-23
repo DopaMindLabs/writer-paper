@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="./screens.css" />
   </head>
   <body>
-    <div class="tk" style="width: 390px; height: 844px">
+    <div class="tk touch phone" style="width: 390px; height: 844px">
       <header
         class="r lg"
         style="
@@ -19,7 +19,7 @@
         "
       >
         <a class="g" href="./s1-phone-gallery.html" aria-label="Gallery" title="Gallery"
-          ><svg aria-hidden="true"><use href="#i-chevron-left"></use></svg
+          ><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg
         ></a>
         <h1 class="ttl" style="font-size: 18px; margin-left: 4px">Untitled</h1>
         <span style="flex: 1"></span
@@ -228,7 +228,9 @@
                 padding: 0 2px;
               "
               ><button class="g" aria-label="Another one" title="Another one">
-                <svg aria-hidden="true"><use href="#i-shuffle"></use></svg></button
+                <svg aria-hidden="true">
+                  <use href="#i-shuffle"></use>
+                </svg></button
             ></span>
           </div>
         </div>
@@ -255,7 +257,9 @@
         ><button class="g" aria-label="Eraser" title="Eraser">
           <svg aria-hidden="true"><use href="#i-eraser"></use></svg></button
         ><button class="g" aria-label="More tools" title="More tools">
-          <svg aria-hidden="true"><use href="#i-pencil-ruler"></use></svg></button
+          <svg aria-hidden="true">
+            <use href="#i-pencil-ruler"></use>
+          </svg></button
         ><a class="g" href="./s8-phone-colour-palettes.html" aria-label="Colour"
           ><span
             style="
@@ -295,6 +299,18 @@
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
         <symbol
+          id="i-arrow-left"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m12 19-7-7 7-7"></path>
+          <path d="M19 12H5"></path>
+        </symbol>
+        <symbol
           id="i-brush"
           viewBox="0 0 24 24"
           fill="none"
@@ -306,17 +322,6 @@
           <path d="m11 10 3 3"></path>
           <path d="M6.5 21A3.5 3.5 0 1 0 3 17.5a2.62 2.62 0 0 1-.708 1.792A1 1 0 0 0 3 21z"></path>
           <path d="M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031"></path>
-        </symbol>
-        <symbol
-          id="i-chevron-left"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="m15 18-6-6 6-6"></path>
         </symbol>
         <symbol
           id="i-ellipsis"

@@ -61,6 +61,7 @@ body {
   --rule: #e5e5e5;
   --rule-s: #f0f0f0;
   --desk: #f4f4f4;
+  --warn: #e65c00;
   --success: #1b9a52;
   --success-deep: #17695a;
   font-family: 'Geist', system-ui, sans-serif;
@@ -208,7 +209,97 @@ a:hover {
 }
 .sec {
   background: var(--paper);
-  border-color: var(--rule) !important;
+}
+/* Switch. Bigger on touch screens. */
+.sw {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border-radius: 99px;
+  border: 1px solid var(--ink-3);
+  background: var(--paper);
+  flex-shrink: 0;
+}
+.sw span {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 99px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--ink-3);
+}
+.sw.on {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.sw.on span {
+  left: 13px;
+  box-shadow: none;
+}
+.touch .sw {
+  width: 44px;
+  height: 24px;
+}
+.touch .sw span {
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+}
+.touch .sw.on span {
+  left: 22px;
+}
+/* Settings: a row with its name left and its control right, and a group of rows. */
+.srow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 48px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--rule-s);
+  font-size: 13px;
+  line-height: 18px;
+}
+.srow:last-child {
+  border-bottom: 0;
+}
+.sl {
+  font-weight: 500;
+}
+.sgrp {
+  padding: 22px 0 4px;
+  margin: 0;
+  font-weight: 400;
+}
+.touch .srow {
+  font-size: 14px;
+  line-height: 20px;
+  min-height: 52px;
+}
+.phone .srow {
+  font-size: 16px;
+  line-height: 22px;
+}
+.phone .srow [aria-haspopup='listbox'] {
+  font-size: 16px !important;
+}
+.phone .sl {
+  font-weight: 400;
+}
+.phone .swl {
+  font-size: 16px;
+  line-height: 22px;
+}
+/* Handle at the top of a phone sheet. */
+.grab {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: #d4d4d4;
+  margin: 8px auto 0;
 }
 /* Handwriting on the canvas. */
 .hand {

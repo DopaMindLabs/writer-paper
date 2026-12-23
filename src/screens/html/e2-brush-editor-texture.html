@@ -16,9 +16,13 @@
               ><button class="g" aria-label="Duplicate" title="Duplicate">
                 <svg aria-hidden="true"><use href="#i-copy"></use></svg></button
               ><button class="g" aria-label="Export brush" title="Export brush">
-                <svg aria-hidden="true"><use href="#i-share"></use></svg></button
+                <svg aria-hidden="true">
+                  <use href="#i-share"></use>
+                </svg></button
               ><button class="g" aria-label="Reset" title="Reset">
-                <svg aria-hidden="true"><use href="#i-rotate-ccw"></use></svg></button
+                <svg aria-hidden="true">
+                  <use href="#i-rotate-ccw"></use>
+                </svg></button
               ><a class="g" href="./d-brushes.html" aria-label="Close" title="Close"
                 ><svg aria-hidden="true"><use href="#i-x"></use></svg></a
             ></span>
@@ -174,33 +178,9 @@
             </div>
             <div style="width: 300px">
               <div class="r" style="justify-content: space-between; gap: 12px; min-height: 32px">
-                <span class="t">Invert texture</span
-                ><button
-                  role="switch"
-                  aria-checked="false"
-                  aria-label="Invert texture"
-                  style="
-                    position: relative;
-                    width: 28px;
-                    height: 16px;
-                    border-radius: 99px;
-                    border: 1px solid var(--ink-3);
-                    background: var(--paper);
-                    flex-shrink: 0;
-                  "
-                >
-                  <span
-                    style="
-                      position: absolute;
-                      top: 1px;
-                      width: 12px;
-                      height: 12px;
-                      border-radius: 99px;
-                      left: 1px;
-                      background: var(--paper);
-                      box-shadow: 0 0 0 1px var(--ink-3);
-                    "
-                  ></span>
+                <span class="t swl">Invert texture</span
+                ><button role="switch" aria-checked="false" aria-label="Invert texture" class="sw">
+                  <span></span>
                 </button>
               </div>
             </div>
@@ -245,7 +225,9 @@
               "
             /><span style="position: absolute; right: 8px; bottom: 8px"
               ><button class="g" aria-label="Clear" title="Clear">
-                <svg aria-hidden="true"><use href="#i-eraser"></use></svg></button
+                <svg aria-hidden="true">
+                  <use href="#i-eraser"></use>
+                </svg></button
             ></span>
           </div>
         </div>

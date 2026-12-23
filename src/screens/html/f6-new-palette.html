@@ -151,7 +151,9 @@
                 box-sizing: border-box;
               "
             >
-              <svg width="16" height="16" aria-hidden="true"><use href="#i-plus"></use></svg>
+              <svg width="16" height="16" aria-hidden="true">
+                <use href="#i-plus"></use>
+              </svg>
             </button>
           </div>
           <div style="width: 100%">
@@ -164,62 +166,15 @@
           </div>
           <div>
             <div class="r" style="justify-content: space-between; gap: 12px; min-height: 32px">
-              <span class="t">Add to favourites</span
-              ><button
-                role="switch"
-                aria-checked="true"
-                aria-label="Add to favourites"
-                style="
-                  position: relative;
-                  width: 28px;
-                  height: 16px;
-                  border-radius: 99px;
-                  border: 1px solid var(--ink);
-                  background: var(--ink);
-                  flex-shrink: 0;
-                "
-              >
-                <span
-                  style="
-                    position: absolute;
-                    top: 1px;
-                    width: 12px;
-                    height: 12px;
-                    border-radius: 99px;
-                    left: 13px;
-                    background: var(--paper);
-                  "
-                ></span>
+              <span class="t swl">Add to favourites</span
+              ><button role="switch" aria-checked="true" aria-label="Add to favourites" class="sw on">
+                <span></span>
               </button>
             </div>
             <div class="r" style="justify-content: space-between; gap: 12px; min-height: 32px">
-              <span class="t">Show on canvas</span
-              ><button
-                role="switch"
-                aria-checked="false"
-                aria-label="Show on canvas"
-                style="
-                  position: relative;
-                  width: 28px;
-                  height: 16px;
-                  border-radius: 99px;
-                  border: 1px solid var(--ink-3);
-                  background: var(--paper);
-                  flex-shrink: 0;
-                "
-              >
-                <span
-                  style="
-                    position: absolute;
-                    top: 1px;
-                    width: 12px;
-                    height: 12px;
-                    border-radius: 99px;
-                    left: 1px;
-                    background: var(--paper);
-                    box-shadow: 0 0 0 1px var(--ink-3);
-                  "
-                ></span>
+              <span class="t swl">Show on canvas</span
+              ><button role="switch" aria-checked="false" aria-label="Show on canvas" class="sw">
+                <span></span>
               </button>
             </div>
           </div>
