@@ -94,6 +94,33 @@ test('opens the quick menu at the pen and keeps the pen button independent of pa
   await expect(button('Colour')).toHaveAttribute('title',/ffffff/i);
 });
 
+test('shows both wing tips on a phone with a vivid painted wing and a removable tracing guide',async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  const {canvas,click,draw}=await workspace(page,true);
+  const guide=page.locator('.wing-guide');
+  await expect(guide).toBeInViewport({ratio:1});
+  await expect(canvas).toBeInViewport({ratio:1});
+  const colour=()=>canvas.evaluate((node:HTMLCanvasElement)=>{
+    const ctx=node.getContext('2d');
+    if (!ctx) throw new Error('Missing canvas');
+    const pixels=ctx.getImageData(0,0,node.width/2,node.height).data;
+    let warm=0,blue=0;
+    for (let i=0;i<pixels.length;i+=4) {
+      const [r,g,b]=[pixels[i],pixels[i+1],pixels[i+2]];
+      if (r>225 && g>45 && g<204 && b<55) warm++;
+      if (b>205 && r<75) blue++;
+    }
+    return {warm:4*warm/pixels.length,blue:4*blue/pixels.length};
+  });
+  await expect.poll(async ()=>(await colour()).warm).toBeGreaterThan(0.15);
+  await click('Another drawing');
+  await expect.poll(async ()=>(await colour()).blue).toBeGreaterThan(0.15);
+  const before=await canvas.boundingBox();
+  await draw(0.7,0.8);
+  await expect(guide).toHaveCount(0);
+  expect(await canvas.boundingBox()).toEqual(before);
+});
+
 test('opens a Paper file directly from the first header on a phone',async ({page})=>{
   await page.setViewportSize({width:390,height:844});
   const {button}=await workspace(page,true);

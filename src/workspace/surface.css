@@ -179,7 +179,7 @@
 .paper-ui .welcome h1 { font-size:40px; line-height:1.15; }
 .paper-ui[data-touch] .welcome h1 { font-size:36px; }
 .paper-ui .welcome > div { display:flex; gap:10px; justify-content:center; }
-.paper-ui .welcome[data-phone=true] header { justify-content:space-between; padding:0 8px 0 16px; margin-bottom:clamp(8px,5dvh,42px); }
+.paper-ui .welcome[data-phone=true] header { justify-content:space-between; padding:0 8px 0 16px; margin-bottom:clamp(8px,38dvh - 230px,42px); }
 .paper-ui .welcome[data-phone=true] h1 { text-align:left; font-size:30px; }
 .paper-ui .welcome[data-phone=true] > div { flex-direction:column; gap:0; }
 .paper-ui .welcome[data-phone=true] > div button {

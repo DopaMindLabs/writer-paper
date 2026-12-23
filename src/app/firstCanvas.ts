@@ -1,24 +1,24 @@
-import { makeLayer, makeShape, newCanvas, type Coord, type Paint } from '@dopamindlabs/writer-paper/drawing';
+import { makeLayer, makeShape, newCanvas, type Coord, type Paint, type Shape } from '@dopamindlabs/writer-paper/drawing';
+import { forewing, hindwing } from './butterflyWings';
 
-const midnight = '#201d23', cream = '#fff1d2', gold = '#eda957';
-const wings = [
-  {upper:['#373748','#49516a','#7794ad','#abc6d1','#cccac4','#df9e6d','#ca6447','#b44d38'],
-    lower:['#564360','#876081','#ccafa1','#f5e1c4','#e18d52','#c76547'],spots:7},
-  {upper:['#162536','#396994','#84cfe2','#5cb6a6','#154650'],
-    lower:['#223144','#4b658d','#b4cfe4','#73c8bd','#2c6e7c'],spots:4},
-  {upper:['#352031','#873d50','#dc7765','#f7c867','#ca5531'],
-    lower:['#512838','#ba526a','#f7a173','#ffe09c','#ba6249'],spots:5},
+const ink='#130e1a', pearl='#fff9e6';
+const palettes=[
+  {rim:'#24121c', cells:['#7c061a','#f32908','#ff6d00','#ffb714','#ff7b00','#ff420c'],tip:'#ffd65c'},
+  {rim:'#161744', cells:['#180b65','#4332ef','#0955ff','#00aaff','#15e8ee','#076aff'],tip:'#8ffff4'},
+  {rim:'#33103c', cells:['#560b74','#ba0a80','#fa1777','#ff4853','#ff8737','#ffb433'],tip:'#ffe193'},
 ];
+type Palette=typeof palettes[number];
 
-// Each wing cell is an ordinary editable polygon. The first pair is the starting
-// point and every three pairs after it describe the next cubic Bézier segment.
+const point=(x:number,y:number)=>({x:Math.round(x*100)/100,y:Math.round(y*100)/100});
+
+// Sample the same cubic curves the tracing guide uses into editable Paper shapes.
 function curve([x,y,...rest]:number[]) {
-  const path:Coord[] = [{x,y}];
+  const path:Coord[]=[{x,y}];
   for (let i=0;i<rest.length;i+=6) {
-    const [a,b,c,d,u,v] = rest.slice(i,i+6);
-    for (let step=1;step<=12;step++) {
-      const t=step/12, r=1-t;
-      path.push({x:r**3*x+3*r*r*t*a+3*r*t*t*c+t**3*u, y:r**3*y+3*r*r*t*b+3*r*t*t*d+t**3*v});
+    const [a,b,c,d,u,v]=rest.slice(i,i+6);
+    for (let step=1;step<=16;step++) {
+      const t=step/16, r=1-t;
+      path.push(point(r**3*x+3*r*r*t*a+3*r*t*t*c+t**3*u,r**3*y+3*r*r*t*b+3*r*t*t*d+t**3*v));
     }
     x=u;
     y=v;
@@ -26,113 +26,102 @@ function curve([x,y,...rest]:number[]) {
   return path;
 }
 
-function patch(fill:Paint, coords:number[]) {
-  return makeShape('polygon',curve(coords),{fill,colour:midnight,width:3});
+function patch(fill:Paint,coords:number[]) {
+  return makeShape('polygon',curve(coords),{fill,colour:ink,width:0.35});
 }
 
-function vein(coords:number[], width=1.6, colour=midnight) {
-  return makeShape('line',curve(coords),{colour,width});
+function spot([x,y,rx,ry,angle=0]:number[],colour=pearl) {
+  const shape=makeShape('ellipse',[point(x-rx,y-ry),point(x+rx,y+ry)],{fill:colour,colour,width:0.2});
+  if (angle) {
+    const c=Math.cos(angle*Math.PI/180),s=Math.sin(angle*Math.PI/180);
+    shape.matrix=[c,s,-s,c,x-c*x+s*y,y-s*x-c*y];
+  }
+  return shape;
 }
 
-function spot(colour:string, [x,y,r]:number[]) {
-  return makeShape('ellipse',[{x:x-r,y:y-r},{x:x+r,y:y+r}],{fill:colour,colour,width:0.6});
-}
-
-const lower = [567,315, 490,315,352,345,200,382, 173,459,218,545,308,581,
-  352,598,280,664,280,706, 278,747,328,750,345,711, 372,648,375,607,406,582,
-  499,562,538,428,567,315];
-const upper = [568,279, 455,119,224,18,24,42, 0,95,91,157,154,341,
-  220,341,386,318,568,308, 574,294,569,288,568,279];
-
-// Taper the pen strokes as they fan out from the wing root.
-function hatching(origin:Coord,edge:number[],count:number) {
-  const rim=curve(edge);
-  return Array.from({length:count},(_,i)=>{
-    const point=rim[Math.floor(i*rim.length/count)];
-    const along=(fraction:number)=>({
-      x:origin.x+(point.x-origin.x)*fraction, y:origin.y+(point.y-origin.y)*fraction,
-    });
-    const from=i%3===0 ? 0.06 : 0.91+0.07*Math.sin(i*107);
-    const to=i%3===0 ? 0.13+0.2*Math.sin(i*71)**2 : Math.max(0.7,from-0.09);
-    const base=along(from);
-    return makeShape('polygon',[base,{x:base.x+1.6,y:base.y+1.7},along(to)],
-      {width:0.35,fill:midnight,colour:midnight,opacity:0.78});
+// Draw short, tapered strokes into each cell from its veins. Keep the texture
+// deterministic so the very first mark never changes the illustration.
+function scales(points:Coord[],tip:string) {
+  const centre=points.reduce((sum,p)=>({x:sum.x+p.x/points.length,y:sum.y+p.y/points.length}),{x:0,y:0});
+  return Array.from({length:22},(_,i)=>{
+    const p=points[Math.floor(i*(points.length-1)/22)];
+    const dark=i%3!==1;
+    const tint=dark ? ink : tip;
+    const length=0.14+0.47*Math.sin(i*42+p.y)**2;
+    const dx=(centre.x-p.x)*length, dy=(centre.y-p.y)*length;
+    const end=point(p.x+dx,p.y+dy);
+    const offset=point(p.x+dx*0.12-dy*0.016,p.y+dy*0.12+dx*0.016);
+    return makeShape('polygon',[p,offset,end],{fill:tint,colour:tint,width:0.1,opacity:dark?0.26:0.44});
   });
 }
 
-function hindwing(colours:string[]) {
-  const edge=[272,369, 296,394,243,399,273,420, 294,440,258,449,289,462,
-    327,475,295,493,329,507, 362,518,344,572,374,552];
+function wing(side:typeof hindwing,design:Palette) {
+  const rim:Paint={kind:'linear',points:[point(50,60),point(510,410)],colours:[design.rim,ink,'#080919',design.rim]};
   return [
-    patch({kind:'linear',points:[{x:215,y:495},{x:532,y:378}],colours},lower),
-    patch('#808da1',[307,581, 353,596,280,665,280,706, 278,747,328,750,345,711,
-      372,648,375,607,406,582, 365,542,349,573,307,581]),
-    vein(edge,8,cream), vein(edge.map((n,i)=>i%2?n:n-13),2),
-    ...[[191,406],[212,469],[255,525],[311,577],[386,559],[446,524],[503,457]]
-      .map(([x,y])=>vein([565,322,485,342,(x+540)/2,(y+300)/2,x,y])),
-    ...[0,1,2,3,4,5].map(i=>vein([337+i*5,586,359,620,283+i*8,674,284+i*6,714],1)),
-    ...hatching({x:568,y:322},lower,154),
-    ...eye(344,456,37),
-  ];
-}
-
-function forewing(colours:string[],spots:number) {
-  const edge=[129,47, 105,71,156,78,144,98, 134,119,180,118,167,140,
-    152,163,211,172,196,192, 182,215,230,220,218,241, 204,261,268,280,245,325];
-  return [
-    patch({kind:'linear',points:[{x:60,y:120},{x:500,y:260}],colours},upper),
-    vein(edge,9,cream), vein(edge.map((n,i)=>i%2?n:n-14),2),
-    ...[[25,49],[35,92],[64,140],[99,214],[125,274],[154,337],[246,328]]
-      .map(([x,y],i)=>vein([568,294,425+i*15,161+i*29,155,60+i*49,x,y],i%3===0?2.8:1.5)),
-    ...[[77,77],[83,98],[94,121],[104,149],[120,186],[138,230],[160,265]].slice(0,spots).map(([x,y])=>spot(cream,[x,y,5])),
-    ...Array.from({length:44},(_,i) => {
-      const t=i/44, x=30+t*94, y=54+t*217;
-      return makeShape('line',[{x,y},{x:x+23+16*Math.sin(i*15),y:y+17-14*t}],{width:1,opacity:0.64});
+    patch(rim,side.rim),
+    ...side.cells.flatMap((cell,i)=>{
+      const radius=464+60*Math.sin(1.7*i);
+      const shape=patch({kind:'radial',points:[point(568,332),point(568-radius,332)],colours:design.cells},cell);
+      return [shape,...scales(shape.points,design.tip)];
     }),
-    ...hatching({x:568,y:294},upper,198),
-    ...eye(280,192,44),
+    ...side.spots.map(values=>spot(values)),
   ];
 }
 
-function eye(x:number,y:number,r:number) {
-  const rings = [midnight,cream,gold,midnight,'#b65537',midnight].map((c,i) =>
-    spot(c,[x,y,r*[1,.93,.75,.61,.55,.39][i]]));
-  const rays = Array.from({length:32},(_,i)=>{
-    const angle=i*Math.PI/16;
-    const at = (d:number) => ({x:x+d*r*Math.cos(angle),y:y+d*r*Math.sin(angle)});
-    return makeShape('line',[at(.71),at(.88)],{width:1.2});
-  });
-  return [...rings,...rays,spot(cream,[x+7,y-6,3.5])];
+function wingTips(design:Palette) {
+  const glass:Paint={kind:'linear',points:[point(100,91),point(219,232)],colours:[pearl,design.tip,design.cells[3]]};
+  return forewing.windows.map(coords=>patch(glass,coords));
 }
 
-// The dotted half shares the exact outline of the editable marks.
-export const outlines = [upper,lower].map(coords =>
-  curve(coords).map(p=>[1160-p.x,p.y].join(',')).join(' '));
+function antenna(side:number) {
+  const x=(offset:number)=>580+side*offset;
+  return [
+    makeShape('line',curve([x(7),240,x(19),194,x(61),108,x(119),74]),{colour:ink,width:3.2}),
+    patch(ink,[x(103),85,x(113),78,x(130),54,x(137),62,x(145),72,x(119),76,x(103),85]),
+    spot([x(132),65,3,1.3,-side*37],'#887586'),
+  ];
+}
 
 function body() {
-  const antenna = vein([573,206, 548,148,488,97,440,87],2);
-  const feathers = Array.from({length:38},(_,i)=>{
-    const x=444+3.3*i, y=88+1.25*i+0.045*i*i;
-    return makeShape('line',[{x:x-10,y:y+9},{x:x+7,y:y-9}],{width:1.2});
-  });
-  const thorax = patch('#4b2824',[580,205, 536,207,530,322,580,323, 629,322,627,207,580,205]);
-  return [antenna,...feathers,
-    patch(gold,[580,305, 532,299,562,508,580,526, 599,502,627,298,580,305]),
-    ...[332,361,391,420,450,478,498].map((y,i) => vein([555+i*2,y,571,y+9,589,y+9,605-i*2,y],2)),
-    spot(midnight,[580,210,18]),thorax,
-    ...Array.from({length:100},(_,i)=>{
-      const x=Math.cos(i*2.4), y=Math.sin(i*2.4);
-      const spread=1+0.19*Math.sin(i*17);
-      return makeShape('line',[{x:580+12*x,y:262+18*y},{x:580+39*spread*x,y:262+57*spread*y}],
-        {width:1.75,colour:i%3?midnight:'#d67850'});
+  const shell:Paint={kind:'linear',points:[point(557,300),point(603,300)],colours:[ink,'#48333b','#191423','#070817',ink]};
+  return [
+    ...antenna(-1),...antenna(1),
+    patch(shell,[580,333, 550,334,559,499,574,538, 578,551,582,551,586,538,
+      601,499,610,334,580,333]),
+    ...[376,398,420,441,461,480,498,514,528].map((y,i)=>{
+      const r=18-i*1.1;
+      return makeShape('line',curve([580-r,y,570,y+8,590,y+8,580+r,y]),{width:2.5,colour:'#66515a'});
     }),
+    spot([580,242,17,18],ink),
+    patch(shell,[580,256, 545,255,551,364,580,358, 609,364,615,255,580,256]),
+    ...Array.from({length:52},(_,i)=>{
+      const a=i*2.4,x=Math.cos(a),y=Math.sin(a);
+      const r=1+0.13*Math.sin(i*3.1);
+      return makeShape('line',[point(580+13*x,300+28*y),point(580+27*r*x,308+51*r*y)],
+        {width:1.6,colour:i%5?ink:'#ba7853',opacity:0.79});
+    }),
+    ...[-1,1].flatMap(side=>bodySpots(side)),
   ];
+}
+
+function bodySpots(side:number) {
+  const x=(offset:number)=>580+side*offset;
+  return [
+    spot([x(13),239,6,9],'#070813'),spot([x(14),235,2,2]),
+    spot([x(5),251,2.7,3.8]),spot([x(10),269,4,6,side*33]),
+    spot([x(17),285,3,4]),spot([x(18),307,2.8,5]),spot([x(15),333,3,4]),
+    ...[371,394,416,436,456,475,493,510].map((y,i)=>spot([x(16-i*0.85),y,2.4-i*0.12,3.7-i*0.18],'#efa85f')),
+  ];
+}
+
+export function paintedWings(variation:number) {
+  const design=palettes[variation%palettes.length];
+  return [...wing(hindwing,design),...wing(forewing,design),...wingTips(design)];
 }
 
 export function firstCanvas(variation=0) {
-  const design=wings[variation%wings.length];
-  const drawing = newCanvas({width:1160,height:780});
-  const wing = makeLayer('Butterfly',[...hindwing(design.lower),...forewing(design.upper,design.spots),...body()]);
-  drawing.frames[0].layers=[wing,makeLayer('Ink')];
+  const drawing=newCanvas({width:1160,height:780});
+  const shapes:Shape[]=[...paintedWings(variation),...body()];
+  drawing.frames[0].layers=[makeLayer('Butterfly',shapes),makeLayer('Ink')];
   return drawing;
 }

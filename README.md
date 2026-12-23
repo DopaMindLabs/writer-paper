@@ -10,8 +10,9 @@ clearing data or moving to another device.
 ## Standalone apps
 
 Use Node.js 24 and npm ci. All targets share src/app and src/main.tsx.
-On first open, finish the butterfly or choose **Blank canvas**. The wing
-and your ink are separate editable layers. The first stroke saves the drawing
+On first open, finish the monarch butterfly or choose **Blank canvas**.
+**Another drawing** cycles through orange, blue and pink wings.
+The butterfly and your ink are separate editable layers. The first stroke saves the drawing
 without moving the paper. Open **Gallery** to switch canvases, search typed text
 and tags or import JSON. **Gallery options** includes handwritten pages and installation. Existing pages open in
 the handwriting editor. Use **Pages → New drawing** to return to drawing.
