@@ -1,5 +1,6 @@
 export { allTools, standardTools, type ToolId } from '../workspace/tools';
 export { starterNames, type StarterName } from '../workspace/starters';
+export type { FocusPlan } from '../workspace/windows/FocusWindow';
 
 export const modes = {
   eraser:['Hard edge','Soft edge','Whole strokes'],
@@ -10,4 +11,3 @@ export const modes = {
   transform:[],text:[],
 };
 export type OptionSet = keyof typeof modes;
-export type FocusPlan = {minutes:number; goal:string; tools:string[]; showTime:boolean; fadeLayers:boolean};

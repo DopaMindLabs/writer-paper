@@ -1,11 +1,11 @@
 import { FocusWindow } from '../workspace/windows/FocusWindow';
 import type { Workspace } from './useWorkspace';
 
-export function Focus({w}:{w:Workspace}) {
+export const Focus = ({w}:{readonly w:Workspace}) => {
   return <FocusWindow onClose={w.close} onStart={plan=>{
-    w.concentrate({...plan,minutes:plan.minutes ?? 0,tools:[...plan.tools]});
+    w.concentrate(plan);
     w.start(false);
     w.tool('brush');
     w.close();
   }}/>;
-}
+};

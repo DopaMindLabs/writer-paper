@@ -69,6 +69,17 @@ export const Preferences: Story = {
   },
 };
 
+export const UntimedFocus: Story = {
+  render:Canvas.render,
+  play:async ({canvas,userEvent})=>{
+    await userEvent.click(canvas.getByRole('button',{name:'More'}));
+    await userEvent.click(await canvas.findByRole('menuitem',{name:'Focus'}));
+    await userEvent.click(await canvas.findByRole('button',{name:'Start'}));
+    await expect(await canvas.findByRole('button',{name:'End focus'})).toBeVisible();
+    await expect(canvas.queryByRole('progressbar',{name:'Time used'})).toBeNull();
+  },
+};
+
 export const Tablet: Story = {
   decorators:[Story => <DeviceContext value="tablet"><Story/></DeviceContext>],
   globals:{viewport:{value:'tablet',isRotated:true}},
