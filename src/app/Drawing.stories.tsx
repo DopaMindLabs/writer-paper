@@ -60,6 +60,15 @@ export const ColourWheel: Story = {
   },
 };
 
+export const Preferences: Story = {
+  render:Canvas.render,
+  play:async ({canvas,userEvent})=>{
+    await userEvent.click(canvas.getByRole('button',{name:'More'}));
+    await userEvent.click(await canvas.findByRole('menuitem',{name:'Preferences'}));
+    await expect(await canvas.findByRole('heading',{name:'Preferences'})).toBeVisible();
+  },
+};
+
 export const Tablet: Story = {
   decorators:[Story => <DeviceContext value="tablet"><Story/></DeviceContext>],
   globals:{viewport:{value:'tablet',isRotated:true}},
