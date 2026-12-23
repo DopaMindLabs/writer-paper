@@ -76,6 +76,24 @@ The screens win. Bring these in line when you next touch the part.
 | Focus | Size and Colour strip as things to keep on screen |
 | Preferences | Shortcuts, Appearance, Storage, Backup, and the full bar and menu editors |
 
+### Where the running app looks different
+
+Checked on 23 December 2026 against `feat/complete-paper` at `a051616`, on a computer, tablet and phone. Most useful first. The screens win unless a row says otherwise.
+
+| # | Where | In the app | On the screen |
+| --- | --- | --- | --- |
+| 1 | Size and opacity, everywhere | Two upright sliders with no names. On a phone they cover the edge of the page | One button beside Colour, and a panel: [R19](../screens/html/r19-tablet-size-and-opacity.html) |
+| 2 | Search, in the gallery and More menu | Two boxes, one inside the other. The field draws its own focus outline inside the box | One outline, on the box: [R12](../screens/html/r12-tablet-search.html) |
+| 3 | Tablet panels | Layers, Guides and More all open on the left, beside the tools | Layers sits on the right. Guides and More drop from their own button: [R3](../screens/html/r3-tablet-layers.html), [R17](../screens/html/r17-tablet-paper.html), [R18](../screens/html/r18-tablet-more-menu.html) |
+| 4 | Tablet tools | Finger is black whenever finger drawing is on, so two tools look chosen | Black for the chosen tool only. Finger drawing is a switch in Preferences |
+| 5 | Tablet top bar | Brush name, zoom, Fit canvas and Full screen as well | Guides, Adjust, Layers, Export, More: [R1](../screens/html/r1-tablet-drawing.html) |
+| 6 | Gallery | A bottom row (New handwriting page, See a sample, Organise) and a block about installing. Sort and Import are words. Duplicate and Delete cover each picture on touch screens | No bottom row. Icons for Sort, Import and Select several. Duplicate and Delete come after Select several: [R2](../screens/html/r2-tablet-gallery.html) |
+| 7 | Phone, More tools | The same three dots as More | `pencil-ruler`: [S2](../screens/html/s2-phone-drawing.html) |
+| 8 | More menu | No Canvas size, Elements, Time-lapse, Layouts or Arrange buttons | [O6](../screens/html/o6-more-menu.html) |
+| 9 | Guides | Symmetry choices in lower case, and no rulers or perspective | Sentence case, with both: [R17](../screens/html/r17-tablet-paper.html) |
+
+The tool names on a tablet are meant to be there. See the [design guide](./design-guide.md).
+
 ## 4. What the app keeps
 
 One store on the device. Nothing leaves it unless the person exports or shares.
