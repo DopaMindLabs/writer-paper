@@ -4,6 +4,7 @@ import {
   type Layer, type Mark, type Paper, type Sample, type Symmetry,
 } from '@dopamindlabs/writer-paper/drawing';
 import { modes, type ToolId, type OptionSet } from './tools';
+import { hasOption } from '../workspace/options';
 
 type StrokeSettings = {mode:'freehand'|'steady'|'tidy'; steadiness:number; snapAngles:boolean};
 
@@ -49,6 +50,11 @@ const ends = (points: Sample[]): [Coord, Coord] => {
 const shapes = {Rectangle:'rectangle', Ellipse:'ellipse', Arrow:'arrow', Line:'line'} as const;
 const annotations = {Label:'label', Number:'number', Arrow:'arrow', Box:'box', Highlight:'highlight', 'Scale bar':'scale'} as const;
 
+const drawingOption = <Options extends object>(options: Options, name: string) => {
+  if (!hasOption(options, name)) throw new Error('Unknown drawing option');
+  return options[name];
+};
+
 export const draw = (layer: Layer, stroke: Stroke, options: { settings: Settings; paper: Paper }) => {
   const {settings:s} = options;
   const {points, seed} = stroke;
@@ -66,7 +72,7 @@ export const draw = (layer: Layer, stroke: Stroke, options: { settings: Settings
     return;
   }
   if (s.tool === 'annotate' && s.mode.annotate[0] !== 'Draw around') {
-    const kind = annotations[s.mode.annotate[0] as keyof typeof annotations];
+    const kind = drawingOption(annotations, s.mode.annotate[0]);
     return addMarks(layer,annotate(kind,[a,b],s.text || String(layer.marks.length+1)));
   }
   freehand(layer, stroke, options);
@@ -116,7 +122,7 @@ export const revise = (doc:DrawingDocument, layer:Layer, {ids,action}: {ids:numb
 const shape = (layer:Layer,[a,b]:[Coord,Coord],s:Settings) => {
   const {width,colour,opacity} = s.ink;
   const flags = s.mode.shapes;
-  const shape = makeShape(shapes[flags[0] as keyof typeof shapes], [a,b], {
+  const shape = makeShape(drawingOption(shapes, flags[0]), [a,b], {
     width, colour, opacity, fill:flags.includes('Fill inside') ? colour : undefined,
   });
   return addMarks(layer, shapeMarks(shape, {

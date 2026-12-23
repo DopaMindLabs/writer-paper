@@ -32,6 +32,15 @@ it('draws text, brush outlines and precise shapes with the toggled options', () 
   expect(validateDrawing(doc)).toEqual(doc);
 });
 
+it('rejects unknown shape and annotation options without changing the layer', () => {
+  const {layer, settings, mark} = setup();
+  settings.mode.shapes = ['Unknown'];
+  settings.mode.annotate = ['constructor'];
+  expect(() => mark('shapes')).toThrow('Unknown drawing option');
+  expect(() => mark('annotate')).toThrow('Unknown drawing option');
+  expect(layer.marks).toHaveLength(0);
+});
+
 it('creates flat and gradient fills and both typed and freehand annotations', () => {
   const {layer,doc,settings,mark} = setup();
   for (const name of ['Flat colour','Round gradient','Straight gradient']) {
