@@ -28,31 +28,63 @@
               box-sizing: border-box;
             "
           >
-            <button aria-pressed="false" class="r" style="width: 100%; padding: 10px 20px; text-align: left">
+            <button
+              aria-pressed="false"
+              class="r"
+              style="width: 100%; padding: 10px 20px; text-align: left; color: var(--ink-2)"
+            >
               <span style="font-size: 13px; flex: 1">Paper file</span
-              ><span style="font-size: 12px; opacity: 0.75">Keeps layers</span></button
+              ><span class="cap" style="font-weight: 400">Keeps layers</span></button
             ><button
               aria-pressed="true"
               class="r"
-              style="width: 100%; padding: 10px 20px; text-align: left; background: var(--ink); color: var(--paper)"
+              style="
+                width: 100%;
+                padding: 10px 20px;
+                text-align: left;
+                background: var(--paper);
+                color: var(--ink);
+                font-weight: 500;
+                box-shadow: inset 1px 0 var(--ink);
+              "
             >
               <span style="font-size: 13px; flex: 1">PNG</span
-              ><span style="font-size: 12px; opacity: 0.75">Clear background</span></button
-            ><button aria-pressed="false" class="r" style="width: 100%; padding: 10px 20px; text-align: left">
+              ><span class="cap" style="font-weight: 400">Clear background</span></button
+            ><button
+              aria-pressed="false"
+              class="r"
+              style="width: 100%; padding: 10px 20px; text-align: left; color: var(--ink-2)"
+            >
               <span style="font-size: 13px; flex: 1">JPEG</span
-              ><span style="font-size: 12px; opacity: 0.75">Smaller picture</span></button
-            ><button aria-pressed="false" class="r" style="width: 100%; padding: 10px 20px; text-align: left">
+              ><span class="cap" style="font-weight: 400">Smaller picture</span></button
+            ><button
+              aria-pressed="false"
+              class="r"
+              style="width: 100%; padding: 10px 20px; text-align: left; color: var(--ink-2)"
+            >
               <span style="font-size: 13px; flex: 1">PSD</span
-              ><span style="font-size: 12px; opacity: 0.75">Layers for other apps</span></button
-            ><button aria-pressed="false" class="r" style="width: 100%; padding: 10px 20px; text-align: left">
+              ><span class="cap" style="font-weight: 400">Layers for other apps</span></button
+            ><button
+              aria-pressed="false"
+              class="r"
+              style="width: 100%; padding: 10px 20px; text-align: left; color: var(--ink-2)"
+            >
               <span style="font-size: 13px; flex: 1">TIFF</span
-              ><span style="font-size: 12px; opacity: 0.75">Layers, for print</span></button
-            ><button aria-pressed="false" class="r" style="width: 100%; padding: 10px 20px; text-align: left">
+              ><span class="cap" style="font-weight: 400">Layers, for print</span></button
+            ><button
+              aria-pressed="false"
+              class="r"
+              style="width: 100%; padding: 10px 20px; text-align: left; color: var(--ink-2)"
+            >
               <span style="font-size: 13px; flex: 1">PDF</span
-              ><span style="font-size: 12px; opacity: 0.75">One or many pages</span></button
-            ><button aria-pressed="false" class="r" style="width: 100%; padding: 10px 20px; text-align: left">
+              ><span class="cap" style="font-weight: 400">One or many pages</span></button
+            ><button
+              aria-pressed="false"
+              class="r"
+              style="width: 100%; padding: 10px 20px; text-align: left; color: var(--ink-2)"
+            >
               <span style="font-size: 13px; flex: 1">BMP</span
-              ><span style="font-size: 12px; opacity: 0.75">No layers</span>
+              ><span class="cap" style="font-weight: 400">No layers</span>
             </button>
           </div>
           <div style="flex: 1; padding: 24px 28px; display: flex; flex-direction: column; gap: 18px">
@@ -76,7 +108,9 @@
               </div>
             </div>
             <div>
-              <div class="cap" style="margin-bottom: 6px">Size</div>
+              <div class="r cap" style="justify-content: space-between; margin-bottom: 6px">
+                <span>Size</span><span>6000 × 4000 px</span>
+              </div>
               <div role="group" aria-label="Size" style="display: flex; gap: 6px; flex-wrap: wrap">
                 <button class="chip" aria-pressed="false">1×</button
                 ><button class="chip on" aria-pressed="true">2×</button
@@ -143,14 +177,10 @@
                 </button>
               </div>
             </div>
-            <span class="cap">6000 × 4000 px</span>
           </div>
         </div>
-        <div
-          class="r"
-          style="justify-content: flex-end; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--rule)"
-        >
-          <button class="sec">Share</button><button class="pri">Save</button>
+        <div class="r" style="gap: 10px; padding: 14px 20px; border-top: 1px solid var(--rule)">
+          <span style="flex: 1"></span><button class="sec">Share</button><button class="pri">Export</button>
         </div>
       </div>
     </div>

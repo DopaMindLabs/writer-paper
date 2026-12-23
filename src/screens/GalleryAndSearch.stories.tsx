@@ -12,6 +12,7 @@ type Story = StoryObj<typeof meta>;
 export const Gallery: Story = { name: 'B · Gallery', args: { screen: 'b-gallery' } };
 export const GalleryTag: Story = { name: 'U1 · Gallery, one tag', args: { screen: 'u1-gallery-one-tag' } };
 export const GallerySelect: Story = { name: 'U2 · Tag several at once', args: { screen: 'u2-tag-several-at-once' } };
+export const GalleryDeleted: Story = { name: 'U4 · Canvas deleted, with a way back', args: { screen: 'u4-canvas-deleted-with-a-way-back' } };
 export const SearchOpen: Story = { name: 'W1 · Search, box chosen', args: { screen: 'w1-search-box-chosen' } };
 export const SearchResults: Story = { name: 'W2 · Search, results in the gallery', args: { screen: 'w2-search-results-in-the-gallery' } };
 export const SearchLook: Story = { name: 'W3 · Find by look, no typing', args: { screen: 'w3-find-by-look-no-typing' } };

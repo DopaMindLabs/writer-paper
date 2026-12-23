@@ -28,20 +28,28 @@
               box-sizing: border-box;
             "
           >
-            <button class="r" aria-pressed="false" style="width: 100%; gap: 14px; padding: 9px 16px; text-align: left">
+            <button
+              class="r"
+              aria-pressed="false"
+              style="width: 100%; gap: 14px; padding: 9px 16px; text-align: left; color: var(--ink-2)"
+            >
               <span style="width: 40px; display: flex; justify-content: center"
                 ><span
                   style="width: 38px; height: 22px; border: 1px solid currentColor; box-sizing: border-box"
                 ></span></span
               ><span style="flex: 1; font-size: 13px">Screen</span
-              ><span style="font-size: 12px; opacity: 0.75">1920 × 1080</span></button
-            ><button class="r" aria-pressed="false" style="width: 100%; gap: 14px; padding: 9px 16px; text-align: left">
+              ><span class="cap" style="font-weight: 400">1920 × 1080</span></button
+            ><button
+              class="r"
+              aria-pressed="false"
+              style="width: 100%; gap: 14px; padding: 9px 16px; text-align: left; color: var(--ink-2)"
+            >
               <span style="width: 40px; display: flex; justify-content: center"
                 ><span
                   style="width: 28px; height: 28px; border: 1px solid currentColor; box-sizing: border-box"
                 ></span></span
               ><span style="flex: 1; font-size: 13px">Square</span
-              ><span style="font-size: 12px; opacity: 0.75">2048 × 2048</span></button
+              ><span class="cap" style="font-weight: 400">2048 × 2048</span></button
             ><button
               class="r"
               aria-pressed="true"
@@ -50,8 +58,10 @@
                 gap: 14px;
                 padding: 9px 16px;
                 text-align: left;
-                background: var(--ink);
-                color: var(--paper);
+                background: var(--paper);
+                color: var(--ink);
+                font-weight: 500;
+                box-shadow: inset 1px 0 var(--ink);
               "
             >
               <span style="width: 40px; display: flex; justify-content: center"
@@ -59,35 +69,51 @@
                   style="width: 22px; height: 31px; border: 1px solid currentColor; box-sizing: border-box"
                 ></span></span
               ><span style="flex: 1; font-size: 13px">A4</span
-              ><span style="font-size: 12px; opacity: 0.75">210 × 297 mm</span></button
-            ><button class="r" aria-pressed="false" style="width: 100%; gap: 14px; padding: 9px 16px; text-align: left">
+              ><span class="cap" style="font-weight: 400">210 × 297 mm</span></button
+            ><button
+              class="r"
+              aria-pressed="false"
+              style="width: 100%; gap: 14px; padding: 9px 16px; text-align: left; color: var(--ink-2)"
+            >
               <span style="width: 40px; display: flex; justify-content: center"
                 ><span
                   style="width: 18px; height: 26px; border: 1px solid currentColor; box-sizing: border-box"
                 ></span></span
               ><span style="flex: 1; font-size: 13px">A5</span
-              ><span style="font-size: 12px; opacity: 0.75">148 × 210 mm</span></button
-            ><button class="r" aria-pressed="false" style="width: 100%; gap: 14px; padding: 9px 16px; text-align: left">
+              ><span class="cap" style="font-weight: 400">148 × 210 mm</span></button
+            ><button
+              class="r"
+              aria-pressed="false"
+              style="width: 100%; gap: 14px; padding: 9px 16px; text-align: left; color: var(--ink-2)"
+            >
               <span style="width: 40px; display: flex; justify-content: center"
                 ><span
                   style="width: 31px; height: 22px; border: 1px solid currentColor; box-sizing: border-box"
                 ></span></span
               ><span style="flex: 1; font-size: 13px">Postcard</span
-              ><span style="font-size: 12px; opacity: 0.75">148 × 105 mm</span></button
-            ><button class="r" aria-pressed="false" style="width: 100%; gap: 14px; padding: 9px 16px; text-align: left">
+              ><span class="cap" style="font-weight: 400">148 × 105 mm</span></button
+            ><button
+              class="r"
+              aria-pressed="false"
+              style="width: 100%; gap: 14px; padding: 9px 16px; text-align: left; color: var(--ink-2)"
+            >
               <span style="width: 40px; display: flex; justify-content: center"
                 ><span
                   style="width: 38px; height: 22px; border: 1px solid currentColor; box-sizing: border-box"
                 ></span></span
               ><span style="flex: 1; font-size: 13px">4K video</span
-              ><span style="font-size: 12px; opacity: 0.75">3840 × 2160</span></button
-            ><button class="r" aria-pressed="false" style="width: 100%; gap: 14px; padding: 9px 16px; text-align: left">
+              ><span class="cap" style="font-weight: 400">3840 × 2160</span></button
+            ><button
+              class="r"
+              aria-pressed="false"
+              style="width: 100%; gap: 14px; padding: 9px 16px; text-align: left; color: var(--ink-2)"
+            >
               <span style="width: 40px; display: flex; justify-content: center"
                 ><span
                   style="width: 33px; height: 22px; border: 1px solid currentColor; box-sizing: border-box"
                 ></span></span
               ><span style="flex: 1; font-size: 13px">Journal figure</span
-              ><span style="font-size: 12px; opacity: 0.75">180 × 120 mm</span></button
+              ><span class="cap" style="font-weight: 400">180 × 120 mm</span></button
             ><button class="r t" style="gap: 14px; padding: 10px 16px; width: 100%">
               <span style="width: 40px; display: flex; justify-content: center"
                 ><svg width="16" height="16" aria-hidden="true"><use href="#i-bookmark-plus"></use></svg></span
@@ -97,8 +123,7 @@
           <div style="flex: 1; padding: 24px 28px; display: flex; flex-direction: column; gap: 22px">
             <div role="group" aria-label="Kind" style="display: flex; gap: 6px; flex-wrap: wrap">
               <button class="chip on" aria-pressed="true">Drawing</button
-              ><button class="chip" aria-pressed="false">Flipbook</button
-              ><button class="chip" aria-pressed="false">Stack</button>
+              ><button class="chip" aria-pressed="false">Flipbook</button>
             </div>
             <div class="r" style="height: 128px; justify-content: center; background: var(--desk)">
               <div
@@ -317,8 +342,7 @@
           class="r"
           style="justify-content: flex-end; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--rule)"
         >
-          <a class="sec" href="./b-gallery.html">Cancel</a
-          ><a class="pri" href="./x2-new-canvas-opens-with-a-squiggle.html">Create</a>
+          <a class="pri" href="./x2-new-canvas-opens-with-a-squiggle.html">Create</a>
         </div>
       </div>
     </div>

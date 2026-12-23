@@ -11,7 +11,7 @@ type Story = StoryObj<typeof meta>;
 
 export const GalleryHeader: Story = {
   name: 'Gallery heading', args: { screen: 'b-gallery', part: 'main > div:first-child' },
-  parameters: { docs: { description: { story: 'Sort, import, slideshow and choosing several.' } } },
+  parameters: { docs: { description: { story: 'Sort, import and choosing several.' } } },
 };
 export const SelectionHeader: Story = {
   name: 'Several canvases chosen', args: { screen: 'u2-tag-several-at-once', part: 'main > div:first-child' },

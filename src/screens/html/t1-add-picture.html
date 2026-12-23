@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>T1 · Add a picture</title>
+    <title>T1 · Add picture</title>
     <link rel="stylesheet" href="./screens.css" />
   </head>
   <body>
     <div class="tk" style="width: 820px; height: 640px">
-      <div role="dialog" aria-label="Add a picture" class="c" style="height: 100%">
+      <div role="dialog" aria-label="Add picture" class="c" style="height: 100%">
         <div style="padding: 14px 16px 14px 20px; border-bottom: 1px solid var(--rule)">
           <div class="r" style="justify-content: space-between; height: 28px">
-            <h1 class="ttl" style="font-size: 17px">Add a picture</h1>
+            <h1 class="ttl" style="font-size: 17px">Add picture</h1>
             <span class="r"
               ><a class="g" href="./a-drawing.html" aria-label="Close" title="Close"
                 ><svg aria-hidden="true"><use href="#i-x"></use></svg></a
@@ -59,10 +59,13 @@
             </button>
           </nav>
           <div class="c" style="flex: 1; min-width: 0; padding: 20px 28px; gap: 16px; box-sizing: border-box">
-            <div role="group" aria-label="Use it to" style="display: flex; gap: 6px; flex-wrap: wrap">
-              <button class="chip on" aria-pressed="true">Trace</button
-              ><button class="chip" aria-pressed="false">Annotate</button
-              ><button class="chip" aria-pressed="false">Just add it</button>
+            <div class="r" style="justify-content: space-between">
+              <div role="group" aria-label="Use it to" style="display: flex; gap: 6px; flex-wrap: wrap">
+                <button class="chip on" aria-pressed="true">Trace</button
+                ><button class="chip" aria-pressed="false">Annotate</button
+                ><button class="chip" aria-pressed="false">Just add it</button>
+              </div>
+              <span class="cap">cortex-slide.tif</span>
             </div>
             <div
               style="
@@ -163,9 +166,7 @@
           </div>
         </div>
         <div class="r" style="gap: 10px; padding: 14px 20px; border-top: 1px solid var(--rule)">
-          <span class="cap">cortex-slide.tif</span><span style="flex: 1"></span
-          ><a class="sec" href="./a-drawing.html">Cancel</a
-          ><a class="pri" href="./t2-trace-over-a-picture.html">Start tracing</a>
+          <span style="flex: 1"></span><a class="pri" href="./t2-trace-over-a-picture.html">Start tracing</a>
         </div>
       </div>
     </div>

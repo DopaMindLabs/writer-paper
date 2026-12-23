@@ -2,7 +2,7 @@
 
 How the standalone Paper app looks and behaves, in numbers you can build from. What each feature does is in the [functional spec](./functional-spec.md).
 
-The 109 screens in `src/screens/html` are the visual reference.
+The 114 screens in `src/screens/html` are the visual reference.
 Compare them with **Drawing app** in Storybook to check individual React
 controls in `src/workspace`. **Sketchbook → Drawing** uses the same controls
 with the editor and an in-memory gallery. Make changes to the shared React
@@ -24,6 +24,7 @@ Give the drawing the strongest colours. Use quiet neutral controls with a clear 
 3. **Black means chosen.** Grey means not chosen.
 4. **Same thing, same place.** The top bar and the More menu keep their order on every device.
 5. **No notes on the screen.** No "Grid: on", no hints, no counters while drawing. If a button needs a sentence to explain it, change the button.
+6. **Silent when all is well.** Saving never says so. Words appear only when a person has to know or do something.
 
 ## 2. Colour
 
@@ -37,12 +38,11 @@ Give the drawing the strongest colours. Use quiet neutral controls with a clear 
 | Icons, captions | `--ink-3` | `text-ink-3` | `#737373` | `#9a9a9a` |
 | Body text | `--ink-2` | `text-ink-2` | `#404040` | `#c8c8c8` |
 | Main text, chosen button | `--ink` | `text-ink` | `#111111` | `#f5f5f5` |
-| Saved | `--success-deep` | `--saved` | `#17695a` | `#5fcf96` |
 
 - The canvas starts white in both themes. Dark changes the app, never the drawing.
 - `--ink-3` on `--desk` falls just short of the contrast text needs. Put captions on `--paper`, or use `--ink-2`.
 - No brown or beige backgrounds.
-- Pictures and colour swatches carry their own colours. Nothing else does.
+- Pictures and colour swatches carry their own colours. Nothing else does, so the app has no green for done and no red for failed.
 
 ## 3. Type
 
@@ -71,13 +71,16 @@ Give the drawing the strongest colours. Use quiet neutral controls with a clear 
 | Button, field | 32 high | 44 high | 44 high |
 | Top bar | 44 high | 52 high | 52 high |
 | Drawing tools | 38 high | 54 wide, as a column | 72 high, full width |
-| Layers | 288 wide | 328 wide | Not drawn |
+| Layers, Elements | 288 wide | 328 wide | Elements in a sheet. Layers not drawn |
 | Colour | 328 × 480 | 400 × 522 | Sheet |
 | Brushes | 720 × 458 | 760 × 546 | Sheet |
-| Guides | 224 wide | 320 wide | Sheet |
-| More menu | 216 wide | 260 wide | Sheet |
+| Guides | 248 wide | 280 wide | Above the tools |
+| More menu, Tags | 248 wide | 280 wide | Sheet |
+| Size and opacity | 288 wide | 328 wide | Above the tools |
 
 - Space goes in steps of 4: 4, 8, 12, 16, 24.
+- A panel hangs 8 px below the top row, 12 px from the right edge. On a tablet it starts level with the top of the tool column, 76 px from the edge.
+- The last icon in a heading lines up with the right edge of what is below it.
 - Corners are square. Only switches, slider knobs and colour dots are round, and the top of a phone sheet has a 16 px corner.
 - Sliders lie flat, with their name on the left and their value on the right. On touch screens the slider is 44 px tall with a 14 × 30 handle.
 - Lines are 1 px in `--rule`. Bars have a line and no shadow. Panels and menus have the same line and a soft shadow: `0 8px 28px rgb(17 17 17 / 9%), 0 1px 3px rgb(17 17 17 / 5%)`.
@@ -98,18 +101,19 @@ One button, not two sliders on the canvas. See [A2](../screens/html/a2-size-and-
 | Where | Icons |
 | --- | --- |
 | Tools | Brush `brush`, Eraser `eraser`, Select `lasso`, Shapes `shapes`, Fill `paint-bucket`, Text `type`, Annotate `message-square-text`, Undo `undo-2`, Redo `redo-2`, Pick colour `pipette` |
-| Top bar | Gallery `chevron-left`, Guides `ruler`, Adjust `sliders-horizontal`, Layers `layers`, Full screen `expand`, Export `share`, More `ellipsis` |
+| Top bar, in this order | Gallery `chevron-left`, Guides `ruler`, Adjust `sliders-horizontal`, Layers `layers`, Full screen `expand`, Export `share`, More `ellipsis` |
 | Zoom | Out `minus`, In `plus`, Fit canvas `scan` |
 | Layers | Show `eye`, Hidden `eye-off`, Lock `lock`, Mask `circle-dashed`, Clip to layer below `corner-left-down`, New group `folder-plus`, Picture as layer `image-plus`, Save as element `blocks` |
 | Annotate | Freehand `signature`, Label `tag`, Arrow `move-up-right`, Box `square`, Highlight `highlighter`, Scale bar `ruler-dimension-line` |
-| Gallery | Search `search`, Tag `tag`, Album `folder`, Favourite `star`, Select several `circle-check`, Sort `arrow-up-down`, Slideshow `play` |
+| Gallery | Search `search`, Tag `tag`, Album `folder`, Favourite `star`, Select several `circle-check`, Sort `arrow-up-down`, Reset `rotate-ccw` |
 | More menu | Preferences `settings`, Arrange buttons `move`, Focus `focus`, Time-lapse `clapperboard`, Flip view `flip-vertical-2` |
 
 - Size and opacity has no Lucide icon. Draw the stroke from the panel's button in the HTML, with a line 1.5 to 8.5 wide on a 24 grid.
 - Symmetry is `asterisk`. Colour label is `palette`.
 - Give a new action a new icon. Don't borrow one from this table.
 - Common tools are icons only, each with a name for screen readers and a tooltip.
-- Actions that end something keep their words: Create, Export, Apply, Done, Cancel.
+- Actions that end something keep their words: Create, Export, Apply, Use four panels.
+- Reset is always the icon beside the title of what it resets, never a word at the bottom.
 - Mix icons and words in a row only when each row has both, as in a menu.
 
 ## 6. States
@@ -120,11 +124,28 @@ One button, not two sliders on the canvas. See [A2](../screens/html/a2-size-and-
 | Pointer over | Icon turns black |
 | Chosen tool or choice | Black fill, white icon or text |
 | Chosen picture tile | 2 px black outline |
-| Chosen row in a list | `--rule-s` fill, main text |
+| Chosen row in a list | A 1 px black bar on the left edge, weight 500, and a fill: `--rule-s` on white, `--paper` on a grey side list |
+| Chosen tab | Main text, weight 500, and a 1 px black line that sits on the line of the panel. Tabs look the same in Layers, Colour and Brushes |
 | Keyboard focus | 2 px outline in `--ink`, 2 px away from the edge |
 | Can't be used | Lighter, and its name still reads out |
 | Busy | The button keeps its size. Its words change, such as Saving… |
-| Failed | Words beside the thing that failed, with Try again |
+| Failed | A notice, below |
+
+### Notices
+
+There is one kind of notice: what happened in a few words, then one white button. It is drawn five times, in [A3](../screens/html/a3-a-change-could-not-be-saved.html), [R23](../screens/html/r23-tablet-a-change-could-not-be-saved.html), [S22](../screens/html/s22-phone-a-change-could-not-be-saved.html), [U4](../screens/html/u4-canvas-deleted-with-a-way-back.html) and [N2](../screens/html/n2-export-not-enough-space.html).
+
+- **When:** something failed, or something was deleted and can come back. Never for good news such as saved, copied or exported.
+- **Where:** the middle of the top row. On a phone, a row of its own below the top row. In a window, the left of the foot.
+- **Look:** text in `--ink` on the bar it sits in. No box, no colour, no shadow, nothing floating over the drawing. A failure starts with `circle-alert`.
+- **How long:** a failure stays until it is put right. Undo stays for ten seconds. **Proposed**
+- **Screen readers:** `role="alert"` for a failure, `role="status"` for Undo.
+
+### Windows
+
+- The X at the top right leaves without changing anything. There is no Cancel button and no Done button. Done is only for a mode on the canvas: a selection and Arrange buttons.
+- The foot has at most two buttons at the right: one black, one white. Preferences apply at once, so they have no black button.
+- A settings window keeps its other actions as icons in the title row.
 
 An empty list says what it will hold and gives one button to start. An empty canvas offers something to draw on, never a blank box with a paragraph.
 
@@ -136,10 +157,14 @@ An empty list says what it will hold and gives one button to start. An empty can
 | Tools | One bar centred at the bottom | One column opposite the drawing hand | One bar at the bottom |
 | Size and opacity | Button beside Colour, panel above it | Button under Colour, panel beside it | Button beside Colour, panel above the bar |
 | Minimal layout | [O10](../screens/html/o10-minimal-layout-in-use.html) | [R20](../screens/html/r20-tablet-minimal-layout.html) | [S21](../screens/html/s21-phone-minimal-layout.html) |
-| Panels | Float beside their button, or sit on the right | Open beside the column | Rise from the bottom as a sheet |
+| Panels | Hang from the top row, float above the tools, or sit on the right | Open beside the column. Guides and More hang from the top row | Two kinds, below |
 | Options for the tool | Bar above the tools | Bar at the bottom | Row above the tools |
 
 - On tablets, the most used controls sit under one hand and never move from screen to screen.
+- The tool column starts at the same height on every tablet screen, Minimal and Focus included.
+- When a layout or mode hides the top row, the buttons that stay keep the exact place they have in it. Back is always top left, More or X always top right.
+- The top row reads Guides, Adjust, Layers, Full screen, Export, More. A narrow screen drops buttons but never changes the order. On a phone it is Guides, Layers, More, and the rest are icons at the top of the More menu.
+- A phone has two kinds of panel. Guides and Size and opacity sit right above the tools with no title, no X and no dimming, because the drawing has to stay in view: [S19](../screens/html/s19-phone-paper.html), [S20](../screens/html/s20-phone-size-and-opacity.html). Everything else is a sheet with a title, an X and the drawing dimmed behind it.
 - Left hand swaps the sides. The top row stays. See [O9](../screens/html/o9-left-hand-sides-swapped.html).
 - Keep phone controls clear of the notch and the home bar.
 - Dark has the same layout. See [P](../screens/html/p-full-screen-dark.html).
@@ -167,8 +192,10 @@ An empty list says what it will hold and gives one button to start. An empty can
 | Frames before and after | Onion skin |
 | Straight gradient, Round gradient | Linear, Radial |
 | See-through | Alpha, transparent |
+| Export, for a file that leaves the app | Save, download |
+| Save, for something kept in the app | Export, add |
 
-- Errors say what happened and what to do: "That file isn't a Paper drawing. Nothing was added."
+- Errors say what happened, and the button says what to do: "Not enough space to export", Try again.
 
 ## 10. Access
 
@@ -195,6 +222,7 @@ Each file in `src/screens/html` is one screen. They share `screens.css`. The Rea
 | `.bar` | `.bar`, or `Toolbar`, `OptionBar`, `ZoomBar`, `ColourStrip` |
 | `.pop` as a menu | `Menu` |
 | `.pop` as a window | `Modal`, `Window` |
+| `role="alert"`, `role="status"` | Not built. See Parts to build, Notices |
 | `.pk` | `PaperPicker` |
 | `.st` | `StarterStrip` |
 | `.ttl`, `.t`, `.cap` | Text styles in section 3 |
