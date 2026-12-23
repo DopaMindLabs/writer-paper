@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 import { newCanvas } from '@dopamindlabs/writer-paper/drawing';
+import { DeviceContext } from '../editor/useWorkspace';
 import { firstCanvas } from './firstCanvas';
 import { bird, cell, hills } from '../workspace/samples.fixture';
 import { StoryPages, studio, notes, study } from './storyPages';
@@ -14,6 +15,9 @@ export default meta;
 type Story = StoryObj;
 
 export const Painting: Story = {};
+export const Canvas: Story = {
+  render:() => <StoryPages initial={[{...notes,title:'Pyramidal cell',paper:cell()}]}/>,
+};
 export const LockedLayer: Story = {
   globals: { viewport: { value: 'mobile1', isRotated: false } },
   play: async ({canvas, userEvent}) => {
@@ -29,11 +33,35 @@ export const Welcome: Story = {
   render:() => <StoryPages initial={[{...notes, title:'Butterfly', paper:firstCanvas(), welcome:true}]}/>,
   play:async ({canvas}) => {
     await expect(canvas.getByText('Draw the other half')).toBeVisible();
-    await expect(canvas.getByRole('button',{name:'Brush'})).toHaveAttribute('aria-pressed','true');
+    await expect(canvas.getByLabelText('Drawing surface')).toBeVisible();
+    await expect(canvas.queryByRole('group',{name:'Drawing tools'})).toBeNull();
+  },
+};
+
+export const PhoneWelcome: Story = {
+  ...Welcome,
+  globals:{viewport:{value:'mobile1',isRotated:false}},
+  decorators:[Story => <DeviceContext value="phone"><Story/></DeviceContext>],
+};
+
+export const Brushes: Story = {
+  render:Canvas.render,
+  play:async ({canvas,userEvent})=>{
+    await userEvent.click(canvas.getByRole('button',{name:'Brush'}));
+    await waitFor(() => expect(canvas.getByRole('button',{name:'Graphite 2B'})).toBeVisible());
+  },
+};
+
+export const ColourWheel: Story = {
+  render:Brushes.render,
+  play:async ({canvas,userEvent})=>{
+    await userEvent.click(canvas.getByRole('button',{name:'Colour'}));
+    await waitFor(() => expect(canvas.getByRole('slider',{name:'Hue'})).toBeVisible());
   },
 };
 
 export const Tablet: Story = {
+  decorators:[Story => <DeviceContext value="tablet"><Story/></DeviceContext>],
   globals:{viewport:{value:'tablet',isRotated:true}},
   render:()=> <StoryPages initial={[{...notes,title:'Wings',paper:firstCanvas()}]}/>,
   play:async ({canvas,userEvent})=>{
@@ -48,7 +76,7 @@ export const Gallery: Story = {
   render:() => <StoryPages initial={[{...notes,title:'Study',paper:cell()},{...study,title:'Flying',paper:bird()}]}/>,
   play:async ({canvas,userEvent}) => {
     await userEvent.click(canvas.getByRole('button',{name:'Gallery'}));
-    await expect(canvas.getByRole('dialog',{name:'gallery'})).toBeVisible();
+    await waitFor(() => expect(canvas.getByRole('dialog',{name:'gallery'})).toBeVisible());
   },
 };
 
@@ -57,6 +85,7 @@ export const Flipbook: Story = {
 };
 
 export const Phone: Story = {
+  decorators:[Story => <DeviceContext value="phone"><Story/></DeviceContext>],
   globals:{viewport:{value:'mobile1',isRotated:false}},
   render:() => <StoryPages initial={[{...notes,title:'Hills',paper:hills()}]}/>,
   play:async ({canvas,userEvent}) => {
@@ -69,6 +98,6 @@ export const GalleryShortcut: Story = {
   play:async ({canvas,userEvent}) => {
     await userEvent.click(canvas.getByRole('button',{name:'Squiggle'}));
     await userEvent.keyboard('{Control>}k{/Control}');
-    await expect(await canvas.findByRole('dialog',{name:'gallery'})).toBeVisible();
+    await waitFor(() => expect(canvas.getByRole('dialog',{name:'gallery'})).toBeVisible());
   },
 };

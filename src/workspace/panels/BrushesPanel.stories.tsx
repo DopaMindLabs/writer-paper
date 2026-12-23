@@ -9,7 +9,7 @@ const meta = {
   title: 'Drawing app/Panels/Brushes',
   component: BrushesPanel,
   decorators: [onSurface],
-  parameters: { ...about('Previews are grey so shape and texture stand out. Tidy shapes is off until chosen, so freehand marks stay as drawn.'), surface: { className: 'float flex h-[470px] w-[720px]' } },
+  parameters: { ...about('Previews are grey so shape and texture stand out. Tidy shapes is off until chosen, so freehand marks stay as drawn.'), surface: { className: 'float flex h-[458px] w-[720px]' } },
   args: {
     value: brush('watercolour'), onChange: fn(), onEdit: fn(), onStroke: fn(),
     stroke: { mode: 'steady', steadiness: 60, snapAngles: false },

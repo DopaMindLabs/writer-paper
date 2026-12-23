@@ -1,8 +1,8 @@
+import './index.css';
 import { createRoot } from 'react-dom/client';
 import { WebInstall } from './app/WebInstall';
 import { App } from './app/App';
 import { initialPages, library } from './app/pages';
-import './index.css';
 import './app/app.css';
 
 const container = document.getElementById('root');

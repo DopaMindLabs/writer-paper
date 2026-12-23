@@ -10,9 +10,10 @@ vi.mock('@dopamindlabs/writer-paper/drawing/export', () => ({renderDrawing:() =>
 const draw = setupSurface();
 Object.assign(draw, {drawImage:vi.fn()});
 
-// jsdom lacks the two modal methods. Browser tests use the native dialog.
+// jsdom lacks the dialog methods. Browser tests use the native dialog.
 beforeAll(() => {
   Object.assign(HTMLDialogElement.prototype, {
+    show(this: HTMLDialogElement) { this.open = true; },
     showModal(this: HTMLDialogElement) { this.open = true; },
     close(this: HTMLDialogElement) {
       this.open = false;
@@ -21,6 +22,7 @@ beforeAll(() => {
   });
 });
 afterAll(() => {
+  Reflect.deleteProperty(HTMLDialogElement.prototype, 'show');
   Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal');
   Reflect.deleteProperty(HTMLDialogElement.prototype, 'close');
 });

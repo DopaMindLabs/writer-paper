@@ -9,21 +9,22 @@ export interface PaletteListProps {
   palettes: readonly Palette[];
   onPalettes: (palettes: Palette[]) => void;
   colour: string;
+  recent: readonly string[];
   onColour: (colour: string) => void;
 }
 
-export const PaletteList = ({ palettes, onPalettes, colour, onColour }: PaletteListProps) => {
-  const [show, filter] = useState<'Favourites' | 'All'>('Favourites');
+export const PaletteList = ({ palettes, onPalettes, colour, onColour, recent }: PaletteListProps) => {
+  const [show, filter] = useState<'Favourites' | 'All'>('All');
   const shown = palettes.filter(({ favourite }) => show === 'All' || favourite);
   const add = () => {
     filter('All');
-    onPalettes([{ name: `Palette ${palettes.length + 1}`, colours: [colour] }, ...palettes]);
+    onPalettes([{ name: `Palette ${palettes.length + 1}`, colours: [...new Set([colour,...recent])] }, ...palettes]);
   };
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       <div className="flex items-center justify-between">
         <Chips label="Show" options={['Favourites', 'All'] as const} value={show} onChange={filter} />
-        <IconButton icon={Plus} label="New palette" onClick={add} />
+        <IconButton icon={Plus} label="New palette" disabled={palettes.length>=256} onClick={add} />
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-0.5">
         {shown.map((palette) => (

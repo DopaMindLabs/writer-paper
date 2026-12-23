@@ -1,4 +1,4 @@
-import type { KeyboardEvent, PointerEvent } from 'react';
+import { useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { cylindrical, fromCylindrical, harmony, hex, rgb } from '@dopamindlabs/writer-paper/drawing';
 
 export type HarmonyKind = Parameters<typeof harmony>[1];
@@ -20,9 +20,19 @@ const limit = (value: number) => Math.min(1, Math.max(0, value));
 
 /** Drag, or use the arrow keys on the ring for hue and on the square for shade. */
 export const ColourWheel = ({ colour, onChange, harmony: kind, size = 232 }: ColourWheelProps) => {
-  const [hue, saturation, value] = cylindrical(rgb(colour), 'hsv');
-  const turn = (next: number) => { onChange(hex(fromCylindrical([(next + 360) % 360, saturation, value], 'hsv'))); };
-  const shade = (s: number, v: number) => { onChange(hex(fromCylindrical([hue, limit(s), limit(v)], 'hsv'))); };
+  const [angle, saturation, value] = cylindrical(rgb(colour), 'hsv');
+  // Grey has no hue in RGB. Remember where the ring is while the shade is neutral.
+  const [last, remember] = useState(angle);
+  const hue = saturation ? angle : last;
+  const turn = (next: number) => {
+    const degrees = (next + 360) % 360;
+    remember(degrees);
+    if (saturation) onChange(hex(fromCylindrical([degrees, saturation, value], 'hsv')));
+  };
+  const shade = (s: number, v: number) => {
+    remember(hue);
+    onChange(hex(fromCylindrical([hue, limit(s), limit(v)], 'hsv')));
+  };
   const drag = (event: PointerEvent<HTMLElement>, pick: (x: number, y: number) => void) => {
     if (event.type === 'pointerdown') event.currentTarget.setPointerCapture(event.pointerId);
     else if (!event.buttons) return;

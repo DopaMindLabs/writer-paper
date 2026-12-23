@@ -12,6 +12,7 @@ const context = {
 };
 beforeAll(() => {
   Object.assign(HTMLDialogElement.prototype, {
+    show(this: HTMLDialogElement) { this.open = true; },
     showModal(this: HTMLDialogElement) { this.open = true; },
     close(this: HTMLDialogElement) { this.open = false; },
   });
@@ -19,7 +20,7 @@ beforeAll(() => {
   Object.assign(document, { fonts: { check: () => false, load: () => Promise.resolve([]) } });
 });
 afterAll(() => {
-  for (const name of ['showModal', 'close']) Reflect.deleteProperty(HTMLDialogElement.prototype, name);
+  for (const name of ['show', 'showModal', 'close']) Reflect.deleteProperty(HTMLDialogElement.prototype, name);
   Reflect.deleteProperty(HTMLElement.prototype, 'setPointerCapture');
   Reflect.deleteProperty(document, 'fonts');
 });

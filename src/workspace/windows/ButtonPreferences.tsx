@@ -10,7 +10,7 @@ const ids = Object.keys(allTools) as ToolId[];
 /** The bar keeps at least one tool. Preferences itself can never be hidden. */
 export const ButtonPreferences = ({ value, onChange }: PreferenceSectionProps) => {
   const { tools } = value;
-  const spare = ids.filter((id) => id !== 'elements' && !tools.includes(id));
+  const spare = ids.filter((id) => id !== 'hand' && id !== 'layers' && !tools.includes(id));
   const row = (id: ToolId, action: 'add' | 'remove') => {
     const { icon: Icon, label } = allTools[id];
     const index = tools.indexOf(id);
@@ -36,7 +36,7 @@ export const ButtonPreferences = ({ value, onChange }: PreferenceSectionProps) =
       <Chips label="Drawing hand" options={['Left', 'Right'] as const} value={value.hand} onChange={(hand) => { onChange({ hand }); }} />
     </div>
     <Switch label="Hide while drawing" checked={value.hideWhileDrawing} onChange={(hideWhileDrawing) => { onChange({ hideWhileDrawing }); }} />
-    <div className="mt-4 grid grid-cols-2 gap-8">
+    <div className="mt-4 grid gap-6 sm:grid-cols-2">
       <div><h3 className="caption mb-2 border-b border-rule pb-2">On the bar</h3><ul>{tools.map((id) => row(id, 'remove'))}</ul></div>
       <div><h3 className="caption mb-2 border-b border-rule pb-2">Not in use</h3><ul>{spare.map((id) => row(id, 'add'))}</ul></div>
     </div>

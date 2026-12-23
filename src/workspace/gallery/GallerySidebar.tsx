@@ -30,7 +30,7 @@ export const GallerySidebar = (props: GallerySidebarProps) => {
         className={cn('flex min-h-[max(32px,var(--hit))] w-full items-center gap-2.5 px-5 text-left text-ink-2',
           name === current && 'bg-paper font-medium text-ink shadow-[inset_1px_0_var(--color-ink)]')}>
         <Icon aria-hidden="true" strokeWidth={1.5} className="size-3.5" />
-        <span className="flex-1">{name}</span><span className="caption">{count}</span>
+        <span className="min-w-0 flex-1 truncate">{name}</span>{' '}<span className="caption">{count}</span>
       </button>
     );
   });

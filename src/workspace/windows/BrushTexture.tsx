@@ -13,7 +13,7 @@ export const BrushTexture = ({ preset, onChange }: BrushSectionProps) => {
   return <>
     <Chips label="Texture" options={names} value={names.filter((name) => textures[name] === preset.texture)}
       onChange={(name) => { onChange({ texture: textures[name] }); }} />
-    <Slider label="Scale" min={20} max={400} value={Math.round(preset.scale * 100)} format={percent} disabled={none}
+    <Slider label="Scale" min={10} max={1000} value={Math.round(preset.scale * 100)} format={percent} disabled={none}
       onChange={(value) => { onChange({ scale: value / 100 }); }} />
     <Slider label="Depth" value={Math.round(preset.depth * 100)} format={percent} disabled={none}
       onChange={(value) => { onChange({ depth: value / 100 }); }} />

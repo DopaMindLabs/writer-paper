@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fireEvent, fn } from 'storybook/test';
+import { expect, fireEvent, fn, within } from 'storybook/test';
 import type { DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
-import { cell } from '../samples.fixture';
+import { bird, cell } from '../samples.fixture';
 import { about, editing, Held, onSurface } from '../story.fixture';
 import { LayersPanel } from './LayersPanel';
 
@@ -27,6 +27,15 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+export const SecondFrame: Story = {
+  args: {drawing:bird(),frame:1,selected:0},
+  play: async ({canvas,userEvent}) => {
+    await userEvent.click(canvas.getByRole('button',{name:'New layer'}));
+    await expect(canvas.getByRole('button',{name:'Layer 2',pressed:true})).toBeVisible();
+    await userEvent.click(canvas.getByRole('button',{name:'Hide Bird'}));
+    await expect(canvas.getByRole('button',{name:'Show Bird'})).toBeVisible();
+  },
+};
 export const Options: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Wash options' }));
@@ -36,7 +45,11 @@ export const Options: Story = {
 export const Editing: Story = {
   play: async ({ canvas, userEvent }) => {
     const pick = async (name: string) => {
-      await userEvent.click(canvas.getByRole('button', { name: / options$/ }));
+      const layers = canvas.getByRole('list', { name: 'Layers, front to back' });
+      const selected = within(layers).getByRole('button', { pressed: true });
+      const row = selected.closest('li');
+      if (!row) throw new Error('Missing layer');
+      await userEvent.click(within(row).getByRole('button', { name: / options$/ }));
       await userEvent.click(canvas.getByRole('menuitem', { name: new RegExp(`^${name}`) }));
     };
     for (const name of ['Duplicate', 'Move up', 'Move down', 'Flip across', 'Flip down', 'Clip to layer below',
@@ -55,7 +68,7 @@ export const Refused: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Lock layer' }));
     await userEvent.click(canvas.getByRole('button', { name: 'Wash options' }));
     await userEvent.click(canvas.getByRole('menuitem', { name: 'Delete' }));
-    await expect(canvas.getByRole('alert')).toHaveTextContent('Delete isn’t possible for Wash.');
+    await expect(canvas.getByRole('alert')).toHaveTextContent('Delete is not possible for Wash.');
   },
 };
 export const Touch: Story = { parameters: { surface: { touch: true, className: 'float w-80' } } };

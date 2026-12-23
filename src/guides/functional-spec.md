@@ -42,9 +42,9 @@ These change what gets built. Each has a proposal, so work can start.
 | Part | State |
 | --- | --- |
 | Drawing engine, `src/drawing` | Works, with tests. Section 6 names what each feature can use and what is missing |
-| Storybook parts, `src/workspace` | Visual references for individual features |
-| Editor, `src/editor` | Owns production controls, pen and touch handling and the active layer and frame. Preferences and the last starter stay on the device |
-| Parts to build, `src/screens/parts` | 54 HTML references for individual parts |
+| Shared React UI, `src/workspace` | The editor and the Drawing app stories use the same controls, bars, panels, windows and gallery tiles |
+| Editor, `src/editor` | Connects the controls to pen and touch input, the active layer and the current frame. Preferences and the last starter stay on the device |
+| Parts to build, `src/screens/parts` | HTML references for parts still to build |
 | Screens, `src/screens/html` | All 101 approved screens as HTML |
 | Standalone app, `src/app` | First open starts with an editable butterfly. Drawing and handwriting documents share one local library. Existing handwriting stays editable in its original format |
 

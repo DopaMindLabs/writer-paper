@@ -23,7 +23,7 @@ export const Default: Story = {
     const size = canvas.getByRole('slider', { name: 'Size' });
     await fireEvent.change(size, { target: { value: '80' } });
     await fireEvent.change(canvas.getByRole('slider', { name: 'Opacity' }), { target: { value: '25' } });
-    await expect(size).toHaveAttribute('aria-valuetext', '80%');
+    await expect(size).toHaveAttribute('aria-valuetext', '80 px');
   },
 };
 export const Touch: Story = { parameters: touch };

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { topActions } from './TopBar';
-import { about, onSurface } from '../story.fixture';
+import { about, Held, onSurface } from '../story.fixture';
 import { TopBar } from './TopBar';
 
 const meta = {
@@ -18,6 +18,15 @@ export const Desktop: Story = {
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Layers' }));
     await expect(args.onAction).toHaveBeenCalledWith('layers');
+  },
+};
+export const Editable: Story = {
+  render: args => <Held start={args.title}>{(title, set) => <TopBar {...args} title={title} onTitle={set}/>}</Held>,
+  play: async ({canvas,userEvent}) => {
+    const title = canvas.getByRole('textbox',{name:'Canvas title'});
+    await userEvent.clear(title);
+    await userEvent.type(title,'Ink study');
+    await expect(title).toHaveValue('Ink study');
   },
 };
 export const LayersOpen: Story = { args: { open: 'layers' } };

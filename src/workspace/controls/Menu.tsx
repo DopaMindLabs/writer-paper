@@ -45,7 +45,7 @@ export const Menu = ({ label, groups, onSelect, className }: MenuProps) => (
           >
             <Icon aria-hidden="true" strokeWidth={1.5} className="size-3.5" />
             <span className="flex-1">{name}</span>
-            {shortcut && <span className="text-xs">{shortcut}</span>}
+            {shortcut && <span aria-hidden="true" className="text-xs">{shortcut}</span>}
           </button>
         ))}
       </div>

@@ -24,7 +24,7 @@ const sampleOf = (preset: BrushPreset): DrawingDocument => {
 export const BrushPreview = ({ preset, width = 130 }: { preset: BrushPreset; width?: number }) => {
   const drawing = useMemo(() => sampleOf(preset), [preset]);
   return (
-    <span className="block bg-white">
+    <span className="brush-preview block">
       <DrawingImage drawing={drawing} width={width} />
     </span>
   );

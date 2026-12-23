@@ -7,6 +7,7 @@ import { LayerThumbnail } from './LayerThumbnail';
 export interface LayerRowProps {
   drawing: DrawingDocument;
   index: number;
+  frame: number;
   selected: boolean;
   menuOpen: boolean;
   onSelect: () => void;
@@ -14,12 +15,12 @@ export interface LayerRowProps {
   onMenu: () => void;
 }
 
-export const LayerRow = ({ drawing, index, selected, menuOpen, onSelect, onVisible, onMenu }: LayerRowProps) => {
-  const layer = drawing.frames[0].layers[index];
+export const LayerRow = ({ drawing, index, frame, selected, menuOpen, onSelect, onVisible, onMenu }: LayerRowProps) => {
+  const layer = drawing.frames[frame].layers[index];
   return (
     <li className={cn('flex min-h-[50px] items-center gap-2.5 pr-2 pl-3', layer.group && 'pl-8', selected && 'bg-[var(--chosen)]')}>
       {layer.clip && <CornerLeftDown role="img" aria-label="Clipped to the layer below" className="size-3.5 flex-none" />}
-      <LayerThumbnail drawing={drawing} index={index} />
+      <LayerThumbnail drawing={drawing} frame={frame} index={index} />
       <button
         type="button"
         aria-pressed={selected}
@@ -29,10 +30,8 @@ export const LayerRow = ({ drawing, index, selected, menuOpen, onSelect, onVisib
         {layer.name}
       </button>
       {layer.locked && <Lock role="img" aria-label="Locked" className="size-3.5 flex-none text-ink-2" />}
-      {selected && (
-        <IconButton icon={Ellipsis} label={`${layer.name} options`} pressed={menuOpen} onClick={onMenu}
-          className={menuOpen ? '' : 'text-ink-2'} />
-      )}
+      <IconButton icon={Ellipsis} label={`${layer.name} options`} pressed={selected && menuOpen} onClick={onMenu}
+          className={selected && menuOpen ? '' : 'text-ink-2'} />
       <IconButton
         icon={layer.visible ? Eye : EyeOff}
         label={`${layer.visible ? 'Hide' : 'Show'} ${layer.name}`}

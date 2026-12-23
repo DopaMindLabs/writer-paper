@@ -1,4 +1,4 @@
-import { Pipette, Shuffle } from 'lucide-react';
+import { Pipette, Shuffle, X } from 'lucide-react';
 import { useState } from 'react';
 import { harmony, type Palette } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@/lib/utils';
@@ -24,6 +24,7 @@ export interface ColourPanelProps {
   palettes: readonly Palette[];
   onPalettes: (palettes: Palette[]) => void;
   onPick: () => void;
+  onClose?: () => void;
   view?: ColourView;
   className?: string;
 }
@@ -35,11 +36,14 @@ export const ColourPanel = (props: ColourPanelProps) => {
   const related = kind.toLowerCase() as HarmonyKind;
   return (
     <div className={cn('flex min-h-0 flex-col gap-4 bg-paper px-5 pt-3.5 pb-4', className)}>
-      <Sections across label="Colour views" items={colourViews} value={view} onChange={open} className="flex-none" />
-      <div className="flex min-h-0 flex-1 flex-col gap-4">
+      <div className="flex items-center">
+        <Sections across label="Colour views" items={colourViews} value={view} onChange={open} className="min-w-0 flex-1" />
+        {props.onClose && <IconButton label="Close" icon={X} onClick={props.onClose}/>}
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto">
         {view === 'Wheel' && <>
           <ColourWheel colour={colour} onChange={onChange} />
-          <div role="group" aria-label="Recent colours" className="flex justify-between">
+          <div role="group" aria-label="Recent colours" className="flex flex-wrap gap-2 p-1">
             {recent.map((item) => (
               <Swatch key={item} colour={item} label={item} selected={item === colour} onSelect={() => { onChange(item); }} />
             ))}
@@ -51,13 +55,17 @@ export const ColourPanel = (props: ColourPanelProps) => {
           <Chips label="Harmony" options={harmonies} value={kind} onChange={relate} className="gap-1 [&>button]:px-2" />
           <ColourStrip name="Related colours" colours={harmony(colour, related)} value={colour} onChange={onChange} className="h-11" />
         </>}
-        {view === 'Palettes' && <PaletteList {...{ palettes, onPalettes, colour }} onColour={onChange} />}
+        {view === 'Palettes' && <PaletteList {...{ palettes, onPalettes, colour, recent }} onColour={onChange} />}
       </div>
       <div className="flex flex-none items-center gap-3">
-        <span role="img" aria-label={`New colour ${colour}, previous colour ${previous}`} className="flex h-8 w-16">
+        <div className="relative flex-none focus-within:outline">
+          <span role="img" aria-label={`New colour ${colour}, previous colour ${previous}`} className="flex h-8 w-16">
           <span className="flex-1" style={{ background: colour }} />
           <span className="flex-1" style={{ background: previous }} />
-        </span>
+          </span>
+          <input type="color" aria-label="Ink colour" value={colour} onChange={e=>onChange(e.currentTarget.value)}
+            className="absolute top-0 left-0 size-8 cursor-pointer opacity-0"/>
+        </div>
         <HexField key={colour} colour={colour} onChange={onChange} />
         <IconButton icon={Shuffle} label="Random colour" className="ml-auto" onClick={() => {
           onChange(`#${Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0')}`);

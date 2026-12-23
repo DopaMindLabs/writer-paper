@@ -5,7 +5,7 @@ import './surface.css';
 export interface SurfaceProps {
   children?: ReactNode;
   className?: string;
-  theme?: 'light' | 'dark';
+  theme?: 'light' | 'dark' | 'system';
   /** 44 px targets for tablets and phones. */
   touch?: boolean;
 }

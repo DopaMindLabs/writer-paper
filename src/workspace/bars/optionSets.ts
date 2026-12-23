@@ -26,7 +26,7 @@ export const optionSets = {
     ],
     [
       { icon: SquaresUnite, label: 'Add to selection' }, { icon: SquaresSubtract, label: 'Take from selection' },
-      { icon: SquaresIntersect, label: 'Invert' },
+      { icon: SquaresIntersect, label: 'Invert', once: true },
     ],
   ],
   transform: [

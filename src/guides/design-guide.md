@@ -2,15 +2,19 @@
 
 How the standalone Paper app looks and behaves, in numbers you can build from. What each feature does is in the [functional spec](./functional-spec.md).
 
-The 101 screens in `src/screens/html` and the component examples in
-`src/workspace` give visual guidance for each feature. The editor implements
-its own controls. Use the Sketchbook stories to try the working app.
+The 101 approved screens in `src/screens/html` are the visual reference.
+Compare them with **Drawing app** in Storybook to check individual React
+controls in `src/workspace`. **Sketchbook → Drawing** uses the same controls
+with the editor and an in-memory gallery. Make changes to the shared React
+components and check both stories against the corresponding screen.
 
 On tablets the paper fits alongside a 70 px column of labelled tools. The
 column stays on the side opposite the drawing hand. Brush size and opacity
 stay in place as the first stroke hides the welcome prompt or Starters button.
 Keep the top bar, drawing surface and tool column interactive when a side
 panel is open. The sizes below describe the reference screens.
+The live tablet editor uses a 400 px brush panel with one column of previews
+to keep the drawing accessible alongside the labelled tool column.
 
 ## 1. The idea
 
@@ -120,7 +124,7 @@ An empty list says what it will hold and gives one button to start. An empty can
 | | Computer | Tablet | Phone |
 | --- | --- | --- | --- |
 | Example | [A](../screens/html/a-drawing.html) | [R1](../screens/html/r1-tablet-drawing.html) | [S2](../screens/html/s2-phone-drawing.html) |
-| Tools | One column beside the page | One column on the left | One bar at the bottom |
+| Tools | One bar centred at the bottom | One column opposite the drawing hand | One bar at the bottom |
 | Size and opacity | Bar on the left edge | In the tool column | Bar on the left edge |
 | Panels | Float beside their button, or sit on the right | Open beside the column | Rise from the bottom as a sheet |
 | Options for the tool | Bar above the tools | Bar at the bottom | Row above the tools |

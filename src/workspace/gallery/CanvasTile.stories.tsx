@@ -22,7 +22,7 @@ export const Default: Story = {
 };
 export const Hills: Story = { args: { title: 'Hills at dusk', detail: '11 Dec · 1040 × 700', drawing: hills() } };
 export const Rosette: Story = { args: { title: 'Twelve-fold study', detail: '16 Dec · 1040 × 700', drawing: rosette() } };
-export const Flipbook: Story = { args: { title: 'Bird in flight', detail: '14 Dec · 8 pages', drawing: bird() } };
+export const Flipbook: Story = { args: { title: 'Bird in flight', detail: '14 Dec · 8 pages', drawing: bird(), frame: 3 } };
 export const Chosen: Story = { args: { selected: true } };
 export const Found: Story = { args: { match: 'cell' } };
 export const Dark: Story = { parameters: { surface: { theme: 'dark', className: 'w-72 p-6' } } };
