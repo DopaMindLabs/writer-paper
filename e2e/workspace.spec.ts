@@ -1,15 +1,15 @@
 import { expect, reload, test, track, flush } from './test';
 import { workspace } from './workspace';
 
-test('opens directly on the moth and keeps the first mark through reload', async ({page}) => {
+test('opens directly on the butterfly and keeps the first mark through reload', async ({page}) => {
   const {draw,saved,click} = await workspace(page,true);
   await expect(page.getByText('Draw the other half')).toBeVisible();
   await draw();
   await saved();
   await reload(page);
-  await expect(page.getByLabel('Canvas title')).toHaveValue('Moth');
+  await expect(page.getByLabel('Canvas title')).toHaveValue('Butterfly');
   await click('Layers');
-  await expect(page.getByRole('button',{name:'Moth',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Butterfly',exact:true})).toBeVisible();
 });
 
 test('organises, searches, copies and removes canvases alongside handwriting', async ({page}) => {

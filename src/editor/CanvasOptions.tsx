@@ -1,8 +1,5 @@
 import { addMarks, select } from '@dopamindlabs/writer-paper/drawing';
-import { OptionBar } from './bars/OptionBar';
-import { optionSets, type OptionSet } from './bars/optionSets';
-import { Choice } from './controls/Choice';
-import { Action } from './controls/Action';
+import { modes, commands, type OptionSet } from './tools';
 import { changeOption, revise } from './gestures';
 import type { Workspace } from './useWorkspace';
 
@@ -30,23 +27,26 @@ function canPaste(w:Workspace) {
 export function CanvasOptions({w}: {w:Workspace}) {
   const {settings:s, frame, active} = w;
   const tool = s.tool;
-  if (!(tool in optionSets)) return null;
+  if (!(tool in modes)) return null;
   const set = tool === 'select' && w.ids.length && s.mode.select.length === 1 ? 'transform' : tool as OptionSet;
-  return <OptionBar set={set} label="Tool options" className="options" pressed={s.mode[set]}
-    onOption={name => option(w,set,name)}>
+  return <div role="group" aria-label="Tool options" className="tool-options">
+    {[...modes[set],...commands[set]].map(name => <button key={name}
+      aria-pressed={s.mode[set].includes(name)} onClick={() => option(w,set,name)}>{name}</button>)}
     {(tool === 'text' || tool === 'annotate') && <input className="w-36 border-b border-rule px-2"
       aria-label="Text to place" placeholder="Type here" value={s.text} maxLength={8192}
       onChange={event => w.set({text:event.target.value})}/>}
     {tool === 'text' && <>
-      <Choice label="Typeface" value={s.font} options={['Geist','Source Serif 4','Caveat']} onChange={font => w.set({font})}/>
+      <select aria-label="Typeface" value={s.font} onChange={e => w.set({font:e.target.value})}>
+        <option>Geist</option><option>Source Serif 4</option><option>Caveat</option>
+      </select>
       <input type="number" aria-label="Font size" min={1} max={512} value={s.size} className="w-14"
         onChange={event => w.set({size:Math.min(512,Math.max(1,Number(event.target.value)))})}/>
     </>}
     {tool === 'fill' && s.mode.fill[0] !== 'Flat colour' &&
       <input aria-label="End colour" type="color" value={s.secondary} onChange={event => w.set({secondary:event.target.value})}/>}
     {set === 'transform' && ['Add to selection','Take from selection'].map(name =>
-      <Action key={name} onClick={() => option(w,set,name)}>{name}</Action>)}
+      <button key={name} onClick={() => option(w,set,name)}>{name}</button>)}
     {canPaste(w) &&
-      <Action onClick={() => w.edit(draft => addMarks(draft.frames[frame].layers[active],w.clipboard))}>Paste</Action>}
-  </OptionBar>;
+      <button onClick={() => w.edit(draft => addMarks(draft.frames[frame].layers[active],w.clipboard))}>Paste</button>}
+  </div>;
 }

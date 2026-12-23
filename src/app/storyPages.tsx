@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SettingsStorage } from '../workspace/preferences';
+import { SettingsStorage } from '../editor/preferences';
 import { createDocument } from '@dopamindlabs/writer-paper/core';
 import { App } from './App';
 import { landscape } from './example';

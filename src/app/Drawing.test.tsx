@@ -7,12 +7,13 @@ import { setupSurface, frame } from '../../test/surface';
 import { Drawing } from './Drawing';
 import { page,initialPages,library } from './pages';
 import { download,exportCanvas } from './files';
-import { type DrawingProps } from '../workspace/useWorkspace';
+import { type DrawingProps } from '../editor/useWorkspace';
 
 vi.mock('@dopamindlabs/writer-paper/drawing/export', () => ({
   pickColour:() => '#4499ff',
   readPicture:vi.fn(),
   exportDrawing:vi.fn(async () => new Blob(['drawing'])),
+  renderOverlay:vi.fn(),
   renderDrawing:vi.fn(() => document.createElement('canvas')),
 }));
 const ctx = setupSurface();
@@ -25,6 +26,7 @@ beforeEach(() => {
   vi.mocked(readPicture).mockResolvedValue(pixels);
   Object.assign(ctx, {drawImage:vi.fn(),getImageData:() => pixels});
   Object.assign(HTMLDialogElement.prototype,{
+    show(this:HTMLDialogElement) { this.open=true; },
     showModal(this: HTMLDialogElement) { this.open=true; },
     close(this: HTMLDialogElement) { this.open=false; },
   });
@@ -131,9 +133,8 @@ function stroke(node:HTMLElement) {
 }
 
 it('opens an unsaved example and lets the user choose a blank or handwriting page', async () => {
-  vi.stubGlobal('Image',class { decode() { return Promise.resolve(); } });
   const [item] = await initialPages({...library(),read:async () => []});
-  expect(item).toMatchObject({welcome:true,paper:{frames:[{layers:[{name:'Moth'},{name:'Ink'}]}]}});
+  expect(item).toMatchObject({welcome:true,paper:{frames:[{layers:[{name:'Butterfly'},{name:'Ink'}]}]}});
   mount({item});
   click('Blank canvas');
   expect(host.select).toHaveBeenCalledWith(expect.objectContaining({title:'Untitled'}));
@@ -396,11 +397,15 @@ it('changes brush size and opacity with keys and duplicates the active layer', (
   expect(layers).toMatchObject([{name:'Ink'},{name:'Ink copy'}]);
 });
 
-it('keeps the first page editable if there is no canvas context for the example', async () => {
-  vi.stubGlobal('Image',class { decode() { return Promise.resolve(); } });
+it('builds the editable butterfly without decoding a picture or requiring a canvas context', async () => {
   vi.spyOn(HTMLCanvasElement.prototype,'getContext').mockReturnValueOnce(null);
   const [item] = await initialPages({...library(),read:async () => []});
-  expect(item).toMatchObject({welcome:true,paper:{version:2,frames:[{layers:[{name:'Ink',marks:[]}]}]}});
+  expect(item.paper.version).toBe(2);
+  if (item.paper.version===2) {
+    const [wing,ink] = item.paper.frames[0].layers;
+    expect(wing.marks.every(mark => mark.kind==='polygon' || mark.kind==='line' || mark.kind==='ellipse')).toBe(true);
+    expect(ink.marks).toHaveLength(0);
+  }
 });
 
 it('keeps a gallery shortcut pending while the latest edit is saving', () => {
@@ -412,4 +417,181 @@ it('keeps a gallery shortcut pending while the latest edit is saving', () => {
   expect(screen.queryByRole('alert')).toBeNull();
   rerender(view('Saved'));
   expect(screen.getByRole('dialog',{name:'gallery'})).toBeVisible();
+});
+
+it('keeps the pen in charge when a palm lands or leaves during a line', async () => {
+  const {surface, save} = mount();
+  const pen = {pointerType:'pen',pointerId:1,clientX:40,clientY:100,pressure:0.6};
+  const palm = {pointerType:'touch',pointerId:2,clientX:172,clientY:100};
+  fireEvent.pointerDown(surface,palm);
+  fireEvent.pointerDown(surface,pen);
+  fireEvent.pointerUp(surface,palm);
+  fireEvent.pointerDown(surface,{...palm,pointerId:3});
+  fireEvent.pointerMove(surface,{...pen,clientX:140});
+  await act(frame);
+  fireEvent.pointerUp(surface,{...pen,clientX:150});
+  fireEvent.pointerUp(surface,{...palm,pointerId:3});
+  expect(save).toHaveBeenCalledTimes(1);
+  expect(save.mock.calls[0][0].frames[0].layers[0].marks[0]).toMatchObject({
+    points:[{x:60,pressure:expect.closeTo(0.6)},{x:260},{x:280}],
+  });
+});
+
+const toggle=(name:string)=>fireEvent.click(scope().getByRole('switch',{name}));
+function slide(name:string,n:number) {
+  fireEvent.change(scope().getByRole('slider',{name}),{target:{value:String(n)}});
+}
+
+it('keeps canvas controls live beside a tablet panel and dismisses without dropping the pen', async () => {
+  vi.stubGlobal('navigator',{...navigator,maxTouchPoints:5});
+  const {surface,save}=mount();
+  click('Starters','Blot','Finger drawing','Finger drawing','Brush','Graphite 2B');
+  expect(screen.queryByRole('dialog')).toBeNull();
+  change('Brush preset','marker');
+  click('Zoom out','80%, back to 100%','Full screen','Exit full screen');
+  click('More');
+  const search=screen.getByLabelText('Find a tool');
+  fireEvent.change(search,{target:{value:'Flip'}});
+  fireEvent.keyDown(screen.getByRole('menuitem',{name:'Flip view'}),{key:'ArrowDown'});
+  fireEvent.keyDown(window,{key:'Escape'});
+  expect(screen.queryByRole('dialog')).toBeNull();
+  click('Layers');
+  fireEvent.pointerDown(surface,{clientX:110,clientY:75,pointerId:6});
+  const move=new PointerEvent('pointermove',{bubbles:true,pointerId:6,clientX:140,clientY:78});
+  Object.assign(move,{getCoalescedEvents:()=>[new PointerEvent('pointermove',{clientX:130,clientY:77}),move]});
+  fireEvent(surface,move);
+  await act(frame);
+  fireEvent.pointerUp(surface,{clientX:150,clientY:80,pointerId:6});
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(save.mock.calls.at(-1)?.[0].frames[0].layers[1].marks[0]).toMatchObject({
+    brush:{name:'marker'},points:[{x:200},{x:240},{x:260},{x:280}],
+  });
+  const calls=save.mock.calls.length;
+  fireEvent.pointerDown(surface);
+  fireEvent.blur(window);
+  fireEvent.pointerUp(surface);
+  expect(save).toHaveBeenCalledTimes(calls);
+});
+
+it('tunes a brush and uses its saved pressure, texture and variation settings', () => {
+  const {surface,save}=mount();
+  click('Brush','Pencils','Find a brush');
+  change('Search brushes','graphite');
+  click('Graphite 2B','Find a brush','Steady','Snap angles');
+  slide('Steadiness',23);
+  toggle('Draw with the pen only');
+  click('Edit Graphite 2B','Flat');
+  slide('Rotation',12);
+  toggle('Turn with the stroke');
+  click('Texture','Wood');
+  slide('Scale',2);
+  slide('Depth',27);
+  toggle('Invert texture');
+  click('Pen');
+  for (const name of ['Size','Size','Tilt widens the stroke','Barrel turn rotates the brush']) toggle(name);
+  click('Variation');
+  slide('Angle',28);
+  click('Duplicate','My brushes','Brush 1','Close');
+  stroke(surface);
+  expect(save.mock.calls.at(-1)?.[0].brushes[0]).toMatchObject({
+    texture:'wood',scale:2,depth:0.27,invert:true,tip:'flat',angle:12,follow:true,tilt:true,twist:true,
+    variation:{angle:0.28},pressure:{size:[0.2,0.65,1]},
+  });
+});
+
+it('samples palettes, edits colour channels and adjusts a chosen layer', () => {
+  const {save}=mount();
+  click('Colour');
+  change('Ink colour','#007799');
+  slide('Shade',20);
+  click('Random colour','Sliders','HSV');
+  slide('Red',188);
+  slide('Hue',120);
+  slide('Saturation',50);
+  slide('Brightness',60);
+  click('Harmony','Opposite');
+  fireEvent.click(screen.getByRole('group',{name:'Related colours'}).querySelectorAll('button')[1]);
+  click('Palettes','New palette',/^Add Palette .* to favourites/,'Favourites');
+  expect(save.mock.calls.at(-1)?.[0].palettes[0].favourite).toBe(true);
+  click('Close','Adjust','Greyscale','Reset','Shadows');
+  slide('Cyan to red',42);
+  slide('Brightness',19);
+  click('Apply','Layers','Lock transparency');
+  change('Blend','Multiply');
+  slide('Opacity',60);
+  click('Close');
+  expect(save.mock.calls.at(-1)?.[0].frames[0].layers[0]).toMatchObject({
+    alphaLock:true,opacity:0.6,blend:'multiply',adjust:{brightness:0.19,shadows:[0.42,0,0]},
+  });
+});
+
+it('stores drawing preferences and applies custom dimensions without altering existing pages', async () => {
+  const {save}=mount();
+  menu('Preferences');
+  click('Grid','Green lines','Squiggle');
+  slide('Spacing',39);
+  slide('Strength',32);
+  for (const name of ['Scale with the canvas','Snap to the lines','Show in exports']) toggle(name);
+  click('Buttons and menus','Move Text earlier','Remove Fill','Add Fill');
+  toggle('Hide while drawing');
+  click('Pen and touch');
+  toggle('Draw with the pen only');
+  click('Close');
+  menu('New canvas');
+  click(/^Screen /,'Portrait','Landscape');
+  change('Unit','mm');
+  change('Width','127');
+  change('Height','254');
+  change('Resolution (dpi)','100');
+  click('Cream','Ruled','Create');
+  expect(host.select).toHaveBeenCalledWith(expect.objectContaining({paper:expect.objectContaining({
+    width:500,height:1000,background:'#fff9e8',paper:expect.objectContaining({style:'ruled',strength:0.32,snap:true}),
+  })}));
+  expect(save).not.toHaveBeenCalled();
+  click('Gallery');
+  await act(frame);
+  click('New tag','Close','Gallery','New album','Close','Gallery','Preferences','Close');
+});
+
+it('reorders and joins layers, then edits the timing and order of frames', () => {
+  const {surface,save}=mount();
+  stroke(surface);
+  click('Layers','New layer');
+  function action(layer:string,name:string) {
+    click(layer+' options');
+    fireEvent.click(scope().getByRole('menuitem',{name}));
+  }
+  action('Ink','Move up');
+  action('Ink','Clip to layer below');
+  action('Ink','Flip across');
+  action('Ink','Flip down');
+  action('Ink','Join marks to layer below');
+  expect(save.mock.calls.at(-1)?.[0].frames[0].layers[0].marks).toHaveLength(1);
+  click('Lock layer');
+  action('Layer 2','Clear');
+  expect(screen.getByRole('alert')).toHaveTextContent('not possible');
+  click('Close');
+  menu('Flipbook');
+  click('Duplicate frame','Slower','Faster','First frame','Last frame','Loop','Delete frame');
+  expect(save.mock.calls.at(-1)?.[0].frames).toHaveLength(1);
+  menu('Flipbook');
+  menu('Focus');
+  change('One thing to draw','A bridge');
+  click('Select','Layers','Colour');
+  toggle('Show time');
+  toggle('Fade the other layers');
+  click('Start','Layers','Close','End focus');
+});
+
+it('can revert a phone edit and recover the tool list after a cancelled gesture', () => {
+  vi.stubGlobal('innerWidth',390);
+  const {surface,save}=mount();
+  stroke(surface);
+  click('Undo','Redo','More tools','Shapes');
+  fireEvent.pointerDown(surface,{pointerId:5});
+  fireEvent.pointerCancel(surface,{pointerId:5});
+  expect(save).toHaveBeenCalledTimes(3);
+  click('More tools','Move canvas','Brush','Layers');
+  fireEvent(screen.getByRole('dialog'),new Event('cancel',{cancelable:true}));
+  expect(screen.queryByRole('dialog')).toBeNull();
 });

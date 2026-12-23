@@ -2,13 +2,19 @@
 
 How the standalone Paper app looks and behaves, in numbers you can build from. What each feature does is in the [functional spec](./functional-spec.md).
 
-- **Source:** the 101 approved screens in `src/screens/html`. If this guide and a screen disagree, the screen wins.
-- **State:** approved on 22 December 2026.
-- The drawing workspace uses the shared bars, windows and panels. Handwriting pages keep their existing controls. The phone uses bottom sheets and the tablet places the tools opposite the drawing hand.
+The 101 screens in `src/screens/html` and the component examples in
+`src/workspace` give visual guidance for each feature. The editor implements
+its own controls. Use the Sketchbook stories to try the working app.
+
+On tablets the paper fits alongside a 70 px column of labelled tools. The
+column stays on the side opposite the drawing hand. Brush size and opacity
+stay in place as the first stroke hides the welcome prompt or Starters button.
+Keep the top bar, drawing surface and tool column interactive when a side
+panel is open. The sizes below describe the reference screens.
 
 ## 1. The idea
 
-The drawing is the only colourful thing on screen. Everything around it is black, white and grey, and steps back.
+Give the drawing the strongest colours. Use quiet neutral controls with a clear active state.
 
 1. **One job at a time.** One panel open. At most two bars at the bottom: the tools, and options for the tool in use.
 2. **One thin line.** Never two lines side by side, never a box inside a box.
@@ -114,7 +120,7 @@ An empty list says what it will hold and gives one button to start. An empty can
 | | Computer | Tablet | Phone |
 | --- | --- | --- | --- |
 | Example | [A](../screens/html/a-drawing.html) | [R1](../screens/html/r1-tablet-drawing.html) | [S2](../screens/html/s2-phone-drawing.html) |
-| Tools | One bar at the bottom | One column on the left | One bar at the bottom |
+| Tools | One column beside the page | One column on the left | One bar at the bottom |
 | Size and opacity | Bar on the left edge | In the tool column | Bar on the left edge |
 | Panels | Float beside their button, or sit on the right | Open beside the column | Rise from the bottom as a sheet |
 | Options for the tool | Bar above the tools | Bar at the bottom | Row above the tools |

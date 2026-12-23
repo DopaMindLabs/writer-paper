@@ -26,8 +26,22 @@ export const LockedLayer: Story = {
 };
 
 export const Welcome: Story = {
-  loaders:[async () => ({moth:await firstCanvas()})],
-  render:(_, {loaded}) => <StoryPages initial={[{...notes, title:'Moth', paper:loaded.moth, welcome:true}]}/>,
+  render:() => <StoryPages initial={[{...notes, title:'Butterfly', paper:firstCanvas(), welcome:true}]}/>,
+  play:async ({canvas}) => {
+    await expect(canvas.getByText('Draw the other half')).toBeVisible();
+    await expect(canvas.getByRole('button',{name:'Brush'})).toHaveAttribute('aria-pressed','true');
+  },
+};
+
+export const Tablet: Story = {
+  globals:{viewport:{value:'tablet',isRotated:true}},
+  render:()=> <StoryPages initial={[{...notes,title:'Wings',paper:firstCanvas()}]}/>,
+  play:async ({canvas,userEvent})=>{
+    await userEvent.selectOptions(canvas.getByLabelText('Brush preset'),'graphite');
+    await userEvent.click(canvas.getByRole('button',{name:'Move canvas'}));
+    await expect(canvas.getByRole('button',{name:'Move canvas'})).toHaveAttribute('aria-pressed','true');
+    await userEvent.click(canvas.getByRole('button',{name:'Brush'}));
+  },
 };
 
 export const Gallery: Story = {

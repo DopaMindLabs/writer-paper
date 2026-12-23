@@ -7,6 +7,7 @@ import { renderDrawing, marksFor, type RenderOptions } from './render.js';
 import { bmp } from './bitmapExport.js';
 import { addPicture } from './pictures.js';
 export { renderDrawing, type RenderOptions };
+export { renderOverlay } from './render.js';
 export { pickColour, readPicture, type CanvasFactory } from './canvas.js';
 export { adjustColour } from './effects.js';
 export * from './motion.js';

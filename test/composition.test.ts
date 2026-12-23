@@ -21,6 +21,7 @@ import {
 } from '@dopamindlabs/writer-paper/drawing';
 import {
   renderDrawing,
+  renderOverlay,
   adjustColour,
   pickColour,
   mergeDown,
@@ -252,4 +253,17 @@ it('records only while active and stops both recording and video tracks', async 
     'type',
     'video/webm',
   );
+});
+
+it('paints live marks over existing pixels and restores the transform', () => {
+  const out = output(blank());
+  const ctx = context(out);
+  renderOverlay(ctx, [{ ...red, hidden: true }, { ...red, preserveAlpha: true }]);
+  expect(pixel(out)[3]).toBe(0);
+  renderOverlay(ctx, [red], { scale: 0.5, canvas });
+  expect(pixel(out, 6, 6)).toEqual([255, 0, 0, 255]);
+  expect(pixel(out, 18, 18)[3]).toBe(0);
+  expect(ctx.getTransform().a).toBe(1);
+  expect(() => renderOverlay(ctx, [{ ...red, width: -1 }])).toThrow();
+  expect(() => renderOverlay(ctx, [red], { scale: 0 })).toThrow();
 });

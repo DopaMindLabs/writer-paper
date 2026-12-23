@@ -126,6 +126,7 @@ const bucket = z.strictObject({
 });
 const mark = z.discriminatedUnion('kind', [shape, text, picture, stroke, bucket]);
 
+export const marksSchema = z.array(mark).max(25000);
 const balance = z.tuple([
   z.number().min(-1).max(1),
   z.number().min(-1).max(1),
@@ -175,7 +176,7 @@ const layer = z.strictObject({
   label: colour.optional(),
   mask: path.optional(),
   adjust: adjustment.optional(),
-  marks: z.array(mark).max(25000),
+  marks: marksSchema,
 });
 const frame = z.strictObject({ layers: z.array(layer).min(1).max(256) });
 const paper = z.strictObject({

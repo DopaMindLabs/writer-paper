@@ -42,10 +42,11 @@ These change what gets built. Each has a proposal, so work can start.
 | Part | State |
 | --- | --- |
 | Drawing engine, `src/drawing` | Works, with tests. Section 6 names what each feature can use and what is missing |
-| React parts, `src/workspace` | The editor connects the controls to the active drawing, layer and frame. Preferences and the last starter are stored on this device |
+| Storybook parts, `src/workspace` | Visual references for individual features |
+| Editor, `src/editor` | Owns production controls, pen and touch handling and the active layer and frame. Preferences and the last starter stay on the device |
 | Parts to build, `src/screens/parts` | 54 HTML references for individual parts |
 | Screens, `src/screens/html` | All 101 approved screens as HTML |
-| Standalone app, `src/app` | First open starts with the moth. Drawing and handwriting documents share one local library. Existing handwriting stays editable in its original format |
+| Standalone app, `src/app` | First open starts with an editable butterfly. Drawing and handwriting documents share one local library. Existing handwriting stays editable in its original format |
 
 ### Running workflows
 
@@ -162,9 +163,9 @@ Engine: nothing here yet. Text marks hold their words, so the app can read them.
 
 Screens: [X1](../screens/html/x1-first-open-draw-straight-away.html), [X2](../screens/html/x2-new-canvas-opens-with-a-squiggle.html), [X3](../screens/html/x3-same-squiggle-five-minutes-later.html), [X4](../screens/html/x4-warm-up.html), [X5](../screens/html/x5-templates.html), [S16](../screens/html/s16-phone-first-open.html), [R16](../screens/html/r16-tablet-first-open.html), [S17](../screens/html/s17-phone-new-canvas.html)
 
-- The first time, the app opens on a half-finished moth: "Draw the other half". People can draw on it straight away. The words and buttons go with the first stroke, and the canvas is saved like any other.
+- The first time, the app opens on a butterfly with one wing and invites people to draw the other half. The wing is made of editable shapes. The first stroke goes onto a separate ink layer. The prompt disappears without shifting the canvas.
 - The other ways in are Blank canvas, Trace a picture, Scan a sketch and See a sample.
-- A new canvas offers a strip under the paper: Blank, Squiggle, Blot, Other half, Circles, Picture and Template. The strip goes with the first stroke. The arrows button gives another drawing of the same kind.
+- On tablets, Starters opens the choices for a blank page. On other devices the starter strip offers Blank, Squiggle, Blot, Other half, Circles, Picture and Template. Another one makes a new drawing of the same kind.
 - Preferences says what a new canvas opens with. It starts as the last one used, and Nothing is a choice.
 - Circles opens a one-minute warm up. Another gives a new one. Only Keep it saves the canvas.
 - Templates are Figure four panels, Figure one wide, Graph axes, Timeline, Lecture notes, Concept map, Storyboard and Comic page, plus any saved by the person. The lines sit on their own locked layer and stay out of exports unless that switch is off.
@@ -191,12 +192,14 @@ Screens: [A](../screens/html/a-drawing.html), [P](../screens/html/p-full-screen-
 
 - Two fingers move, zoom and turn the canvas. On a computer, Space and drag moves it, and Ctrl or ⌘ with the wheel zooms.
 - Zoom goes from 10% to 800%. Tapping the number goes back to 100%. Fit canvas shows all of it.
-- Full screen hides the top bar. Its own button or Escape brings it back.
+- Full screen hides the bars and frame strip. Its own button or Escape brings it back.
 - Flip view mirrors the screen to check a drawing. It never changes the drawing.
 - Opening a canvas goes back to the last view.
 - Pen strokes always draw. With Draw with the pen only on, fingers move the canvas. A resting palm must not leave marks.
 
-Engine: painting is ready. The zoom, pan and palm code in `src/browser` serves the Sketchbook and needs joining to the new canvas. Keep drawing within one screen refresh on a mid-range tablet.
+While a pen is down, ignore resting fingers. Finger drawing can be switched off to pan with one finger. A pinch keeps the point under a stationary finger fixed. Pressing the exposed page beside a tablet panel starts drawing immediately. Escape dismisses the panel.
+
+Handwriting uses `src/browser`. The layered editor uses the same gesture conventions and previews ordinary ink over a cached frame. Both editors save a completed stroke as one undoable edit.
 
 ### 6.6 Tools and their options
 
@@ -442,12 +445,12 @@ Single letters do nothing while someone is typing.
 | | Computer | Tablet | Phone |
 | --- | --- | --- | --- |
 | Screens drawn at | 1440 × 880 | 1194 × 834, and upright | 390 × 844 |
-| Tools | Bar at the bottom | One column on the left, with size and opacity in it. It moves to the right when Drawing hand is Left | Bar at the bottom: Brush, Eraser, More tools, Colour, Layers, Undo, Redo |
+| Tools | Labelled column | One column on the left, with size and opacity in it. It moves to the right when Drawing hand is Left | Bar at the bottom: Brush, Eraser, More tools, Colour, Layers, Undo, Redo |
 | Panels | Beside the canvas or floating | Beside the column | Sheets that rise from the bottom |
 | Targets | 28 px | 44 px | 44 px |
 | Turning the device | Not needed | Tools keep their side | Upright only. **Proposed** |
 
-**Proposed:** pick the layout from the window's size and the kind of pointer, so a small window on a computer still works. Under 640 px wide use the phone layout. From 640 to 1200 px with touch use the tablet layout.
+Under 640 px wide use the phone layout. Use tablet controls on touch screens from 640 to 1440 px wide, including large landscape tablets.
 
 ## 8. Build order
 

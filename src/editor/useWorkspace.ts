@@ -1,12 +1,10 @@
 import { useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createDrawing, type DrawingDocument, type Adjustments, type BrushPreset, type Mark } from '@dopamindlabs/writer-paper/drawing';
 import type { Page } from '../app/pages';
-import type { TopAction } from './bars/TopBar';
 import { defaults, type Settings } from './gestures';
-import type { ToolId } from './tools';
+import type { FocusPlan, StarterName, ToolId } from './tools';
 import { preferences, SettingsStorage, storePreferences } from './preferences';
-import type { FocusPlan } from './windows/FocusWindow';
-import type { PaperPreferences } from './windows/preferences';
+import type { PaperPreferences } from './preferences';
 
 export interface DrawingProps {
   initial: DrawingDocument;
@@ -20,10 +18,10 @@ export interface DrawingProps {
   children?: ReactNode;
 }
 
-type Panel = TopAction | 'brushes' | 'colour' | 'editor' | 'tools' | 'preferences' | 'gallery' |
+type Panel = 'guides' | 'adjust' | 'more' | 'layers' | 'export' | 'fullScreen' | 'starters' | 'brushes' | 'colour' | 'editor' | 'tools' | 'preferences' | 'gallery' |
   'new' | 'focus' | 'picture' | 'scan' | 'tags' | null;
 const viewport = (): 'phone' | 'tablet' | 'desktop' => window.innerWidth < 640 ? 'phone' :
-  window.innerWidth <= 1200 && navigator.maxTouchPoints > 0 ? 'tablet' : 'desktop';
+  window.innerWidth <= 1440 && navigator.maxTouchPoints > 0 ? 'tablet' : 'desktop';
 function listen(fn: () => void) {
   window.addEventListener('resize',fn);
   return () => window.removeEventListener('resize',fn);
@@ -97,6 +95,7 @@ export function useWorkspace(props:DrawingProps) {
   const [focus, concentrate] = useState<FocusPlan | null>(null);
   const storage = useContext(SettingsStorage);
   const [prefs, setPrefs] = useState(() => preferences(storage));
+  const [starter, chooseStarter] = useState<StarterName>('Blank');
   const [starting, start] = useState(!props.item.welcome && props.initial.frames.length === 1 &&
     props.initial.frames[0].layers.length === 1 && !drawing.layer.locked && !drawing.layer.marks.length);
   const [painting, mark] = useState(false);
@@ -104,14 +103,14 @@ export function useWorkspace(props:DrawingProps) {
     drawing.compare(undefined);
     if (next === 'gallery' && props.status === 'Save failed') return drawing.report('Save the drawing before leaving.');
     if (next === 'adjust' && drawing.layer.locked) return drawing.report('Unlock this layer to adjust it.');
-    if (next === 'fullScreen') expand(!full);
+    if (next === 'fullScreen') { show(null); expand(!full); }
     else show(next === panel ? null : next);
   }
   const close = () => open(null);
   function tool(id:ToolId) {
     if (id === 'layers') return open('layers');
     tools.dropper(false);
-    if (id !== 'select') drawing.select([]);
+    if (id !== 'select' && drawing.ids.length) drawing.select([]);
     if (id === 'brush' && tools.settings.tool === 'brush') open('brushes');
     else { tools.set({tool:id}); close(); }
   }
@@ -122,6 +121,6 @@ export function useWorkspace(props:DrawingProps) {
     if (!storePreferences(next,storage)) drawing.report('Preferences could not be saved on this device.');
   }
   return {...drawing,...tools,props,device,panel,open,close,tool,full,expand,view,move,zoom,focus,concentrate,
-    storage,prefs,preferences:settings,starting,start,painting,mark};
+    storage,prefs,preferences:settings,starting,start,starter,chooseStarter,painting,mark};
 }
 export type Workspace = ReturnType<typeof useWorkspace>;

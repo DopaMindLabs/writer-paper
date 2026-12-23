@@ -1,9 +1,11 @@
 import { createContext } from 'react';
 import { z } from 'zod';
 import { newCanvas, starter, type DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
-import { allTools, standardTools, type ToolId } from './tools';
-import { gestures, gestureActions, openings, type PaperPreferences } from './windows/preferences';
-import { starterNames, type StarterName } from './starters';
+import { allTools, standardTools, starterNames, type StarterName, type ToolId } from './tools';
+
+export const openings = ['Nothing','Last one used','Squiggle','Blot','Other half'] as const;
+export const gestures = ['Pen button','Pen double tap','Touch and hold','Two-finger tap','Three-finger tap'] as const;
+export const gestureActions = ['Nothing','Pick colour','Quick menu','Undo','Redo','Eraser'] as const;
 
 const schema = z.object({
   paper:z.object({
@@ -14,6 +16,7 @@ const schema = z.object({
   tools:z.array(z.enum(Object.keys(allTools) as ToolId[])).min(1),hideWhileDrawing:z.boolean(),
   gestures:z.record(z.enum(gestures),z.enum(gestureActions)),
 });
+export type PaperPreferences = Omit<z.infer<typeof schema>,'tools'> & {tools:readonly ToolId[]};
 type SettingsStore = Pick<Storage,'getItem'|'setItem'>;
 const browser:SettingsStore = {
   getItem:key => localStorage.getItem(key),

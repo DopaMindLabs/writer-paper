@@ -11,6 +11,7 @@ import { adjustImage } from './effects.js';
 import { floodFill } from './fill.js';
 import {
   validateDrawing,
+  marksSchema,
   type DrawingDocument,
   type Layer,
   type Mark,
@@ -102,8 +103,7 @@ interface RenderState {
   options: RenderOptions;
   collect?: Collect;
 }
-const draw = (ctx: Context, m: Mark, state: RenderState) => {
-  ctx.save();
+const drawMark = (ctx: Context, m: Mark, state: RenderState) => {
   if (m.matrix) ctx.transform(...m.matrix);
   if (m.kind === 'stroke') renderStroke(ctx, m, state.factory);
   else if (m.kind === 'fill') floodFill(ctx, m, state.base);
@@ -114,8 +114,39 @@ const draw = (ctx: Context, m: Mark, state: RenderState) => {
     ctx.globalAlpha = m.opacity;
     ctx.drawImage(image, m.at.x, m.at.y, m.width, m.height);
   } else shape(ctx, m);
-  ctx.restore();
 };
+const draw = (ctx: Context, m: Mark, state: RenderState) => {
+  ctx.save();
+  try {
+    drawMark(ctx, m, state);
+  } finally {
+    ctx.restore();
+  }
+};
+
+// Draw new marks over an existing frame. The caller restores the frame between previews.
+export const renderOverlay = (
+  ctx: Context,
+  marks: Mark[],
+  { scale = 1, canvas = browserCanvas }: Pick<RenderOptions, 'scale' | 'canvas'> = {},
+) => {
+  const result = marksSchema.safeParse(marks);
+  check(result.success, 'INVALID_DOCUMENT', 'Invalid overlay');
+  check(Number.isFinite(scale) && scale > 0, 'INVALID_OPTION', 'Invalid overlay scale');
+  const state = { base: ctx, factory: canvas, options: { preview: true } };
+  ctx.save();
+  try {
+    ctx.scale(scale, scale);
+    for (const mark of result.data) {
+      if (mark.hidden) continue;
+      ctx.globalCompositeOperation = mark.preserveAlpha ? 'source-atop' : 'source-over';
+      draw(ctx, mark, state);
+    }
+  } finally {
+    ctx.restore();
+  }
+};
+
 export const included = (m: Mark, o: RenderOptions) => {
   if (o.preview) return true;
   if (m.kind === 'picture' && m.purpose === 'trace') return o.includeTraces ?? m.exclude === false;

@@ -3,9 +3,9 @@ import {
   mapPoint, outline, paint, select, shapeMarks, transform, type BrushPreset, type Coord, type DrawingDocument,
   type Layer, type Mark, type Paper, type Sample, type Symmetry,
 } from '@dopamindlabs/writer-paper/drawing';
-import type { StrokeSettings } from './panels/BrushesPanel';
-import type { ToolId } from './tools';
-import { optionSets, type OptionSet } from './bars/optionSets';
+import { modes, type ToolId, type OptionSet } from './tools';
+
+type StrokeSettings = {mode:'freehand'|'steady'|'tidy'; steadiness:number; snapAngles:boolean};
 
 export interface Settings {
   ink: BrushPreset;
@@ -30,8 +30,7 @@ export const defaults = (): Settings => ({
 
 export function changeOption(settings: Settings, set: OptionSet, name: string) {
   const values = settings.mode[set];
-  const choices = optionSets[set][0].map(item => item.label as string);
-  if (set === 'annotate') choices.push('Box','Highlight','Scale bar');
+  const choices:string[] = modes[set];
   const exclusive = choices.includes(name) && set !== 'text';
   const toggles = values.filter(item => !choices.includes(item));
   if (set === 'select' && !exclusive) {
