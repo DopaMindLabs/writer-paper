@@ -1,60 +1,45 @@
-import { Ellipsis, Fingerprint, Layers, LayoutTemplate, Minimize, Redo2, Undo2 } from 'lucide-react';
-import { ToolButton } from './ToolButton';
-import { Range } from './Range';
+import { LayoutTemplate, Minimize } from 'lucide-react';
+import { IconButton } from '../workspace/controls/IconButton';
+import { SizeBar } from '../workspace/bars/SizeBar';
+import { Toolbar } from '../workspace/bars/Toolbar';
+import { ZoomBar } from '../workspace/bars/ZoomBar';
 import { allTools, type ToolId } from './tools';
-import type { Workspace } from './useWorkspace';
+import { fit, type Workspace } from './useWorkspace';
 
 function tools(w:Workspace):readonly ToolId[] {
   if (w.focus) return (['brush','eraser','select'] as const).filter(key => w.focus?.tools.includes(allTools[key].label));
   if (w.device==='phone') return ['brush','eraser'];
-  return [...w.prefs.tools.filter(id=>id!=='layers' && id!=='hand'),'hand'];
+  const list=w.prefs.tools.filter(id=>id!=='layers' && id!=='hand');
+  return w.device==='tablet' ? [...list,'hand'] : list;
 }
 
-function colour(w:Workspace) {
-  const ink=w.settings.ink.colour;
-  return <button aria-label="Colour" title={'Colour, '+ink} className="tool-button"
-    aria-expanded={w.panel==='colour'} onClick={()=>w.open('colour')}>
-    <i style={{background:ink}}/>{w.device!=='phone' && <span>Colour</span>}
-  </button>;
-}
-
-function extras(w:Workspace) {
-  if (w.device==='phone' || w.focus) return <>
-    {!w.focus && <ToolButton icon={Ellipsis} name="More tools" onClick={()=>w.open('tools')}/>}
-    {(!w.focus || w.focus.tools.includes('Layers')) && <ToolButton icon={Layers} name="Layers" onClick={()=>w.open('layers')}/>}
-    {(!w.focus || w.focus.tools.includes('Undo')) && <>
-      <ToolButton name="Undo" icon={Undo2} disabled={!w.editor.canUndo} onClick={()=>w.editor.undo()}/>
-      <ToolButton name="Redo" icon={Redo2} disabled={!w.editor.canRedo} onClick={()=>w.editor.redo()}/>
-    </>}
-  </>;
-  return <ToolButton name="Finger drawing" caption="Finger" icon={Fingerprint} aria-pressed={!w.prefs.penOnly}
-      onClick={()=>w.preferences({penOnly:!w.prefs.penOnly})}/>;
-}
-
-function starters(w:Workspace) {
-  if (w.device==='tablet' && w.starting && !w.flipbook && !w.focus) {
-    return <ToolButton name="Starters" caption="Starters" icon={LayoutTemplate} onClick={()=>w.open('starters')}/>;
-  }
+function toolbar(w:Workspace) {
+  const tablet=w.device==='tablet';
+  const phone=w.device==='phone';
+  const layers=w.focus ? w.focus.tools.includes('Layers') : phone;
+  return <Toolbar tools={tools(w)} tool={w.settings.tool} onTool={w.tool}
+      upright={tablet} labelled={tablet} className="tool-list"
+      colour={w.settings.ink.colour} onColour={()=>w.open('colour')} colourOpen={w.panel==='colour'}
+      hideColour={w.focus ? !w.focus.tools.includes('Colour') : false}
+      onMore={phone && !w.focus ? ()=>w.open('tools') : undefined}
+      onLayers={layers ? ()=>w.open('layers') : undefined}
+      onFinger={tablet && !w.focus ? ()=>w.preferences({penOnly:!w.prefs.penOnly}) : undefined}
+      finger={!w.prefs.penOnly} hideHistory={w.focus ? !w.focus.tools.includes('Undo') : false}
+      canUndo={w.editor.canUndo} canRedo={w.editor.canRedo}
+      onUndo={()=>w.editor.undo()} onRedo={()=>w.editor.redo()}/>;
 }
 
 export function CanvasBars({w}:{w:Workspace}) {
-  if (w.full) return <ToolButton icon={Minimize} name="Exit full screen" onClick={()=>w.expand(false)} className="exit-screen"/>;
-  const phone = w.device==='phone';
-  const visible = !(w.painting && w.prefs.hideWhileDrawing);
-  return <aside className="instruments-dock" style={{visibility:visible?'visible':'hidden'}}>
-    <div role="group" aria-label="Drawing tools" className="tool-list">
-      {tools(w).map(id => {
-        const {icon,label}=allTools[id];
-        return <ToolButton key={id} icon={icon} name={label} caption={phone?undefined:id==='hand'?'Move':label}
-          aria-pressed={w.settings.tool===id} onClick={()=>w.tool(id)}/>;
-      })}
-      {(!w.focus || w.focus.tools.includes('Colour')) && colour(w)}
-      {extras(w)}
-    </div>
-    <div className="pen-values" role="group" aria-label="Size and opacity">
-      <Range name="Size" min={1} step={0.5} value={w.tip.width} unit=" px" set={width=>w.resize({width})}/>
-      <Range name="Opacity" min={1} value={w.tip.opacity*100} unit="%" set={value=>w.resize({opacity:value/100})}/>
-    </div>
-    {starters(w)}
+  if (w.full) return <IconButton icon={Minimize} label="Exit full screen" onClick={()=>w.expand(false)} className="exit-screen"/>;
+  if (w.props.item.welcome && !w.focus) return null;
+  const tablet=w.device==='tablet';
+  return <aside className="instruments-dock" style={{visibility:w.painting && w.prefs.hideWhileDrawing?'hidden':'visible'}}>
+    {toolbar(w)}
+    <SizeBar className="pen-values" size={w.tip.width} opacity={Math.round(w.tip.opacity*100)}
+      onSize={width=>w.resize({width})} onOpacity={value=>w.resize({opacity:value/100})}/>
+    {tablet && w.starting && !w.flipbook && !w.focus &&
+      <IconButton label="Starters" caption="Starters" icon={LayoutTemplate} onClick={()=>w.open('starters')}/>}
+    {w.device==='desktop' && !w.focus &&
+      <ZoomBar className="zoom-tools" zoom={w.view.zoom} onZoom={w.zoom} onFit={()=>w.move(fit)}/>}
   </aside>;
 }

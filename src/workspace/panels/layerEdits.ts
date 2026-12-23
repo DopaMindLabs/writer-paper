@@ -53,3 +53,12 @@ export const layerEdits: Record<string, Edit> = {
   Clear: (draft, index) => { draft.frames[0].layers[index].marks = []; return index; },
   Delete: (draft, index) => { deleteLayer(draft.frames[0], index); return Math.max(0, index - 1); },
 };
+
+// Layer operations work on one frame. Keep the references into the editable
+// draft, including when a flipbook is displaying a frame other than the first.
+export function editLayer(draft:DrawingDocument, {frame,index}:{frame:number;index:number}, action:string) {
+  const target=draft.frames[frame];
+  const layer=target.layers[index];
+  if (layer.locked && action!=='Clip to layer below') throw new Error('Locked');
+  return layerEdits[action]({...draft,frames:[target]},index);
+}

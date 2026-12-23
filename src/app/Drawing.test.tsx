@@ -97,7 +97,8 @@ it('blocks hidden and locked ink, cancels interrupted gestures and reports faile
     fireEvent.pointerDown(surface);
     fireEvent.pointerUp(surface);
     expect(save).not.toHaveBeenCalled();
-    click(name==='Hide Ink' ? 'Show Ink' : name);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    click('Layers',name==='Hide Ink' ? 'Show Ink' : name);
   }
   click('Close');
   save.mockClear();
@@ -484,7 +485,7 @@ it('tunes a brush and uses its saved pressure, texture and variation settings', 
   slide('Rotation',12);
   toggle('Turn with the stroke');
   click('Texture','Wood');
-  slide('Scale',2);
+  slide('Scale',200);
   slide('Depth',27);
   toggle('Invert texture');
   click('Pen');
@@ -503,7 +504,7 @@ it('samples palettes, edits colour channels and adjusts a chosen layer', () => {
   const {save}=mount();
   click('Colour');
   change('Ink colour','#007799');
-  slide('Shade',20);
+  fireEvent.keyDown(screen.getByRole('slider',{name:'Shade'}),{key:'ArrowDown'});
   click('Random colour','Sliders','HSV');
   slide('Red',188);
   slide('Hue',120);
@@ -594,4 +595,31 @@ it('can revert a phone edit and recover the tool list after a cancelled gesture'
   click('More tools','Move canvas','Brush','Layers');
   fireEvent(screen.getByRole('dialog'),new Event('cancel',{cancelable:true}));
   expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+it('uses the same tool positions and controls as the drawing stories', () => {
+  const {surface}=mount();
+  const tools=screen.getByRole('group',{name:'Drawing tools'});
+  expect(within(tools).getByRole('button',{name:'Undo'})).toBeDisabled();
+  const size=screen.getByRole('slider',{name:'Size'});
+  expect(size).toHaveAttribute('aria-orientation','vertical');
+  slide('Size',7.5);
+  expect(size).toHaveAttribute('aria-valuetext','7.5 px');
+  click('Colour');
+  expect(screen.getByRole('button',{name:'Wheel'})).toHaveAttribute('aria-current','true');
+  fireEvent.keyDown(screen.getByRole('slider',{name:'Shade'}),{key:'ArrowRight'});
+  click('Close');
+  stroke(surface);
+  expect(within(tools).getByRole('button',{name:'Undo'})).toBeEnabled();
+});
+
+it('stops previewing frames when full screen hides playback controls', () => {
+  const {surface,save}=mount();
+  menu('Flipbook');
+  click('New frame','Play','Full screen');
+  save.mockClear();
+  stroke(surface);
+  expect(save).toHaveBeenCalledOnce();
+  click('Exit full screen');
+  expect(screen.getByRole('button',{name:'Play'})).toBeVisible();
 });

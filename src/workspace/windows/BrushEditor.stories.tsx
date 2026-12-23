@@ -21,6 +21,9 @@ export const Shape: Story = {
   play: async ({ canvas, userEvent, args }) => {
     await fireEvent.change(canvas.getByRole('slider', { name: 'Size' }), { target: { value: '12' } });
     await fireEvent.change(canvas.getByRole('slider', { name: 'Hardness' }), { target: { value: '80' } });
+    const opacity = canvas.getByRole('slider', { name: 'Opacity' });
+    await fireEvent.change(opacity, { target: { value: '65' } });
+    await expect(opacity).toHaveAttribute('aria-valuetext', '65%');
     await fireEvent.change(canvas.getByRole('slider', { name: 'Rotation' }), { target: { value: '30' } });
     await userEvent.click(canvas.getByRole('switch', { name: 'Turn with the stroke' }));
     await userEvent.click(canvas.getByRole('button', { name: 'Flat' }));

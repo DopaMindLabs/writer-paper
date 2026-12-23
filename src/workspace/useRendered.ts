@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
+import { loadDrawingFonts } from './loadDrawingFonts';
 import { renderDrawing } from '@dopamindlabs/writer-paper/drawing/export';
 
 export interface RenderSettings {
@@ -11,11 +12,6 @@ export interface RenderSettings {
   selection?: {layer:number;indices:number[]};
   onion?: boolean;
 }
-
-const fontsIn = (drawing: DrawingDocument) => new Set(
-  drawing.frames.flatMap(({ layers }) => layers.flatMap(({ marks }) => marks))
-    .flatMap((mark) => (mark.kind === 'text' ? [mark.font] : [])),
-);
 
 /** Paints a drawing with the engine, then again if a typeface it uses arrives late. */
 export const useRendered = ({ drawing, width, frame = 0, layer, selection, onion }: RenderSettings) => {
@@ -37,9 +33,7 @@ export const useRendered = ({ drawing, width, frame = 0, layer, selection, onion
       canvas.getContext('2d')?.drawImage(image, 0, 0);
     };
     draw();
-    const fonts = [...fontsIn(drawing)].map((font) => `20px "${font}"`)
-      .filter((font) => document.fonts && !document.fonts.check(font));
-    if (fonts.length) Promise.all(fonts.map((font) => document.fonts.load(font))).then(draw, () => undefined);
+    loadDrawingFonts(drawing, frame, onion)?.then(draw, () => undefined);
     return () => { live = false; };
   }, [drawing, width, frame, layer, selection, onion]);
   return node;

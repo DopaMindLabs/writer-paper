@@ -5,6 +5,7 @@ import type { Paper } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@/lib/utils';
 import { Menu } from '../controls/Menu';
 import { PaperPicker } from '../controls/PaperPicker';
+import { Swatch } from '../controls/Swatch';
 import { Slider } from '../controls/Slider';
 import { Switch } from '../controls/Switch';
 
@@ -14,9 +15,11 @@ export interface GuidesPanelProps {
   /** Leave out to show paper only, as phones do. */
   onGuide?: (guide: string) => void;
   dpi?: number;
+  hidePicker?: boolean;
   className?: string;
 }
 
+const lines = { Grey:'#89969e', Blue:'#537dad', Green:'#36836d', Red:'#b95548' };
 const guides = [
   [
     { icon: Ruler, label: 'Straight ruler' }, { icon: Spline, label: 'Curved ruler' },
@@ -29,17 +32,22 @@ const guides = [
   [{ icon: Asterisk, label: 'Symmetry' }],
 ] as const;
 
-export const GuidesPanel = ({ paper, onPaper, onGuide, dpi = 96, className }: GuidesPanelProps) => {
+export const GuidesPanel = ({ paper, onPaper, onGuide, dpi = 96, hidePicker, className }: GuidesPanelProps) => {
   const blank = paper.style === 'blank';
   const toMm = 25.4 / dpi;
   return (
     <div className={cn('bg-paper', className)}>
       <div className="flex flex-col gap-2 p-3">
-        <PaperPicker value={paper.style} onChange={(style) => { onPaper({ ...paper, style }); }} />
+        {!hidePicker && <PaperPicker value={paper.style} onChange={(style) => { onPaper({ ...paper, style }); }} />}
         <Slider label="Spacing" min={2} max={20} step={0.5} value={Math.round(paper.spacing * toMm * 2) / 2}
           format={(n) => `${n} mm`} disabled={blank} onChange={(mm) => { onPaper({ ...paper, spacing: mm / toMm }); }} />
         <Slider label="Strength" value={Math.round(paper.strength * 100)} format={(n) => `${n}%`} disabled={blank}
           onChange={(value) => { onPaper({ ...paper, strength: value / 100 }); }} />
+        <div role="group" aria-label="Line colour" className="flex justify-between gap-1">
+          {Object.entries(lines).map(([name,colour])=>
+            <Swatch key={name} label={name+' lines'} colour={colour} selected={paper.colour===colour}
+              onSelect={()=>onPaper({...paper,colour})}/>)}
+        </div>
         <Switch label="Scale with the canvas" checked={paper.scale} disabled={blank}
           onChange={(scale) => { onPaper({ ...paper, scale }); }} />
         <Switch label="Snap to the lines" checked={paper.snap} disabled={blank} onChange={snap => onPaper({...paper, snap})}/>

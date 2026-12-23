@@ -9,14 +9,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const FirstOpen: Story = {
-  name: 'First open', args: { screen: 'x1-first-open-draw-straight-away' },
-  parameters: { docs: { description: { story: 'Draw straight on the page. The words and buttons go with the first stroke.' } } },
-};
-export const StartStrip: Story = {
-  name: 'Ways to start a canvas', args: { screen: 'x2-new-canvas-opens-with-a-squiggle', part: '[aria-label="Start with"]' },
-  parameters: { docs: { description: { story: 'Adds Picture and Template to the strip already built.' } } },
-};
 export const Templates: Story = {
   name: 'Templates', args: { screen: 'x5-templates' },
   parameters: { docs: { description: { story: 'Lines sit on their own locked layer and stay out of exports.' } } },

@@ -17,6 +17,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole('button', { name: /^PSD/ }));
+    await userEvent.click(canvas.getByRole('switch', { name: 'Clear background' }));
     await userEvent.click(canvas.getByRole('button', { name: 'This layer' }));
     await userEvent.click(canvas.getByRole('button', { name: '2×' }));
     await userEvent.click(canvas.getByRole('switch', { name: 'Leave out traced pictures' }));

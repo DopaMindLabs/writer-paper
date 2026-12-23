@@ -11,13 +11,23 @@ Try the [first opening](?path=/story/sketchbook-drawing--welcome), the [working 
 - Every approved screen, as HTML: [Screens](?path=/docs/screens-canvas-and-tools--docs)
 - Parts that are drawn but not in React yet: [Parts to build](?path=/docs/parts-to-build-layers-and-elements--docs)
 
+## Compare the app with its design
+
+| Approved screen | Working React example |
+| --- | --- |
+| [X1 · First open](?path=/story/screens-starting-and-paper--first-open) | [Desktop](?path=/story/sketchbook-drawing--welcome) and [phone](?path=/story/sketchbook-drawing--phone-welcome) |
+| [A · Drawing](?path=/story/screens-canvas-and-tools--drawing) | [Canvas](?path=/story/sketchbook-drawing--canvas), [tablet](?path=/story/sketchbook-drawing--tablet) and [phone](?path=/story/sketchbook-drawing--phone) |
+| [D · Brushes](?path=/story/screens-brushes-and-colour--brushes) | [Brush previews](?path=/story/sketchbook-drawing--brushes) |
+| [F1 · Colour](?path=/story/screens-brushes-and-colour--colour) | [Colour wheel](?path=/story/sketchbook-drawing--colour-wheel) |
+| [B · Gallery](?path=/story/screens-gallery-and-search--gallery) | [Gallery](?path=/story/sketchbook-drawing--gallery) |
+
 ## Find a part
 
 | Group | Parts |
 | --- | --- |
 | Canvas | [Drawing surface](?path=/docs/drawing-app-canvas--docs) |
 | Controls | [Icon button](?path=/docs/drawing-app-controls-icon-button--docs), [slider](?path=/docs/drawing-app-controls-slider--docs), [switch](?path=/docs/drawing-app-controls-switch--docs), [chips](?path=/docs/drawing-app-controls-chips--docs) and other small pieces |
-| Bars | [Drawing tools](?path=/docs/drawing-app-bars-toolbar--docs), [tool options](?path=/docs/drawing-app-bars-tool-options--docs), [size and opacity](?path=/docs/drawing-app-bars-size-and-opacity--docs), [top bar](?path=/docs/drawing-app-bars-top-bar--docs) |
+| Bars | [First open](?path=/story/drawing-app-bars-welcome--desktop), [drawing tools](?path=/docs/drawing-app-bars-toolbar--docs), [tool options](?path=/docs/drawing-app-bars-tool-options--docs), [size and opacity](?path=/docs/drawing-app-bars-size-and-opacity--docs), [top bar](?path=/docs/drawing-app-bars-top-bar--docs) |
 | Panels | [Brushes](?path=/docs/drawing-app-panels-brushes--docs), [colour](?path=/docs/drawing-app-panels-colour--docs), [layers](?path=/docs/drawing-app-panels-layers--docs), [adjust](?path=/docs/drawing-app-panels-adjust--docs), [guides](?path=/docs/drawing-app-panels-guides--docs), [flipbook](?path=/docs/drawing-app-panels-flipbook--docs) |
 | Windows | [New canvas](?path=/docs/drawing-app-windows-new-canvas--docs), [export](?path=/docs/drawing-app-windows-export--docs), [focus](?path=/docs/drawing-app-windows-focus--docs), [brush editor](?path=/docs/drawing-app-windows-brush-editor--docs), [preferences](?path=/docs/drawing-app-windows-preferences--docs) |
 | Gallery | [Canvas tile](?path=/docs/drawing-app-gallery-canvas-tile--docs), [side list](?path=/docs/drawing-app-gallery-side-list--docs) |
@@ -26,5 +36,5 @@ Try the [first opening](?path=/story/sketchbook-drawing--welcome), the [working 
 
 1. Start from its screen or its story in Parts to build. The HTML shows sizes, order and words. Its inline styles are not for copying.
 2. Wrap it in Surface. Its `touch` setting makes targets 44 px for tablets and phones, and `theme` switches to dark.
-3. Reuse the controls above before adding a new one.
+3. Connect the shared React component to the editor in `src/editor`. Keep story fixtures and sample drawings in Storybook.
 4. Write a story with its normal, empty and failed states, then remove its story from Parts to build.

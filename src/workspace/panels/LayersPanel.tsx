@@ -7,12 +7,14 @@ import { IconButton } from '../controls/IconButton';
 import { Menu } from '../controls/Menu';
 import { Slider } from '../controls/Slider';
 import { Window } from '../controls/Window';
-import { layerEdits, layerMenu } from './layerEdits';
+import { editLayer, layerMenu } from './layerEdits';
 import { LayerRow } from './LayerRow';
 
 export interface LayersPanelProps {
   drawing: DrawingDocument;
   selected: number;
+  frame?: number;
+  onChangeLayers?: () => void;
   onSelect: (index: number) => void;
   /** Runs one change as one undo step. */
   onEdit: (change: (draft: DrawingDocument) => void) => void;
@@ -22,34 +24,37 @@ export interface LayersPanelProps {
 
 const blends = {
   Normal: 'source-over', Multiply: 'multiply', Screen: 'screen', Overlay: 'overlay', Darken: 'darken',
-  Lighten: 'lighten', 'Soft light': 'soft-light', Colour: 'color', Luminosity: 'luminosity',
+  Lighten: 'lighten', 'Soft light': 'soft-light', 'Hard light':'hard-light',
+  'Colour burn':'color-burn', 'Colour dodge':'color-dodge', Difference:'difference', Exclusion:'exclusion',
+  Hue:'hue', Saturation:'saturation', Colour: 'color', Luminosity: 'luminosity',
 } as const satisfies Record<string, Layer['blend']>;
 type Blend = keyof typeof blends;
 const blendNames = Object.keys(blends) as Blend[];
 
-export const LayersPanel = ({ drawing, selected, onSelect, onEdit, onClose, className }: LayersPanelProps) => {
+export const LayersPanel = ({ drawing, frame = 0, selected, onSelect, onEdit, onClose, onChangeLayers, className }: LayersPanelProps) => {
   const [menu, openMenu] = useState(false);
   const [refused, refuse] = useState('');
-  const { layers } = drawing.frames[0];
+  const { layers } = drawing.frames[frame];
   const layer = layers[selected];
   const change = (index: number, fields: Partial<Layer>) => {
-    onEdit((draft) => { Object.assign(draft.frames[0].layers[index], fields); });
+    onEdit((draft) => { Object.assign(draft.frames[frame].layers[index], fields); });
   };
   const run = (label: string) => {
     let next = selected;
     openMenu(false);
     try {
-      if (layer.locked && label !== 'Duplicate') throw new Error('Locked');
-      onEdit((draft) => { next = layerEdits[label](draft, selected); });
+      onEdit((draft) => { next = editLayer(draft, { frame, index:selected }, label); });
       refuse('');
       onSelect(next);
+      onChangeLayers?.();
     } catch {
-      refuse(`${label} isn’t possible for ${layer.name}.`);
+      refuse(`${label} is not possible for ${layer.name}.`);
     }
   };
   const add = () => {
-    onEdit((draft) => { draft.frames[0].layers.splice(selected + 1, 0, makeLayer(`Layer ${layers.length + 1}`)); });
-    onSelect(selected + 1);
+    onEdit((draft) => { draft.frames[frame].layers.push(makeLayer(`Layer ${layers.length + 1}`)); });
+    onSelect(layers.length);
+    onChangeLayers?.();
   };
   return (
     <Window title="Layers" onClose={onClose} className={cn('relative', className)}
@@ -59,7 +64,7 @@ export const LayersPanel = ({ drawing, selected, onSelect, onEdit, onClose, clas
           <Choice label="Blend" disabled={layer.locked} options={blendNames} className="flex-1"
             value={blendNames.find((name) => blends[name] === layer.blend) ?? 'Normal'}
             onChange={(name) => { change(selected, { blend: blends[name] }); }} />
-          <IconButton icon={Grid2x2Check} label="Lock transparency" disabled={layer.locked} pressed={layer.alphaLock}
+          <IconButton icon={Grid2x2Check} label="Lock transparency" pressed={layer.alphaLock}
             onClick={() => { change(selected, { alphaLock: !layer.alphaLock }); }} />
           <IconButton icon={Lock} label="Lock layer" pressed={layer.locked}
             onClick={() => { change(selected, { locked: !layer.locked }); }} />
@@ -70,10 +75,10 @@ export const LayersPanel = ({ drawing, selected, onSelect, onEdit, onClose, clas
       {refused && <p role="alert" className="px-4 pt-3 text-ink">{refused}</p>}
       <ul aria-label="Layers, front to back" className="min-h-0 flex-1 overflow-y-auto py-1.5">
         {layers.map((_, i) => layers.length - 1 - i).map((index) => (
-          <LayerRow key={index} {...{ drawing, index }} selected={index === selected} menuOpen={menu}
+          <LayerRow key={index} {...{ drawing, index, frame }} selected={index === selected} menuOpen={menu}
             onSelect={() => { openMenu(false); onSelect(index); }}
             onVisible={() => { change(index, { visible: !layers[index].visible }); }}
-            onMenu={() => { openMenu(!menu); }} />
+            onMenu={() => { onSelect(index); openMenu(index !== selected || !menu); }} />
         ))}
       </ul>
       {menu && (

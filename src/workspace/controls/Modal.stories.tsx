@@ -48,3 +48,17 @@ export const Sheet: Story = {
     await expect(canvas.queryByRole('dialog')).toBeNull();
   },
 };
+
+export const Docked: Story = {
+  args: {dock:true},
+  play: async ({ canvas, userEvent }) => {
+    const open = canvas.getByRole('button', {name:'Open'});
+    await userEvent.click(open);
+    await expect(canvas.getByRole('dialog')).toHaveAttribute('data-dock');
+    await userEvent.keyboard('{Escape}');
+    await expect(open).toHaveFocus();
+    await userEvent.click(open);
+    await fireEvent.pointerDown(open.ownerDocument.body);
+    await expect(canvas.queryByRole('dialog')).toBeNull();
+  },
+};

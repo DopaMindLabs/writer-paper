@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createDrawing, type DrawingDocument, type Adjustments, type BrushPreset, type Mark } from '@dopamindlabs/writer-paper/drawing';
 import type { Page } from '../app/pages';
 import { defaults, type Settings } from './gestures';
@@ -22,6 +22,9 @@ type Panel = 'guides' | 'adjust' | 'more' | 'layers' | 'export' | 'fullScreen' |
   'new' | 'focus' | 'picture' | 'scan' | 'tags' | null;
 const viewport = (): 'phone' | 'tablet' | 'desktop' => window.innerWidth < 640 ? 'phone' :
   window.innerWidth <= 1440 && navigator.maxTouchPoints > 0 ? 'tablet' : 'desktop';
+/** Allow an embedded preview to request a touch layout on a computer. */
+export const DeviceContext = createContext<ReturnType<typeof viewport> | undefined>(undefined);
+
 function listen(fn: () => void) {
   window.addEventListener('resize',fn);
   return () => window.removeEventListener('resize',fn);
@@ -86,13 +89,23 @@ function useInstruments() {
 export function useWorkspace(props:DrawingProps) {
   const drawing = useDrawing(props);
   const tools = useInstruments();
-  const device = useSyncExternalStore(listen,viewport);
+  const currentDevice = useSyncExternalStore(listen,viewport);
+  const device = useContext(DeviceContext) ?? currentDevice;
   const [requested, show] = useState<Panel>(null);
   // A shortcut right after undo can arrive before IndexedDB has committed the edit.
   const panel = requested === 'gallery' && props.status !== 'Saved' ? null : requested;
-  const [full, expand] = useState(false);
+  const [full, setFull] = useState(false);
   const [view, move] = useState(fit);
-  const [focus, concentrate] = useState<FocusPlan | null>(null);
+  const [focus, setFocus] = useState<FocusPlan | null>(null);
+  // Hiding the frame strip removes its timer. Commit the visible frame first.
+  function expand(next:boolean) {
+    if (drawing.playing !== null) drawing.seek(drawing.frame);
+    setFull(next);
+  }
+  function concentrate(plan:FocusPlan | null) {
+    if (drawing.playing !== null) drawing.seek(drawing.frame);
+    setFocus(plan);
+  }
   const storage = useContext(SettingsStorage);
   const [prefs, setPrefs] = useState(() => preferences(storage));
   const [starter, chooseStarter] = useState<StarterName>('Blank');

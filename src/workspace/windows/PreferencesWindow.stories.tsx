@@ -48,10 +48,10 @@ export const ButtonsAndMenus: Story = {
   play: async ({ canvas, userEvent }) => {
     const click = (name: string) => userEvent.click(canvas.getByRole('button', { name }));
     await click('Left');
-    await click('Add Layers');
-    await click('Move Layers earlier');
+    await click('Add Annotate');
+    await click('Move Annotate earlier');
     await userEvent.click(canvas.getByRole('switch', { name: 'Hide while drawing' }));
-    for (const name of ['Eraser', 'Select', 'Shapes', 'Fill', 'Text', 'Layers']) await click(`Remove ${name}`);
+    for (const name of ['Eraser', 'Select', 'Shapes', 'Fill', 'Text', 'Annotate']) await click(`Remove ${name}`);
     await expect(canvas.getByRole('button', { name: 'Remove Brush' })).toBeDisabled();
   },
 };

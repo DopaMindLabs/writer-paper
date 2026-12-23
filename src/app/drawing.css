@@ -1,165 +1,235 @@
-@import '@fontsource/geist/400.css';
-@import '@fontsource/geist/500.css';
-@import '@fontsource/source-serif-4/400.css';
-@import '@fontsource/caveat/400.css';
-
 .studio .actions { flex-wrap:wrap; }
+
+/* Geometry for the live drawing surface. The shared controls own their appearance. */
 .drawing {
-  --surface:#fff; --board:#f2f3f1; --line:#dce1de; --ink:#142925; --quiet:#4e605c; --active:#e1efea;
-  --rail:70px; --dock:0px; --gap:8px;
-  height:100dvh; display:flex; flex-direction:column; position:relative; isolation:isolate; overflow:hidden;
-  color:var(--ink); background:var(--surface); font:14px/1.35 Geist,system-ui,sans-serif;
+  --rail:0px;
+  --dock:70px;
+  --inset:16px;
+  --welcome-space:clamp(116px,23dvh,204px);
+  --panel-top:calc(var(--header) + env(safe-area-inset-top) + 8px);
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  flex-direction:column;
+  height:100dvh;
+  overflow:hidden;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
-.drawing[data-full=true] { --rail:0px; --dock:0px; }
-.drawing :is(button,input,select) { accent-color:var(--ink); min-width:0; }
-.drawing :is(button,select,input[type=range],input[type=color]) { cursor:pointer; touch-action:manipulation; }
-.drawing :is(button,select,input:not([type=checkbox])) { min-height:44px; padding:6px 12px; border-radius:8px; }
-.drawing :is(button,input,select):focus-visible { outline:2px solid #2780ac; outline-offset:-2px; }
-.drawing :is(input:not([type=range],[type=checkbox]),select) { border:1px solid var(--line); background:var(--surface); }
-.drawing :is(select,input[type=color]) { padding-inline:6px; }
-.drawing button:disabled { opacity:.42; cursor:default; }
-@media(hover:hover) {
-  .drawing button:enabled:hover { background:var(--board); }
-}
-.drawing button:is([aria-pressed=true],[aria-current=true],[aria-expanded=true]) { background:var(--active); }
-.drawing :is(button.primary,.tool-list button[aria-pressed=true]:not([aria-label="Finger drawing"])) {
-  background:var(--ink); color:var(--surface);
-}
-.drawing .tool-button {
-  flex:none; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:3px; font-size:11.5px; font-weight:500; line-height:1.15; padding:4px; min-width:44px;
-}
-.drawing .tool-button i { width:21px; height:21px; outline:1px solid #8886; border-radius:50%; }
-.drawing :is(.editor-header,.editor-actions,.zoom-tools,.session) { display:flex; align-items:center; gap:2px; }
-.drawing :is(.editor-header,.session) { padding:5px 8px; border-bottom:1px solid var(--line); }
-.drawing .editor-header > input {
-  border:none; font:18px 'Source Serif 4',Georgia,serif; padding:6px; width:clamp(60px,12vw,240px); text-overflow:ellipsis;
-}
-.drawing .editor-header > input:focus { background:var(--board); }
-.drawing .editor-header [role=status] { font-size:12px; color:var(--quiet); margin-right:auto; white-space:nowrap; padding:0 10px 0 2px; }
-.drawing .editor-header select { width:min(14vw,170px); font-weight:500; margin:0 auto; border-color:transparent; }
-.drawing .zoom-tools { margin-inline:auto; }
-.drawing .zoom-tools button { font-size:13px; font-variant-numeric:tabular-nums; min-width:44px; padding-inline:5px; }
-.drawing .editor-actions { margin-left:auto; }
-.drawing .editor-actions button { min-width:clamp(44px,5.3vw,60px); }
-.drawing .desk { position:relative; flex:1; min-height:0; background:var(--board); overflow:hidden; }
-.drawing .artboard { position:absolute; inset:0 0 var(--dock) var(--rail); overflow:hidden; display:grid;
-  place-items:center; grid-template:100% / 100%; touch-action:none; container-type:size; user-select:none; -webkit-touch-callout:none; }
-.drawing .artboard canvas { max-width:calc(100cqw - 16px); max-height:calc(100cqh - 16px); height:auto;
-  touch-action:none; background:conic-gradient(#ededed 25%, white 0 50%, #ededed 0 75%, white 0) 0 0 / 12px 12px;
-  box-shadow:0 1px 5px #1a30241a,0 0 0 1px #0001; }
-.drawing .artboard p { position:absolute; top:12px; padding:10px; background:var(--surface); pointer-events:none; }
-.drawing .brush-outline { position:fixed; aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%);
-  pointer-events:none; border:1px solid #222; outline:1px solid white; }
-.drawing .instruments-dock {
-  position:absolute; inset:0 auto 0 0; width:var(--rail); padding:5px; background:var(--surface);
-  border-right:1px solid var(--line); overflow-y:auto; overscroll-behavior:contain;
-}
-.drawing .instruments-dock button.tool-button { padding:3px 4px; }
-.drawing .tool-list { display:flex; flex-direction:column; gap:1px; }
-.drawing .tool-list button { width:100%; min-height:clamp(44px,5.95dvh,54px); }
-.drawing .instruments-dock > .tool-button { width:100%; }
-.drawing .pen-values { display:flex; flex-direction:column; margin-top:6px; padding:5px 0; gap:8px; border-top:1px solid var(--line); }
-.drawing .pen-values .range-field { font-size:12px; display:grid; justify-items:center; gap:4px; }
-.drawing input[type=range] { width:100%; padding:0; }
-.drawing .pen-values input { writing-mode:vertical-lr; direction:rtl; height:clamp(48px,7dvh,110px); width:44px; }
-.drawing[data-hand=Left] .artboard { left:0; right:var(--rail); }
-.drawing[data-hand=Left] .instruments-dock { left:auto; right:0; border-right:0; border-left:1px solid var(--line); }
-.drawing .exit-screen { position:absolute; top:8px; right:8px; width:44px; background:var(--surface); }
-.drawing .exit-screen svg { margin:auto; }
-.drawing :is(.tool-options,.desk>.starters,.welcome>div) {
-  background:var(--surface); position:absolute; bottom:calc(var(--dock) + 10px);
-  left:calc(50% + var(--rail)/2); transform:translateX(-50%); display:flex; align-items:center;
-  padding:4px; border:1px solid var(--line); border-radius:12px; gap:4px; box-shadow:0 3px 14px #25333110;
-  max-width:calc(100% - var(--rail) - 16px); width:max-content; overflow-x:auto; white-space:nowrap;
-}
-.drawing .desk > .starters { flex-wrap:nowrap; }
-.drawing .tool-options > *, .drawing .desk > .starters > * { flex:none; }
-.drawing[data-hand=Left] :is(.tool-options,.desk>.starters,.welcome>div) { left:calc(50% - var(--rail)/2); }
-.drawing .welcome h1 {
-  position:absolute; top:49%; left:calc(73% + var(--rail)/4); transform:translate(-50%,-50%);
-  font:clamp(22px,3vw,39px)/1.1 'Source Serif 4',Georgia,serif;
-  pointer-events:none; color:#445763; text-align:center; width:40%;
-}
-.drawing[data-hand=Left] .welcome h1 { left:calc(73% - var(--rail)*0.75); }
-.drawing .desk:has(.tool-options) .welcome { display:none; }
-.drawing .session { justify-content:space-between; }
-.drawing .frames { border-top:1px solid var(--line); }
-.drawing .frames > div { display:flex; align-items:center; overflow-x:auto; }
-.drawing .frames > div > * { flex:none; white-space:nowrap; }
-.drawing [role=alert] { text-align:center; padding:5px; color:#ac3825; }
+.drawing .paper-header input { max-width:45%; }
+.drawing :is(input,select) { min-width:0; accent-color:var(--color-ink); }
+.drawing :is(button,input,select) { touch-action:manipulation; }
+.drawing button:disabled { cursor:default; }
+.drawing [role=alert] { padding:8px; text-align:center; color:light-dark(#992c20,#ffb4a1); }
+.drawing :is([role=alert],.panel-body) > button { padding:0 12px; min-height:var(--control); }
+.drawing [role=alert] button { text-decoration:underline; }
+.drawing button.primary { background:var(--color-ink); color:var(--color-paper); }
 
+.drawing .desk { position:relative; flex:1; min-height:0; background:var(--desk); overflow:hidden; }
+.drawing .artboard {
+  position:absolute;
+  inset:20px 0 var(--dock) var(--rail);
+  display:grid;
+  grid-template:100% / 100%;
+  place-items:center;
+  container-type:size;
+  overflow:hidden;
+  touch-action:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+.drawing .artboard canvas {
+  grid-area:1/1;
+  height:auto;
+  max-width:none;
+  touch-action:none;
+  background:var(--check);
+  outline:1px solid var(--color-rule);
+}
+.drawing .artboard p { position:absolute; top:12px; padding:8px; background:var(--color-paper); pointer-events:none; }
+.drawing .brush-outline {
+  position:fixed; aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%);
+  pointer-events:none; border:1px solid #222; outline:1px solid white;
+}
+.drawing .exit-screen { position:absolute; top:8px; right:8px; background:var(--color-paper); }
+.drawing[data-full=true] .artboard { inset:0; }
+
+/* X1 and S16. The prompt never covers the area offered for the other wing. */
+.drawing .opening-header {
+  display:flex; flex:none; height:var(--header); align-items:center;
+  padding:0 12px 0 20px; font-size:24px;
+}
+.drawing[data-welcome=true] .desk { background:var(--color-paper); }
+.drawing[data-welcome=true] .artboard canvas { outline:none; }
+.drawing .wing-guide { grid-area:1/1; pointer-events:none; }
+.drawing[data-example=true][data-full=false] .artboard { inset:0 var(--rail) var(--welcome-space); }
+.drawing .welcome { position:absolute; inset:auto 0 0; height:var(--welcome-space); padding-top:12px; }
+.drawing .desk:has(.tool-options) .welcome { display:none; }
+
+/* A and X2. The option or starter row sits just above the tools. */
+.drawing :is(.tool-list,.pen-values,.zoom-tools,.tool-options,.desk>.starters) { position:absolute; }
+.drawing :is(.tool-list,.tool-options,.desk>.starters) {
+  left:50%; transform:translateX(-50%); bottom:16px; max-width:calc(100% - 24px);
+}
+.drawing :is(.tool-list,.tool-options) { overflow:auto; }
+.drawing :is(.tool-options,.desk>.starters) { bottom:var(--dock); }
+.drawing .tool-options > * { flex:none; }
+.drawing .tool-options :is(input,select) { height:var(--hit); padding:0 8px; border-bottom:1px solid var(--color-rule); }
+.drawing .pen-values { top:50%; left:16px; transform:translateY(-50%); }
+.drawing[data-hand=Left] .pen-values { right:16px; left:auto; }
+.drawing .zoom-tools { right:16px; bottom:16px; font-variant-numeric:tabular-nums; }
+.drawing[data-device=desktop] .desk:has(>.starters) .artboard { bottom:calc(var(--dock) + 120px); }
+.drawing[data-device=desktop] .desk:has(.tool-options) .artboard { bottom:calc(var(--dock) + 48px); }
+@media(max-width:720px) {
+  .drawing .zoom-tools { bottom:var(--dock); }
+  .drawing .desk:has(:is(.tool-options,.starters)) .zoom-tools { top:8px; bottom:auto; }
+}
+
+/* R1. A fixed gutter keeps the paper clear of the labelled tablet controls. */
+.drawing[data-device=tablet] { --rail:70px; --dock:0px; --welcome-space:clamp(128px,22dvh,186px); }
+.drawing[data-device=tablet] .paper-header { padding-inline:8px; }
+.drawing[data-device=tablet] .paper-header input { font-size:17px; max-width:22vw; }
+.drawing .brush-preset { width:clamp(96px,14vw,176px); height:var(--hit); }
+.drawing .tablet-zoom { padding:0; border:0; margin-inline:auto; }
+.drawing[data-device=tablet] .artboard { top:0; }
+.drawing[data-device=tablet][data-hand=Left][data-example=false][data-full=false] .artboard { left:0; right:var(--rail); }
+.drawing[data-device=tablet] .instruments-dock {
+  position:absolute; inset:0 auto 0 0; width:var(--rail); display:flex; align-items:center;
+  flex-direction:column; padding:4px 0; gap:4px; overflow-y:auto; overscroll-behavior:contain;
+}
+.drawing[data-device=tablet][data-hand=Left] .instruments-dock { right:0; left:auto; }
+.drawing[data-device=tablet] :is(.tool-list,.pen-values) { position:static; flex:none; transform:none; }
+.drawing[data-device=tablet] .tool-list { width:100%; max-width:none; gap:0; }
+.drawing[data-device=tablet] .tool-list .divider { margin:2px 0; }
+.drawing[data-device=tablet] .pen-values { --track-height:clamp(44px,calc(50dvh - 340px),64px); padding-block:2px; gap:4px; }
+.drawing[data-device=tablet] .tool-list button { width:100%; }
+.drawing[data-device=tablet] .tool-options { bottom:12px; max-width:calc(100% - 160px); }
+.drawing[data-device=tablet] .instruments-dock > button { width:100%; background:var(--color-paper); }
+@media(max-width:920px) {
+  .drawing .tablet-zoom button:is(:first-child,:nth-child(3)), .drawing .tablet-zoom .divider { display:none; }
+}
+@media(max-width:760px) {
+  .drawing .brush-preset { display:none; }
+  .drawing .paper-header .divider { margin-inline:2px; }
+}
+
+/* S2. Keep the centre of the desk free of sliders and button labels. */
+.drawing[data-device=phone] {
+  --dock:72px; --inset:28px; --welcome-space:clamp(228px,39dvh,344px);
+  font-size:14px; line-height:20px;
+}
+.drawing[data-device=phone] :is(.paper-header,.opening-header) { padding-inline:8px; font-size:18px; }
+.drawing[data-device=phone] .opening-header { padding-left:20px; border-bottom:1px solid var(--color-rule); }
+.drawing[data-device=phone] .paper-header input { font-size:18px; }
+.drawing[data-device=phone] .tool-list {
+  left:0; transform:none; width:100%; max-width:none; bottom:0; height:var(--dock);
+  justify-content:safe space-evenly; gap:0; border:0; border-top:1px solid var(--color-rule);
+}
+.drawing[data-device=phone] .tool-list .divider { margin-inline:clamp(0px,1vw,6px); }
+.drawing[data-device=phone] .pen-values { left:10px; top:calc(50% - var(--dock)/2); }
+.drawing[data-device=phone][data-hand=Left] .pen-values { right:10px; left:auto; }
+.drawing[data-device=phone] .artboard { top:0; }
+.drawing[data-device=phone][data-example=true] .artboard { --inset:0px; }
+.drawing[data-device=phone] .welcome { padding-top:0; }
+.drawing[data-device=phone] .welcome h1 { font-size:clamp(24px,7.7vw,30px); }
+.drawing[data-device=phone] .desk:has(>.starters) .artboard { bottom:calc(var(--dock) + 124px); }
+@media(max-width:360px) {
+  .drawing[data-device=phone] .tool-list .divider { display:none; }
+  .drawing[data-device=phone] .paper-header [role=status] { margin-left:4px; }
+}
+@media(max-height:520px) {
+  .drawing { --dock:52px; --welcome-space:96px; }
+  .drawing .tool-list,.drawing .zoom-tools { bottom:6px; }
+  .drawing .welcome h1 { font-size:26px; margin-bottom:8px; }
+  .drawing .welcome { padding:0; }
+  .drawing .artboard { top:0; }
+  .drawing[data-device=phone] { --dock:54px; --welcome-space:138px; }
+  .drawing[data-device=phone] .welcome > div { display:grid; grid-template-columns:1fr 1fr; }
+  .drawing[data-device=phone] .welcome h1 { margin-bottom:6px; }
+  .drawing[data-device=phone] .welcome button { height:44px; font-size:13px; }
+  .drawing[data-device=phone] .desk:has(>.starters) .artboard,
+  .drawing[data-device=desktop] .desk:has(>.starters) .artboard { bottom:var(--dock); }
+}
+
+/* Docked palettes stay beside the control that opened them. */
 .drawing dialog {
-  margin:auto; max-width:calc(100% - 24px); width:480px; border:1px solid var(--line); border-radius:14px;
-  color:var(--ink); background:var(--surface); box-shadow:0 8px 36px #071a231f;
+  border:1px solid var(--color-rule);
+  box-shadow:0 8px 28px rgb(17 17 17 / 9%),0 1px 3px rgb(17 17 17 / 5%);
+  width:480px; max-height:calc(100dvh - 40px); overscroll-behavior:contain;
 }
-.drawing dialog::backdrop { background:#16222540; }
-.drawing dialog[data-dock=true] {
-  position:absolute; inset:62px auto auto calc(var(--rail) + 8px); width:min(372px,100% - var(--rail) - 16px);
-  margin:0; z-index:2;
+.drawing dialog[aria-label=editor] { width:900px; }
+.drawing dialog:is([aria-label=preferences],[aria-label=new]) { width:820px; }
+.drawing dialog[aria-label=export] { width:760px; }
+.drawing dialog[aria-label=focus] { width:520px; }
+.drawing dialog[data-dock] {
+  position:absolute; margin:0; z-index:2; inset:var(--panel-top) 12px auto auto;
+  max-height:calc(100dvh - var(--panel-top) - 12px - env(safe-area-inset-bottom));
 }
-.drawing[data-hand=Left] dialog[data-dock=true] { left:auto; right:calc(var(--rail) + 8px); }
-.drawing .panel-frame { display:flex; flex-direction:column; max-height:calc(100dvh - 60px); }
-.drawing [data-dock=true] .panel-frame { max-height:calc(100dvh - 80px); }
-.drawing .panel-frame > header { display:flex; align-items:center; justify-content:space-between; padding:5px 7px 5px 18px;
-  border-bottom:1px solid var(--line); }
-.drawing h2,.drawing .gallery h1 { font:21px 'Source Serif 4',Georgia,serif; }
-.drawing h3 { font-weight:500; }
-.drawing .panel-body { display:flex; flex-direction:column; padding:16px; gap:12px; overflow:auto; overscroll-behavior:contain; }
+.drawing dialog[aria-label=more] { width:216px; }
+.drawing dialog[aria-label=guides] { width:224px; }
+.drawing dialog[aria-label=guides] .panel-body { padding:0 0 16px; gap:8px; }
+.drawing dialog[aria-label=guides] :is(h3,[aria-label=Symmetry]) { padding-inline:12px; }
+.drawing dialog[aria-label=colour] { width:328px; height:480px; }
+.drawing dialog[aria-label=colour] > div { height:100%; }
+.drawing dialog[aria-label=brushes] { width:720px; height:458px; }
+.drawing[data-device=desktop] dialog:is([aria-label=brushes],[aria-label=colour]) {
+  top:auto; bottom:calc(var(--dock) + env(safe-area-inset-bottom)); max-height:calc(100dvh - var(--panel-top) - var(--dock));
+  left:50%; right:auto; transform:translateX(-50%);
+}
+.drawing dialog:is([aria-label=layers],[aria-label=adjust]) { width:288px; }
+.drawing[data-device=desktop] dialog:is([aria-label=layers],[aria-label=adjust]) {
+  top:calc(var(--panel-top) - 8px); right:0; bottom:0; height:auto; max-height:none;
+  border-width:0 0 0 1px; box-shadow:none;
+}
+.drawing dialog:is([aria-label=layers],[aria-label=adjust]) > section { height:100%; }
+@media(min-width:1040px) {
+  .drawing[data-device=desktop]:has(dialog:is([aria-label=layers],[aria-label=adjust])) .zoom-tools { right:304px; }
+}
+.drawing[data-device=tablet] dialog[data-dock] {
+  inset:var(--panel-top) auto auto calc(var(--rail) + 8px + env(safe-area-inset-left));
+  width:328px; max-width:calc(100% - var(--rail) - 16px);
+}
+.drawing[data-device=tablet][data-hand=Left] dialog[data-dock] { left:auto; right:calc(var(--rail) + 8px + env(safe-area-inset-right)); }
+.drawing[data-device=tablet] dialog[aria-label=brushes] { width:400px; height:546px; }
+.drawing[data-device=tablet] dialog[aria-label=colour] { width:400px; height:522px; }
+.drawing[data-device=tablet] dialog[aria-label=guides] { width:320px; }
+.drawing[data-device=tablet] dialog[aria-label=more] { width:260px; }
+.drawing[data-device=tablet] dialog[aria-label=starters] { width:600px; }
+.drawing dialog[data-sheet] {
+  width:100%; border-width:0; padding-bottom:env(safe-area-inset-bottom);
+  max-height:calc(100dvh - var(--header) - env(safe-area-inset-top));
+}
+.drawing dialog[data-sheet]:is([aria-label=layers],[aria-label=adjust],[aria-label=brushes],[aria-label=colour]) { height:min(76dvh,680px); }
+.drawing dialog[data-sheet] h2 { font-size:18px; }
+.drawing .panel-body { display:flex; flex-direction:column; padding:16px; gap:12px; overflow:auto; }
 .drawing .panel-body > * { flex:none; }
-.drawing .panel-body label { display:flex; align-items:center; min-height:44px; gap:12px; }
-.drawing .panel-body label :is(select,input:not([type=checkbox])) { flex:1; }
-.drawing .panel-body .toggle input { width:20px; height:20px; }
-.drawing .range-field span:last-child { min-width:40px; text-align:right; font-size:12px; font-variant-numeric:tabular-nums; }
-.drawing :is(.choices,.swatches,.starters) { display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
-.drawing .choices button,.drawing .swatches button { border:1px solid var(--line); }
-.drawing .choices button { flex:auto; }
-.drawing .choices button[aria-pressed=true] { border-color:var(--ink); }
-.drawing .swatches button { width:44px; height:44px; }
-.drawing .layer-list li { display:flex; align-items:center; padding-block:4px; border-block:1px solid var(--line); }
-.drawing .layer-list button[aria-pressed] { flex:1; text-align:left; overflow-wrap:anywhere; }
-.drawing :is(.brush-list,.action-menu) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
-.drawing :is(.brush-list,.action-menu) button { text-align:left; }
-.drawing .brush-list { max-height:30dvh; overflow-y:auto; }
-.drawing dialog[aria-label=gallery] { width:1100px; }
-.drawing dialog[aria-label=gallery] .panel-body { padding:0; }
-.drawing .gallery { display:flex; height:min(720px,100dvh - 128px); }
-.drawing .gallery nav { display:flex; flex-direction:column; padding:14px; gap:4px; width:220px; background:var(--board); overflow:auto; }
-.drawing .gallery nav button { text-align:left; }
-.drawing .tiles { display:grid; align-content:start; padding:16px; overflow:auto; flex:1; gap:16px;
-  grid-template-columns:repeat(auto-fill,minmax(min(204px,100%),1fr)); }
-.drawing .tile { display:block; width:100%; position:relative; text-align:left; overflow-wrap:anywhere; }
-.drawing .tile canvas { width:100%; aspect-ratio:4/3; object-fit:contain; background:var(--board); margin-bottom:8px; }
-.drawing .tile svg { position:absolute; right:14px; top:8px; }
-@media (max-width:970px) {
-  .drawing .zoom-tools button:not(:last-child) { display:none; }
-  .drawing .editor-header { gap:0; padding-inline:4px; }
+.drawing .panel-body > label:not(:has(.caption)) { display:flex; align-items:center; gap:12px; }
+.drawing .panel-body > label:not(:has(.caption)) input { flex:1; height:var(--control); border-bottom:1px solid var(--color-rule); }
+.drawing dialog .starters { border:0; padding:0; }
+@media(prefers-reduced-motion:no-preference) {
+  .drawing dialog[open] { animation:appear 120ms ease-out; }
+  .drawing dialog[data-sheet][open] { animation:slide-in 180ms ease-out; }
 }
-@media (max-width:760px) {
-  .drawing .editor-header select { display:none; }
-  .drawing .editor-header [role=status] { padding-right:0; }
+@keyframes appear { from { opacity:0; } }
+@keyframes slide-in { from { translate:0 100%; } }
+
+.drawing dialog[aria-label=gallery] {
+  width:100%; height:100dvh; max-width:none; max-height:none; border:0;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
-@media (max-width:639px) {
-  .drawing { --rail:0px; --dock:104px; }
-  .drawing .editor-header > input { flex:1; }
-  .drawing .instruments-dock { inset:auto 0 0; width:100%; height:var(--dock); display:flex; flex-direction:column-reverse; }
-  .drawing .tool-list,.drawing .pen-values { flex-direction:row; width:100%; justify-content:space-evenly; }
-  .drawing .tool-list { overflow-x:auto; }
-  .drawing .tool-list button { width:44px; min-height:44px; }
-  .drawing .pen-values { margin:0; padding:0; border:none; }
-  .drawing .pen-values .range-field { display:flex; flex:1; gap:4px; min-width:0; }
-  .drawing .pen-values input { writing-mode:horizontal-tb; direction:ltr; width:100%; min-width:0; }
-  .drawing .welcome h1 { font-size:21px; width:40%; top:42%; }
-  .drawing .welcome > div { flex-wrap:wrap; justify-content:center; width:100%; }
-  .drawing dialog { width:100%; max-width:none; margin:auto 0 0; border-radius:16px 16px 0 0; }
+.drawing .gallery { display:flex; height:100%; }
+.drawing .gallery .tiles {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(min(224px,100%),1fr));
+  flex:1; align-content:start; overflow:auto; gap:28px 20px; padding:24px;
+}
+.drawing .gallery footer { max-height:30%; overflow:auto; }
+@media(width < 40rem) {
   .drawing .gallery { flex-direction:column; }
-  .drawing .gallery nav { flex-direction:row; width:100%; padding:6px; }
-  .drawing .gallery nav > * { flex:none; white-space:nowrap; }
-  .drawing .gallery nav > input { width:120px; }
-  .drawing .gallery footer { padding:4px; gap:2px; }
-}
-@media (prefers-color-scheme:dark) {
-  .drawing { color-scheme:dark; --surface:#1d2525; --board:#111617; --line:#495554; --ink:#f1f5f3; --quiet:#c0cbc7; --active:#344f49; }
-  .drawing [role=alert] { color:#ffb4a1; }
+  .drawing .gallery nav { width:100%; height:auto; flex-direction:row; flex-wrap:wrap; padding:12px; gap:8px; border:none; }
+  .drawing .gallery nav > :is(label,button) { margin:0; }
+  .drawing .gallery nav > label { flex:1; min-width:90px; }
+  .drawing .gallery nav > p { display:none; }
+  .drawing .gallery nav > div { flex:1 0 100%; max-height:24dvh; }
+  .drawing .gallery[data-expanded=false] nav > :is(div,button:last-child) { display:none; }
+  .drawing .gallery header h1 { order:-1; padding-left:6px; }
+  .drawing .gallery .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); padding:12px; gap:16px 12px; }
 }

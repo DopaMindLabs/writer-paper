@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Children, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { IconButton } from '../controls/IconButton';
 import { optionSets, type Option, type OptionSet } from './optionSets';
@@ -29,6 +29,6 @@ export const OptionBar = ({ set, label, pressed, onOption, children, className }
         ))}
       </span>
     ))}
-    {children && <><span className="divider" />{children}</>}
+    {Children.toArray(children).length > 0 && <><span className="divider" />{children}</>}
   </div>
 );

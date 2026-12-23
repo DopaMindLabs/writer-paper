@@ -1,5 +1,8 @@
 import { addMarks, select } from '@dopamindlabs/writer-paper/drawing';
-import { modes, commands, type OptionSet } from './tools';
+import { ClipboardPaste, SquaresUnite, SquaresSubtract } from 'lucide-react';
+import { IconButton } from '../workspace/controls/IconButton';
+import { OptionBar } from '../workspace/bars/OptionBar';
+import { modes, type OptionSet } from './tools';
 import { changeOption, revise } from './gestures';
 import type { Workspace } from './useWorkspace';
 
@@ -29,9 +32,8 @@ export function CanvasOptions({w}: {w:Workspace}) {
   const tool = s.tool;
   if (!(tool in modes)) return null;
   const set = tool === 'select' && w.ids.length && s.mode.select.length === 1 ? 'transform' : tool as OptionSet;
-  return <div role="group" aria-label="Tool options" className="tool-options">
-    {[...modes[set],...commands[set]].map(name => <button key={name}
-      aria-pressed={s.mode[set].includes(name)} onClick={() => option(w,set,name)}>{name}</button>)}
+  return <OptionBar label="Tool options" className="tool-options" set={set} pressed={s.mode[set]}
+    onOption={name => option(w,set,name)}>
     {(tool === 'text' || tool === 'annotate') && <input className="w-36 border-b border-rule px-2"
       aria-label="Text to place" placeholder="Type here" value={s.text} maxLength={8192}
       onChange={event => w.set({text:event.target.value})}/>}
@@ -44,9 +46,11 @@ export function CanvasOptions({w}: {w:Workspace}) {
     </>}
     {tool === 'fill' && s.mode.fill[0] !== 'Flat colour' &&
       <input aria-label="End colour" type="color" value={s.secondary} onChange={event => w.set({secondary:event.target.value})}/>}
-    {set === 'transform' && ['Add to selection','Take from selection'].map(name =>
-      <button key={name} onClick={() => option(w,set,name)}>{name}</button>)}
-    {canPaste(w) &&
-      <button onClick={() => w.edit(draft => addMarks(draft.frames[frame].layers[active],w.clipboard))}>Paste</button>}
-  </div>;
+    {set === 'transform' && <>
+      <IconButton icon={SquaresUnite} label="Add to selection" onClick={()=>option(w,set,'Add to selection')}/>
+      <IconButton icon={SquaresSubtract} label="Take from selection" onClick={()=>option(w,set,'Take from selection')}/>
+    </>}
+    {canPaste(w) && <IconButton icon={ClipboardPaste} label="Paste"
+      onClick={() => w.edit(draft => addMarks(draft.frames[frame].layers[active],w.clipboard))}/>}
+  </OptionBar>;
 }

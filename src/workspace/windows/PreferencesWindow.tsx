@@ -21,9 +21,9 @@ export const PreferencesWindow = ({ value, onChange, section = 'Canvas', onClose
   const Body = sections[open];
   return (
     <Window title="Preferences" onClose={onClose} className="h-[610px] w-[820px] max-w-full">
-      <div className="flex min-h-0 flex-1">
-        <Sections label="Preferences" items={names} value={open} onChange={show} className="w-44 flex-none border-r border-rule" />
-        <div className="min-w-0 flex-1 overflow-y-auto px-8 py-6"><Body value={value} onChange={onChange} /></div>
+      <div className="flex min-h-0 flex-1 max-sm:flex-col">
+        <Sections label="Preferences" items={names} value={open} onChange={show} className="w-44 flex-none overflow-auto border-r border-rule max-sm:flex max-sm:w-full max-sm:border-r-0 max-sm:border-b max-sm:py-0" />
+        <div className="min-w-0 flex-1 overflow-y-auto px-4 py-4 sm:px-8 sm:py-6"><Body value={value} onChange={onChange} /></div>
       </div>
     </Window>
   );

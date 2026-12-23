@@ -21,7 +21,11 @@ const editorBoundary:Plugin = {
   apply:'build',
   moduleParsed({id}) {
     const path=normalizePath(id);
-    if (path.startsWith(normalizePath(sourceDir)) && /\/src\/(workspace|screens|guides)\/|\.stories\./.test(path)) {
+    // The React controls in workspace ship with Paper. Their stories, fixtures
+    // and the approved HTML screens belong only in the Storybook build.
+    const reference = /\/src\/(screens|guides)\/|\.(stories|fixture|test)\.|\/storyPages\.|\.mdx/;
+    if ((path.startsWith(normalizePath(sourceDir)) && reference.test(path)) ||
+        /\/node_modules\/(@storybook|storybook)\//.test(path)) {
       this.error('The editor imported a design reference: '+path);
     }
   },

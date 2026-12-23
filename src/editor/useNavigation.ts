@@ -124,7 +124,6 @@ export function useNavigation(w:Workspace,cancel:()=>void) {
     (e.pointerType === 'touch' && (w.prefs.penOnly || touches.current.size > 1));
   function start(e:PointerEvent) {
     if (palm(e)) return e.stopPropagation();
-    if (w.panel && w.device === 'tablet') w.close();
     if (e.pointerType === 'touch') touches.current.set(e.pointerId,{x:e.clientX,y:e.clientY});
     gestures.start(e,touches.current.size);
     if (moving(e)) {

@@ -158,10 +158,11 @@ CI rejects uncommitted increases and never rewrites the baseline.
 
 ## Storybook design reference
 
-Storybook illustrates the features and visual direction. The app owns its controls,
-input handling and drawing behaviour in `src/app` and `src/editor`. A story can
-exercise the real app. Web and native builds keep the reference components
-and example screens out of the editor.
+The approved HTML screens in **Screens** define how Paper looks. The **Drawing app**
+stories and the standalone app use the same React controls from `src/workspace`.
+**Sketchbook → Drawing** connects them to the editor with an in-memory gallery.
+The app owns input, drawing state and storage in `src/editor` and `src/app`.
+Web and native builds exclude Storybook, fixtures and the HTML references.
 
 Run `npm ci` with Node.js 24, then `npm run storybook` and open
 [Start here](http://localhost:6006/?path=/docs/guides-start-here--docs).
@@ -171,7 +172,7 @@ Run `npm ci` with Node.js 24, then `npm run storybook` and open
   [design guide](src/guides/design-guide.md) of the new standalone drawing app.
 - **Screens** shows its 101 approved screens as HTML, from `src/screens/html`.
 - **Parts to build** shows the parts of those screens that have no React version yet.
-- **Drawing app** shows the reference components in `src/workspace`.
+- **Drawing app** shows the shared React components in `src/workspace`.
 - **Primitives** shows button and input variants, sizes and disabled states.
 - **Paper** documents the reusable handwriting surface and embedded toolbar.
 - **Sketchbook** demonstrates the app, drawing tools, library and export dialog.

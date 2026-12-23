@@ -24,6 +24,8 @@ export const Changing: Story = {
     await expect(hue).toHaveAttribute('aria-valuetext', '+18');
     await fireEvent.change(canvas.getByRole('slider', { name: 'Yellow to blue' }), { target: { value: '-14' } });
     await userEvent.click(canvas.getByRole('button', { name: 'Shadows' }));
+    await fireEvent.change(canvas.getByRole('slider', { name: 'Sharpen' }), {target:{value:'35'}});
+    await expect(canvas.getByRole('button',{name:'Sharpen'})).toHaveAttribute('aria-pressed','true');
     await userEvent.click(canvas.getByRole('button', { name: 'Greyscale' }));
     await userEvent.click(canvas.getByRole('button', { name: 'Blur' }));
     await userEvent.click(canvas.getByRole('button', { name: 'Blur' }));

@@ -23,32 +23,32 @@ export interface FlipbookStripProps {
 export const FlipbookStrip = ({ drawing, frame, onFrame, onPreview, onEdit, onion, onOnion }: FlipbookStripProps) => {
   const {play,playing,last} = usePlayback({drawing,onFrame,onPreview});
   const speed = (change: number) => {
-    onEdit((draft) => { draft.fps = Math.min(30, Math.max(1, draft.fps + change)); });
+    onEdit((draft) => { draft.fps = Math.min(120, Math.max(1, draft.fps + change)); });
   };
   return (
     <section aria-label="Flipbook" className="flex-none border-t border-rule bg-paper">
       <div className="flex items-center gap-0.5 overflow-x-auto border-b border-rule px-3 py-1.5">
-        <IconButton icon={SkipBack} label="First frame" onClick={() => { onFrame(0); }} />
-        <IconButton icon={playing ? Pause : Play} label={playing ? 'Pause' : 'Play'} onClick={() => { if (playing) onFrame(frame); play(playing ? null : frame); }} />
-        <IconButton icon={SkipForward} label="Last frame" onClick={() => { onFrame(last); }} />
+        <IconButton icon={SkipBack} label="First frame" onClick={() => { play(null); onFrame(0); }} />
+        <IconButton icon={playing ? Pause : Play} label={playing ? 'Pause' : 'Play'} onClick={() => { if (playing) onFrame(frame); else onPreview?.(frame); play(playing ? null : frame); }} />
+        <IconButton icon={SkipForward} label="Last frame" onClick={() => { play(null); onFrame(last); }} />
         <IconButton icon={Repeat} label="Loop" pressed={drawing.loop}
           onClick={() => { onEdit((draft) => { draft.loop = !draft.loop; }); }} />
         <span className="divider" />
-        <IconButton icon={Minus} label="Slower" onClick={() => { speed(-1); }} />
+        <IconButton icon={Minus} label="Slower" disabled={drawing.fps<=1} onClick={() => { speed(-1); }} />
         <span className="text-xs"><b className="font-medium">{drawing.fps}</b> per second</span>
-        <IconButton icon={Plus} label="Faster" onClick={() => { speed(1); }} />
+        <IconButton icon={Plus} label="Faster" disabled={drawing.fps>=120} onClick={() => { speed(1); }} />
         <span className="flex-1" />
         <IconButton icon={Plus} label="New frame" disabled={last >= 999} onClick={() => {
           onEdit((draft) => { draft.frames.splice(frame + 1, 0, newFrame()); });
-          onFrame(frame + 1);
+          play(null); onFrame(frame + 1);
         }} />
         <IconButton icon={Copy} label="Duplicate frame" disabled={last >= 999} onClick={() => {
           onEdit((draft) => { duplicateFrame(draft, frame); });
-          onFrame(frame + 1);
+          play(null); onFrame(frame + 1);
         }} />
         <IconButton icon={Trash2} label="Delete frame" disabled={!last} className="disabled:opacity-40" onClick={() => {
           onEdit((draft) => { deleteFrame(draft, frame); });
-          onFrame(Math.max(0, frame - 1));
+          play(null); onFrame(Math.max(0, frame - 1));
         }} />
         <span className="divider" />
         <IconButton icon={Layers} label="Show frames before and after" pressed={onion} onClick={() => { onOnion(!onion); }} />
@@ -60,7 +60,7 @@ export const FlipbookStrip = ({ drawing, frame, onFrame, onPreview, onEdit, onio
               onClick={() => { play(null); onFrame(index); }} className="caption block w-full text-center">
               <span className={index === frame ? 'font-medium text-ink' : ''}>{index + 1}</span>
               <span className={cn('mt-1 block outline', index === frame ? 'outline-2 outline-ink' : 'outline-rule')}>
-                <DrawingImage drawing={drawing} width={72} frame={index} />
+                <DrawingImage drawing={drawing} width={72} frame={index} className="h-12 object-contain" />
               </span>
             </button>
           </li>

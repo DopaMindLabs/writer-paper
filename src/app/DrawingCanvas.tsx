@@ -4,6 +4,8 @@ import { pickColour } from '@dopamindlabs/writer-paper/drawing/export';
 import { selection, type Stroke } from '../editor/gestures';
 import type { Workspace } from '../editor/useWorkspace';
 import { useNavigation } from '../editor/useNavigation';
+import { loadDrawingFonts } from '../workspace/loadDrawingFonts';
+import { WingGuide } from './WingGuide';
 import { apply, previewFrame } from './canvasPreview';
 
 type Input = PointerEvent<HTMLCanvasElement>;
@@ -34,14 +36,14 @@ function commit(w:Workspace, stroke:Stroke) {
   w.start(false);
 }
 
-function useStroke(w:Workspace) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const gesture = useRef<Gesture | null>(null);
+function usePreview(w:Workspace) {
   const pending = useRef(0);
   const view = useRef<ReturnType<typeof previewFrame> | null>(null);
-  const [error, report] = useState(false);
   const {doc,active,frame,ids,settings,onion,flipbook,adjust,focus} = w;
   const selecting = settings.tool === 'select';
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const gesture = useRef<Gesture | null>(null);
+  const [error, report] = useState(false);
   const refresh = (preview?:Gesture) => {
     try {
       view.current ??= previewFrame(w);
@@ -51,35 +53,51 @@ function useStroke(w:Workspace) {
   };
   const redraw = useEffectEvent(() => refresh(gesture.current ?? undefined));
   useLayoutEffect(() => {
-    view.current = null;
-    pending.current = requestAnimationFrame(() => redraw());
-    return () => cancelAnimationFrame(pending.current);
+    let live = true;
+    const paint = () => {
+      if (!live) return;
+      view.current = null;
+      cancelAnimationFrame(pending.current);
+      pending.current = requestAnimationFrame(() => redraw());
+    };
+    paint();
+    loadDrawingFonts(doc,frame,onion)?.then(paint, () => undefined);
+    return () => { live = false; cancelAnimationFrame(pending.current); };
   },[doc,active,frame,ids,selecting,onion,flipbook,adjust,focus]);
-  function begin(e:Input) {
-    if (gesture.current || w.playing !== null || e.button !== 0 || !w.layer.visible || w.layer.locked) return;
-    cancelAnimationFrame(pending.current);
-    e.currentTarget.setPointerCapture(e.pointerId);
-    gesture.current = {id:e.pointerId,points:[point(e,w,e.currentTarget.getBoundingClientRect())],seed:Date.now() >>> 0};
-    w.mark(true);
-    refresh(gesture.current);
-  }
-  function move(e:Input) {
-    const stroke = gesture.current;
-    if (!stroke || stroke.id !== e.pointerId) return;
-    append(e,w,stroke);
-    cancelAnimationFrame(pending.current);
+  const stop = () => cancelAnimationFrame(pending.current);
+  function schedule(stroke:Gesture) {
+    stop();
     pending.current = requestAnimationFrame(() => refresh(stroke));
   }
+  return {canvas,gestureRef:gesture,error,report,refresh,schedule,stop};
+}
+
+function useStroke(w:Workspace) {
+  const {canvas,gestureRef,error,report,refresh,schedule,stop} = usePreview(w);
+  function begin(e:Input) {
+    if (gestureRef.current || w.playing !== null || e.button !== 0 || !w.layer.visible || w.layer.locked) return;
+    stop();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    gestureRef.current = {id:e.pointerId,points:[point(e,w,e.currentTarget.getBoundingClientRect())],seed:Date.now() >>> 0};
+    w.mark(true);
+    refresh(gestureRef.current);
+  }
+  function move(e:Input) {
+    const stroke = gestureRef.current;
+    if (!stroke || stroke.id !== e.pointerId) return;
+    append(e,w,stroke);
+    schedule(stroke);
+  }
   function release() {
-    gesture.current = null;
+    gestureRef.current = null;
     w.mark(false);
-    cancelAnimationFrame(pending.current);
+    stop();
   }
   function cancel() {
-    if (gesture.current) { release(); refresh(); }
+    if (gestureRef.current) { release(); refresh(); }
   }
   function finish(e:Input) {
-    const stroke = gesture.current;
+    const stroke = gestureRef.current;
     if (stroke?.id !== e.pointerId) return;
     if (e.type !== 'pointerup') return cancel();
     release();
@@ -114,11 +132,12 @@ export function DrawingCanvas({w}:{w:Workspace}) {
   const nav = useNavigation(w,cancel);
   const {zoom,x,y,flipped} = w.view;
   const ratio = w.doc.width/w.doc.height;
-  const tablet = w.device === 'tablet';
+  const fit = {
+    aspectRatio:ratio, width:'min(100cqw - var(--inset), (100cqh - var(--inset)) * '+ratio+')',
+    transform:'translate('+x+'px,'+y+'px) scale('+(flipped ? -zoom : zoom)+','+zoom+')',
+  };
   return <div className="artboard" {...nav.bind}>
-    <canvas aria-label="Drawing surface" ref={canvas} style={{aspectRatio:ratio,
-      width:tablet ? 'min(100cqw - 16px, (100cqh - 16px) * '+ratio+')' : undefined,
-      transform:'translate('+x+'px,'+y+'px) scale('+(flipped ? -zoom : zoom)+','+zoom+')',
+    <canvas aria-label="Drawing surface" ref={canvas} style={{...fit,
       cursor:w.settings.tool === 'hand' ? 'grab' : 'crosshair'}}
       onPointerDown={e => {
         if (w.picking) sample(e,w);
@@ -127,6 +146,7 @@ export function DrawingCanvas({w}:{w:Workspace}) {
       onPointerMove={e => {outline(w,e,ring.current);move(e);}} onPointerUp={finish}
       onPointerLeave={() => {if (ring.current) ring.current.hidden=true;}}
       onLostPointerCapture={finish} onPointerCancel={finish}/>
+    {w.props.item.welcome && !w.painting && <WingGuide style={fit}/>}
     {w.prefs.brushOutline && <span ref={ring} hidden aria-hidden="true" className="brush-outline"/>}
     {error && <p role="alert">Could not draw. Try undoing the last edit.</p>}
     {(!w.layer.visible || w.layer.locked) && <p role="status">Choose a visible, unlocked layer to draw.</p>}

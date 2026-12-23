@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { addPicture, makeLayer, scanSketch, type Pixels } from '@dopamindlabs/writer-paper/drawing';
 import { readPicture } from '@dopamindlabs/writer-paper/drawing/export';
-import { Choices } from './Choices';
+import { Chips } from '../workspace/controls/Chips';
 import type { Workspace } from './useWorkspace';
 
 const modes = ['Trace','Annotate','Image','Scan a sketch'] as const;
@@ -32,7 +32,7 @@ export function Picture({w,initial}:{w:Workspace; initial:Mode}) {
   const [error, report] = useState(false);
   return (
     <div className="space-y-4 p-5">
-      <Choices name="Use picture to" value={mode} items={modes} set={choose}/>
+      <Chips label="Use picture to" value={mode} options={modes} onChange={choose}/>
       <input type="file" accept="image/*" aria-label="Choose picture" className="max-w-full" onChange={e => {
         const file = e.target.files?.[0];
         e.target.value = '';

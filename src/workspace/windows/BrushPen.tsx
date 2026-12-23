@@ -2,7 +2,7 @@ import { Switch } from '../controls/Switch';
 import type { BrushSectionProps } from './BrushEditor';
 
 const curves = [['size', 'Size'], ['opacity', 'Opacity'], ['flow', 'Flow']] as const;
-const rising = [0.1, 0.55, 1];
+const rising = [0.2, 0.65, 1];
 const level = [1, 1];
 
 export const BrushPen = ({ preset, onChange }: BrushSectionProps) => <>

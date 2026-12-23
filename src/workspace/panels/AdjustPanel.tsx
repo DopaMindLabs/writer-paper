@@ -64,6 +64,8 @@ export const AdjustPanel = ({ value, onChange, onApply, onCancel, className }: A
           ))}
         </div>
         <div className="border-t border-rule p-4">
+          <Slider label="Blur" value={(value.blur ?? 0)*100/64} onChange={n=>onChange({...value,blur:n*64/100})}/>
+          <Slider label="Sharpen" value={(value.sharpen ?? 0)*100} onChange={n=>onChange({...value,sharpen:n/100})}/>
           <Chips label="Effects" options={effectNames} value={effectNames.filter(isOn)} onChange={toggle} />
         </div>
       </div>

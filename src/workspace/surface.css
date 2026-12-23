@@ -6,41 +6,36 @@
 
 /* The shared Tailwind colours are scoped here, so Button and Input follow the theme. */
 .paper-ui {
-  --color-paper: #fff;
-  --color-paper-2: #fafafa;
-  --color-ink: #111;
-  --color-ink-2: #404040;
-  --color-ink-3: #737373;
-  --color-ink-4: #737373;
-  --color-rule: #e5e5e5;
-  --chosen: #f0f0f0;
-  --desk: #f4f4f4;
-  --saved: #17695a;
-  --edge: #737373;
+  --color-paper: light-dark(#fff, #111);
+  --color-paper-2: light-dark(#fafafa, #1a1a1a);
+  --color-ink: light-dark(#111, #f5f5f5);
+  --color-ink-2: light-dark(#404040, #c8c8c8);
+  --color-ink-3: light-dark(#737373, #9a9a9a);
+  --color-ink-4: light-dark(#737373, #9a9a9a);
+  --color-rule: light-dark(#e5e5e5, #2c2c2c);
+  --chosen: light-dark(#f0f0f0, #1f1f1f);
+  --desk: light-dark(#f4f4f4, #0a0a0a);
+  --saved: light-dark(#17695a, #5fcf96);
+  --edge: light-dark(#737373, #9a9a9a);
   --hit: 28px;
   --glyph: 16px;
   --control: 32px;
+  --header: 44px;
+  --font-sans: Geist, system-ui, sans-serif;
   --serif: 'Source Serif 4', Georgia, serif;
   --check: conic-gradient(#ececec 25%, #fff 0 50%, #ececec 0 75%, #fff 0) 0 0 / 8px 8px;
   background: var(--color-paper);
   color: var(--color-ink);
   font: 13px/18px Geist, system-ui, sans-serif;
 }
-.paper-ui[data-theme='dark'] {
-  --color-paper: #111;
-  --color-paper-2: #1a1a1a;
-  --color-ink: #f5f5f5;
-  --color-ink-2: #c8c8c8;
-  --color-ink-3: #9a9a9a;
-  --color-ink-4: #9a9a9a;
-  --color-rule: #2c2c2c;
-  --chosen: #1f1f1f;
-  --desk: #0a0a0a;
-  --saved: #5fcf96;
-  --edge: #9a9a9a;
-  color-scheme: dark;
+.paper-ui[data-theme='system'] { color-scheme: light dark; }
+.paper-ui[data-theme='dark'] { color-scheme: dark; }
+.paper-ui[data-theme='light'] { color-scheme: light; }
+.paper-ui[data-theme='dark'] .brush-preview { filter:invert(1); }
+@media(prefers-color-scheme:dark) {
+  .paper-ui[data-theme='system'] .brush-preview { filter:invert(1); }
 }
-.paper-ui[data-touch] { --hit: 44px; --glyph: 20px; --control: 44px; }
+.paper-ui[data-touch] { --hit: 44px; --glyph: 20px; --control: 44px; --header: 52px; }
 
 .paper-ui :is(button, select, a, summary):not(:disabled) { cursor: pointer; }
 .paper-ui :is(button, select, a, input:not([type='range'])):focus-visible {
@@ -49,13 +44,14 @@
   box-shadow: none;
 }
 .paper-ui .title { font-family: var(--serif); font-weight: 400; letter-spacing: -0.2px; }
-.paper-ui .caption { font-size: 12px; line-height: 16px; color: var(--color-ink-3); }
+.paper-ui :where(.caption) { font-size: 12px; line-height: 16px; color: var(--color-ink-3); }
 .paper-ui.float,
 .paper-ui .float {
   background: var(--color-paper);
   border: 1px solid var(--color-rule);
   box-shadow: 0 8px 28px rgb(17 17 17 / 0.09), 0 1px 3px rgb(17 17 17 / 0.05);
 }
+@layer components {
 .paper-ui .bar {
   display: flex;
   align-items: center;
@@ -64,6 +60,7 @@
   width: max-content;
   background: var(--color-paper);
   border: 1px solid var(--color-rule);
+}
 }
 .paper-ui .bar[data-upright] { flex-direction: column; }
 .paper-ui .divider { flex: none; width: 1px; height: 16px; margin: 0 6px; background: var(--color-rule); }
@@ -104,7 +101,7 @@
 .paper-ui input[type='range'].upright {
   writing-mode: vertical-lr;
   direction: rtl;
-  width: 24px;
+  width: var(--hit);
   height: 100%;
 }
 .paper-ui[data-touch] input[type='range'].upright { width: 44px; height: 100%; }
@@ -127,3 +124,19 @@
   max-height: calc(100dvh - 104px);
   border-radius: 16px 16px 0 0;
 }
+
+.paper-ui .welcome { text-align:center; }
+.paper-ui .welcome h1 { font-size:40px; line-height:1.15; margin-bottom:20px; }
+.paper-ui[data-touch] .welcome h1 { font-size:36px; }
+.paper-ui .welcome > div { display:flex; gap:10px; justify-content:center; }
+.paper-ui .welcome[data-phone=true] h1 { font-size:30px; margin-bottom:clamp(8px,4dvh,48px); }
+.paper-ui .welcome[data-phone=true] > div { flex-direction:column; gap:0; }
+.paper-ui .welcome[data-phone=true] button {
+  justify-content:space-between; height:clamp(44px,6.3dvh,56px); border-top:1px solid var(--color-rule);
+  padding:0 16px; font-size:15px; font-weight:400;
+}
+
+.paper-ui .starter-extra { position:relative; flex:none; width:88px; font-size:12px; color:var(--color-ink-3); text-align:left; }
+.paper-ui .starter-extra svg { height:59px; width:100%; padding:16px; border:1px solid var(--color-rule); margin-bottom:6px; }
+.paper-ui .starter-extra select { position:absolute; inset:0; width:100%; opacity:0; }
+.paper-ui .starter-extra:focus-within { outline:2px solid var(--color-ink); }

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
-import { phoneTools } from '../tools';
+import { standardTools, phoneTools } from '../tools';
 import { about, dark, Held, onSurface, touch } from '../story.fixture';
 import { Toolbar } from './Toolbar';
 
@@ -24,9 +24,13 @@ export const Desktop: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }));
     await expect(args.onUndo).toHaveBeenCalled();
     await expect(canvas.getByRole('button', { name: 'Redo' })).toBeDisabled();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(canvas.getByRole('button', { name: 'Brush' })).toHaveFocus();
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(canvas.getByRole('button', { name: 'Undo' })).toHaveFocus();
   },
 };
-export const Tablet: Story = { args: { upright: true }, parameters: touch };
+export const Tablet: Story = { args: { upright: true, labelled:true, tools:[...standardTools,'hand'], finger:true, onFinger:fn(), className:'w-[70px]' }, parameters: touch };
 export const Phone: Story = { args: { tools: phoneTools, onMore:fn(), onLayers:fn() }, parameters: touch };
 export const ColourOpen: Story = { args: { colourOpen: true } };
 export const Dark: Story = { parameters: dark };

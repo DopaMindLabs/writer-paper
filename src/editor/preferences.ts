@@ -3,9 +3,7 @@ import { z } from 'zod';
 import { newCanvas, starter, type DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
 import { allTools, standardTools, starterNames, type StarterName, type ToolId } from './tools';
 
-export const openings = ['Nothing','Last one used','Squiggle','Blot','Other half'] as const;
-export const gestures = ['Pen button','Pen double tap','Touch and hold','Two-finger tap','Three-finger tap'] as const;
-export const gestureActions = ['Nothing','Pick colour','Quick menu','Undo','Redo','Eraser'] as const;
+import { openings, gestures, gestureActions } from '../workspace/windows/preferences';
 
 const schema = z.object({
   paper:z.object({

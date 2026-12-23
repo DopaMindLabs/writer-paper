@@ -43,6 +43,18 @@ export const Wheel: Story = {
     await expect(canvas.getByRole('textbox', { name: 'Hex' })).toHaveValue('#5F7347');
   },
 };
+export const FromGrey: Story = {
+  args: {colour:'#808080'},
+  play: async ({canvas,userEvent}) => {
+    const hue = canvas.getByRole('slider',{name:'Hue'});
+    hue.focus();
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+    await expect(hue).toHaveAttribute('aria-valuenow','10');
+    canvas.getByRole('slider',{name:'Shade'}).focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(canvas.getByRole('textbox',{name:'Hex'})).not.toHaveValue('#808080');
+  },
+};
 export const Sliders: Story = {
   args: { view: 'Sliders' },
   play: async ({ canvas, userEvent }) => {
