@@ -42,7 +42,23 @@ Give the drawing the strongest colours. Use quiet neutral controls with a clear 
 - The canvas starts white in both themes. Dark changes the app, never the drawing.
 - `--ink-3` on `--desk` falls just short of the contrast text needs. Put captions on `--paper`, or use `--ink-2`.
 - No brown or beige backgrounds.
-- Pictures and colour swatches carry their own colours. The one other colour is the orange icon of a failure notice, the same as in Writer. There is no green for done.
+- Pictures, the welcome butterfly and colour swatches carry their own colours. The one other colour is the orange icon of a failure notice, the same as in Writer. There is no green for done.
+
+### The welcome butterfly
+
+The first drawing people see is a pink, blue and white butterfly. See [X1](../screens/html/x1-first-open-draw-straight-away.html), [R16](../screens/html/r16-tablet-first-open.html) and [S16](../screens/html/s16-phone-first-open.html). The drawings are `butterfly-half.svg`, with the other half in dots, and `butterfly.svg`, whole, both in `src/screens/images`.
+
+| Part | Colours, from the body outwards |
+| --- | --- |
+| Front wing | `#ffc0df`, `#ff4fa8`, `#ff1688`, a white band, `#86dcff`, `#1c93ff`, `#0b3ff0` |
+| Back wing, the other way round | `#b8e8ff`, `#26a4ff`, `#0d4af2`, a white band, `#ffa3d3`, `#ff3d9f`, `#ff0f82` |
+| Rim, veins, body and antennae | `#17123a`, with white spots along the rim |
+| Dots to follow | `#8c8c8c` |
+
+- The veins fan out from the body. Keep them dark and thin, so the colours stay bright.
+- Each back wing ends in one tail, narrow and then round.
+- Fit both wing tips and both tails on screen at every size, phones included.
+- Use the same curves for the painted side and for the dots. Keep the centre of the body still when the first stroke hides the dots.
 
 ## 3. Type
 
