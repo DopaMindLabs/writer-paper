@@ -2,7 +2,7 @@ import { Image, LayoutTemplate, Shuffle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { IconButton } from '../controls/IconButton';
 import { DrawingImage } from '../DrawingImage';
-import { starterNames, starterPreviews, type StarterName } from '../starters';
+import { starterPreviews, type StarterName } from '../starters';
 
 export interface StarterStripProps {
   value: StarterName;
@@ -18,7 +18,7 @@ export interface StarterStripProps {
 export const StarterStrip = ({ value, onChange, onShuffle, onPicture, templates, onTemplate, className }: StarterStripProps) => (
   <div className={cn('bar max-w-full gap-3 p-3', className)}>
     <div role="group" aria-label="Start with" className="flex min-w-0 gap-3 overflow-x-auto p-0.5">
-      {starterNames.map((name) => (
+      {starterPreviews.map(({ name, drawing }) => (
         <button
           key={name}
           type="button"
@@ -27,7 +27,7 @@ export const StarterStrip = ({ value, onChange, onShuffle, onPicture, templates,
           className={cn('caption w-[88px] flex-none text-left', name === value && 'font-medium text-ink')}
         >
           <span className={cn('mb-1.5 block outline', name === value ? 'outline-2 outline-ink' : 'outline-rule')}>
-            <DrawingImage drawing={starterPreviews[name]} width={88} />
+            <DrawingImage drawing={drawing} width={88} />
           </span>
           {name}
         </button>

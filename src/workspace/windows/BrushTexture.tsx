@@ -1,11 +1,11 @@
 import { Chips } from '../controls/Chips';
 import { Slider } from '../controls/Slider';
 import { Switch } from '../controls/Switch';
+import { optionNames } from '../options';
 import type { BrushSectionProps } from './BrushEditor';
 
 const textures = { None: 'none', Grain: 'grain', Wood: 'wood', Canvas: 'canvas', Plaster: 'plaster' } as const;
-type Texture = keyof typeof textures;
-const names = Object.keys(textures) as Texture[];
+const names = optionNames(textures);
 const percent = (value: number) => `${value}%`;
 
 export const BrushTexture = ({ preset, onChange }: BrushSectionProps) => {

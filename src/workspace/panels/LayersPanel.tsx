@@ -2,11 +2,11 @@ import { Grid2x2Check, Lock, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { makeLayer, type DrawingDocument, type Layer } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@/lib/utils';
-import { Choice } from '../controls/Choice';
 import { IconButton } from '../controls/IconButton';
 import { Menu } from '../controls/Menu';
 import { Slider } from '../controls/Slider';
 import { Window } from '../controls/Window';
+import { BlendChoice } from './BlendChoice';
 import { editLayer, layerMenu, type LayerAction } from './layerEdits';
 import { LayerRow } from './LayerRow';
 
@@ -21,15 +21,6 @@ export interface LayersPanelProps {
   onClose: () => void;
   className?: string;
 }
-
-const blends = {
-  Normal: 'source-over', Multiply: 'multiply', Screen: 'screen', Overlay: 'overlay', Darken: 'darken',
-  Lighten: 'lighten', 'Soft light': 'soft-light', 'Hard light':'hard-light',
-  'Colour burn':'color-burn', 'Colour dodge':'color-dodge', Difference:'difference', Exclusion:'exclusion',
-  Hue:'hue', Saturation:'saturation', Colour: 'color', Luminosity: 'luminosity',
-} as const satisfies Record<string, Layer['blend']>;
-type Blend = keyof typeof blends;
-const blendNames = Object.keys(blends) as Blend[];
 
 export const LayersPanel = ({ drawing, frame = 0, selected, onSelect, onEdit, onClose, onChangeLayers, className }: LayersPanelProps) => {
   const [menu, openMenu] = useState(false);
@@ -61,9 +52,7 @@ export const LayersPanel = ({ drawing, frame = 0, selected, onSelect, onEdit, on
       actions={<IconButton icon={Plus} label="New layer" disabled={layers.length >= 256} onClick={add} />}>
       <div className="flex flex-none flex-col gap-3.5 border-b border-rule py-3.5 pr-3 pl-4">
         <div className="flex items-center gap-2">
-          <Choice label="Blend" disabled={layer.locked} options={blendNames} className="flex-1"
-            value={blendNames.find((name) => blends[name] === layer.blend) ?? 'Normal'}
-            onChange={(name) => { change(selected, { blend: blends[name] }); }} />
+          <BlendChoice disabled={layer.locked} value={layer.blend} onChange={blend => change(selected, {blend})}/>
           <IconButton icon={Grid2x2Check} label="Lock transparency" pressed={layer.alphaLock}
             onClick={() => { change(selected, { alphaLock: !layer.alphaLock }); }} />
           <IconButton icon={Lock} label="Lock layer" pressed={layer.locked}

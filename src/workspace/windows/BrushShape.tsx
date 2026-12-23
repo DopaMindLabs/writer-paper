@@ -1,11 +1,11 @@
 import { Chips } from '../controls/Chips';
 import { Slider } from '../controls/Slider';
 import { Switch } from '../controls/Switch';
+import { optionNames } from '../options';
 import type { BrushSectionProps } from './BrushEditor';
 
 const tips = { Round: 'round', Flat: 'flat', Bristle: 'bristle', Speckle: 'speckle', Glow: 'glow', Smudge: 'smudge' } as const;
-type Tip = keyof typeof tips;
-const tipNames = Object.keys(tips) as Tip[];
+const tipNames = optionNames(tips);
 const percent = (value: number) => `${value}%`;
 
 export const BrushShape = ({ preset, onChange }: BrushSectionProps) => <>

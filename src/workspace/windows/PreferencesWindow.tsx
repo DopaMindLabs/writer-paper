@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Sections } from '../controls/Sections';
 import { Window } from '../controls/Window';
+import { optionNames } from '../options';
 import { ButtonPreferences } from './ButtonPreferences';
 import { CanvasPreferences } from './CanvasPreferences';
 import { PenPreferences } from './PenPreferences';
@@ -8,7 +9,7 @@ import type { PreferenceSectionProps } from './preferences';
 
 const sections = { Canvas: CanvasPreferences, 'Buttons and menus': ButtonPreferences, 'Pen and touch': PenPreferences };
 export type PreferenceSection = keyof typeof sections;
-const names = Object.keys(sections) as PreferenceSection[];
+const names = optionNames(sections);
 
 export interface PreferencesWindowProps extends PreferenceSectionProps {
   section?: PreferenceSection;
