@@ -34,6 +34,9 @@ export const SecondFrame: Story = {
     await expect(canvas.getByRole('button',{name:'Layer 2',pressed:true})).toBeVisible();
     await userEvent.click(canvas.getByRole('button',{name:'Hide Bird'}));
     await expect(canvas.getByRole('button',{name:'Show Bird'})).toBeVisible();
+    await userEvent.click(canvas.getByRole('button',{name:'Layer 2 options'}));
+    await userEvent.click(canvas.getByRole('menuitem',{name:/^Duplicate/}));
+    await expect(canvas.getByRole('button',{name:'Layer 2 copy',pressed:true})).toBeVisible();
   },
 };
 export const Options: Story = {

@@ -22,9 +22,10 @@ export const layerMenu = [
 ] as const satisfies readonly (readonly MenuEntry[])[];
 
 export type LayerAction = (typeof layerMenu)[number][number]['label'];
-type Edit = (draft: DrawingDocument, index: number) => number;
-const flip = (axis: { sx: number } | { sy: number }): Edit => (draft, index) => {
-  const layer = draft.frames[0].layers[index];
+type Position = { readonly frame: number; readonly index: number };
+type Edit = (draft: DrawingDocument, position: Position) => number;
+const flip = (axis: { sx: number } | { sy: number }): Edit => (draft, {frame, index}) => {
+  const layer = draft.frames[frame].layers[index];
   transform(layer, layer.marks.map((_, mark) => mark), {
     ...axis, origin: { x: draft.width / 2, y: draft.height / 2 },
   });
@@ -33,33 +34,33 @@ const flip = (axis: { sx: number } | { sy: number }): Edit => (draft, index) => 
 
 /** Each edit returns the layer to select next. The engine refuses changes a locked layer cannot take. */
 const layerEdits: Record<LayerAction, Edit> = {
-  Duplicate: (draft, index) => { duplicateLayer(draft.frames[0], index).name += ' copy'; return index + 1; },
-  'Move up': (draft, index) => { moveLayer(draft.frames[0], index, index + 1); return index + 1; },
-  'Move down': (draft, index) => { moveLayer(draft.frames[0], index, index - 1); return index - 1; },
-  'Clip to layer below': (draft, index) => {
-    const layer = draft.frames[0].layers[index];
+  Duplicate: (draft, {frame, index}) => { duplicateLayer(draft.frames[frame], index).name += ' copy'; return index + 1; },
+  'Move up': (draft, {frame, index}) => { moveLayer(draft.frames[frame], index, index + 1); return index + 1; },
+  'Move down': (draft, {frame, index}) => { moveLayer(draft.frames[frame], index, index - 1); return index - 1; },
+  'Clip to layer below': (draft, {frame, index}) => {
+    const layer = draft.frames[frame].layers[index];
     layer.clip = !layer.clip;
     return index;
   },
-  'Merge down': (draft,index) => { mergeDown(draft,index); return index - 1; },
-  'Join marks to layer below': (draft, index) => {
-    const { layers } = draft.frames[0];
-    if (layers[index - 1].locked) throw new Error('Locked');
-    layers[index - 1].marks.push(...layers[index].marks);
-    deleteLayer(draft.frames[0], index);
+  'Merge down': (draft, {frame, index}) => { mergeDown(draft, index, {frame}); return index - 1; },
+  'Join marks to layer below': (draft, {frame, index}) => {
+    const { layers } = draft.frames[frame];
+    const below = layers[index - 1];
+    if (!below) throw new Error('No layer below');
+    if (below.locked) throw new Error('Locked');
+    below.marks.push(...layers[index].marks);
+    deleteLayer(draft.frames[frame], index);
     return index - 1;
   },
   'Flip across': flip({ sx: -1 }),
   'Flip down': flip({ sy: -1 }),
-  Clear: (draft, index) => { draft.frames[0].layers[index].marks = []; return index; },
-  Delete: (draft, index) => { deleteLayer(draft.frames[0], index); return Math.max(0, index - 1); },
+  Clear: (draft, {frame, index}) => { draft.frames[frame].layers[index].marks = []; return index; },
+  Delete: (draft, {frame, index}) => { deleteLayer(draft.frames[frame], index); return Math.max(0, index - 1); },
 };
 
-// Layer operations work on one frame. Keep the references into the editable
-// draft, including when a flipbook is displaying a frame other than the first.
-export const editLayer = (draft:DrawingDocument, {frame,index}:{frame:number;index:number}, action:LayerAction) => {
-  const target=draft.frames[frame];
-  const layer=target.layers[index];
-  if (layer.locked && action!=='Clip to layer below') throw new Error('Locked');
-  return layerEdits[action]({...draft,frames:[target]},index);
+export const editLayer = (draft: DrawingDocument, position: Position, action: LayerAction) => {
+  const layer = draft.frames[position.frame]?.layers[position.index];
+  if (!layer) throw new Error('Unknown layer');
+  if (layer.locked && action !== 'Clip to layer below') throw new Error('Locked');
+  return layerEdits[action](draft, position);
 };
