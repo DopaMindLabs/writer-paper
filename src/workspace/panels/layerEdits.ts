@@ -21,6 +21,7 @@ export const layerMenu = [
   [{ icon: Eraser, label: 'Clear' }, { icon: Trash2, label: 'Delete' }],
 ] as const satisfies readonly (readonly MenuEntry[])[];
 
+export type LayerAction = (typeof layerMenu)[number][number]['label'];
 type Edit = (draft: DrawingDocument, index: number) => number;
 const flip = (axis: { sx: number } | { sy: number }): Edit => (draft, index) => {
   const layer = draft.frames[0].layers[index];
@@ -31,7 +32,7 @@ const flip = (axis: { sx: number } | { sy: number }): Edit => (draft, index) => 
 };
 
 /** Each edit returns the layer to select next. The engine refuses changes a locked layer cannot take. */
-export const layerEdits: Record<string, Edit> = {
+const layerEdits: Record<LayerAction, Edit> = {
   Duplicate: (draft, index) => { duplicateLayer(draft.frames[0], index).name += ' copy'; return index + 1; },
   'Move up': (draft, index) => { moveLayer(draft.frames[0], index, index + 1); return index + 1; },
   'Move down': (draft, index) => { moveLayer(draft.frames[0], index, index - 1); return index - 1; },
@@ -56,9 +57,9 @@ export const layerEdits: Record<string, Edit> = {
 
 // Layer operations work on one frame. Keep the references into the editable
 // draft, including when a flipbook is displaying a frame other than the first.
-export function editLayer(draft:DrawingDocument, {frame,index}:{frame:number;index:number}, action:string) {
+export const editLayer = (draft:DrawingDocument, {frame,index}:{frame:number;index:number}, action:LayerAction) => {
   const target=draft.frames[frame];
   const layer=target.layers[index];
   if (layer.locked && action!=='Clip to layer below') throw new Error('Locked');
   return layerEdits[action]({...draft,frames:[target]},index);
-}
+};

@@ -7,7 +7,7 @@ import { IconButton } from '../controls/IconButton';
 import { Menu } from '../controls/Menu';
 import { Slider } from '../controls/Slider';
 import { Window } from '../controls/Window';
-import { editLayer, layerMenu } from './layerEdits';
+import { editLayer, layerMenu, type LayerAction } from './layerEdits';
 import { LayerRow } from './LayerRow';
 
 export interface LayersPanelProps {
@@ -39,7 +39,7 @@ export const LayersPanel = ({ drawing, frame = 0, selected, onSelect, onEdit, on
   const change = (index: number, fields: Partial<Layer>) => {
     onEdit((draft) => { Object.assign(draft.frames[frame].layers[index], fields); });
   };
-  const run = (label: string) => {
+  const run = (label: LayerAction) => {
     let next = selected;
     openMenu(false);
     try {
