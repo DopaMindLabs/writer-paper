@@ -15,6 +15,9 @@ export default meta;
 type Story=StoryObj<typeof meta>;
 export const Gallery:Story={
   play:async ({canvas,userEvent,args})=>{
+    const file=new File(['{}'],'Drawing.json',{type:'application/json'});
+    await userEvent.upload(canvas.getByLabelText('Import JSON'),file);
+    await expect(args.onImport).toHaveBeenCalledWith(file);
     await userEvent.click(canvas.getByRole('button',{name:'Select several'}));
     await userEvent.click(canvas.getByRole('button',{name:'Duplicate'}));
     await expect(args.onCommand).toHaveBeenCalledWith('Duplicate');

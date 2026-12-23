@@ -7,7 +7,7 @@ import { useNavigation } from '../editor/useNavigation';
 import { loadDrawingFonts } from '../workspace/loadDrawingFonts';
 import { RulerOverlay } from '../editor/RulerOverlay';
 import { WingGuide } from './WingGuide';
-import { apply, previewFrame } from './canvasPreview';
+import { apply, paperBounds, previewFrame } from './canvasPreview';
 
 type Input = PointerEvent<HTMLCanvasElement>;
 type Gesture = Stroke & {id:number};
@@ -19,7 +19,7 @@ function point(e: Input | globalThis.PointerEvent, w:Workspace, rect:DOMRect): S
 }
 
 function append(e:Input,w:Workspace,stroke:Stroke) {
-  const rect = e.currentTarget.getBoundingClientRect();
+  const rect = paperBounds(e.currentTarget);
   const events = e.nativeEvent.getCoalescedEvents?.();
   for (const sample of events?.length ? events : [e]) {
     if (stroke.points.length >= 99999) break;
@@ -47,8 +47,9 @@ function usePreview(w:Workspace) {
   const [error, report] = useState(false);
   const refresh = (preview?:Gesture) => {
     try {
-      view.current ??= previewFrame(w);
-      if (canvas.current) view.current(canvas.current,w,preview);
+      if (!canvas.current) return;
+      view.current ??= previewFrame(w,canvas.current);
+      view.current(w,preview);
       report(false);
     } catch { report(true); }
   };
@@ -64,7 +65,17 @@ function usePreview(w:Workspace) {
     paint();
     loadDrawingFonts(doc,frame,onion)?.then(paint, paint);
     return () => { live = false; cancelAnimationFrame(pending.current); };
-  },[doc,active,frame,ids,selecting,onion,flipbook,adjust,focus]);
+  },[doc,active,frame,ids,selecting,onion,flipbook,adjust,focus,w.view]);
+  useLayoutEffect(() => {
+    const page = canvas.current?.parentElement;
+    if (!page?.parentElement) return;
+    const resize = () => { view.current = null; redraw(); };
+    const observer = new ResizeObserver(resize);
+    observer.observe(page);
+    observer.observe(page.parentElement);
+    window.addEventListener('resize',resize);
+    return () => { observer.disconnect(); window.removeEventListener('resize',resize); };
+  },[]);
   const stop = () => cancelAnimationFrame(pending.current);
   function schedule(stroke:Gesture) {
     stop();
@@ -79,7 +90,7 @@ function useStroke(w:Workspace) {
     if (gestureRef.current || w.playing !== null || e.button !== 0 || !w.layer.visible || w.layer.locked) return;
     stop();
     e.currentTarget.setPointerCapture(e.pointerId);
-    gestureRef.current = {id:e.pointerId,points:[point(e,w,e.currentTarget.getBoundingClientRect())],seed:Date.now() >>> 0};
+    gestureRef.current = {id:e.pointerId,points:[point(e,w,paperBounds(e.currentTarget))],seed:Date.now() >>> 0};
     w.mark(true);
     refresh(gestureRef.current);
   }
@@ -103,7 +114,7 @@ function useStroke(w:Workspace) {
     if (e.type !== 'pointerup') return cancel();
     release();
     const previous = w.editor.getDocument();
-    stroke.points.push(point(e,w,e.currentTarget.getBoundingClientRect()));
+    stroke.points.push(point(e,w,paperBounds(e.currentTarget)));
     try {
       commit(w,stroke);
       if (previous === w.editor.getDocument()) refresh();
@@ -120,7 +131,7 @@ function sample(e:Input, w:Workspace) {
 
 function outline(w:Workspace,e:Input,node:HTMLSpanElement|null) {
   if (!node) return;
-  const diameter = Math.max(4,w.tip.width*e.currentTarget.getBoundingClientRect().width/w.doc.width);
+  const diameter = Math.max(4,w.tip.width*paperBounds(e.currentTarget).width/w.doc.width);
   node.style.width = diameter+'px';
   node.style.left = e.clientX+'px';
   node.style.top = e.clientY+'px';
@@ -138,15 +149,17 @@ export function DrawingCanvas({w}:{w:Workspace}) {
     transform:'translate('+x+'px,'+y+'px) scale('+(flipped ? -zoom : zoom)+','+zoom+')',
   };
   return <div className="artboard" {...nav.bind}>
-    <canvas aria-label="Drawing surface" ref={canvas} style={{...fit,
-      cursor:w.settings.tool === 'hand' ? 'grab' : 'crosshair'}}
-      onPointerDown={e => {
-        if (w.picking) sample(e,w);
-        else if (!nav.moving(e)) begin(e);
-      }}
-      onPointerMove={e => {outline(w,e,ring.current);move(e);}} onPointerUp={finish}
-      onPointerLeave={() => {if (ring.current) ring.current.hidden=true;}}
-      onLostPointerCapture={finish} onPointerCancel={finish}/>
+    <div className="drawing-page" style={fit}>
+      <canvas aria-label="Drawing surface" ref={canvas} style={{
+        cursor:w.settings.tool === 'hand' ? 'grab' : 'crosshair'}}
+        onPointerDown={e => {
+          if (w.picking) sample(e,w);
+          else if (!nav.moving(e)) begin(e);
+        }}
+        onPointerMove={e => {outline(w,e,ring.current);move(e);}} onPointerUp={finish}
+        onPointerLeave={() => {if (ring.current) ring.current.hidden=true;}}
+        onLostPointerCapture={finish} onPointerCancel={finish}/>
+    </div>
     {w.settings.ruler && <RulerOverlay ruler={w.settings.ruler} doc={w.doc} style={fit}/>}
     {w.props.item.welcome && !w.painting && <WingGuide style={fit}/>}
     {w.prefs.brushOutline && <span ref={ring} hidden aria-hidden="true" className="brush-outline"/>}

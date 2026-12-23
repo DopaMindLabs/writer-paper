@@ -1,6 +1,7 @@
 import { makeLayer, transform, type DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
 import { renderDrawing, renderOverlay } from '@dopamindlabs/writer-paper/drawing/export';
 import { box, draw, type Stroke } from '../editor/gestures';
+import { previewRegion } from '../editor/previewRegion';
 import type { Workspace } from '../editor/useWorkspace';
 
 export function apply(doc: DrawingDocument, stroke:Stroke, w:Workspace) {
@@ -49,19 +50,36 @@ function show(canvas:HTMLCanvasElement,image:HTMLCanvasElement) {
   return ctx;
 }
 
-export function previewFrame(w:Workspace) {
-  const scale = Math.min(1,2048/Math.max(w.doc.width,w.doc.height));
-  const options = {preview:true,scale,frame:w.frame,
+export function paperBounds(canvas:HTMLCanvasElement) {
+  return (canvas.parentElement ?? canvas).getBoundingClientRect();
+}
+
+export function previewFrame(w:Workspace, surface:HTMLCanvasElement) {
+  const page = paperBounds(surface);
+  const {view,scale} = previewRegion(w.doc,{
+    page,desk:surface.closest('.artboard')?.getBoundingClientRect() ?? page,
+    flipped:w.view.flipped,density:window.devicePixelRatio,
+  },w.frame);
+  const options = {preview:true,scale,view,frame:w.frame,
     onion:w.onion && w.flipbook ? {before:1,after:1,opacity:0.25} : undefined};
   const base = renderDrawing(scene(w),options);
-  return (canvas:HTMLCanvasElement, current:Workspace, stroke?:Stroke) => {
+  Object.assign(surface.style,{
+    left:view.x/w.doc.width*100+'%', top:view.y/w.doc.height*100+'%',
+    width:view.width/w.doc.width*100+'%', height:view.height/w.doc.height*100+'%',
+  });
+  const display = (image:HTMLCanvasElement) => {
+    const ctx = show(surface,image);
+    ctx.translate(-view.x*scale,-view.y*scale);
+    return ctx;
+  };
+  return (current:Workspace, stroke?:Stroke) => {
     const ink = stroke && overlay(current,stroke);
     if (ink) {
-      renderOverlay(show(canvas,base),ink,{scale});
+      renderOverlay(display(base),ink,{scale});
       return;
     }
     const doc = stroke ? scene(current,stroke) : current.doc;
-    const ctx = show(canvas,stroke ? renderDrawing(doc,options) : base);
+    const ctx = display(stroke ? renderDrawing(doc,options) : base);
     if (current.settings.tool === 'select') selectionOutline(ctx,current,{doc,stroke,scale});
   };
 }

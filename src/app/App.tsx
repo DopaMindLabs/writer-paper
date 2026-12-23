@@ -16,6 +16,11 @@ type Props = { children?: ReactNode; initial: Page[]; store: ReturnType<typeof l
 // Keep the open canvas mounted behind the gallery until the user leaves or undoes a deletion.
 function usePages({initial,store}:Props) {
   const [pages,replace]=useState(initial);
+  const variation=useRef(0);
+  const shuffle=()=>{
+    const next=welcomePage(++variation.current);
+    replace(current=>[next,...current.filter(item=>!item.welcome)]);
+  };
   const [detached,hold]=useState<Page>();
   const [busy,wait]=useState(false);
   const item=detached ?? pages[0];
@@ -35,12 +40,12 @@ function usePages({initial,store}:Props) {
     if (!pages.length) replace([welcomePage()]);
     hold(undefined);
   };
-  return {pages,replace,item,batch,busy,leave};
+  return {pages,replace,item,batch,busy,leave,shuffle};
 }
 
 export function App(props: Props) {
   const {store,children}=props;
-  const {pages,replace,item,batch,busy,leave}=usePages(props);
+  const {pages,replace,item,batch,busy,leave,shuffle}=usePages(props);
   const api = useRef<PaperController>(null);
   const [status, setStatus] = useState<'Saving…' | 'Saved' | 'Save failed' | 'Drawing error'>('Saved');
   const revision = useRef(0);
@@ -63,7 +68,7 @@ export function App(props: Props) {
     if (id === item.id) save(pages[1]);
   };
   if (item.paper.version === 2) return <Drawing key={item.id} initial={item.paper} frame={item.frame}
-    item={item} pages={pages} select={save} batch={batch} busy={busy} leave={leave} failed={failed} status={status === 'Drawing error' ? undefined : status}
+    item={item} pages={pages} shuffle={shuffle} select={save} batch={batch} busy={busy} leave={leave} failed={failed} status={status === 'Drawing error' ? undefined : status}
     save={(paper, frame) => save({...item, paper, frame})}>{children}</Drawing>;
   return <main className="studio" aria-busy={status==='Saving…'}>
     <header className="top">

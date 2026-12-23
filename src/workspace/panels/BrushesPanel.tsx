@@ -4,7 +4,6 @@ import { brush, type BrushPreset } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@/lib/utils';
 import { IconButton } from '../controls/IconButton';
 import { Sections } from '../controls/Sections';
-import { Switch } from '../controls/Switch';
 import { Slider } from '../controls/Slider';
 import { brushesIn, brushLabel, brushSets, type BrushSet } from '../brushCatalogue';
 import { BrushTile } from './BrushTile';
@@ -25,8 +24,6 @@ export interface BrushesPanelProps {
   saved?: BrushPreset[];
   /** One column with the sets across the top, for smaller screens. */
   narrow?: boolean;
-  penOnly?: boolean;
-  onPenOnly?: (value:boolean) => void;
   onClose?: () => void;
 }
 
@@ -45,7 +42,7 @@ function visibleBrushes(
     ? [value,...matches] : matches;
 }
 
-export const BrushesPanel = ({ value, onChange, onEdit, stroke, onStroke, narrow, saved = [], penOnly, onPenOnly, onClose }: BrushesPanelProps) => {
+export const BrushesPanel = ({ value, onChange, onEdit, stroke, onStroke, narrow, saved = [], onClose }: BrushesPanelProps) => {
   const [set, open] = useState<BrushSet | 'My brushes'>('Recent');
   const [query, search] = useState<string | null>(null);
   const shown = visibleBrushes({value, saved}, set, query);
@@ -79,7 +76,6 @@ export const BrushesPanel = ({ value, onChange, onEdit, stroke, onStroke, narrow
           ))}
           {!shown.length && <p className="caption col-span-3 p-4">No brush by that name. Try a shorter word.</p>}
         </div>
-        {onPenOnly && <div className="border-t border-rule px-4"><Switch label="Draw with the pen only" checked={!!penOnly} onChange={onPenOnly}/></div>}
         <div role="group" aria-label="Stroke options" className="flex flex-none items-center gap-0.5 border-t border-rule px-4 py-2.5">
           {modes.map(([mode, icon, label]) => (
             <IconButton key={mode} icon={icon} label={label} pressed={stroke.mode === mode}

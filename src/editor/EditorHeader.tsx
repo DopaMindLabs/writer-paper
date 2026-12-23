@@ -1,4 +1,6 @@
-import { Brush, Import, Settings } from 'lucide-react';
+import { Settings } from 'lucide-react';
+import { ImportButton } from '../workspace/controls/ImportButton';
+import { fromFile } from '../app/files';
 import { IconButton } from '../workspace/controls/IconButton';
 import { Notice } from '../workspace/controls/Notice';
 import { TopBar } from '../workspace/bars/TopBar';
@@ -17,11 +19,12 @@ export const EditorHeader = ({w}:{readonly w:Workspace}) => {
   if (item.welcome) return <header className="opening-header">
     <span className="title mr-auto">Paper</span>
     {notice(w)}
-    <IconButton label="Brush" icon={Brush} pressed={w.panel==='brushes'} onClick={()=>w.open('brushes')}/>
-    <IconButton label="Gallery" icon={Import} onClick={()=>w.open('gallery')}/>
+    <ImportButton label="Import" onImport={file=>fromFile(file).then(select)
+      .catch(()=>w.report('Could not open '+file.name+'. Choose a Paper JSON file.'))}/>
     <IconButton label="Preferences" icon={Settings} onClick={()=>w.open('preferences')}/>
   </header>;
   return <TopBar title={item.title} onTitle={title=>select({...item,title})} notice={notice(w)}
     minimal={w.minimal} onBack={()=>w.open('gallery')} show={w.top}
-    open={w.top.find(id=>id===w.panel)} onAction={w.open}/>;
+    open={w.panel==='elements'?'layers':w.top.find(id=>id===w.panel)}
+    onAction={id=>id==='layers' && w.panel==='elements'?w.close():w.open(id)}/>;
 };

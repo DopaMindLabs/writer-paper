@@ -7,7 +7,7 @@ const meta = {
   title: 'Drawing app/Panels/Adjust',
   component: AdjustPanel,
   decorators: [onSurface],
-  parameters: { ...about('Sliders start in the middle. Closing without applying leaves the layer as it was.'), surface: { className: 'float w-72' } },
+  parameters: { ...about('Sliders start in the middle. Closing without applying leaves the layer as it was.'), surface: { className: 'w-72 border-l border-rule' } },
   args: { value: {}, onChange: fn(), onApply: fn(), onCancel: fn(), className: 'h-[720px]' },
   render: (args) => (
     <Held start={args.value}>{(value, set) => <AdjustPanel {...args} value={value} onChange={set} />}</Held>
@@ -34,4 +34,4 @@ export const Changing: Story = {
     await expect(canvas.getByRole('button', { name: 'Greyscale' })).toHaveAttribute('aria-pressed', 'false');
   },
 };
-export const Dark: Story = { parameters: { surface: { theme: 'dark', className: 'float w-72' } } };
+export const Dark: Story = { parameters: { surface: { theme: 'dark', className: 'w-72 border-l border-rule' } } };

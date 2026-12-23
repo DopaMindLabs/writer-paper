@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Drawing app
 
-Try the [first opening](?path=/story/sketchbook-drawing--welcome), the [working canvas](?path=/story/sketchbook-drawing--painting) or the [gallery](?path=/story/sketchbook-drawing--gallery). They use the same controls and drawing engine as the standalone app. The individual stories below let you test one control at a time.
+Try the [first opening](?path=/story/sketchbook-drawing--welcome), the [working canvas](?path=/story/sketchbook-drawing--canvas) or the [gallery](?path=/story/sketchbook-drawing--gallery). They use the same controls and drawing engine as the standalone app. The individual stories below let you test one control at a time.
 
 - What the app does: [Functional spec](?path=/docs/guides-functional-spec--docs)
 - How it looks: [Design guide](?path=/docs/guides-design-guide--docs)
@@ -17,9 +17,14 @@ Try the [first opening](?path=/story/sketchbook-drawing--welcome), the [working 
 | --- | --- |
 | [X1 · First open](?path=/story/screens-starting-and-paper--first-open) | [Desktop](?path=/story/sketchbook-drawing--welcome) and [phone](?path=/story/sketchbook-drawing--phone-welcome) |
 | [A · Drawing](?path=/story/screens-canvas-and-tools--drawing) | [Canvas](?path=/story/sketchbook-drawing--canvas), [tablet](?path=/story/sketchbook-drawing--tablet) and [phone](?path=/story/sketchbook-drawing--phone) |
+| Top bar | [Switch panels](?path=/story/drawing-app-bars-top-bar--in-the-editor), [Adjust](?path=/story/sketchbook-drawing--adjust), [Layers](?path=/story/sketchbook-drawing--layers) and [Guides](?path=/story/sketchbook-drawing--guides) |
+| More | [Desktop](?path=/story/sketchbook-drawing--more), [tablet](?path=/story/sketchbook-drawing--tablet-more) and [phone](?path=/story/sketchbook-drawing--phone-more) |
+| R1 · Pen button | [Quick menu](?path=/story/sketchbook-drawing--tablet-quick-menu) |
+| R3 and R4 · Tablet panels | [Layers](?path=/story/sketchbook-drawing--tablet-layers) and [Brushes](?path=/story/sketchbook-drawing--tablet-brushes) |
+| Zoom | [Inspect fine strokes](?path=/story/sketchbook-drawing--zoomed) |
 | [D · Brushes](?path=/story/screens-brushes-and-colour--brushes) | [Brush previews](?path=/story/sketchbook-drawing--brushes) |
 | [F1 · Colour](?path=/story/screens-brushes-and-colour--colour) | [Colour wheel](?path=/story/sketchbook-drawing--colour-wheel) |
-| [B · Gallery](?path=/story/screens-gallery-and-search--gallery) | [Gallery](?path=/story/sketchbook-drawing--gallery) |
+| [B · Gallery](?path=/story/screens-gallery-and-search--gallery) | [Desktop](?path=/story/sketchbook-drawing--gallery), [tablet](?path=/story/sketchbook-drawing--tablet-gallery) and [phone](?path=/story/sketchbook-drawing--phone-gallery) |
 | [O · Preferences](?path=/story/screens-buttons-and-layouts--preferences) | [Open Preferences from More](?path=/story/sketchbook-drawing--preferences) |
 
 Compare [Size and opacity](?path=/story/sketchbook-drawing--size-and-opacity) on [tablet](?path=/story/sketchbook-drawing--tablet-size) and [phone](?path=/story/sketchbook-drawing--phone-size). The preview follows the current brush. Successful saves stay silent. Try a [failed save](?path=/story/sketchbook-drawing--save-failed) or [deletion with Undo](?path=/story/sketchbook-drawing--deleted).

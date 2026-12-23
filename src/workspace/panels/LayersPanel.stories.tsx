@@ -10,7 +10,7 @@ const meta = {
   title: 'Drawing app/Panels/Layers',
   component: LayersPanel,
   decorators: [onSurface],
-  parameters: { ...about('Front layers are on top. Folders indent, a bent arrow shows a clipped layer and a padlock shows a locked one. The dots open the options for the chosen layer.'), surface: { className: 'float w-72' } },
+  parameters: { ...about('Front layers are on top. Folders indent, a bent arrow shows a clipped layer and a padlock shows a locked one. The dots open the options for the chosen layer.'), surface: { className: 'w-72 border-l border-rule' } },
   args: { drawing: cell(), selected: 1, onSelect: fn(), onEdit: fn(), onClose: fn(), onPicture:fn(), panel:'Layers', className: 'h-[620px]' },
   render: (args) => (
     <Held<{ drawing: DrawingDocument; selected: number; panel?:'Layers'|'Elements' }> start={args}>{(state, set) => {
@@ -87,5 +87,25 @@ export const Refused: Story = {
     await expect(canvas.getByRole('alert')).toHaveTextContent('Delete is not possible for Wash.');
   },
 };
-export const Touch: Story = { parameters: { surface: { touch: true, className: 'float w-80' } } };
-export const Dark: Story = { parameters: { surface: { theme: 'dark', className: 'float w-72' } } };
+export const Organisation:Story={
+  args:{selection:[{x:0,y:0},{x:500,y:0},{x:250,y:500}]},
+  play:async ({canvas,userEvent})=>{
+    const button=(name:string)=>canvas.getByRole('button',{name});
+    await userEvent.click(button('Hide group Cell'));
+    await userEvent.click(button('Show group Cell'));
+    await userEvent.click(button('New group'));
+    await userEvent.click(button('Remove from group'));
+    await userEvent.click(button('New group'));
+    await userEvent.type(canvas.getByLabelText('Group name'),'Cell');
+    await userEvent.click(button('Apply'));
+    await userEvent.click(button('Mask selection'));
+    await expect(button('Mask selection')).toHaveAttribute('aria-pressed','true');
+    await userEvent.click(button('Mask selection'));
+    await fireEvent.change(canvas.getByLabelText('Background colour'),{target:{value:'#f2f2ef'}});
+    await userEvent.click(button('Hide background'));
+    await userEvent.click(button('Show background'));
+    await expect(canvas.getByLabelText('Background colour')).toHaveValue('#f2f2ef');
+  },
+};
+export const Touch: Story = { parameters: { surface: { touch: true, className: 'w-[328px]' } } };
+export const Dark: Story = { parameters: { surface: { theme: 'dark', className: 'w-72 border-l border-rule' } } };

@@ -49,6 +49,9 @@ export const Search: Story = {
     await userEvent.type(canvas.getByRole('searchbox'), 'pen');
   },
 };
+export const Tablet: Story = {
+  parameters: { surface: { touch: true, className: 'float flex h-[546px] w-[760px]' } },
+};
 export const Phone: Story = {
   args: { narrow: true },
   parameters: { surface: { touch: true, className: 'float flex h-[560px] w-[390px]' } },

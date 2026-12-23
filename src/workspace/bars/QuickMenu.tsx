@@ -13,7 +13,7 @@ export interface QuickMenuProps {
 
 /** Opens under the pen with the pen button or touch and hold. Six actions around the current colour. */
 export const QuickMenu = ({ colour, onSelect }: QuickMenuProps) => (
-  <div role="group" aria-label="Quick menu" className="float relative size-[216px] rounded-full">
+  <div role="group" aria-label="Quick menu" className="float relative size-[220px] rounded-full">
     <button
       type="button"
       aria-label="Colour"

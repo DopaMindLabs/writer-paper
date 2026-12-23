@@ -1,7 +1,9 @@
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Shuffle } from 'lucide-react';
+import { IconButton } from '../controls/IconButton';
 import { Action } from '../controls/Action';
 
 export interface WelcomeProps {
+  onShuffle?: () => void;
   onBlank: () => void;
   onTrace: () => void;
   onScan: () => void;
@@ -10,12 +12,15 @@ export interface WelcomeProps {
 }
 
 /** The drawing stays live above the prompt, including on the very first visit. */
-export function Welcome({onBlank,onTrace,onScan,onSample,phone}:WelcomeProps) {
+export function Welcome({onShuffle,onBlank,onTrace,onScan,onSample,phone}:WelcomeProps) {
   const actions = [
     ['Blank canvas',onBlank], ['Trace a picture',onTrace], ['Scan a sketch',onScan], ['See a sample',onSample],
   ] as const;
   return <div className="welcome" data-phone={phone}>
-    <h1 className="title">Draw the other half</h1>
+    <header>
+      <h1 className="title">Draw the other half</h1>
+      {onShuffle && <IconButton icon={Shuffle} label="Another drawing" onClick={onShuffle}/>}
+    </header>
     <div>{actions.map(([label,run])=>
       <Action key={label} onClick={run} kind={phone?'bare':'secondary'}>
         {label}{phone && <ChevronRight className="size-4 text-ink-3" aria-hidden="true"/>}

@@ -50,7 +50,7 @@ export const WorkspaceMenu = ({w}:{readonly w:Workspace}) => {
     {icon:Scan,label:'Fit canvas',run:()=>w.move(fit)},
   ];
   const hide=w.props.status==='Saved' ? [] : ['New canvas','Duplicate','Gallery'];
-  return <MoreMenu shortcuts={icons} extra={extra} hide={hide} onSelect={name=>{
+  return <MoreMenu className="workspace-menu" shortcuts={icons} extra={extra} hide={hide} onSelect={name=>{
     w.close();
     [...icons,...commands(w),...extra].find(action=>action.label===name)?.run();
   }}/>;

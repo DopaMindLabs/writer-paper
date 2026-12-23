@@ -1,25 +1,38 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, waitFor } from 'storybook/test';
+import { expect, fireEvent, waitFor, within } from 'storybook/test';
 import { newCanvas } from '@dopamindlabs/writer-paper/drawing';
 import { DeviceContext } from '../editor/useWorkspace';
 import { firstCanvas } from './firstCanvas';
 import { bird, cell, hills } from '../workspace/samples.fixture';
-import { StoryPages, studio, notes, study } from './storyPages';
+import { gallery } from '../workspace/gallery/gallery.fixture';
+import { StoryPages, studio, notes } from './storyPages';
 
 const meta = {
   title: 'Sketchbook/Drawing',
-  parameters: studio,
-  render: () => <StoryPages initial={[{...notes, title:'Brush study', paper:newCanvas()}]}/>,
+  parameters: {...studio,viewport:{options:{
+    phone:{name:'Paper phone',styles:{width:'390px',height:'844px'},type:'mobile'},
+    tablet:{name:'Paper tablet',styles:{width:'1194px',height:'834px'},type:'tablet'},
+  }}},
+  render: () => <StoryPages initial={[{...notes, title:'Untitled', paper:newCanvas({width:1040,height:700})}]}/>,
 } satisfies Meta;
 export default meta;
 type Story = StoryObj;
 
 export const Painting: Story = {};
+const studyColour:Story['play']=async ({canvas,userEvent})=>{
+  await userEvent.click(canvas.getByRole('button',{name:'Colour'}));
+  const hex=canvas.getByLabelText('Hex');
+  await fireEvent.change(hex,{target:{value:'#a85c44'}});
+  await fireEvent.keyDown(hex,{key:'Enter'});
+  await userEvent.click(canvas.getByRole('button',{name:'Close'}));
+  canvas.getByRole('button',{name:'Colour'}).blur();
+};
 export const Canvas: Story = {
+  play:studyColour,
   render:() => <StoryPages initial={[{...notes,title:'Pyramidal cell',paper:cell()}]}/>,
 };
 export const LockedLayer: Story = {
-  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  globals: { viewport: { value: 'phone', isRotated: false } },
   play: async ({canvas, userEvent}) => {
     await userEvent.click(canvas.getByRole('button',{name:'Layers'}));
     await userEvent.click(canvas.getByRole('button',{name:'New layer'}));
@@ -33,6 +46,8 @@ export const Welcome: Story = {
   render:() => <StoryPages initial={[{...notes, title:'Butterfly', paper:firstCanvas(), welcome:true}]}/>,
   play:async ({canvas}) => {
     await expect(canvas.getByText('Draw the other half')).toBeVisible();
+    await expect(canvas.getByLabelText('Import')).toBeEnabled();
+    await expect(canvas.getByRole('button',{name:'Another drawing'})).toBeVisible();
     await expect(canvas.getByLabelText('Drawing surface')).toBeVisible();
     await expect(canvas.queryByRole('group',{name:'Drawing tools'})).toBeNull();
   },
@@ -40,15 +55,23 @@ export const Welcome: Story = {
 
 export const PhoneWelcome: Story = {
   ...Welcome,
-  globals:{viewport:{value:'mobile1',isRotated:false}},
+  globals:{viewport:{value:'phone',isRotated:false}},
   decorators:[Story => <DeviceContext value="phone"><Story/></DeviceContext>],
 };
 
 export const Brushes: Story = {
   render:Canvas.render,
-  play:async ({canvas,userEvent})=>{
-    await userEvent.click(canvas.getByRole('button',{name:'Brush'}));
-    await waitFor(() => expect(canvas.getByRole('button',{name:'Graphite 2B'})).toBeVisible());
+  play:async context=>{
+    await studyColour(context);
+    const {canvas,userEvent}=context;
+    const brush=canvas.getByRole('button',{name:'Brush'});
+    await userEvent.click(brush);
+    await userEvent.click(canvas.getByRole('button',{name:'Steady'}));
+    await fireEvent.change(canvas.getByRole('slider',{name:'Steadiness'}),{target:{value:'60'}});
+    await userEvent.click(canvas.getByRole('button',{name:'Watercolour'}));
+    if (!canvas.queryByRole('dialog')) await userEvent.click(brush);
+    const panel=within(canvas.getByRole('dialog'));
+    await waitFor(()=>expect(panel.getByRole('button',{name:'Edit Watercolour'})).toBeVisible());
   },
 };
 
@@ -82,19 +105,65 @@ export const UntimedFocus: Story = {
 
 export const Tablet: Story = {
   decorators:[Story => <DeviceContext value="tablet"><Story/></DeviceContext>],
-  globals:{viewport:{value:'tablet',isRotated:true}},
-  render:()=> <StoryPages initial={[{...notes,title:'Wings',paper:firstCanvas()}]}/>,
+  globals:{viewport:{value:'tablet',isRotated:false}},
+  render:Canvas.render,
+  play:studyColour,
+};
+
+export const TabletWelcome:Story={...Welcome,decorators:Tablet.decorators,globals:Tablet.globals};
+
+export const TabletQuickMenu:Story={
+  ...Tablet,
+  play:async context=>{
+    await studyColour(context);
+    const {canvas}=context;
+    const surface=canvas.getByLabelText('Drawing surface');
+    const box=surface.getBoundingClientRect();
+    const point={pointerType:'pen',button:2,clientX:box.left+box.width*0.765,clientY:box.top+box.height*0.435};
+    await fireEvent.pointerDown(surface,point);
+    await fireEvent.pointerUp(surface,point);
+    await waitFor(()=>expect(canvas.getByRole('group',{name:'Quick menu'})).toBeVisible());
+  },
+};
+
+export const TabletLayers:Story={
+  ...Tablet,
+  play:async context=>{
+    await studyColour(context);
+    const {canvas,userEvent}=context;
+    await userEvent.click(canvas.getByRole('button',{name:'Layers'}));
+    await userEvent.click(canvas.getByRole('button',{name:'Wash'}));
+    canvas.getByRole('button',{name:'Wash'}).blur();
+    await expect(canvas.getByRole('slider',{name:'Opacity'})).toHaveValue('80');
+  },
+};
+export const TabletBrushes:Story={...Tablet,play:Brushes.play};
+export const Layers:Story={render:Canvas.render,play:TabletLayers.play};
+
+export const Guides:Story={
+  render:Canvas.render,
+  play:async context=>{
+    await studyColour(context);
+    const {canvas,userEvent}=context;
+    await userEvent.click(canvas.getByRole('button',{name:'Guides'}));
+    await userEvent.click(canvas.getByRole('button',{name:'Dots'}));
+    await fireEvent.change(canvas.getByRole('slider',{name:'Spacing'}),{target:{value:'7.5'}});
+    await expect(canvas.getByRole('switch',{name:'Scale with the canvas'})).toBeEnabled();
+  },
+};
+export const TabletGuides:Story={...Tablet,play:Guides.play};
+
+export const Adjust:Story={
+  render:Canvas.render,
   play:async ({canvas,userEvent})=>{
-    await userEvent.click(canvas.getByRole('button',{name:'Brush'}));
-    await userEvent.click(canvas.getByRole('button',{name:'Graphite 2B'}));
-    await userEvent.click(canvas.getByRole('button',{name:'Move canvas'}));
-    await expect(canvas.getByRole('button',{name:'Move canvas'})).toHaveAttribute('aria-pressed','true');
-    await userEvent.click(canvas.getByRole('button',{name:'Brush'}));
+    await userEvent.click(canvas.getByRole('button',{name:'Adjust'}));
+    await waitFor(()=>expect(canvas.getByRole('button',{name:'Apply'})).toBeVisible());
   },
 };
 
 export const Gallery: Story = {
-  render:() => <StoryPages initial={[{...notes,title:'Study',paper:cell()},{...study,title:'Flying',paper:bird()}]}/>,
+  loaders:[async ()=>({pages:await gallery()})],
+  render:(_args,{loaded}) => <StoryPages initial={loaded.pages}/>,
   play:async ({canvas,userEvent}) => {
     await userEvent.click(canvas.getByRole('button',{name:'Gallery'}));
     await waitFor(() => expect(canvas.getByRole('dialog',{name:'gallery'})).toBeVisible());
@@ -107,11 +176,38 @@ export const Flipbook: Story = {
 
 export const Phone: Story = {
   decorators:[Story => <DeviceContext value="phone"><Story/></DeviceContext>],
-  globals:{viewport:{value:'mobile1',isRotated:false}},
-  render:() => <StoryPages initial={[{...notes,title:'Hills',paper:hills()}]}/>,
+  globals:{viewport:{value:'phone',isRotated:false}},
+  render:() => <StoryPages initial={[{...notes,title:'Pyramidal cell',paper:cell(true)}]}/>,
+  play:studyColour,
+};
+export const TabletGallery:Story={...Gallery,decorators:Tablet.decorators,globals:Tablet.globals};
+export const PhoneGallery:Story={...Gallery,decorators:Phone.decorators,globals:Phone.globals};
+export const PhoneEraser:Story={
+  ...Phone,
   play:async ({canvas,userEvent}) => {
     await userEvent.click(canvas.getByRole('button',{name:'Eraser'}));
     await expect(canvas.getByRole('button',{name:'Whole strokes'})).toBeVisible();
+  },
+};
+
+export const More:Story={
+  render:Canvas.render,
+  play:async context=>{
+    await studyColour(context);
+    const {canvas,userEvent}=context;
+    await userEvent.click(canvas.getByRole('button',{name:'More'}));
+    await waitFor(()=>expect(canvas.getByRole('menuitem',{name:'Preferences'})).toBeVisible());
+  },
+};
+export const TabletMore:Story={...Tablet,play:More.play};
+export const PhoneMore:Story={...Phone,play:More.play};
+
+export const Zoomed:Story={
+  render:Canvas.render,
+  play:async ({canvas,userEvent})=>{
+    const zoom=canvas.getByRole('button',{name:'Zoom in'});
+    for (let i=0;i<6;i++) await userEvent.click(zoom);
+    await expect(canvas.getByRole('button',{name:'381%, back to 100%'})).toBeVisible();
   },
 };
 
@@ -193,12 +289,12 @@ export const MinimalMore:Story={
   },
 };
 export const Deleted:Story={
-  render:Gallery.render,
+  ...Gallery,
   play:async context=>{
     const {canvas,userEvent}=context;
     await Gallery.play?.(context);
     await userEvent.click(canvas.getByRole('button',{name:'Select several'}));
-    await userEvent.click(canvas.getByRole('button',{name:/Flying/}));
+    await userEvent.click(canvas.getByRole('button',{name:/Bird in flight/}));
     await userEvent.click(canvas.getByRole('button',{name:'Delete'}));
     await expect(await canvas.findByRole('status')).toHaveTextContent('deleted');
   },

@@ -61,7 +61,7 @@ These change what gets built. Each has a proposal, so work can start.
 | --- | --- |
 | Saving | A failed write shows [Try again](../screens/html/a3-a-change-could-not-be-saved.html). Successful writes stay silent. |
 | Drawing | [Size and opacity](../screens/html/r19-tablet-size-and-opacity.html) beside Colour opens a live stroke sample and two sliders. [Phone tools](../screens/html/s2-phone-drawing.html) use the pencil and ruler icon. |
-| Tablet | [Labelled tools](../screens/html/r1-tablet-drawing.html) sit opposite the drawing hand. [Layers](../screens/html/r3-tablet-layers.html) opens on the right. [Guides](../screens/html/r17-tablet-paper.html) and [More](../screens/html/r18-tablet-more-menu.html) open below the top bar. |
+| Tablet | [Icon tools](../screens/html/r1-tablet-drawing.html) sit opposite the drawing hand. [Layers](../screens/html/r3-tablet-layers.html) opens on the right. [Guides](../screens/html/r17-tablet-paper.html) and [More](../screens/html/r18-tablet-more-menu.html) open below the top bar. |
 | Gallery | [Search](../screens/html/r12-tablet-search.html) has one focus outline. [Select several](../screens/html/r2-tablet-gallery.html) enables tags, albums, duplicate, export and delete. Undo lasts ten seconds in the gallery. |
 | [More](../screens/html/o6-more-menu.html) | Change canvas dimensions, save the active layer as an element, export a time-lapse, choose a layout or arrange buttons. Minimal moves additional tools to More. |
 | Export | Select several layers and preview them together. Share appears on browsers that provide the system share sheet. |
@@ -69,7 +69,7 @@ These change what gets built. Each has a proposal, so work can start.
 ### Work still open
 
 - **Gallery and layouts.** Saved searches, imported and shared layouts, the full menu editor and additional appearance, storage and backup preferences.
-- **Layers and brushes.** Group and mask controls, colour labels, selecting several layers in the layer list, brush imports and the palette library.
+- **Layers and brushes.** Freehand masks, colour labels, selecting several layers in the layer list, brush imports and the palette library.
 - **Paper and guides.** Saved custom sizes, movable ruler handles and adjustable vanishing points. The editor uses preset ruler positions.
 - **Starting and pictures.** The timed Circles warm-up, camera capture and four-corner scan correction.
 - **Motion.** Time-lapse keeps up to 600 steps in memory for the open canvas. The flipbook uses one frame strip. Per-layer tracks, importing pictures as frames and flipbook video export remain open.
@@ -112,7 +112,8 @@ One store on the device. Nothing leaves it unless the person exports or shares.
 **Panels**
 
 - One panel is open at a time. Opening another closes the first.
-- Escape or a tap outside closes a panel. Focus goes back to the button that opened it.
+- Escape closes a panel and returns focus to its button. The active top button closes its panel. A tap outside dismisses a tool picker or More. With Layers, Adjust or Guides open, a stroke on the paper keeps the panel and paper in place.
+- On tablets and computers, the top row switches between Guides, Adjust, Layers and More in one column. The drawing and controls fit beside it. Export opens its own window and Full screen hides all panels.
 - At most two bars at the bottom: the tools, and options for the tool in use.
 - The X in a window leaves without changing anything. The black button does the job. There is no Cancel and no Done. Only a mode on the canvas, such as a selection or Arrange buttons, ends with Done.
 
@@ -166,8 +167,8 @@ Engine: nothing here yet. Text marks hold their words, so the app can read them.
 
 Screens: [X1](../screens/html/x1-first-open-draw-straight-away.html), [X2](../screens/html/x2-new-canvas-opens-with-a-squiggle.html), [X3](../screens/html/x3-same-squiggle-five-minutes-later.html), [X4](../screens/html/x4-warm-up.html), [X5](../screens/html/x5-templates.html), [S16](../screens/html/s16-phone-first-open.html), [R16](../screens/html/r16-tablet-first-open.html), [S17](../screens/html/s17-phone-new-canvas.html)
 
-- The first time, the app opens on a butterfly with one wing and invites people to draw the other half. The wing is made of editable shapes. The first stroke goes onto a separate ink layer. The prompt disappears without shifting the canvas.
-- The other ways in are Blank canvas, Trace a picture, Scan a sketch and See a sample.
+- The first time, the app opens on a butterfly with one wing and invites people to draw the other half. The wing is made of editable shapes. **Another drawing** cycles through three wing patterns and colours. Only the one you draw on enters the gallery. The first stroke goes onto a separate ink layer. The prompt disappears without shifting the canvas.
+- Import in the first header opens a Paper JSON file. The other ways in are Blank canvas, Trace a picture, Scan a sketch and See a sample.
 - On tablets, Starters opens the choices for a blank page. On other devices the starter strip offers Blank, Squiggle, Blot, Other half, Circles, Picture and Template. Another one makes a new drawing of the same kind.
 - Preferences says what a new canvas opens with. It starts as the last one used, and Nothing is a choice.
 - Circles opens a one-minute warm up. Another gives a new one. Only Keep it saves the canvas.
@@ -194,6 +195,7 @@ Engine: ready. `newCanvas`, `paperSize` and `snapToPaper`.
 Screens: [A](../screens/html/a-drawing.html), [A3](../screens/html/a3-a-change-could-not-be-saved.html), [R23](../screens/html/r23-tablet-a-change-could-not-be-saved.html), [S22](../screens/html/s22-phone-a-change-could-not-be-saved.html), [P](../screens/html/p-full-screen-dark.html), [R1](../screens/html/r1-tablet-drawing.html), [R10](../screens/html/r10-tablet-upright.html), [S2](../screens/html/s2-phone-drawing.html)
 
 - Two fingers move, zoom and turn the canvas. On a computer, Space and drag moves it, and Ctrl or ⌘ with the wheel zooms.
+- Zoom redraws visible marks at the display density within a six megapixel preview budget. Flood fills retain the full page so a fill that starts offscreen still reaches the viewport. Imported pictures keep their original detail.
 - Zoom goes from 10% to 800%. Tapping the number goes back to 100%. Fit canvas shows all of it.
 - Full screen hides the bars and frame strip. Its own button or Escape brings it back.
 - Flip view mirrors the screen to check a drawing. It never changes the drawing.
@@ -264,6 +266,7 @@ Screens: [G](../screens/html/g-layers.html), [R3](../screens/html/r3-tablet-laye
 - New strokes go on the chosen layer. A new layer goes above it.
 - Drag rows to reorder them, or use Move up and Move down.
 - Groups fold. The group's eye hides everything in it without changing each layer's own eye.
+- The folder button assigns the current layer to a named group. The group eye changes visibility for its members. Mask selection uses the bounds of selected marks. Press again to remove the mask.
 - The last row is Background. It holds the paper colour. With its eye closed the background is see-through.
 - For the chosen layer: blend mode, opacity, Lock transparency (paint only where there is paint), Mask and Lock layer.
 - Mask hides everything outside the current selection. Pressing it again removes the mask, and nothing is lost.
@@ -462,8 +465,8 @@ Single letters do nothing while someone is typing.
 | | Computer | Tablet | Phone |
 | --- | --- | --- | --- |
 | Screens drawn at | 1440 × 880 | 1194 × 834, and upright | 390 × 844 |
-| Tools | Labelled column | One column on the left, with the size and opacity button in it. It moves to the right when Drawing hand is Left | Bar at the bottom: Brush, Eraser, More tools, Colour, Size and opacity, Undo, Redo. Guides, Layers and More are in the top row |
-| Panels | Beside the canvas or floating | Beside the column | Sheets that rise from the bottom. Guides and Size and opacity sit above the tools |
+| Tools | Icon bar along the bottom | One column on the left, with the size and opacity button in it. It moves to the right when Drawing hand is Left | Bar at the bottom: Brush, Eraser, More tools, Colour, Size and opacity, Undo, Redo. Guides, Layers and More are in the top row |
+| Panels | Top controls share a side panel. Tool pickers open above the bar | Top controls share a side panel. Tool pickers open beside the column | Sheets that rise from the bottom. Guides and Size and opacity sit above the tools |
 | Targets | 28 px | 44 px | 44 px |
 | Turning the device | Not needed | Tools keep their side | Upright only. **Proposed** |
 

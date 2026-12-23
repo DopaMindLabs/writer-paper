@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { ArrowUpDown, CircleCheck, Copy, Ellipsis, Folder, PanelLeft, Share, Tag, Trash2, Upload, X } from 'lucide-react';
+import { ArrowUpDown, CircleCheck, Copy, Ellipsis, Folder, PanelLeft, Share, Tag, Trash2, X } from 'lucide-react';
+import { ImportButton } from '../controls/ImportButton';
 import { IconButton } from '../controls/IconButton';
 
 const commands = { Tags:Tag,'Move to album':Folder, Duplicate:Copy, Export:Share, Delete:Trash2 };
@@ -28,15 +29,7 @@ const selection = ({count,onCommand,onSelect}:GalleryHeaderProps) => <>
 
 const actions = ({onSort,sorted,onSelect,onImport,onClose}:GalleryHeaderProps) => <>
   <IconButton icon={ArrowUpDown} label="Sort" pressed={sorted} onClick={onSort}/>
-  <label className="relative grid size-[var(--hit)] cursor-pointer place-items-center text-ink-3 focus-within:outline-2 hover:text-ink" title="Import">
-    <Upload strokeWidth={1.5} className="size-[var(--glyph)]" aria-hidden="true"/>
-    <input aria-label="Import JSON" className="absolute inset-0 size-full cursor-pointer opacity-0" type="file" accept=".json,application/json"
-      onChange={event => {
-        const file = event.target.files?.[0];
-        event.target.value = '';
-        if (file) onImport(file);
-      }}/>
-  </label>
+  <ImportButton label="Import JSON" onImport={onImport}/>
   <IconButton icon={CircleCheck} label="Select several" onClick={onSelect}/>
   <IconButton icon={X} label="Close" onClick={onClose}/>
 </>;

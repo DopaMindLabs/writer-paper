@@ -10,7 +10,7 @@ import { fit, type Workspace } from './useWorkspace';
 const tools = (w:Workspace):readonly ToolId[] => {
   if (w.focus) return (['brush','eraser','select'] as const).filter(key => w.focus?.tools.includes(allTools[key].label));
   if (w.minimal || w.device==='phone') return ['brush','eraser'];
-  return w.device==='tablet' ? [...w.barTools,'hand'] : w.barTools;
+  return w.barTools;
 };
 
 const sizeButton = (w:Workspace) => {
@@ -36,10 +36,9 @@ const paintingTools = (w:Workspace) => {
 
 const toolbar = (w:Workspace) => {
   const painting=paintingTools(w);
-  const tablet=w.device==='tablet';
   const menu=w.device==='phone' && !w.focus && !w.minimal;
   return <Toolbar tools={tools(w)} tool={w.settings.tool} onTool={w.tool}
-      painting={painting} upright={w.upright} labelled={tablet && !w.minimal} minimal={w.minimal} className="tool-list"
+      painting={painting} upright={w.upright} minimal={w.minimal} className="tool-list"
       colour={w.settings.ink.colour} onColour={()=>w.open('colour')} colourOpen={w.panel==='colour'}
       activePanel={w.panel==='colour' || (w.panel==='size' && !w.minimal)} size={sizeButton(w)}
       hideColour={w.focus ? !w.focus.tools.includes('Colour') : !!painting}
@@ -67,7 +66,7 @@ export const CanvasBars = ({w}:{readonly w:Workspace}) => {
     <aside className="instruments-dock" style={{visibility:w.painting && w.prefs.hideWhileDrawing?'hidden':'visible'}}>
       {toolbar(w)}
       {showStarters(w) && extra &&
-        <IconButton label="Starters" caption="Starters" icon={LayoutTemplate} onClick={()=>w.open('starters')}/>}
+        <IconButton label="Starters" icon={LayoutTemplate} onClick={()=>w.open('starters')}/>}
     </aside>
     {strip(w)}
     {w.device==='desktop' && extra && !w.upright &&

@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, type PointerEvent, type WheelEvent } from 'react';
+import { useEffect, useEffectEvent, useRef, type PointerEvent } from 'react';
 import { distance, type Coord } from '@dopamindlabs/writer-paper/drawing';
 import { fit, type Workspace } from './useWorkspace';
 import { useGestures } from './useGestures';
@@ -73,7 +73,7 @@ const usePan = (w:Workspace) => {
   const frame = useRef(0);
   useEffect(() => () => cancelAnimationFrame(frame.current),[]);
   const start = (artboard:Element) => {
-    const rect = artboard.querySelector('canvas')?.getBoundingClientRect();
+    const rect = artboard.querySelector('.drawing-page')?.getBoundingClientRect();
     if (rect) centre.current = {x:rect.left+rect.width/2-w.view.x,y:rect.top+rect.height/2-w.view.y};
   };
   const flush = () => {
@@ -107,6 +107,22 @@ const useBlur = (reset:()=>void) => {
   },[]);
 };
 
+function useWheelZoom(w:Workspace) {
+  const ref = useRef<HTMLDivElement>(null);
+  const zoom = useEffectEvent((event:WheelEvent) => {
+    if (!event.ctrlKey && !event.metaKey) return;
+    event.preventDefault();
+    w.zoom(w.view.zoom * (event.deltaY > 0 ? 0.8 : 1.25));
+  });
+  useEffect(() => {
+    const node=ref.current;
+    const wheel=(event:WheelEvent)=>zoom(event);
+    node?.addEventListener('wheel',wheel,{passive:false});
+    return ()=>node?.removeEventListener('wheel',wheel);
+  },[]);
+  return ref;
+}
+
 export const useNavigation = (w:Workspace,cancel:()=>void) => {
   const space = useKeys(w);
   const pan = usePan(w);
@@ -129,6 +145,7 @@ export const useNavigation = (w:Workspace,cancel:()=>void) => {
     if (palm(e)) return e.stopPropagation();
     if (e.pointerType === 'touch') touches.current.set(e.pointerId,{x:e.clientX,y:e.clientY});
     gestures.start(e,touches.current.size);
+    if (e.defaultPrevented) return e.stopPropagation();
     if (moving(e)) {
       cancel();
       pan.start(e.currentTarget);
@@ -158,8 +175,6 @@ export const useNavigation = (w:Workspace,cancel:()=>void) => {
     gestures.clear();
     cancel();
   });
-  const wheel = (e:WheelEvent) => {
-    if (e.ctrlKey || e.metaKey) w.zoom(w.view.zoom * (e.deltaY > 0 ? 0.8 : 1.25));
-  };
-  return {moving,bind:{onPointerDownCapture:start,onPointerMove:move,onPointerUp:stop,onPointerCancel:stop,onWheel:wheel}};
+  const ref = useWheelZoom(w);
+  return {moving,bind:{ref,onPointerDownCapture:start,onPointerMove:move,onPointerUp:stop,onPointerCancel:stop}};
 };

@@ -8,9 +8,10 @@ vi.mock('@dopamindlabs/writer-paper/drawing/export', () => ({
 }));
 
 const context = {
-  drawImage: vi.fn(), beginPath: vi.fn(), lineTo: vi.fn(), stroke: vi.fn(), clearRect: vi.fn(),
+  resetTransform: vi.fn(), translate: vi.fn(), drawImage: vi.fn(), beginPath: vi.fn(), lineTo: vi.fn(), stroke: vi.fn(), clearRect: vi.fn(),
 };
 beforeAll(() => {
+  vi.stubGlobal('ResizeObserver',class {observe() {} disconnect() {}});
   Object.assign(HTMLDialogElement.prototype, {
     show(this: HTMLDialogElement) { this.open = true; },
     showModal(this: HTMLDialogElement) { this.open = true; },
@@ -20,6 +21,7 @@ beforeAll(() => {
   Object.assign(document, { fonts: { check: () => false, load: () => Promise.resolve([]) } });
 });
 afterAll(() => {
+  vi.unstubAllGlobals();
   for (const name of ['show', 'showModal', 'close']) Reflect.deleteProperty(HTMLDialogElement.prototype, name);
   Reflect.deleteProperty(HTMLElement.prototype, 'setPointerCapture');
   Reflect.deleteProperty(document, 'fonts');

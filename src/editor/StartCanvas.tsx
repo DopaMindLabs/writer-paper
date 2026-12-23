@@ -12,7 +12,7 @@ const templates = {'Figure four panels':'fourPanels','Figure one wide':'wide','G
 
 export function StartCanvas({w}:{w:Workspace}) {
   const {item,select} = w.props;
-  if (item.welcome) return <Welcome phone={w.device==='phone'}
+  if (item.welcome) return <Welcome phone={w.device==='phone'} onShuffle={w.props.shuffle}
     onBlank={()=>select(page('Untitled',newCanvas({width:1200,height:900})))}
     onTrace={()=>w.open('picture')} onScan={()=>w.open('scan')}
     onSample={()=>select(page('Alpine study',landscape()))}/>;

@@ -3,8 +3,15 @@ import { newCanvas, placeElement, saveElement, type DrawingDocument } from '@dop
 import { LayersPanel } from '../workspace/panels/LayersPanel';
 import { ElementsPanel } from '../workspace/panels/ElementsPanel';
 import { Notice } from '../workspace/controls/Notice';
+import { box } from './gestures';
 import { writeElements } from './elements';
 import type { Workspace } from './useWorkspace';
+
+function selectionMask({ids,layer}:Workspace) {
+  if (!ids.length) return;
+  const {x,y,w,h}=box(ids.map(i=>layer.marks[i]));
+  return [{x,y},{x:x+w,y},{x:x+w,y:y+h},{x,y:y+h}];
+}
 
 export const Layers = ({w}:{readonly w:Workspace}) => {
   const [error,report]=useState('');
@@ -27,7 +34,7 @@ export const Layers = ({w}:{readonly w:Workspace}) => {
       report('');
     } catch { report('Could not save this element'); }
   };
-  return <LayersPanel drawing={w.doc} frame={w.frame} selected={w.active} onSelect={w.pickLayer}
+  return <LayersPanel selection={selectionMask(w)} drawing={w.doc} frame={w.frame} selected={w.active} onSelect={w.pickLayer}
     onEdit={w.edit} onClose={w.close} onChangeLayers={()=>w.start(false)}
     panel={w.panel==='elements'?'Elements':'Layers'} onPanel={name=>w.open(name==='Layers'?'layers':'elements')}
     onPicture={()=>w.open('picture')}

@@ -31,12 +31,11 @@ export const LayerRow = ({ drawing, index, frame, selected, menuOpen, onSelect, 
       </button>
       {layer.locked && <Lock role="img" aria-label="Locked" className="size-3.5 flex-none text-ink-2" />}
       <IconButton icon={Ellipsis} label={`${layer.name} options`} pressed={selected && menuOpen} onClick={onMenu}
-          className={selected && menuOpen ? '' : 'text-ink-2'} />
+          className={selected ? undefined : 'layer-options'} />
       <IconButton
         icon={layer.visible ? Eye : EyeOff}
         label={`${layer.visible ? 'Hide' : 'Show'} ${layer.name}`}
         onClick={onVisible}
-        className="text-ink-2"
       />
     </li>
   );

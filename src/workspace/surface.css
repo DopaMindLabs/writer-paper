@@ -37,6 +37,7 @@
 }
 .paper-ui[data-touch] { --thumb: 14px; --hit: 44px; --glyph: 20px; --control: 44px; --header: 52px; }
 
+.paper-ui svg.lucide { stroke-width:1.5; flex-shrink:0; }
 .paper-ui :is(button, select, a, summary):not(:disabled) { cursor: pointer; }
 .paper-ui :is(button, select, a, input:not([type='range'])):focus-visible {
   outline: 2px solid var(--color-ink);
@@ -104,7 +105,15 @@
   box-shadow:inset 1px 0 var(--color-ink);
 }
 .paper-ui .bg-paper-2 .chosen-row { background:var(--color-paper); }
-.paper-ui .layer-tab[aria-current] { box-shadow:0 8px var(--color-paper),0 9px var(--color-ink); }
+.paper-ui .layer-list li { min-height:50px; }
+.paper-ui[data-touch] .layer-list li { min-height:56px; }
+.paper-ui .layer-list li:not(:hover,:focus-within) .layer-options { opacity:0; }
+.paper-ui .layer-tab[aria-current] { position:relative; }
+.paper-ui .layer-tab[aria-current]::after {
+  content:""; position:absolute; bottom:-9px; left:0; right:0; height:1px; background:var(--color-ink);
+}
+.paper-ui[data-touch] header:has(.layer-tab) { padding-block:4px; }
+.paper-ui[data-touch] .layer-tab[aria-current]::after { bottom:-5px; }
 .paper-ui .paper-search:focus-within { outline:2px solid var(--color-ink); outline-offset:-2px; }
 .paper-ui .paper-search input:focus-visible { outline:none; }
 .paper-ui .paper-search input::-webkit-search-cancel-button { display:none; }
@@ -117,7 +126,9 @@
   position:relative;
 }
 .paper-ui .paper-header .title { max-width:min(45%,36ch); }
-.paper-ui[data-touch] .paper-header { padding-inline:8px; }
+.paper-ui[data-touch] .paper-header { padding-inline:8px; gap:0; }
+.paper-ui[data-touch] .paper-header .title { margin-left:4px; }
+.paper-ui[data-touch] .paper-header .divider { margin-inline:6px; }
 .paper-ui[data-touch] .paper-header .title { font-size:17px; }
 .paper-ui .paper-header .notice {
   position:absolute; left:50%; transform:translateX(-50%); max-width:calc(100% - 440px);
@@ -143,7 +154,7 @@
   .paper-ui .paper-header .notice button { margin-left:auto; }
 }
 /* The three main groups in More sit above extra commands from the editor. */
-.paper-ui .more-commands { max-height:calc(12 * max(32px, var(--hit)) + 38px); }
+.paper-ui .more-commands { max-height:calc(12 * max(30px, var(--hit)) + 38px); }
 .paper-ui .more-commands:has([aria-label="More tools"]) { max-height:calc(14 * var(--hit) + 55px); }
 .paper-ui dialog {
   margin: auto;
@@ -153,6 +164,7 @@
   color: inherit;
   background: var(--color-paper);
 }
+.paper-ui dialog:focus { outline:none; }
 .paper-ui dialog::backdrop { background: rgb(17 17 17 / 0.3); }
 .paper-ui dialog[data-sheet] {
   margin: auto 0 0;
@@ -163,12 +175,14 @@
 }
 
 .paper-ui .welcome { text-align:center; }
-.paper-ui .welcome h1 { font-size:40px; line-height:1.15; margin-bottom:20px; }
+.paper-ui .welcome header { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:20px; }
+.paper-ui .welcome h1 { font-size:40px; line-height:1.15; }
 .paper-ui[data-touch] .welcome h1 { font-size:36px; }
 .paper-ui .welcome > div { display:flex; gap:10px; justify-content:center; }
-.paper-ui .welcome[data-phone=true] h1 { font-size:30px; margin-bottom:clamp(8px,4dvh,48px); }
+.paper-ui .welcome[data-phone=true] header { justify-content:space-between; padding:0 8px 0 16px; margin-bottom:clamp(8px,5dvh,42px); }
+.paper-ui .welcome[data-phone=true] h1 { text-align:left; font-size:30px; }
 .paper-ui .welcome[data-phone=true] > div { flex-direction:column; gap:0; }
-.paper-ui .welcome[data-phone=true] button {
+.paper-ui .welcome[data-phone=true] > div button {
   justify-content:space-between; height:clamp(44px,6.3dvh,56px); border-top:1px solid var(--color-rule);
   padding:0 16px; font-size:15px; font-weight:400;
 }
