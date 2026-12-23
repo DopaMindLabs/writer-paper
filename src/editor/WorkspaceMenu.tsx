@@ -1,39 +1,57 @@
-import {
-  Copy, Pencil, Tag, FilePlus2, ImagePlus, FlipVertical2, Hand, MessageSquareText, SlidersHorizontal, Share,
-  Expand, Film, Images, Settings, Focus,
-} from 'lucide-react';
-import { MoreMenu } from '../workspace/panels/MoreMenu';
+import { FilePlus2, Film, Images, Redo2, Scan } from 'lucide-react';
+import { actions, topActions } from '../workspace/bars/TopBar';
+import { MoreMenu, moreGroups } from '../workspace/panels/MoreMenu';
+import { allTools, standardTools } from './tools';
 import { copyTitle, page } from '../app/pages';
 import { fit, type Workspace } from './useWorkspace';
 
-export const WorkspaceMenu = ({w}:{readonly w:Workspace}) => {
-  const {item,select,status} = w.props;
-  const actions = [
-    [
-      {icon:Pencil, label:'Rename', run:() => requestAnimationFrame(() => document.querySelector<HTMLInputElement>('[aria-label="Canvas title"]')?.select())},
-      {icon:Copy, label:'Duplicate', run:() => select(page(copyTitle(item.title),w.doc))},
-      {icon:Tag, label:'Tags', run:() => w.open('tags')},
-      {icon:FilePlus2, label:'New canvas', run:() => w.open('new')},
-    ], [
-      {icon:ImagePlus, label:'Add picture', run:() => w.open('picture')},
-      {icon:FlipVertical2, label:'Flip view', run:() => w.move({...w.view,flipped:!w.view.flipped})},
-      {icon:Hand, label:'Move canvas', run:() => w.tool('hand')},
-      {icon:MessageSquareText, label:'Annotate', run:() => w.tool('annotate')},
-      {icon:SlidersHorizontal, label:'Adjust', run:() => w.open('adjust')},
-      {icon:Share, label:'Export', run:() => w.open('export')},
-      {icon:Expand, label:'Full screen', run:() => w.expand(true)},
-      {icon:Film, label:'Flipbook', run:() => { if (w.playing !== null) w.seek(w.frame); w.strip(!w.flipbook); w.move(fit); w.start(false); }},
-    ], [
-      {icon:Images, label:'Gallery', run:() => w.open('gallery')},
-      {icon:Settings, label:'Preferences', run:() => w.open('preferences')},
-      {icon:Focus, label:'Focus', run:() => w.open('focus')},
-    ],
+function shortcuts(w:Workspace) {
+  const tools = standardTools.filter(id => w.minimal ? id!=='brush' && id!=='eraser' :
+    w.device!=='phone' && !w.barTools.includes(id));
+  return [
+    ...tools.map(id => ({...allTools[id],run:()=>w.tool(id)})),
+    ...w.minimal ? [{icon:Redo2,label:'Redo',disabled:!w.editor.canRedo,run:()=>w.editor.redo()}] : [],
+    ...topActions.desktop.filter(id=>!w.top.includes(id)).map(id=>({...actions[id],run:()=>w.open(id)})),
   ];
-  const hide = new Set<string>();
-  if (w.device!=='phone') for (const name of ['Export','Full screen','Adjust']) hide.add(name);
-  if (status!=='Saved') for (const name of ['New canvas','Duplicate','Gallery']) hide.add(name);
-  return <MoreMenu groups={actions} hide={[...hide]} onClose={w.close} onSelect={name=>{
+}
+
+function commands(w:Workspace) {
+  const {item,select} = w.props;
+  const run:Record<typeof moreGroups[number][number]['label'],()=>void> = {
+    Rename:()=>w.open('rename'),
+    Duplicate:()=>select(page(copyTitle(item.title),w.doc)),
+    Tags:()=>w.open('tags'),
+    'Canvas size':()=>w.open('dimensions'),
+    'Add picture':()=>w.open('picture'),
+    Elements:()=>w.open('elements'),
+    'Flip view':()=>w.move({...w.view,flipped:!w.view.flipped}),
+    'Time-lapse':()=>w.open('recording'),
+    Focus:()=>w.open('focus'),
+    Layouts:()=>w.open('layouts'),
+    'Arrange buttons':()=>w.open('arrange'),
+    Preferences:()=>w.open('preferences'),
+  };
+  return moreGroups.flat().map(entry=>({...entry,run:run[entry.label]}));
+}
+
+export const WorkspaceMenu = ({w}:{readonly w:Workspace}) => {
+  const icons=shortcuts(w);
+  const extra=[
+    {icon:Film,label:'Flipbook',run:()=>{
+      if (w.playing !== null) w.seek(w.frame);
+      w.strip(!w.flipbook);
+      w.move(fit);
+      w.start(false);
+    }},
+    {icon:FilePlus2,label:'New canvas',run:()=>w.open('new')},
+    {icon:Images,label:'Gallery',run:()=>w.open('gallery')},
+    {...allTools.hand,run:()=>w.tool('hand')},
+    {...allTools.annotate,run:()=>w.tool('annotate')},
+    {icon:Scan,label:'Fit canvas',run:()=>w.move(fit)},
+  ];
+  const hide=w.props.status==='Saved' ? [] : ['New canvas','Duplicate','Gallery'];
+  return <MoreMenu shortcuts={icons} extra={extra} hide={hide} onSelect={name=>{
     w.close();
-    actions.flat().find(action=>action.label===name)?.run();
+    [...icons,...commands(w),...extra].find(action=>action.label===name)?.run();
   }}/>;
 };

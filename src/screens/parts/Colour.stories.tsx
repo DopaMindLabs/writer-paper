@@ -18,6 +18,6 @@ export const NewPalette: Story = {
   parameters: { docs: { description: { story: 'Colours come from this drawing, recent colours, a picture, or one by one.' } } },
 };
 export const PaletteSheet: Story = {
-  name: 'Palettes sheet, phone', args: { screen: 's8-phone-palettes', part: '[role=dialog]' },
-  parameters: { docs: { description: { story: 'Tap a palette to use it. The star keeps it in Favourites.' } } },
+  name: 'Colour sheet, phone', args: { screen: 's8-phone-colour-palettes', part: '[role=dialog]' },
+  parameters: { docs: { description: { story: 'The four colour views in a sheet, open at Palettes. Tap a palette to use it. The star keeps it in Favourites.' } } },
 };

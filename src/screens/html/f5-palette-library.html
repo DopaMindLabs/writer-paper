@@ -23,7 +23,6 @@
                 ><svg aria-hidden="true"><use href="#i-image-plus"></use></svg></a
               ><button class="g" aria-label="Import palettes" title="Import palettes">
                 <svg aria-hidden="true"><use href="#i-import"></use></svg></button
-              ><span aria-hidden="true" class="vr"></span
               ><a class="g" href="./a-drawing.html" aria-label="Close" title="Close"
                 ><svg aria-hidden="true"><use href="#i-x"></use></svg></a
             ></span>
@@ -471,7 +470,9 @@
           </div>
         </div>
         <div class="r" style="gap: 10px; padding: 14px 20px; border-top: 1px solid var(--rule)">
-          <span class="t b" style="margin-right: 6px">Okabe-Ito</span
+          <span class="t b">Okabe-Ito</span
+          ><button class="g" aria-label="Save a copy" title="Save a copy">
+            <svg aria-hidden="true"><use href="#i-copy"></use></svg></button
           ><span style="display: flex"
             ><span style="width: 28px; height: 28px; background: #000000"></span
             ><span style="width: 28px; height: 28px; background: #e69f00"></span
@@ -481,8 +482,7 @@
             ><span style="width: 28px; height: 28px; background: #0072b2"></span
             ><span style="width: 28px; height: 28px; background: #d55e00"></span
             ><span style="width: 28px; height: 28px; background: #cc79a7"></span></span
-          ><span style="flex: 1"></span><button class="sec">Save a copy</button
-          ><a class="sec" href="./o8-painting-layout-in-use.html">Show on canvas</a
+          ><span style="flex: 1"></span><a class="sec" href="./o8-painting-layout-in-use.html">Show on canvas</a
           ><a class="pri" href="./f4-colour-palettes.html">Use palette</a>
         </div>
       </div>
@@ -490,6 +490,18 @@
     <!-- Lucide icons used above -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
+        <symbol
+          id="i-copy"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+        </symbol>
         <symbol
           id="i-image-plus"
           viewBox="0 0 24 24"

@@ -13,7 +13,9 @@ test('fits the whole page beside labelled tools and leaves it clear for drawing'
   await expect(page.getByLabel('Start with')).toBeHidden();
   await expect(button('Brush')).toHaveText('Brush');
   await expect(button('Move canvas')).toBeInViewport();
-  await expect(page.getByRole('slider',{name:'Opacity'})).toBeInViewport({ratio:1});
+  await expect(button('Size and opacity')).toBeInViewport({ratio:1});
+  await expect(button('Finger drawing')).toHaveCount(0);
+  await expect(page.getByRole('group',{name:'Zoom'})).toHaveCount(0);
   await expect(button('Starters')).toBeInViewport({ratio:1});
   await click('Starters','Blot');
   await expect(page.getByRole('dialog')).toBeHidden();
@@ -50,7 +52,7 @@ test('switches tablet panels directly and draws on the first contact outside a p
   await expect(panel).toHaveAccessibleName('guides');
   await page.keyboard.press('Escape');
   await expect(button('Guides')).toBeFocused();
-  await click('More','Close','Layers','Eraser');
+  await click('More','More','Layers','Eraser');
   await expect(panel).toBeHidden();
   await expect(button('Eraser')).toHaveAttribute('aria-pressed','true');
   await click('Brush','Colour');
@@ -97,7 +99,7 @@ test('previews ink without decoding the underlying picture for every point', asy
 });
 
 test('keeps an off-centre pinch anchored and pans without drawing', async ({page}) => {
-  const {canvas,button,click} = await workspace(page);
+  const {canvas,button,click,menu} = await workspace(page);
   const relative = () => canvas.evaluate(el => {
     const rect = el.getBoundingClientRect();
     return [(320-rect.left)/rect.width,(330-rect.top)/rect.height];
@@ -108,17 +110,18 @@ test('keeps an off-centre pinch anchored and pans without drawing', async ({page
   await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points});
   await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[points[0],{...points[1],x:560}]});
   await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  await expect(button('200%, back to 100%')).toBeVisible();
+  await expect(canvas).toHaveAttribute('style',/scale\(2/);
   const end = await relative();
   expect(end[0]).toBeCloseTo(start[0],2);
   expect(end[1]).toBeCloseTo(start[1],2);
-  await click('Fit canvas','Move canvas');
+  await menu('Fit canvas');
+  await click('Move canvas');
   await page.mouse.move(320,330);
   await page.mouse.down();
   await page.mouse.move(420,420,{steps:4});
   await page.mouse.up();
   expect((await relative())[0]).toBeLessThan(start[0]);
-  await click('Fit canvas');
+  await menu('Fit canvas');
   expect(await relative()).toEqual(start);
   await expect(button('Undo')).toBeDisabled();
 });

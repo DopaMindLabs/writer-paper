@@ -1,6 +1,6 @@
 /** part: how far along the value is, from 0 to 1. */
 export const SliderTrack = ({ part, kind }: { part: number; kind: 'line' | 'taper' | 'middle' }) => {
-  const end = `calc(5px + (100% - 10px) * ${part})`;
+  const end = `calc(var(--thumb) / 2 + (100% - var(--thumb)) * ${part})`;
   if (kind === 'taper') return (
     <span className="absolute inset-0 my-auto h-[18px] bg-rule [clip-path:polygon(0_45%,100%_0,100%_100%,0_55%)]">
       <span className="absolute inset-y-0 left-0 bg-ink" style={{ width: end }} />

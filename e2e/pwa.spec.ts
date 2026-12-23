@@ -82,7 +82,7 @@ test('draws offline, restores local ink on a cold launch and exports it', async 
   await page.mouse.down();
   await page.mouse.move(500, 360, {steps: 10});
   await page.mouse.up();
-  await expect(page.getByText('Saved', {exact:true})).toBeVisible();
+  await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
   await flush(page);
   await page.close();
   const next = await track(await context.newPage());

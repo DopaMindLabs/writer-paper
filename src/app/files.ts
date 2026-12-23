@@ -34,15 +34,21 @@ export async function download(item: Page, format: 'json' | 'png' | 'svg') {
   return deliver(item.title, format, blob);
 }
 
-export async function exportCanvas(item: Page, options: DrawingExport) {
+export async function exportCanvas(item: Page, options: DrawingExport, sharing=false) {
   if (item.paper.version !== 2) throw new Error('Choose a drawing');
-  if (options.format === 'paper' && !options.layers && !options.selection) return download(item, 'json');
-  const blob = await exportDrawing(item.paper, {...options, frame:item.frame});
+  const blob = options.format === 'paper' && !options.layers && !options.selection
+    ? new Blob([encode(item.paper)],{type:'application/json'})
+    : await exportDrawing(item.paper, {...options, frame:item.frame});
+  if (sharing) {
+    const file=new File([blob],fileName(item.title,options.format==='paper'?'json':options.format),{type:blob.type});
+    return navigator.share({files:[file],title:item.title});
+  }
   return deliver(item.title, options.format === 'paper' ? 'json' : options.format, blob);
 }
 
-function deliver(title: string, format: string, blob: Blob) {
-  const name = (title.replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'Paper') + '.' + format;
+const fileName = (title:string,format:string) => (title.replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'Paper') + '.' + format;
+export function deliver(title: string, format: string, blob: Blob) {
+  const name=fileName(title,format);
   if (Capacitor.isNativePlatform()) return share(blob, name);
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);

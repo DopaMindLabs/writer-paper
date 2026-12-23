@@ -13,7 +13,9 @@ export interface GuidesPanelProps {
   paper: Paper;
   onPaper: (paper: Paper) => void;
   /** Leave out to show paper only, as phones do. */
-  onGuide?: (guide: string) => void;
+  onGuide?: (guide: Guide) => void;
+  current?:string;
+  compact?:boolean;
   dpi?: number;
   hidePicker?: boolean;
   className?: string;
@@ -32,7 +34,9 @@ const guides = [
   [{ icon: Asterisk, label: 'Symmetry' }],
 ] as const;
 
-export const GuidesPanel = ({ paper, onPaper, onGuide, dpi = 96, hidePicker, className }: GuidesPanelProps) => {
+export type Guide = typeof guides[number][number]['label'];
+
+export const GuidesPanel = ({ paper, onPaper, onGuide, compact, current, dpi = 96, hidePicker, className }: GuidesPanelProps) => {
   const blank = paper.style === 'blank';
   const toMm = 25.4 / dpi;
   return (
@@ -43,18 +47,20 @@ export const GuidesPanel = ({ paper, onPaper, onGuide, dpi = 96, hidePicker, cla
           format={(n) => `${n} mm`} disabled={blank} onChange={(mm) => { onPaper({ ...paper, spacing: mm / toMm }); }} />
         <Slider label="Strength" value={Math.round(paper.strength * 100)} format={(n) => `${n}%`} disabled={blank}
           onChange={(value) => { onPaper({ ...paper, strength: value / 100 }); }} />
-        <div role="group" aria-label="Line colour" className="flex justify-between gap-1">
-          {Object.entries(lines).map(([name,colour])=>
-            <Swatch key={name} label={name+' lines'} colour={colour} selected={paper.colour===colour}
-              onSelect={()=>onPaper({...paper,colour})}/>)}
-        </div>
         <Switch label="Scale with the canvas" checked={paper.scale} disabled={blank}
           onChange={(scale) => { onPaper({ ...paper, scale }); }} />
-        <Switch label="Snap to the lines" checked={paper.snap} disabled={blank} onChange={snap => onPaper({...paper, snap})}/>
-        <Switch label="Show in exports" checked={paper.includeInExport} disabled={blank}
-          onChange={includeInExport => onPaper({...paper, includeInExport})}/>
+        {!compact && <>
+          <div role="group" aria-label="Line colour" className="flex justify-between gap-1">
+            {Object.entries(lines).map(([name,colour])=>
+              <Swatch key={name} label={name+' lines'} colour={colour} selected={paper.colour===colour}
+                onSelect={()=>onPaper({...paper,colour})}/>)}
+          </div>
+          <Switch label="Snap to the lines" checked={paper.snap} disabled={blank} onChange={snap => onPaper({...paper, snap})}/>
+          <Switch label="Show in exports" checked={paper.includeInExport} disabled={blank}
+            onChange={includeInExport => onPaper({...paper, includeInExport})}/>
+        </>}
       </div>
-      {onGuide && <Menu label="Guides" groups={guides} onSelect={onGuide} className="border-t border-rule" />}
+      {onGuide && <Menu label="Guides" groups={guides} current={current} onSelect={onGuide} className="border-t border-rule" />}
     </div>
   );
 };

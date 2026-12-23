@@ -89,3 +89,13 @@ it.each([page('Frames', newCanvas()), page('Notes')])('rejects a saved frame out
   await expect(store.read()).rejects.toThrow('Invalid frame');
   await store.remove(invalid.id);
 });
+
+it('saves and removes a group of canvases together',async ()=>{
+  const store=library();
+  const original=await store.read();
+  const pair=[page('A',newCanvas()),page('B',newCanvas())];
+  await store.batch('save',pair);
+  expect(await store.read()).toEqual(expect.arrayContaining(pair));
+  await store.batch('remove',pair);
+  expect(await store.read()).toEqual(original);
+});

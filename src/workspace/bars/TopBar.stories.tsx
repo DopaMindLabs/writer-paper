@@ -1,15 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
-import { topActions } from './TopBar';
+import { Notice } from '../controls/Notice';
 import { about, Held, onSurface } from '../story.fixture';
-import { TopBar } from './TopBar';
+import { TopBar, topActions } from './TopBar';
 
+const failure = <Notice message="Couldn't save your last changes" action={{label:'Try again',run:fn()}}/>;
 const meta = {
   title: 'Drawing app/Bars/Top bar',
   component: TopBar,
   decorators: [onSurface],
-  parameters: { ...about('Buttons keep the same order on every device. Phones keep Guides and More and move the rest into the More menu.'), layout: 'fullscreen', surface: { pad: false } },
-  args: { title: 'Pyramidal cell', status: 'Saved', onBack: fn(), onAction: fn() },
+  parameters: { ...about('Buttons keep the same order on every device. Phones keep Guides, Layers and More and move the rest into the More menu.'), layout: 'fullscreen', surface: { pad: false } },
+  args: { title: 'Pyramidal cell', onBack: fn(), onAction: fn() },
 } satisfies Meta<typeof TopBar>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -30,8 +31,8 @@ export const Editable: Story = {
   },
 };
 export const LayersOpen: Story = { args: { open: 'layers' } };
-export const NotSavedYet: Story = { args: { title: 'Untitled', status: undefined } };
-export const SaveFailed: Story = { args: { status: 'Save failed' } };
+export const Untitled: Story = { args: { title: 'Untitled' } };
+export const SaveFailed: Story = { args: { notice: failure } };
 export const Tablet: Story = { args: { show: topActions.tablet }, parameters: { surface: { pad: false, touch: true } } };
 export const Phone: Story = {
   args: { show: topActions.phone },
@@ -39,3 +40,6 @@ export const Phone: Story = {
   decorators: [(Story) => <div className="w-[390px]"><Story /></div>],
 };
 export const Dark: Story = { parameters: { surface: { pad: false, theme: 'dark' } } };
+export const PhoneSaveFailed: Story = {...Phone,args:{...Phone.args,notice:failure}};
+export const TabletSaveFailed: Story = {...Tablet,args:{...Tablet.args,notice:failure}};
+export const Minimal: Story = {args:{minimal:true,show:['more']}};

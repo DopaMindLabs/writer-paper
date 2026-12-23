@@ -19,7 +19,9 @@ Use **More → Flipbook** to add frames. On a phone, **More tools** opens a shee
 Ctrl or Command with K opens the gallery once the last edit is saved. Use Space and drag to pan, Ctrl or Command with the wheel to zoom, and Escape to leave full screen.
 
 Choose **Brush** again to see stroke previews. **Colour** opens the wheel. The arrow keys change hue on the ring and shade in the square.
-Use the upright sliders for brush size and opacity. A completed stroke creates one undo step.
+Open [Size and opacity](?path=/story/sketchbook-drawing--size-and-opacity) beside **Colour**. Watch the sample stroke as you move each slider. A completed stroke creates one undo step.
+For the current drawing, [Canvas size → Paper settings](?path=/story/sketchbook-drawing--canvas-size) sets line colour, snapping and whether lines appear in exports. **Preferences** sets the defaults for new canvases.
+
 Use **Layers → New layer** to draw over existing marks. Hide the layer to check the original.
 A [locked layer](?path=/story/sketchbook-drawing--locked-layer) prevents painting and deletion.
 Unlock it or choose another visible layer to continue. Undo restores a deleted layer.
@@ -29,6 +31,10 @@ When importing a multi-frame drawing, select a frame before painting or exportin
 Choose **Paper file** with **Whole drawing** to keep every frame and layer editable in JSON.
 Select marks before opening Export to save just that selection. Gallery and Pages both accept JSON files up to 64 MB.
 
+Choose [Minimal](?path=/story/sketchbook-drawing--minimal) under **More → Layouts**. Tap the active Pen to change its tip. Use **More** for hidden tools, Redo and the layout picker.
+
+In [Gallery](?path=/story/sketchbook-drawing--gallery), choose **Select several**, select tiles and choose a command. [Undo](?path=/story/sketchbook-drawing--deleted) restores deleted canvases for ten seconds while the gallery stays open.
+
 ## Manage pages
 
 Check the [last-page rule](?path=/story/sketchbook-library--last-page), [deletion confirmation](?path=/story/sketchbook-library--confirm-deletion) and [invalid import](?path=/story/sketchbook-library--invalid-import).
@@ -36,7 +42,7 @@ Cancel must keep the original page. Close a dialog with Escape and check that fo
 
 A [save failure](?path=/story/sketchbook-app--save-failed) must leave the drawing available for retry or export. JSON preserves editable v1 ink. PNG and SVG share the rendered result. The [export dialog](?path=/story/sketchbook-export--formats) uses downloads on the web and the system share sheet on mobile.
 
-[Retry the save](?path=/story/sketchbook-app--retry-save) and check that the latest edit shows **Saved**. If an earlier write finishes late, its result must leave that status unchanged.
+[Retry the save](?path=/story/sketchbook-app--retry-save) and check that the failure notice disappears when the latest edit succeeds. Earlier writes cannot dismiss the notice.
 
 ## Installation and offline use
 
@@ -52,6 +58,6 @@ Close every tab and app window, then reopen. An update must never reload an acti
 
 ## Keyboard and screen readers
 
-Follow the tab order through the header, tools, paper guides and zoom controls. Press Space or Enter to activate buttons. Adjust sliders with arrow keys. Check that the selected tool announces its pressed state and that disabled actions cannot be invoked. Verify changes in save status without moving focus.
+Follow the tab order through the header, tools, paper guides and zoom controls. Press Space or Enter to activate buttons. Adjust sliders with arrow keys. Check that the selected tool announces its pressed state and that disabled actions cannot be invoked. Check that save failures are announced without moving focus.
 
 Aim for WCAG 2.2 AA. Use at least 4.5:1 contrast for normal text and 3:1 for control boundaries. Verify reduced motion, high contrast and 200% zoom. Automated checks supplement a manual pass through these tasks.

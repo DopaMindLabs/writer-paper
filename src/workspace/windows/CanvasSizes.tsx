@@ -12,7 +12,7 @@ export const CanvasSizes = ({ value, onChange }: CanvasSizesProps) => (
       const scale = 28 / Math.max(preset.width, preset.height);
       return (
         <button key={preset.name} type="button" aria-pressed={preset.name === value} onClick={() => { onChange(preset); }}
-          className={cn('flex w-full items-center max-md:w-auto max-md:flex-none max-md:flex-col max-md:gap-1 gap-3.5 px-4 py-2 text-left', preset.name === value && 'bg-ink text-paper')}>
+          className={cn('flex w-full items-center max-md:w-auto max-md:flex-none max-md:flex-col max-md:gap-1 gap-3.5 px-4 py-2 text-left', preset.name === value && 'chosen-row')}>
           <span className="grid h-7 w-10 place-items-center" aria-hidden="true">
             <span className="border border-current" style={{ width: preset.width * scale, height: preset.height * scale }} />
           </span>

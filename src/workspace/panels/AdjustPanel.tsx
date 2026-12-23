@@ -45,8 +45,7 @@ export const AdjustPanel = ({ value, onChange, onApply, onCancel, className }: A
   return (
     <Window title="Adjust" onClose={onCancel} className={className}
       actions={<IconButton icon={RotateCcw} label="Reset" onClick={() => { onChange({}); }} />}
-      footer={<><Action className="flex-1" onClick={onCancel}>Cancel</Action>
-        <Action kind="primary" className="flex-1" onClick={onApply}>Apply</Action></>}>
+      footer={<Action kind="primary" className="flex-1" onClick={onApply}>Apply</Action>}>
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="flex flex-col gap-2 p-4">
           {levels.map(([key, label, range]) => (

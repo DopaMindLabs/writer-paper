@@ -13,19 +13,7 @@ import './drawing.css';
 
 function starters(w:Workspace) {
   if (w.full || w.focus || w.flipbook || (w.painting && w.props.item.welcome)) return;
-  if (w.props.item.welcome || (w.device!=='tablet' && w.starting && w.settings.tool==='brush')) return <StartCanvas w={w}/>;
-}
-
-function messages(w:Workspace) {
-  const {status,item,select}=w.props;
-  return <>
-    {status==='Save failed' && <div role="alert">
-      Could not save on this device.
-      <button onClick={()=>select(item)}>Try again</button>
-      <button onClick={()=>w.open('export')}>Export backup</button>
-    </div>}
-    {w.warning && <p role="alert">{w.warning}</p>}
-  </>;
+  if (w.props.item.welcome || (!w.upright && !w.minimal && w.starting && w.settings.tool==='brush')) return <StartCanvas w={w}/>;
 }
 
 export function Drawing(props:DrawingProps) {
@@ -34,10 +22,10 @@ export function Drawing(props:DrawingProps) {
   const [openedOnExample] = useState(Boolean(props.item.welcome));
   return <Surface theme="system" touch={w.device!=='desktop'}>
     <main className="drawing" data-welcome={props.item.welcome} data-example={openedOnExample}
-      data-device={w.device} data-hand={w.prefs.hand} data-full={w.full}>
-      {!w.full && !w.focus && <EditorHeader w={w}/>}
+      data-layout={w.layout} data-upright={w.upright}
+      aria-busy={props.status==='Saving…'} data-device={w.device} data-hand={w.prefs.hand} data-full={w.full}>
+      <EditorHeader w={w}/>
       {w.focus && <FocusSession plan={w.focus} busy={w.painting} end={()=>w.concentrate(null)}/>}
-      {messages(w)}
       <section className="desk">
         <DrawingCanvas w={w}/>
         <CanvasBars w={w}/>

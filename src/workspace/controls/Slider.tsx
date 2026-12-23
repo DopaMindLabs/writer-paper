@@ -26,7 +26,7 @@ export const Slider = ({
     {!bare && (
       <span className="caption mb-1 flex justify-between" aria-hidden="true">
         <span className="text-ink-2">{label}</span>
-        <span>{format(value)}</span>
+        <span className="text-ink tabular-nums">{format(value)}</span>
       </span>
     )}
     <span className="relative block">

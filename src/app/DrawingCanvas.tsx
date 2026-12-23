@@ -5,6 +5,7 @@ import { selection, type Stroke } from '../editor/gestures';
 import type { Workspace } from '../editor/useWorkspace';
 import { useNavigation } from '../editor/useNavigation';
 import { loadDrawingFonts } from '../workspace/loadDrawingFonts';
+import { RulerOverlay } from '../editor/RulerOverlay';
 import { WingGuide } from './WingGuide';
 import { apply, previewFrame } from './canvasPreview';
 
@@ -146,6 +147,7 @@ export function DrawingCanvas({w}:{w:Workspace}) {
       onPointerMove={e => {outline(w,e,ring.current);move(e);}} onPointerUp={finish}
       onPointerLeave={() => {if (ring.current) ring.current.hidden=true;}}
       onLostPointerCapture={finish} onPointerCancel={finish}/>
+    {w.settings.ruler && <RulerOverlay ruler={w.settings.ruler} doc={w.doc} style={fit}/>}
     {w.props.item.welcome && !w.painting && <WingGuide style={fit}/>}
     {w.prefs.brushOutline && <span ref={ring} hidden aria-hidden="true" className="brush-outline"/>}
     {error && <p role="alert">Could not draw. Try undoing the last edit.</p>}

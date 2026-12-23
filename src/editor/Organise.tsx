@@ -14,6 +14,6 @@ export function Organise({w}:{w:Workspace}) {
       const names=tags.split(',').map(t=>t.trim()).filter(Boolean);
       select({...item,album:album.trim(),tags:[...new Map(names.map(t=>[t.toLowerCase(),t])).values()]});
       w.close();
-    }}>Done</Action>
+    }}>Apply</Action>
   </>;
 }

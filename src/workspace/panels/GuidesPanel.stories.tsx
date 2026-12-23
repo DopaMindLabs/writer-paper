@@ -8,8 +8,8 @@ const meta = {
   title: 'Drawing app/Panels/Guides',
   component: GuidesPanel,
   decorators: [onSurface],
-  parameters: { ...about('Paper, rulers, perspective and symmetry in one place. Spacing and strength rest while the paper is blank.'), surface: { className: 'float w-[232px]' } },
-  args: { paper: newCanvas().paper, onPaper: fn(), onGuide: fn(), dpi: 96 },
+  parameters: { ...about('Paper, rulers, perspective and symmetry in one place. Spacing and strength rest while the paper is blank.'), surface: { className: 'float w-[248px]' } },
+  args: { paper: newCanvas().paper, onPaper: fn(), onGuide: fn(), compact:true, dpi: 96 },
   render: (args) => (
     <Held start={args.paper}>{(paper, set) => <GuidesPanel {...args} paper={paper} onPaper={set} />}</Held>
   ),
@@ -31,6 +31,7 @@ export const Dots: Story = {
     await expect(args.onGuide).toHaveBeenCalledWith('Symmetry');
   },
 };
+export const Preferences:Story={args:{compact:false,onGuide:undefined}};
 export const PaperOnly: Story = {
   args: { onGuide: undefined, dpi: undefined },
   parameters: { surface: { touch: true, className: 'float w-[390px]' } },

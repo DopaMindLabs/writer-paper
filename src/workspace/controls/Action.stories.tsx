@@ -14,7 +14,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Pair: Story = {
-  render: () => <div className="flex gap-2.5"><Action>Cancel</Action><Action kind="primary">Create</Action></div>,
+  render: () => <div className="flex gap-2.5"><Action>Share</Action><Action kind="primary">Export</Action></div>,
 };
 export const Disabled: Story = { args: { kind: 'primary', disabled: true } };
 export const Touch: Story = { args: { kind: 'primary' }, parameters: touch };

@@ -1,6 +1,9 @@
 import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { createDrawing, type DrawingDocument, type Adjustments, type BrushPreset, type Mark } from '@dopamindlabs/writer-paper/drawing';
-import type { Page } from '../app/pages';
+import { brush, createDrawing, type DrawingDocument, type Adjustments, type BrushPreset, type Mark } from '@dopamindlabs/writer-paper/drawing';
+import type { Capture } from '@dopamindlabs/writer-paper/drawing/export';
+import { readElements } from './elements';
+import { topActions, type TopAction } from '../workspace/bars/TopBar';
+import type { Page, Batch } from '../app/pages';
 import { defaults, type Settings } from './gestures';
 import type { FocusPlan, StarterName, ToolId } from './tools';
 import { preferences, SettingsStorage, storePreferences } from './preferences';
@@ -14,11 +17,14 @@ export interface DrawingProps {
   status?: 'Saved' | 'Saving…' | 'Save failed';
   save: (doc: DrawingDocument, frame: number) => void;
   select: (item: Page) => void;
-  remove: (id: string) => Promise<void>;
+  batch: Batch;
+  busy?:boolean;
+  failed?:boolean;
+  leave?:()=>void;
   children?: ReactNode;
 }
 
-type Panel = 'guides' | 'adjust' | 'more' | 'layers' | 'export' | 'fullScreen' | 'starters' | 'brushes' | 'colour' | 'editor' | 'tools' | 'preferences' | 'gallery' |
+type Panel = 'recording' | 'elements' | 'size' | 'layouts' | 'arrange' | 'rename' | 'dimensions' | 'guides' | 'adjust' | 'more' | 'layers' | 'export' | 'fullScreen' | 'starters' | 'brushes' | 'colour' | 'editor' | 'tools' | 'preferences' | 'gallery' |
   'new' | 'focus' | 'picture' | 'scan' | 'tags' | null;
 const viewport = (): 'phone' | 'tablet' | 'desktop' => window.innerWidth < 640 ? 'phone' :
   window.innerWidth <= 1440 && navigator.maxTouchPoints > 0 ? 'tablet' : 'desktop';
@@ -34,6 +40,9 @@ export const fit = {zoom:1,x:0,y:0,flipped:false};
 function useDrawing(props:DrawingProps) {
   const {initial, save, frame:current = 0, item} = props;
   const [editor] = useState(() => createDrawing(initial));
+  const [recording,record]=useState(true);
+  const [captures,capture]=useState<Capture[]>(()=>[{drawing:initial,time:0}]);
+  const [since]=useState(Date.now);
   const [index, choose] = useState(() => initial.frames[current].layers.length-1);
   const [playing, play] = useState<number | null>(null);
   const frame = Math.min(playing ?? current,initial.frames.length-1);
@@ -49,8 +58,12 @@ function useDrawing(props:DrawingProps) {
   useEffect(() => editor.subscribe(({drawing}) => {
     select([]);
     report('');
+    if (recording) {
+      const step={drawing,time:Date.now()-since};
+      capture(old=>[old[0],...old.slice(1).slice(-598),step]);
+    }
     save(drawing,Math.min(frame,drawing.frames.length-1));
-  }),[editor,frame,save]);
+  }),[editor,frame,save,recording,since]);
   const edit = (change: (draft: DrawingDocument) => void) => editor.edit(change);
   function seek(next:number) {
     play(null);
@@ -60,12 +73,12 @@ function useDrawing(props:DrawingProps) {
   }
   function preview(next:number) { select([]); play(next); }
   const pickLayer = (next:number) => { select([]); choose(next); };
-  return {editor,doc:initial,frame,seek,playing,preview,active,layer,pickLayer,ids,select,clipboard,copy,warning,report,
+  return {editor,recording,record,captures,doc:initial,frame,seek,playing,preview,active,layer,pickLayer,ids,select,clipboard,copy,warning,report,
     flipbook,strip,onion,fade,adjust,compare,edit};
 }
 
-function useInstruments() {
-  const [settings, configure] = useState(defaults);
+function useInstruments(minimal:boolean) {
+  const [settings, configure] = useState(() => minimal ? {...defaults(),ink:brush('pen')} : defaults());
   const [recent, remember] = useState<string[]>([]);
   const [picking, dropper] = useState(false);
   const [previous, keep] = useState('#ffffff');
@@ -86,9 +99,22 @@ function useInstruments() {
   return {settings,set,tip,resize,change,colour,previous,recent,used,picking,dropper};
 }
 
+function layoutFor(device:ReturnType<typeof viewport>,layout:NonNullable<PaperPreferences['layout']>,prefs:PaperPreferences) {
+  const minimal=layout==='Minimal';
+  const upright=device==='tablet' || (device==='desktop' && ['Painting','Sketching'].includes(layout));
+  const top:readonly TopAction[]=minimal ? ['more'] :
+    device==='desktop' && layout==='Painting' ? ['adjust','layers','export','more'] : topActions[device];
+  const barTools:PaperPreferences['tools']=layout==='Painting' && device==='desktop'
+    ? ['brush','eraser','fill','select'] : prefs.tools;
+  return {layout,minimal,upright,top,barTools};
+}
+
 export function useWorkspace(props:DrawingProps) {
   const drawing = useDrawing(props);
-  const tools = useInstruments();
+  const storage = useContext(SettingsStorage);
+  const [elements,setElements] = useState(()=>readElements(storage));
+  const [prefs, setPrefs] = useState(() => preferences(storage));
+  const tools = useInstruments(prefs.layout==='Minimal');
   const currentDevice = useSyncExternalStore(listen,viewport);
   const device = useContext(DeviceContext) ?? currentDevice;
   const [requested, show] = useState<Panel>(null);
@@ -106,25 +132,29 @@ export function useWorkspace(props:DrawingProps) {
     if (drawing.playing !== null) drawing.seek(drawing.frame);
     setFocus(plan);
   }
-  const storage = useContext(SettingsStorage);
-  const [prefs, setPrefs] = useState(() => preferences(storage));
+  const layout = focus || props.item.welcome ? 'Standard' : prefs.layout ?? 'Standard';
+  const bars=layoutFor(device,layout,prefs);
   const [starter, chooseStarter] = useState<StarterName>('Blank');
   const [starting, start] = useState(!props.item.welcome && props.initial.frames.length === 1 &&
     props.initial.frames[0].layers.length === 1 && !drawing.layer.locked && !drawing.layer.marks.length);
   const [painting, mark] = useState(false);
   function open(next:Panel) {
     drawing.compare(undefined);
-    if (next === 'gallery' && props.status === 'Save failed') return drawing.report('Save the drawing before leaving.');
+    if (next === 'gallery' && props.status === 'Save failed') return;
     if (next === 'adjust' && drawing.layer.locked) return drawing.report('Unlock this layer to adjust it.');
     if (next === 'fullScreen') { show(null); expand(!full); }
     else show(next === panel ? null : next);
   }
-  const close = () => open(null);
+  const close = () => {
+    if (props.busy) return;
+    props.leave?.();
+    open(null);
+  };
   function tool(id:ToolId) {
     if (id === 'layers') return open('layers');
     tools.dropper(false);
     if (id !== 'select' && drawing.ids.length) drawing.select([]);
-    if (id === 'brush' && tools.settings.tool === 'brush') open('brushes');
+    if (id === 'brush' && tools.settings.tool === 'brush') open(bars.minimal ? 'size' : 'brushes');
     else { tools.set({tool:id}); close(); }
   }
   const zoom = (amount:number) => move(old => ({...old,zoom:Math.min(8,Math.max(0.1,amount))}));
@@ -133,7 +163,7 @@ export function useWorkspace(props:DrawingProps) {
     setPrefs(next);
     if (!storePreferences(next,storage)) drawing.report('Preferences could not be saved on this device.');
   }
-  return {...drawing,...tools,props,device,panel,open,close,tool,full,expand,view,move,zoom,focus,concentrate,
-    storage,prefs,preferences:settings,starting,start,starter,chooseStarter,painting,mark};
+  return {...drawing,...tools,props,device,...bars,panel,open,close,tool,full,expand,view,move,zoom,focus,concentrate,
+    storage,elements,setElements,prefs,preferences:settings,starting,start,starter,chooseStarter,painting,mark};
 }
 export type Workspace = ReturnType<typeof useWorkspace>;

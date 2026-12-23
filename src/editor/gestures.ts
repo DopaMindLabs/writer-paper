@@ -1,7 +1,7 @@
 import {
   addMarks, annotate, brush, cropToSelection, editSelection, eraseStrokes, makeFill, makeShape, makeText,
   mapPoint, outline, paint, select, shapeMarks, transform, type BrushPreset, type Coord, type DrawingDocument,
-  type Layer, type Mark, type Paper, type Sample, type Symmetry,
+  type Layer, type Mark, type Paper, type Sample, type Symmetry, type Ruler,
 } from '@dopamindlabs/writer-paper/drawing';
 import { modes, type ToolId, type OptionSet } from './tools';
 import { hasOption } from '../workspace/options';
@@ -19,6 +19,7 @@ export interface Settings {
   size: number;
   secondary: string;
   symmetry?: Symmetry;
+  ruler?: Ruler & {name:string};
 }
 
 export const defaults = (): Settings => ({
@@ -80,7 +81,7 @@ export const draw = (layer: Layer, stroke: Stroke, options: { settings: Settings
 
 const freehand = (layer: Layer, {points,seed}: Stroke, {settings:s,paper}: {settings:Settings; paper:Paper}) => {
   const steadiness = s.stroke.mode === 'steady' ? s.stroke.steadiness/100 : 0;
-  paint(layer,points,{brush:{...s.ink,steadiness},paper,seed,symmetry:s.symmetry,
+  paint(layer,points,{brush:{...s.ink,steadiness},paper,seed,ruler:s.ruler,symmetry:s.symmetry,
     tidy:s.stroke.mode === 'tidy',snapAngle:s.stroke.snapAngles ? 15 : undefined});
 };
 

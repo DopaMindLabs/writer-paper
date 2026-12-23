@@ -15,8 +15,8 @@
   --color-rule: light-dark(#e5e5e5, #2c2c2c);
   --chosen: light-dark(#f0f0f0, #1f1f1f);
   --desk: light-dark(#f4f4f4, #0a0a0a);
-  --saved: light-dark(#17695a, #5fcf96);
   --edge: light-dark(#737373, #9a9a9a);
+  --thumb: 10px;
   --hit: 28px;
   --glyph: 16px;
   --control: 32px;
@@ -35,7 +35,7 @@
 @media(prefers-color-scheme:dark) {
   .paper-ui[data-theme='system'] .brush-preview { filter:invert(1); }
 }
-.paper-ui[data-touch] { --hit: 44px; --glyph: 20px; --control: 44px; --header: 52px; }
+.paper-ui[data-touch] { --thumb: 14px; --hit: 44px; --glyph: 20px; --control: 44px; --header: 52px; }
 
 .paper-ui :is(button, select, a, summary):not(:disabled) { cursor: pointer; }
 .paper-ui :is(button, select, a, input:not([type='range'])):focus-visible {
@@ -97,17 +97,54 @@
 .paper-ui input[type='range']:focus-visible { outline: none; }
 .paper-ui input[type='range']:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--color-ink); outline-offset: 2px; }
 .paper-ui input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--color-ink); outline-offset: 2px; }
-/* The drawn bar is 22 px wide. Its touch area is wider. */
-.paper-ui input[type='range'].upright {
-  writing-mode: vertical-lr;
-  direction: rtl;
-  width: var(--hit);
-  height: 100%;
+.paper-ui[data-touch] input[type='range']::-webkit-slider-thumb { width:14px; height:30px; }
+.paper-ui[data-touch] input[type='range']::-moz-range-thumb { width:14px; height:30px; }
+.paper-ui .chosen-row {
+  background:var(--chosen); font-weight:500; color:var(--color-ink);
+  box-shadow:inset 1px 0 var(--color-ink);
 }
-.paper-ui[data-touch] input[type='range'].upright { width: 44px; height: 100%; }
-.paper-ui input[type='range'].upright::-webkit-slider-thumb { width: 14px; height: 6px; }
-.paper-ui input[type='range'].upright::-moz-range-thumb { width: 14px; height: 6px; }
-
+.paper-ui .bg-paper-2 .chosen-row { background:var(--color-paper); }
+.paper-ui .layer-tab[aria-current] { box-shadow:0 8px var(--color-paper),0 9px var(--color-ink); }
+.paper-ui .paper-search:focus-within { outline:2px solid var(--color-ink); outline-offset:-2px; }
+.paper-ui .paper-search input:focus-visible { outline:none; }
+.paper-ui .paper-search input::-webkit-search-cancel-button { display:none; }
+.paper-ui .notice { font:13px/18px Geist,system-ui,sans-serif; }
+.paper-ui[data-touch] .notice { font-size:14px; }
+.paper-ui footer .notice { margin-right:auto; }
+.paper-ui .paper-header {
+  display:flex; height:var(--header); flex:none; align-items:center; gap:2px;
+  padding:0 12px; border-bottom:1px solid var(--color-rule); background:var(--color-paper);
+  position:relative;
+}
+.paper-ui .paper-header .title { max-width:min(45%,36ch); }
+.paper-ui[data-touch] .paper-header { padding-inline:8px; }
+.paper-ui[data-touch] .paper-header .title { font-size:17px; }
+.paper-ui .paper-header .notice {
+  position:absolute; left:50%; transform:translateX(-50%); max-width:calc(100% - 440px);
+}
+.paper-ui .paper-header:has(.notice) .title { max-width:150px; }
+.paper-ui[data-touch] .paper-header .notice { max-width:calc(100% - 600px); }
+.paper-ui .paper-header[data-minimal] {
+  position:absolute; inset:env(safe-area-inset-top) env(safe-area-inset-right) auto env(safe-area-inset-left);
+  z-index:1; border:0; background:none; pointer-events:none;
+}
+.paper-ui .paper-header[data-minimal] :is(button,.notice) { pointer-events:auto; background:var(--color-paper); }
+.paper-ui .paper-header[data-minimal] button[aria-pressed=true] { background:var(--color-ink); }
+.paper-ui:has(.paper-header) { container-type:inline-size; }
+@container (max-width:940px) {
+  .paper-ui[data-touch] .paper-header .notice, .paper-ui .paper-header .notice {
+    top:100%; transform:none; left:0; width:100%; max-width:none; justify-content:center;
+    background:var(--color-paper); padding:4px 8px; border-bottom:1px solid var(--color-rule); z-index:1;
+  }
+}
+@container (max-width:639px) {
+  .paper-ui[data-touch] .paper-header .title { font-size:18px; }
+  .paper-ui[data-touch] .paper-header .notice { padding-inline:16px; }
+  .paper-ui .paper-header .notice button { margin-left:auto; }
+}
+/* The three main groups in More sit above extra commands from the editor. */
+.paper-ui .more-commands { max-height:calc(12 * max(32px, var(--hit)) + 38px); }
+.paper-ui .more-commands:has([aria-label="More tools"]) { max-height:calc(14 * var(--hit) + 55px); }
 .paper-ui dialog {
   margin: auto;
   padding: 0;

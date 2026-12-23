@@ -37,7 +37,7 @@ test('keeps phone gallery filters reachable above the tiles', async ({page}) => 
   const {click,button,menu,saved}=await workspace(page);
   await menu('Tags');
   await page.getByLabel('Album').fill('Life drawing');
-  await click('Done');
+  await click('Apply');
   await saved();
   await click('Gallery');
   await expect(button('New canvas')).toBeInViewport();
@@ -45,7 +45,7 @@ test('keeps phone gallery filters reachable above the tiles', async ({page}) => 
   await expect(button('Albums and tags')).toHaveAttribute('aria-pressed','false');
   await expect(page.getByRole('heading',{name:'Life drawing'})).toBeVisible();
   await expect(button(/^Untitled /)).toBeInViewport();
-  await click('Close','Brush');
+  await click('More','Close','Brush');
   await expect(page.getByRole('dialog',{name:'brushes'})).toHaveCSS('width','390px');
   await click('Find a brush');
   await page.getByLabel('Search brushes').fill('nonexistent');

@@ -81,7 +81,7 @@ test('edits a brush, saves a copy and paints with it', async ({page}) => {
   await slide('Angle');
   await click('Duplicate','My brushes','Brush 1');
   await expect(button('Brush 1')).toHaveAttribute('aria-pressed','true');
-  await click('Edit Brush 1','Reset','Close');
+  await click('Edit Brush 1','Reset','Close','Size and opacity');
   await slide('Opacity');
   await draw();
   await expect(button('Undo')).toBeEnabled();
@@ -113,7 +113,7 @@ test('mixes and samples colours, saves a palette and applies layer adjustments',
   await expect(button('Colour')).toHaveAttribute('title',/ffffff/i);
   await click('Adjust','Greyscale','Greyscale','Reset','Shadows');
   await slide('Cyan to red','Hue');
-  await click('Invert','Apply','Adjust','Cancel');
+  await click('Invert','Apply','Adjust','Close');
   await expect(button('Undo')).toBeEnabled();
 });
 
@@ -121,8 +121,9 @@ test('configures guides and symmetry and edits the active layer independently', 
   const {click,toggle,slide,draw,button} = await workspace(page);
   await click('Guides','Grid');
   await slide('Spacing','Strength');
-  await toggle('Scale with the canvas','Snap to the lines','Show in exports');
-  await click(/^vertical$/i,/^vertical$/i,/^both$/i,'Close');
+  await toggle('Scale with the canvas');
+  await page.getByRole('menuitem',{name:'Symmetry'}).click();
+  await click('Vertical','Vertical','Both','Guides');
   await draw();
   await click('Layers','New layer','Ink','Lock transparency','Lock layer','Ink options');
   await page.getByRole('menuitem',{name:'Clear'}).click();
@@ -164,7 +165,7 @@ test('uses layer and size shortcuts and saves just a selection', async ({page}) 
   await expect(button('Done')).toBeVisible();
   await click('Export','Selection',/^Paper file/);
   const pending = page.waitForEvent('download');
-  await click('Save');
+  await click('Export');
   expect((await pending).suggestedFilename()).toMatch(/\.json$/);
 });
 
@@ -188,8 +189,8 @@ test('maps taps, touch and hold, pen gestures and pinch to the chosen tools', as
   await touch(2);
   await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[points[0],{...points[1],x:600}]});
   await touch(0);
-  await expect(button(/%, back to 100%/)).not.toHaveText('100%');
-  await click('Fit canvas');
+  await expect(canvas).toHaveAttribute('style',/scale\(2\.3/);
+  await menu('Fit canvas');
   await touch(1);
   await expect(page.getByRole('menu')).toBeVisible();
   await touch(0);

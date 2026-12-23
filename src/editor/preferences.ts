@@ -5,7 +5,7 @@ import { preferenceSchema, type PaperPreferences } from '../workspace/windows/pr
 
 export type { PaperPreferences };
 
-type SettingsStore = Pick<Storage,'getItem'|'setItem'>;
+export type SettingsStore = Pick<Storage,'getItem'|'setItem'>;
 const browser:SettingsStore = {
   getItem:key => localStorage.getItem(key),
   setItem:(key,value) => localStorage.setItem(key,value),

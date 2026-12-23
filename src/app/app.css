@@ -1,7 +1,7 @@
 body { color:#243731; background:#efefea; font: 14px/1.4 system-ui,sans-serif; }
 .studio { height:100dvh; display:flex; flex-direction:column; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .studio svg { height:19px; width:19px; stroke-width:1.8; flex:none; }
-.studio :is(button,.import,.custom), .brand, .status, .actions, .row, .studio header, .studio .bar {
+.studio :is(button,.import,.custom), .brand, .actions, .row, .studio header, .studio .bar {
   display:flex; align-items:center; gap:8px;
 }
 .studio :is(button,.import,.custom) { cursor:pointer; min-height:40px; min-width:40px; justify-content:center; border-radius:9px; }
@@ -14,8 +14,6 @@ body { color:#243731; background:#efefea; font: 14px/1.4 system-ui,sans-serif; }
 .pages { padding:0 10px; font-weight:550; }
 .top input { position:absolute; left:50%; transform:translateX(-50%); background:transparent; text-align:center; font-weight:600; font-size:16px; border:none; width:30%; border-radius:8px; }
 .top input:hover, .top input:focus { background:#eeefe9; }
-.status { margin-left:auto; font-size:12px; color:#53645a; margin-right:12px; gap:4px; }
-.status svg { width:16px; }
 .studio .solid { background:#243731; color:white; padding:0 17px; font-weight:550; }
 .studio .solid:hover { background:#425a50; }
 .sheet { position:relative; flex:1; min-height:0; margin:24px; background:#fffefa; border-radius:16px; box-shadow:0 1px 5px #2437311a,0 0 0 1px #24373112; }
@@ -49,7 +47,7 @@ body { color:#243731; background:#efefea; font: 14px/1.4 system-ui,sans-serif; }
 .studio .format { width:100%; min-height:56px; justify-content:start; }
 .format strong { width:70px; }
 .studio small { display:block; margin-top:12px; }
-.studio [role=alert],.danger,.retry { color:#a02412; }
+.studio [role=alert],.danger { color:#a02412; }
 @media(max-width:940px) {
   .sheet { margin:10px; }
   .brand span,.pages span { display:none; }
@@ -58,8 +56,7 @@ body { color:#243731; background:#efefea; font: 14px/1.4 system-ui,sans-serif; }
   .zoom { bottom:80px; }
 }
 @media(max-width:720px) {
-  .top .solid span,.status svg { display:none; }
-  .status { margin-right:4px; font-size:11px; }
+  .top .solid span { display:none; }
   .top .solid { margin-left:auto; padding:0 10px; }
   .top input { position:static; transform:none; flex:1; min-width:0; }
   .sheet { margin:0; border-radius:0; }

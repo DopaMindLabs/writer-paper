@@ -3,6 +3,7 @@ import { expect, fireEvent, fn, within } from 'storybook/test';
 import type { DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
 import { bird, cell } from '../samples.fixture';
 import { about, editing, Held, onSurface } from '../story.fixture';
+import { ElementsPanel } from './ElementsPanel';
 import { LayersPanel } from './LayersPanel';
 
 const meta = {
@@ -10,14 +11,16 @@ const meta = {
   component: LayersPanel,
   decorators: [onSurface],
   parameters: { ...about('Front layers are on top. Folders indent, a bent arrow shows a clipped layer and a padlock shows a locked one. The dots open the options for the chosen layer.'), surface: { className: 'float w-72' } },
-  args: { drawing: cell(), selected: 1, onSelect: fn(), onEdit: fn(), onClose: fn(), className: 'h-[620px]' },
+  args: { drawing: cell(), selected: 1, onSelect: fn(), onEdit: fn(), onClose: fn(), onPicture:fn(), panel:'Layers', className: 'h-[620px]' },
   render: (args) => (
-    <Held<{ drawing: DrawingDocument; selected: number }> start={args}>{(state, set) => {
+    <Held<{ drawing: DrawingDocument; selected: number; panel?:'Layers'|'Elements' }> start={args}>{(state, set) => {
       // An edit and the selection after it arrive together, so both build on the newest copy.
       let latest = state;
       const update = (fields: Partial<typeof state>) => { latest = { ...latest, ...fields }; set(latest); };
       return (
-        <LayersPanel {...args} {...state} onSelect={(selected) => { update({ selected }); }}
+        <LayersPanel {...args} {...state} onPanel={panel=>update({panel})}
+          elements={<ElementsPanel elements={[cell(),bird()]} onPlace={fn()} onSave={fn()}/>}
+          onSelect={(selected) => { update({ selected }); }}
           onEdit={(change) => { editing(state.drawing, (drawing) => { update({ drawing }); })(change); }} />
       );
     }}</Held>
@@ -27,6 +30,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+export const Elements:Story={
+  play:async ({canvas,userEvent})=>{
+    await userEvent.click(canvas.getByRole('button',{name:'Elements'}));
+    await expect(canvas.getByRole('button',{name:'Save layer as element'})).toBeEnabled();
+  },
+};
 export const SecondFrame: Story = {
   args: {drawing:bird(),frame:1,selected:0},
   play: async ({canvas,userEvent}) => {
