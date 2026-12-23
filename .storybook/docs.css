@@ -1,0 +1,12 @@
+/* The app's style reset hides list numbers, and wide tables push guides off a phone screen. */
+.sbdocs-content ol {
+  list-style: decimal;
+}
+.sbdocs-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.sbdocs-content :not(pre) > code {
+  white-space: normal;
+}

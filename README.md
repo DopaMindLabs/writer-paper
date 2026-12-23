@@ -145,6 +145,10 @@ guides. Run `npm ci` with Node.js 24, then `npm run storybook` and open
 [Start here](http://localhost:6006/?path=/docs/guides-start-here--docs).
 
 - **Guides** covers typography, ink colours, responsive layouts and accessibility.
+  It also holds the [functional spec](src/guides/functional-spec.md) and
+  [design guide](src/guides/design-guide.md) of the standalone drawing app.
+- **Screens** shows its 101 approved screens as HTML, from `src/screens/html`.
+- **Parts to build** shows the parts of those screens that have no React version yet.
 - **Primitives** shows button and input variants, sizes and disabled states.
 - **Paper** documents the reusable handwriting surface and embedded toolbar.
 - **Sketchbook** demonstrates the app, drawing tools, library and export dialog.
