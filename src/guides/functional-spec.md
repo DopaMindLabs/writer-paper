@@ -76,7 +76,7 @@ Checked on 23 December 2026 against `feat/complete-paper` at `4a608b7`. The main
 - On a tablet and phone the others are pages too: [R30](../screens/html/r30-tablet-new-canvas-size.html), [R31](../screens/html/r31-tablet-brush-editor.html), [R32](../screens/html/r32-tablet-export.html).
 - The search boxes and the X open with a thick black focus outline. After a tap, show it only once a keyboard is used.
 
-**Welcome butterfly.** At `12b4925` the app opens on an orange monarch, with blue and pink as the other two. Make the first one the [pink, blue and white butterfly](../screens/html/x1-first-open-draw-straight-away.html). Take its curves and colours from `src/screens/images/butterfly-half.svg`. The groups in it are named `fore-wing`, `hind-wing`, `body` and `guide`. The short strokes inside the wings can be left out if they make the drawing slow.
+**Welcome butterfly.** At `e540dc3` the app opens on a butterfly with a sunset garden in its wings, with moonlit and rose gardens as the other two. Make the first one the [pastel pink, white and blue butterfly](../screens/html/x1-first-open-draw-straight-away.html). Take its curves and colours from `src/screens/images/butterfly-half.svg`. The groups in it are named `fore-wing`, `hind-wing`, `body` and `guide`. Each wing is one shape filled with a straight gradient, with round gradients that fade to nothing on top, all kept inside the wing.
 
 **To match Writer.**
 
@@ -207,7 +207,7 @@ Engine: nothing here yet. Text marks hold their words, so the app can read them.
 
 Screens: [X1](../screens/html/x1-first-open-draw-straight-away.html), [X2](../screens/html/x2-new-canvas-opens-with-a-squiggle.html), [X3](../screens/html/x3-same-squiggle-five-minutes-later.html), [X4](../screens/html/x4-warm-up.html), [X5](../screens/html/x5-templates.html), [S16](../screens/html/s16-phone-first-open.html), [R16](../screens/html/r16-tablet-first-open.html), [S17](../screens/html/s17-phone-new-canvas.html), [R34](../screens/html/r34-tablet-templates.html)
 
-- The first time, the app opens on a [pink, blue and white butterfly](./design-guide.md) and invites people to draw the other half. The left wings and body are editable. A dotted guide mirrors the wings on the right and stays out of saves and exports. **Another drawing** cycles through three drawings, and this butterfly is always the first. Only the one you draw on enters the gallery. The first stroke goes onto a separate ink layer. The prompt disappears without shifting the canvas.
+- The first time, the app opens on a [butterfly in pastel pink, white and blue](./design-guide.md) and invites people to draw the other half. The left wings and body are editable. A dotted guide mirrors the wings on the right and stays out of saves and exports. **Another drawing** cycles through three drawings, and this butterfly is always the first. Only the one you draw on enters the gallery. The first stroke goes onto a separate ink layer. The prompt disappears without shifting the canvas.
 - Import in the first header opens a Paper JSON file. The other ways in are Blank canvas, Trace a picture, Scan a sketch and See a sample.
 - On tablets, Starters opens the choices for a blank page. On other devices the starter strip offers Blank, Squiggle, Blot, Other half, Circles, Picture and Template. Another one makes a new drawing of the same kind.
 - Settings says what a new canvas opens with. It starts as the last one used, and Nothing is a choice.

@@ -46,18 +46,23 @@ Give the drawing the strongest colours. Use quiet neutral controls with a clear 
 
 ### The welcome butterfly
 
-The first drawing people see is a pink, blue and white butterfly. See [X1](../screens/html/x1-first-open-draw-straight-away.html), [R16](../screens/html/r16-tablet-first-open.html) and [S16](../screens/html/s16-phone-first-open.html). The drawings are `butterfly-half.svg`, with the other half in dots, and `butterfly.svg`, whole, both in `src/screens/images`.
+The first drawing people see is a butterfly in pastel pink, white and blue, like soft watercolour. See [X1](../screens/html/x1-first-open-draw-straight-away.html), [R16](../screens/html/r16-tablet-first-open.html) and [S16](../screens/html/s16-phone-first-open.html). The drawings are `butterfly-half.svg`, with the other half in dots, and `butterfly.svg`, whole, both in `src/screens/images`.
 
-| Part | Colours, from the body outwards |
+| Part | Colours |
 | --- | --- |
-| Front wing | `#ffc0df`, `#ff4fa8`, `#ff1688`, a white band, `#86dcff`, `#1c93ff`, `#0b3ff0` |
-| Back wing, the other way round | `#b8e8ff`, `#26a4ff`, `#0d4af2`, a white band, `#ffa3d3`, `#ff3d9f`, `#ff0f82` |
-| Rim, veins, body and antennae | `#17123a`, with white spots along the rim |
+| Front wings, from the top edge down | `#ff9dc3`, `#ffc3da`, `#ffe1ec`, `#efd2f0` |
+| Back wings, from the front wing down | `#c9bdf0`, `#b4c8f7`, `#93d0fa`, `#7cc3f5` |
+| Glow in the middle of each wing | White, fading to nothing |
+| Next to the body | Lilac, `#a9a2ea` and `#8089da`, fading to nothing |
+| Body, from the head down | `#e795c2`, `#a79be2`, `#7f8fdc`, `#8fc0f3` |
+| Antennae | `#ee93b7` |
 | Dots to follow | `#8c8c8c` |
 
-- The veins fan out from the body. Keep them dark and thin, so the colours stay bright.
-- Each back wing ends in one tail, narrow and then round.
-- Fit both wing tips and both tails on screen at every size, phones included.
+- No outlines, and no black or navy. The colour itself makes the edge of the wing.
+- Colours melt into each other. No hard steps between pink, white, lilac and blue.
+- Veins are thin and nearly the colour of the wing: `#e873a6` at 34% on the front wings, `#5f9fe0` at 38% on the back ones.
+- Four soft white spots sit near the tip of each front wing. The back wings have a gently waved edge.
+- Fit both wing tips on screen at every size, phones included.
 - Use the same curves for the painted side and for the dots. Keep the centre of the body still when the first stroke hides the dots.
 
 ## 3. Type
