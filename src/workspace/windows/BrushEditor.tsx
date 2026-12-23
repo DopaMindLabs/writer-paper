@@ -5,6 +5,7 @@ import { IconButton } from '../controls/IconButton';
 import { Sections } from '../controls/Sections';
 import { Window } from '../controls/Window';
 import { brushCatalogue, brushLabel } from '../brushCatalogue';
+import { optionNames } from '../options';
 import { BrushPreview } from '../panels/BrushPreview';
 import { BrushPen } from './BrushPen';
 import { BrushShape } from './BrushShape';
@@ -18,7 +19,7 @@ export interface BrushSectionProps {
 
 export const brushSections = { Shape: BrushShape, Texture: BrushTexture, Pen: BrushPen, Variation: BrushVariation };
 export type BrushSection = keyof typeof brushSections;
-const names = Object.keys(brushSections) as BrushSection[];
+const names = optionNames(brushSections);
 
 export interface BrushEditorProps {
   preset: BrushPreset;

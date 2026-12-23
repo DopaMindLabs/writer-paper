@@ -28,7 +28,7 @@ export const defaults = (): Settings => ({
   text:'', font:'Geist', size:32, secondary:'#ffffff',
 });
 
-export function changeOption(settings: Settings, set: OptionSet, name: string) {
+export const changeOption = (settings: Settings, set: OptionSet, name: string) => {
   const values = settings.mode[set];
   const choices:string[] = modes[set];
   const exclusive = choices.includes(name) && set !== 'text';
@@ -39,17 +39,17 @@ export function changeOption(settings: Settings, set: OptionSet, name: string) {
   const next = exclusive ? [name,...toggles] : values.includes(name)
     ? values.filter(item => item !== name) : [...values, name];
   return {...settings.mode, [set]:next};
-}
+};
 
 export type Stroke = { points: Sample[]; seed: number };
 const coordinate = ({x,y}: Coord) => ({x,y});
-function ends(points: Sample[]): [Coord, Coord] {
+const ends = (points: Sample[]): [Coord, Coord] => {
   return [coordinate(points[0]), coordinate(points[points.length-1])];
-}
+};
 const shapes = {Rectangle:'rectangle', Ellipse:'ellipse', Arrow:'arrow', Line:'line'} as const;
 const annotations = {Label:'label', Number:'number', Arrow:'arrow', Box:'box', Highlight:'highlight', 'Scale bar':'scale'} as const;
 
-export function draw(layer: Layer, stroke: Stroke, options: { settings: Settings; paper: Paper }) {
+export const draw = (layer: Layer, stroke: Stroke, options: { settings: Settings; paper: Paper }) => {
   const {settings:s} = options;
   const {points, seed} = stroke;
   const {colour} = s.ink;
@@ -70,37 +70,37 @@ export function draw(layer: Layer, stroke: Stroke, options: { settings: Settings
     return addMarks(layer,annotate(kind,[a,b],s.text || String(layer.marks.length+1)));
   }
   freehand(layer, stroke, options);
-}
+};
 
-function freehand(layer: Layer, {points,seed}: Stroke, {settings:s,paper}: {settings:Settings; paper:Paper}) {
+const freehand = (layer: Layer, {points,seed}: Stroke, {settings:s,paper}: {settings:Settings; paper:Paper}) => {
   const steadiness = s.stroke.mode === 'steady' ? s.stroke.steadiness/100 : 0;
   paint(layer,points,{brush:{...s.ink,steadiness},paper,seed,symmetry:s.symmetry,
     tidy:s.stroke.mode === 'tidy',snapAngle:s.stroke.snapAngles ? 15 : undefined});
-}
+};
 
-function fill(layer: Layer, points: [Coord,Coord], s: Settings) {
+const fill = (layer: Layer, points: [Coord,Coord], s: Settings) => {
   const kind = s.mode.fill[0] === 'Round gradient' ? 'radial' : 'linear';
   addMarks(layer,[makeFill(points[0], s.mode.fill[0] === 'Flat colour' ? s.ink.colour :
     {kind, points, colours:[s.ink.colour,s.secondary]}, {allLayers:s.mode.fill.includes('Look at all layers')})]);
-}
+};
 
-export function selection(layer:Layer, points: Sample[], {settings, ids}: {settings:Settings; ids:number[]}) {
+export const selection = (layer:Layer, points: Sample[], {settings, ids}: {settings:Settings; ids:number[]}) => {
   const [kind,action] = settings.mode.select;
   const query = {existing:ids,mode:action === 'Take from selection' ? 'subtract' as const : 'add' as const};
   if (kind === 'Similar colour') return select(layer,{...query,colour:settings.ink.colour, tolerance:0.05});
   const lasso = kind === 'Draw around' ? points : outline(makeShape(kind === 'Ellipse' ? 'ellipse' : 'rectangle',ends(points)));
   return select(layer,{...query,lasso});
-}
+};
 
-export function box(marks:Mark[]) {
+export const box = (marks:Mark[]) => {
   const points = marks.flatMap(mark => outline(mark).map(p => mapPoint(p,mark.matrix)));
   const xs = points.map(p => p.x), ys = points.map(p => p.y);
   const x = xs.reduce((a,b) => Math.min(a,b)), y = ys.reduce((a,b) => Math.min(a,b));
   const w = xs.reduce((a,b) => Math.max(a,b))-x, h = ys.reduce((a,b) => Math.max(a,b))-y;
   return {x,y,w,h,origin:{x:x+w/2,y:y+h/2}};
-}
+};
 
-export function revise(doc:DrawingDocument, layer:Layer, {ids,action}: {ids:number[]; action:string}) {
+export const revise = (doc:DrawingDocument, layer:Layer, {ids,action}: {ids:number[]; action:string}) => {
   const {origin} = box(ids.map(i => layer.marks[i]));
   switch (action) {
     case 'Duplicate': return editSelection(layer,ids,'duplicate');
@@ -111,15 +111,15 @@ export function revise(doc:DrawingDocument, layer:Layer, {ids,action}: {ids:numb
     case 'Flip down': return transform(layer,ids,{origin,sy:-1});
     case 'Resize': return transform(layer,ids,{origin,sx:1.25,sy:1.25});
   }
-}
+};
 
-function shape(layer:Layer,[a,b]:[Coord,Coord],s:Settings) {
-    const {width,colour,opacity} = s.ink;
-    const flags = s.mode.shapes;
-    const shape = makeShape(shapes[flags[0] as keyof typeof shapes], [a,b], {
-      width, colour, opacity, fill:flags.includes('Fill inside') ? colour : undefined,
-    });
-    return addMarks(layer, shapeMarks(shape, {
-      square:flags.includes('Keep square'), brush:flags.includes('Draw with current brush') ? s.ink : undefined,
-    }));
-  }
+const shape = (layer:Layer,[a,b]:[Coord,Coord],s:Settings) => {
+  const {width,colour,opacity} = s.ink;
+  const flags = s.mode.shapes;
+  const shape = makeShape(shapes[flags[0] as keyof typeof shapes], [a,b], {
+    width, colour, opacity, fill:flags.includes('Fill inside') ? colour : undefined,
+  });
+  return addMarks(layer, shapeMarks(shape, {
+    square:flags.includes('Keep square'), brush:flags.includes('Draw with current brush') ? s.ink : undefined,
+  }));
+};

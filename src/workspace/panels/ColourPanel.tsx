@@ -7,6 +7,7 @@ import { Chips } from '../controls/Chips';
 import { IconButton } from '../controls/IconButton';
 import { Sections } from '../controls/Sections';
 import { Swatch } from '../controls/Swatch';
+import { optionNames } from '../options';
 import { ColourSliders } from './ColourSliders';
 import { ColourWheel, type HarmonyKind } from './ColourWheel';
 import { HexField } from './HexField';
@@ -14,7 +15,10 @@ import { PaletteList } from './PaletteList';
 
 export const colourViews = ['Wheel', 'Sliders', 'Harmony', 'Palettes'] as const;
 export type ColourView = (typeof colourViews)[number];
-const harmonies = ['Opposite', 'Split', 'Near', 'Three', 'Four'] as const;
+const kinds = {
+  Opposite: 'opposite', Split: 'split', Near: 'near', Three: 'three', Four: 'four',
+} as const satisfies Record<string, HarmonyKind>;
+const harmonies = optionNames(kinds);
 
 export interface ColourPanelProps {
   colour: string;
@@ -33,7 +37,7 @@ export const ColourPanel = (props: ColourPanelProps) => {
   const { colour, previous, onChange, recent, palettes, onPalettes, onPick, className } = props;
   const [view, open] = useState(props.view ?? 'Wheel');
   const [kind, relate] = useState<(typeof harmonies)[number]>('Three');
-  const related = kind.toLowerCase() as HarmonyKind;
+  const related = kinds[kind];
   return (
     <div className={cn('flex min-h-0 flex-col gap-4 bg-paper px-5 pt-3.5 pb-4', className)}>
       <div className="flex items-center">

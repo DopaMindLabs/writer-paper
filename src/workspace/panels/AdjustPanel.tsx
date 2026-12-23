@@ -6,6 +6,7 @@ import { Chips } from '../controls/Chips';
 import { IconButton } from '../controls/IconButton';
 import { Slider } from '../controls/Slider';
 import { Window } from '../controls/Window';
+import { optionNames } from '../options';
 
 export interface AdjustPanelProps {
   value: Adjustments;
@@ -21,22 +22,24 @@ const levels = [
 ] as const;
 const tones = { Shadows: 'shadows', Midtones: 'midtones', Highlights: 'highlights' } as const;
 type Tone = keyof typeof tones;
+const toneNames = optionNames(tones);
 const balance = ['Cyan to red', 'Magenta to green', 'Yellow to blue'];
 const effects = {
-  Blur: { blur: 4 }, Sharpen: { sharpen: 0.5 }, Greyscale: { greyscale: true }, Invert: { invert: true },
-} as const satisfies Record<string, Adjustments>;
+  Blur: ['blur', 4], Sharpen: ['sharpen', 0.5], Greyscale: ['greyscale', true], Invert: ['invert', true],
+} as const satisfies Record<string, readonly [keyof Adjustments, boolean | number]>;
 type Effect = keyof typeof effects;
-const effectNames = Object.keys(effects) as Effect[];
+const effectNames = optionNames(effects);
 const signed = (value: number) => (value > 0 ? `+${value}` : String(value).replace('-', '−'));
 
 /** Nothing is kept until Apply. Every slider starts in the middle. */
 export const AdjustPanel = ({ value, onChange, onApply, onCancel, className }: AdjustPanelProps) => {
   const [tone, choose] = useState<Tone>('Midtones');
   const mix = value[tones[tone]] ?? [0, 0, 0];
-  const isOn = (effect: Effect) => Object.keys(effects[effect]).some((key) => Boolean(value[key as keyof Adjustments]));
+  const isOn = (effect: Effect) => Boolean(value[effects[effect][0]]);
   const toggle = (effect: Effect) => {
-    const next: Adjustments = { ...value, ...effects[effect] };
-    if (isOn(effect)) for (const key of Object.keys(effects[effect])) Reflect.deleteProperty(next, key);
+    const [key, strength] = effects[effect];
+    const next: Adjustments = { ...value, [key]: strength };
+    if (isOn(effect)) delete next[key];
     onChange(next);
   };
   return (
@@ -54,7 +57,7 @@ export const AdjustPanel = ({ value, onChange, onApply, onCancel, className }: A
         </div>
         <div className="flex flex-col gap-2 border-t border-rule p-4">
           <h3 className="caption">Colour balance</h3>
-          <Chips label="Tones" options={Object.keys(tones) as Tone[]} value={tone} onChange={choose} />
+          <Chips label="Tones" options={toneNames} value={tone} onChange={choose} />
           {balance.map((label, index) => (
             <Slider key={label} label={label} kind="middle" min={-100} max={100} format={signed}
               value={Math.round(mix[index] * 100)}

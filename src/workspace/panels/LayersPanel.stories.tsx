@@ -60,7 +60,11 @@ export const Editing: Story = {
     await expect(canvas.queryByRole('button', { name: 'Wash', pressed: true })).toBeNull();
     await userEvent.click(canvas.getByRole('button', { name: 'New layer' }));
     await userEvent.click(canvas.getByRole('button', { name: 'Lock transparency' }));
-    await userEvent.selectOptions(canvas.getByRole('combobox', { name: 'Blend' }), 'Screen');
+    const blend = canvas.getByRole('combobox', { name: 'Blend' });
+    await userEvent.selectOptions(blend, 'Colour dodge');
+    await expect(blend).toHaveValue('Colour dodge');
+    await userEvent.selectOptions(blend, 'Screen');
+    await expect(blend).toHaveValue('Screen');
     await fireEvent.change(canvas.getByRole('slider', { name: 'Opacity' }), { target: { value: '30' } });
     await userEvent.click(canvas.getByRole('button', { name: 'Hide Labels' }));
     await expect(canvas.getByRole('button', { name: 'Show Labels' })).toBeVisible();

@@ -20,6 +20,4 @@ export const starterDrawing = (name: StarterName, seed = 1): DrawingDocument => 
   return doc;
 };
 
-export const starterPreviews = Object.fromEntries(
-  starterNames.map((name) => [name, starterDrawing(name)]),
-) as Record<StarterName, DrawingDocument>;
+export const starterPreviews = starterNames.map(name => ({ name, drawing: starterDrawing(name) }));

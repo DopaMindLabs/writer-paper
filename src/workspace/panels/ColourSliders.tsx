@@ -8,8 +8,11 @@ export interface ColourSlidersProps {
   onChange: (colour: string) => void;
 }
 
-const replace = (values: RGB, index: number, value: number) =>
-  values.map((old, i) => (i === index ? value : old)) as RGB;
+const replace = (values: RGB, index: number, value: number): RGB => {
+  const next: RGB = [...values];
+  next[index] = value;
+  return next;
+};
 const spectrum = 'red,yellow,lime,cyan,blue,magenta,red';
 
 export const ColourSliders = ({ colour, onChange }: ColourSlidersProps) => {

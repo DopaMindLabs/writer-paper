@@ -6,14 +6,14 @@ import { modes, type OptionSet } from './tools';
 import { changeOption, revise } from './gestures';
 import type { Workspace } from './useWorkspace';
 
-function option(w: Workspace, set: OptionSet, name: string) {
+const option = (w: Workspace, set: OptionSet, name: string) => {
   const {settings, frame, active, ids} = w;
   if (name === 'Add picture') return w.open('picture');
   if (name === 'Invert') return w.select(select(w.layer,{mode:'invert',existing:ids}));
   if (name === 'Done') return w.select([]);
-  if (set === 'transform' && name.endsWith('selection')) set = 'select';
-  if (set !== 'transform') {
-    w.set({mode:changeOption(settings,set,name)});
+  const activeSet = set === 'transform' && name.endsWith('selection') ? 'select' : set;
+  if (activeSet !== 'transform') {
+    w.set({mode:changeOption(settings,activeSet,name)});
     return;
   }
   if (w.layer.locked || ids.some(id => w.layer.marks[id].locked)) return w.report('Unlock the selection to edit it.');
@@ -21,17 +21,16 @@ function option(w: Workspace, set: OptionSet, name: string) {
     const copied = revise(doc,doc.frames[frame].layers[active],{ids,action:name});
     if (copied) w.copy(copied);
   });
-}
+};
 
-function canPaste(w:Workspace) {
-  return w.settings.tool === 'select' && w.clipboard.length > 0 && !w.layer.locked;
-}
+const canPaste = (w:Workspace) => w.settings.tool === 'select' && w.clipboard.length > 0 && !w.layer.locked;
+const hasOptions = (tool:string): tool is OptionSet => Object.hasOwn(modes, tool);
 
-export function CanvasOptions({w}: {w:Workspace}) {
+export const CanvasOptions = ({w}: {readonly w:Workspace}) => {
   const {settings:s, frame, active} = w;
   const tool = s.tool;
-  if (!(tool in modes)) return null;
-  const set = tool === 'select' && w.ids.length && s.mode.select.length === 1 ? 'transform' : tool as OptionSet;
+  if (!hasOptions(tool)) return null;
+  const set = tool === 'select' && w.ids.length && s.mode.select.length === 1 ? 'transform' : tool;
   return <OptionBar label="Tool options" className="tool-options" set={set} pressed={s.mode[set]}
     onOption={name => option(w,set,name)}>
     {(tool === 'text' || tool === 'annotate') && <input className="w-36 border-b border-rule px-2"
@@ -53,4 +52,4 @@ export function CanvasOptions({w}: {w:Workspace}) {
     {canPaste(w) && <IconButton icon={ClipboardPaste} label="Paste"
       onClick={() => w.edit(draft => addMarks(draft.frames[frame].layers[active],w.clipboard))}/>}
   </OptionBar>;
-}
+};
