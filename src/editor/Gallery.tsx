@@ -9,7 +9,7 @@ import { GallerySidebar } from '../workspace/gallery/GallerySidebar';
 import { CanvasTile } from '../workspace/gallery/CanvasTile';
 import type { Workspace } from './useWorkspace';
 
-function includes(item: Page, query:string) {
+const includes = (item: Page, query:string) => {
   const values = [item.title,item.album,...item.tags ?? []];
   if (item.paper.version === 2) {
     for (const frame of item.paper.frames) for (const layer of frame.layers) {
@@ -18,17 +18,17 @@ function includes(item: Page, query:string) {
     }
   }
   return values.some(value => value?.toLowerCase().includes(query.trim().toLowerCase()));
-}
+};
 
-function counts(values:string[]) {
+const counts = (values:readonly string[]) => {
   const names = new Map<string,number>();
   for (const value of values) names.set(value,(names.get(value) ?? 0)+1);
   return [...names].map(([name,count]) => ({name,count}));
-}
+};
 
 const date = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric'});
 
-function tile(item:Page, query:string, open:()=>void) {
+const tile = (item:Page, query:string, open:()=>void) => {
   const title = item.title || 'Untitled';
   if (item.paper.version === 1) return <button className="w-full text-left" onClick={open}>
     <span className="mb-2 grid aspect-4/3 place-items-center border border-rule bg-paper-2">
@@ -39,9 +39,9 @@ function tile(item:Page, query:string, open:()=>void) {
   const {width,height} = item.paper;
   return <CanvasTile drawing={item.paper} frame={item.frame} title={title} match={query.trim()}
     detail={date.format(item.modified)+' · '+width+' × '+height} onOpen={open}/>;
-}
+};
 
-function importFile(open:(next:Page)=>void, report:(text:string)=>void) {
+const importFile = (open:(next:Page)=>void, report:(text:string)=>void) => {
   return <label className="relative flex h-[var(--control)] cursor-pointer items-center gap-2 overflow-hidden border border-rule px-3 focus-within:outline">
     <Upload size={15} aria-hidden="true"/>Import
     <input aria-label="Import JSON" className="absolute inset-0 cursor-pointer opacity-0" type="file" accept=".json,application/json"
@@ -51,9 +51,9 @@ function importFile(open:(next:Page)=>void, report:(text:string)=>void) {
         if (file) fromFile(file).then(open).catch(() => report('Could not open '+file.name+'. Choose a Paper JSON file up to '+maxImportMB+' MB.'));
       }}/>
   </label>;
-}
+};
 
-export function Gallery({w}:{w:Workspace}) {
+export const Gallery = ({w}:{readonly w:Workspace}) => {
   const {pages,select,remove,children,item:current} = w.props;
   const [query, search] = useState('');
   const [filter, choose] = useState('All canvases');
@@ -104,4 +104,4 @@ export function Gallery({w}:{w:Workspace}) {
       </footer>
     </div>
   </section>;
-}
+};

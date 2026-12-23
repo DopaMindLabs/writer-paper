@@ -5,11 +5,11 @@ import { firstCanvas } from './firstCanvas';
 
 type Content = PaperDocument | DrawingDocument;
 
-export function decode(json: string): Content {
+export const decode = (json: string): Content => {
   const value: unknown = JSON.parse(json);
   return value && typeof value === 'object' && 'version' in value && value.version === 2
     ? validateDrawing(value) : parseDocument(json);
-}
+};
 
 export const encode = (paper: Content) =>
   paper.version === 2 ? serializeDrawing(paper) : serializeDocument(paper);
@@ -26,11 +26,11 @@ export interface Page {
   album?: string;
 }
 
-export function page(title = 'Untitled', paper: Content = createDocument()): Page {
-  return { id: crypto.randomUUID(), title, paper, modified: Date.now() };
-}
+export const page = (title = 'Untitled', paper: Content = createDocument()): Page => ({
+  id: crypto.randomUUID(), title, paper, modified: Date.now(),
+});
 
-export function library() {
+export const library = () => {
   const store = createStore('writer-paper', 'pages');
   return {
     async read() {
@@ -50,10 +50,10 @@ export function library() {
     async save(item: Page) { await set(item.id, { ...item, paper: encode(item.paper) }, store); },
     remove: (id: string) => del(id, store),
   };
-}
+};
 
-export async function initialPages(store: ReturnType<typeof library>) {
+export const initialPages = async (store: ReturnType<typeof library>) => {
   const pages = await store.read();
   if (pages.length) return pages;
   return [{...page('Butterfly',firstCanvas()), welcome:true}];
-}
+};

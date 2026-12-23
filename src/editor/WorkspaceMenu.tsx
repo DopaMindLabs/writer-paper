@@ -6,7 +6,7 @@ import { MoreMenu } from '../workspace/panels/MoreMenu';
 import { page } from '../app/pages';
 import { fit, type Workspace } from './useWorkspace';
 
-export function WorkspaceMenu({w}:{w:Workspace}) {
+export const WorkspaceMenu = ({w}:{readonly w:Workspace}) => {
   const {item,select,status} = w.props;
   const actions = [
     [
@@ -36,4 +36,4 @@ export function WorkspaceMenu({w}:{w:Workspace}) {
     w.close();
     actions.flat().find(action=>action.label===name)?.run();
   }}/>;
-}
+};

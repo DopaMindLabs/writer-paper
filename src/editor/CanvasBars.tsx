@@ -6,14 +6,14 @@ import { ZoomBar } from '../workspace/bars/ZoomBar';
 import { allTools, type ToolId } from './tools';
 import { fit, type Workspace } from './useWorkspace';
 
-function tools(w:Workspace):readonly ToolId[] {
+const tools = (w:Workspace):readonly ToolId[] => {
   if (w.focus) return (['brush','eraser','select'] as const).filter(key => w.focus?.tools.includes(allTools[key].label));
   if (w.device==='phone') return ['brush','eraser'];
   const list=w.prefs.tools.filter(id=>id!=='layers' && id!=='hand');
   return w.device==='tablet' ? [...list,'hand'] : list;
-}
+};
 
-function toolbar(w:Workspace) {
+const toolbar = (w:Workspace) => {
   const tablet=w.device==='tablet';
   const phone=w.device==='phone';
   const layers=w.focus ? w.focus.tools.includes('Layers') : phone;
@@ -27,9 +27,9 @@ function toolbar(w:Workspace) {
       finger={!w.prefs.penOnly} hideHistory={w.focus ? !w.focus.tools.includes('Undo') : false}
       canUndo={w.editor.canUndo} canRedo={w.editor.canRedo}
       onUndo={()=>w.editor.undo()} onRedo={()=>w.editor.redo()}/>;
-}
+};
 
-export function CanvasBars({w}:{w:Workspace}) {
+export const CanvasBars = ({w}:{readonly w:Workspace}) => {
   if (w.full) return <IconButton icon={Minimize} label="Exit full screen" onClick={()=>w.expand(false)} className="exit-screen"/>;
   if (w.props.item.welcome && !w.focus) return null;
   const tablet=w.device==='tablet';
@@ -42,4 +42,4 @@ export function CanvasBars({w}:{w:Workspace}) {
     {w.device==='desktop' && !w.focus &&
       <ZoomBar className="zoom-tools" zoom={w.view.zoom} onZoom={w.zoom} onFit={()=>w.move(fit)}/>}
   </aside>;
-}
+};
