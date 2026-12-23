@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Copy, Trash2, ArrowUpDown, Upload, PanelLeft, X } from 'lucide-react';
 import { fromFile, maxImportMB } from '../app/files';
-import { page, type Page } from '../app/pages';
+import { duplicatePage, page, type Page } from '../app/pages';
 import { landscape } from '../app/example';
 import { IconButton } from '../workspace/controls/IconButton';
 import { Action } from '../workspace/controls/Action';
@@ -90,7 +90,7 @@ export const Gallery = ({w}:{readonly w:Workspace}) => {
         {show.map(item => <article key={item.id} className="group relative min-w-0">
           {tile(item,query,()=>open(item))}
           <div className="absolute top-1 right-1 flex bg-paper group-hover:opacity-100 group-focus-within:opacity-100 pointer-fine:opacity-0">
-            <IconButton icon={Copy} label={'Duplicate '+item.title} onClick={() => open({...item,id:crypto.randomUUID(),title:item.title+' copy'})}/>
+            <IconButton icon={Copy} label={'Duplicate '+item.title} onClick={() => open(duplicatePage(item))}/>
             <IconButton icon={Trash2} label={'Delete '+item.title} disabled={pages.length===1} onClick={() => ask(item)}/>
           </div>
         </article>)}
