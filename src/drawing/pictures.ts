@@ -30,11 +30,12 @@ export const bitmap = (image: Pixels): Bitmap => {
     chunks.push(String.fromCharCode(...data.subarray(i, i + 16384)));
   return { width, height, rgba: btoa(chunks.join('')) };
 };
-export const pixels = (b: Bitmap): Pixels => ({
-  width: b.width,
-  height: b.height,
-  data: Uint8ClampedArray.from(atob(b.rgba), (c) => c.charCodeAt(0)),
-});
+export const pixels = ({ width, height, rgba }: Bitmap): Pixels => {
+  const binary = atob(rgba);
+  const data = new Uint8ClampedArray(binary.length);
+  for (let i = 0; i < binary.length; i++) data[i] = binary.charCodeAt(i);
+  return { width, height, data };
+};
 type PictureOptions = Partial<Omit<Picture, 'pixels' | 'kind'>>;
 export const addPicture = (frame: Frame, image: Pixels, options: PictureOptions = {}) => {
   const trace = options.purpose === 'trace';

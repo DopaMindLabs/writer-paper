@@ -10,11 +10,16 @@ clearing data or moving to another device.
 ## Standalone apps
 
 Use Node.js 24 and npm ci. All targets share src/app and src/main.tsx.
-On first open, draw on the moth or choose **Blank canvas**. The first mark
-reveals the editor. Open **Gallery** to switch canvases, search typed text
+On first open, finish the butterfly or choose **Blank canvas**. The wing
+and your ink are separate editable layers. The first stroke saves the drawing
+without moving the paper. Open **Gallery** to switch canvases, search typed text
 and tags, import JSON or start a handwriting page. Existing pages open in
 the handwriting editor. Use **Pages → New drawing** to return to drawing.
 
+- On tablets, choose a brush from the top bar or tap the active **Brush** for more
+  settings. Use **Finger** to switch between finger drawing and panning.
+  Pinch around a detail to enlarge it. **Fit canvas** brings the page back.
+  **Starters** offers templates and pictures on a blank page.
 - Use the drawing tools for brush strokes, shapes, fills, selection and text.
   Open **More** for pictures, annotations, focus, preferences and flipbooks.
   Phones put additional drawing tools in **More tools**.
@@ -153,8 +158,12 @@ CI rejects uncommitted increases and never rewrites the baseline.
 
 ## Storybook design reference
 
-Storybook is the source of truth for components, visual foundations and interaction
-guides. Run `npm ci` with Node.js 24, then `npm run storybook` and open
+Storybook illustrates the features and visual direction. The app owns its controls,
+input handling and drawing behaviour in `src/app` and `src/editor`. A story can
+exercise the real app. Web and native builds keep the reference components
+and example screens out of the editor.
+
+Run `npm ci` with Node.js 24, then `npm run storybook` and open
 [Start here](http://localhost:6006/?path=/docs/guides-start-here--docs).
 
 - **Guides** covers typography, ink colours, responsive layouts and accessibility.
@@ -162,7 +171,7 @@ guides. Run `npm ci` with Node.js 24, then `npm run storybook` and open
   [design guide](src/guides/design-guide.md) of the new standalone drawing app.
 - **Screens** shows its 101 approved screens as HTML, from `src/screens/html`.
 - **Parts to build** shows the parts of those screens that have no React version yet.
-- **Drawing app** holds the React parts that exist so far.
+- **Drawing app** shows the reference components in `src/workspace`.
 - **Primitives** shows button and input variants, sizes and disabled states.
 - **Paper** documents the reusable handwriting surface and embedded toolbar.
 - **Sketchbook** demonstrates the app, drawing tools, library and export dialog.
@@ -309,6 +318,10 @@ override these choices. Use `layers: [0, 2]` or
 Use `exportLayers` for separate PNG, PSD or TIFF files. It returns an array
 of `{index, name, blob}` in layer order. With `transparent: true`, `trim: true`
 crops empty edges. PDF and PSD encoders load on demand.
+
+For live previews, `renderOverlay(ctx, marks, {scale})` paints new marks on
+an existing 2D context. Restore the last committed frame before each preview.
+Use the full renderer for effects that rely on layer order or underlying pixels.
 
 The renderer defaults to a browser canvas. Tests can pass a compatible
 `canvas(width, height)` factory. Render at most 24 million pixels per canvas

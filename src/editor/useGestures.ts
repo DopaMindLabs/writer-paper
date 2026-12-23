@@ -1,7 +1,7 @@
 import { useEffect, useRef, type PointerEvent } from 'react';
 import { distance, type Coord } from '@dopamindlabs/writer-paper/drawing';
 import type { Workspace } from './useWorkspace';
-import type { PaperPreferences } from './windows/preferences';
+import type { PaperPreferences } from './preferences';
 
 type Gesture = keyof PaperPreferences['gestures'];
 function activate(w:Workspace,gesture:Gesture) {
@@ -24,7 +24,6 @@ export function useGestures(w:Workspace,cancel:()=>void) {
   useEffect(() => () => clearTimeout(timer.current),[]);
   function clear() { clearTimeout(timer.current); count.current=0; }
   function start(e:PointerEvent,fingers:number) {
-    if (w.props.item.welcome) return;
     if (e.pointerType === 'pen' && e.button === 2) {
       e.preventDefault();
       activate(w,'Pen button');
@@ -60,5 +59,5 @@ export function useGestures(w:Workspace,cancel:()=>void) {
     tap.current={x:e.clientX,y:e.clientY};
     lastTap.current=e.timeStamp;
   }
-  return {start,move,end};
+  return {start,move,end,clear};
 }

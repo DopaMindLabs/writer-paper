@@ -55,5 +55,5 @@ export function library() {
 export async function initialPages(store: ReturnType<typeof library>) {
   const pages = await store.read();
   if (pages.length) return pages;
-  return [{...page('Moth', await firstCanvas()), welcome:true}];
+  return [{...page('Butterfly',firstCanvas()), welcome:true}];
 }

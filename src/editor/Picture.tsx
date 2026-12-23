@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { addPicture, makeLayer, scanSketch, type Pixels } from '@dopamindlabs/writer-paper/drawing';
 import { readPicture } from '@dopamindlabs/writer-paper/drawing/export';
-import { Chips } from './controls/Chips';
-import { Window } from './controls/Window';
+import { Choices } from './Choices';
 import type { Workspace } from './useWorkspace';
 
 const modes = ['Trace','Annotate','Image','Scan a sketch'] as const;
@@ -31,9 +30,9 @@ function place(w:Workspace, pixels:Pixels, mode:Mode) {
 export function Picture({w,initial}:{w:Workspace; initial:Mode}) {
   const [mode, choose] = useState(initial);
   const [error, report] = useState(false);
-  return <Window title="Add picture" onClose={w.close} className="w-[480px] max-w-full">
+  return (
     <div className="space-y-4 p-5">
-      <Chips label="Use picture to" value={mode} options={modes} onChange={choose}/>
+      <Choices name="Use picture to" value={mode} items={modes} set={choose}/>
       <input type="file" accept="image/*" aria-label="Choose picture" className="max-w-full" onChange={e => {
         const file = e.target.files?.[0];
         e.target.value = '';
@@ -41,5 +40,5 @@ export function Picture({w,initial}:{w:Workspace; initial:Mode}) {
       }}/>
       {error && <p role="alert">Could not add that picture. Try a smaller image.</p>}
     </div>
-  </Window>;
+  );
 }

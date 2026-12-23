@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { webPlugins } from './scripts/web.ts';
 import react from '@vitejs/plugin-react';
+import { normalizePath, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import pkg from './package.json' with { type: 'json' };
 
@@ -14,11 +15,23 @@ const sourceAliases = Object.entries(pkg.exports)
     replacement: fileURLToPath(new URL(output.replace('./dist/', './src/').replace(/\.js$/, '.ts'), import.meta.url)),
   }));
 
+// Stories can exercise the app. A production entry must never depend on the design samples.
+const editorBoundary:Plugin = {
+  name:'paper-editor-boundary',
+  apply:'build',
+  moduleParsed({id}) {
+    const path=normalizePath(id);
+    if (path.startsWith(normalizePath(sourceDir)) && /\/src\/(workspace|screens|guides)\/|\.stories\./.test(path)) {
+      this.error('The editor imported a design reference: '+path);
+    }
+  },
+};
+
 export default defineConfig(({ mode }) => ({
   // Keep the HTML source out of the project root so vercel dev routes / to Vite.
   root: 'web',
   publicDir: '../public',
-  plugins: [react(), ...(mode === 'web' ? webPlugins() : [])],
+  plugins: [react(), ...(['web','native'].includes(mode) ? [editorBoundary] : []), ...(mode === 'web' ? webPlugins() : [])],
   build: { outDir: mode === 'native' ? '../native-dist' : '../web-dist', emptyOutDir: true },
   resolve: { alias: { '@': sourceDir, '/src': sourceDir } },
   test: {

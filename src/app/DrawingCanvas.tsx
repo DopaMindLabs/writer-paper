@@ -1,66 +1,26 @@
 import { useLayoutEffect, useEffectEvent, useRef, useState, type PointerEvent } from 'react';
-import { transform, type DrawingDocument, type Sample } from '@dopamindlabs/writer-paper/drawing';
-import { pickColour, renderDrawing } from '@dopamindlabs/writer-paper/drawing/export';
-import { box, draw, selection, type Stroke } from '../workspace/gestures';
-import type { Workspace } from '../workspace/useWorkspace';
-import { useNavigation } from '../workspace/useNavigation';
+import type { Sample } from '@dopamindlabs/writer-paper/drawing';
+import { pickColour } from '@dopamindlabs/writer-paper/drawing/export';
+import { selection, type Stroke } from '../editor/gestures';
+import type { Workspace } from '../editor/useWorkspace';
+import { useNavigation } from '../editor/useNavigation';
+import { apply, previewFrame } from './canvasPreview';
 
 type Input = PointerEvent<HTMLCanvasElement>;
 type Gesture = Stroke & {id:number};
 
-function point(e: Input, w:Workspace): Sample {
-  const rect = e.currentTarget.getBoundingClientRect();
+function point(e: Input | globalThis.PointerEvent, w:Workspace, rect:DOMRect): Sample {
   const x = (e.clientX-rect.left)/rect.width;
   return {x:(w.view.flipped ? 1-x : x)*w.doc.width, y:(e.clientY-rect.top)*w.doc.height/rect.height,
     pressure:e.pressure || 0.5,tiltX:e.tiltX,tiltY:e.tiltY,twist:e.twist};
 }
 
-function apply(doc: DrawingDocument, stroke:Stroke, w:Workspace) {
-  const layer = doc.frames[w.frame].layers[w.active];
-  if (w.settings.tool !== 'select') {
-    draw(layer,stroke,{settings:w.settings,paper:doc.paper});
-  } else if (w.ids.length && w.settings.mode.select.length === 1) {
-    const {points} = stroke;
-    const end = points[points.length-1];
-    transform(layer,w.ids,{dx:end.x-points[0].x,dy:end.y-points[0].y});
-  }
-}
-
-function scene(w:Workspace, stroke?:Stroke) {
-  const frames = w.doc.frames.slice();
-  const layers = frames[w.frame].layers.map((layer,index) => {
-    if (index !== w.active) return w.focus?.fadeLayers ? {...layer,opacity:layer.opacity*0.25} : layer;
-    return {...layer,marks:layer.marks.slice(),adjust:w.adjust ?? layer.adjust};
-  });
-  frames[w.frame] = {layers};
-  const doc = {...w.doc,frames};
-  if (stroke) apply(doc,stroke,w);
-  return doc;
-}
-
-function display(canvas:HTMLCanvasElement, w:Workspace, stroke?:Stroke) {
-  const doc = scene(w,stroke);
-  const scale = Math.min(1,2048/Math.max(doc.width,doc.height));
-  const image = renderDrawing(doc,{preview:true,scale,frame:w.frame,
-    onion:w.onion && w.flipbook ? {before:1,after:1,opacity:0.25} : undefined});
-  canvas.width = image.width;
-  canvas.height = image.height;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Canvas unavailable');
-  ctx.drawImage(image,0,0);
-  if (w.settings.tool !== 'select') return;
-  ctx.scale(scale,scale);
-  ctx.strokeStyle = '#4677ad';
-  ctx.lineWidth = 2/scale;
-  ctx.setLineDash([6/scale,4/scale]);
-  if (w.ids.length) {
-    const {x,y,w:width,h:height} = box(w.ids.map(i => doc.frames[w.frame].layers[w.active].marks[i]));
-    ctx.strokeRect(x-4,y-4,width+8,height+8);
-  }
-  if (stroke && (!w.ids.length || w.settings.mode.select.length > 1)) {
-    ctx.beginPath();
-    for (const p of stroke.points) ctx.lineTo(p.x,p.y);
-    ctx.stroke();
+function append(e:Input,w:Workspace,stroke:Stroke) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const events = e.nativeEvent.getCoalescedEvents?.();
+  for (const sample of events?.length ? events : [e]) {
+    if (stroke.points.length >= 99999) break;
+    stroke.points.push(point(sample,w,rect));
   }
 }
 
@@ -78,55 +38,64 @@ function useStroke(w:Workspace) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const gesture = useRef<Gesture | null>(null);
   const pending = useRef(0);
+  const view = useRef<ReturnType<typeof previewFrame> | null>(null);
   const [error, report] = useState(false);
   const {doc,active,frame,ids,settings,onion,flipbook,adjust,focus} = w;
+  const selecting = settings.tool === 'select';
   const refresh = (preview?:Gesture) => {
     try {
-      if (canvas.current) display(canvas.current,w,preview);
+      view.current ??= previewFrame(w);
+      if (canvas.current) view.current(canvas.current,w,preview);
       report(false);
     } catch { report(true); }
   };
-  const redraw = useEffectEvent(() => refresh());
+  const redraw = useEffectEvent(() => refresh(gesture.current ?? undefined));
   useLayoutEffect(() => {
+    view.current = null;
     pending.current = requestAnimationFrame(() => redraw());
-    return () => { gesture.current = null; cancelAnimationFrame(pending.current); };
-  },[doc,active,frame,ids,settings,onion,flipbook,adjust,focus]);
+    return () => cancelAnimationFrame(pending.current);
+  },[doc,active,frame,ids,selecting,onion,flipbook,adjust,focus]);
   function begin(e:Input) {
     if (gesture.current || w.playing !== null || e.button !== 0 || !w.layer.visible || w.layer.locked) return;
     cancelAnimationFrame(pending.current);
     e.currentTarget.setPointerCapture(e.pointerId);
-    gesture.current = {id:e.pointerId,points:[point(e,w)],seed:Date.now() >>> 0};
+    gesture.current = {id:e.pointerId,points:[point(e,w,e.currentTarget.getBoundingClientRect())],seed:Date.now() >>> 0};
     w.mark(true);
     refresh(gesture.current);
   }
   function move(e:Input) {
     const stroke = gesture.current;
     if (!stroke || stroke.id !== e.pointerId) return;
-    if (stroke.points.length < 99999) stroke.points.push(point(e,w));
+    append(e,w,stroke);
     cancelAnimationFrame(pending.current);
     pending.current = requestAnimationFrame(() => refresh(stroke));
   }
-  function cancel() {
+  function release() {
     gesture.current = null;
     w.mark(false);
     cancelAnimationFrame(pending.current);
-    refresh();
+  }
+  function cancel() {
+    if (gesture.current) { release(); refresh(); }
   }
   function finish(e:Input) {
     const stroke = gesture.current;
     if (stroke?.id !== e.pointerId) return;
-    cancel();
-    if (e.type !== 'pointerup') return;
-    stroke.points.push(point(e,w));
-    try { commit(w,stroke); }
-    catch { report(true); }
+    if (e.type !== 'pointerup') return cancel();
+    release();
+    const previous = w.editor.getDocument();
+    stroke.points.push(point(e,w,e.currentTarget.getBoundingClientRect()));
+    try {
+      commit(w,stroke);
+      if (previous === w.editor.getDocument()) refresh();
+    } catch { refresh(); report(true); }
   }
   return {canvas,error,begin,move,finish,cancel};
 }
 
 function sample(e:Input, w:Workspace) {
   const ctx = e.currentTarget.getContext('2d');
-  const p = point(e,w);
+  const p = point(e,w,e.currentTarget.getBoundingClientRect());
   if (ctx) w.colour(pickColour(ctx,{x:p.x*ctx.canvas.width/w.doc.width,y:p.y*ctx.canvas.height/w.doc.height}));
 }
 
@@ -144,8 +113,11 @@ export function DrawingCanvas({w}:{w:Workspace}) {
   const {canvas,cancel,begin,move,finish,error} = useStroke(w);
   const nav = useNavigation(w,cancel);
   const {zoom,x,y,flipped} = w.view;
+  const ratio = w.doc.width/w.doc.height;
+  const tablet = w.device === 'tablet';
   return <div className="artboard" {...nav.bind}>
-    <canvas aria-label="Drawing surface" ref={canvas} style={{aspectRatio:w.doc.width/w.doc.height,
+    <canvas aria-label="Drawing surface" ref={canvas} style={{aspectRatio:ratio,
+      width:tablet ? 'min(100cqw - 16px, (100cqh - 16px) * '+ratio+')' : undefined,
       transform:'translate('+x+'px,'+y+'px) scale('+(flipped ? -zoom : zoom)+','+zoom+')',
       cursor:w.settings.tool === 'hand' ? 'grab' : 'crosshair'}}
       onPointerDown={e => {
