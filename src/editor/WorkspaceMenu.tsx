@@ -3,7 +3,7 @@ import {
   Expand, Film, Images, Settings, Focus,
 } from 'lucide-react';
 import { MoreMenu } from '../workspace/panels/MoreMenu';
-import { duplicatePage } from '../app/pages';
+import { copyTitle, page } from '../app/pages';
 import { fit, type Workspace } from './useWorkspace';
 
 export const WorkspaceMenu = ({w}:{readonly w:Workspace}) => {
@@ -11,7 +11,7 @@ export const WorkspaceMenu = ({w}:{readonly w:Workspace}) => {
   const actions = [
     [
       {icon:Pencil, label:'Rename', run:() => requestAnimationFrame(() => document.querySelector<HTMLInputElement>('[aria-label="Canvas title"]')?.select())},
-      {icon:Copy, label:'Duplicate', run:() => select(duplicatePage(item))},
+      {icon:Copy, label:'Duplicate', run:() => select(page(copyTitle(item.title),w.doc))},
       {icon:Tag, label:'Tags', run:() => w.open('tags')},
       {icon:FilePlus2, label:'New canvas', run:() => w.open('new')},
     ], [

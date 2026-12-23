@@ -44,9 +44,9 @@ export const page = (title = 'Untitled', paper: Content = createDocument()): Pag
   id: crypto.randomUUID(), title, paper, modified: Date.now(),
 });
 
-export const duplicatePage = (item: Page): Page => {
+export const copyTitle = (title: string): string => {
   const suffix = ' copy';
-  return { ...item, ...page(item.title.slice(0, titleLimit - suffix.length) + suffix, item.paper) };
+  return title.slice(0, titleLimit - suffix.length) + suffix;
 };
 
 const readPage = ([key, value]: [IDBValidKey, unknown]): Page => {
