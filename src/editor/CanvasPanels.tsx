@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { Panel } from './Panel';
 import { Chips } from '../workspace/controls/Chips';
 import { GuidesPanel } from '../workspace/panels/GuidesPanel';
+import { PreferencesWindow } from '../workspace/windows/PreferencesWindow';
 import { BrushPicker } from './BrushPicker';
 import { BrushSettings } from './BrushSettings';
 import { Colour } from './Colour';
@@ -11,7 +12,6 @@ import { Gallery } from './Gallery';
 import { ExportCanvas } from './ExportCanvas';
 import { Focus } from './Focus';
 import { NewCanvas } from './NewCanvas';
-import { Preferences } from './Preferences';
 import { Picture } from './Picture';
 import { Organise } from './Organise';
 import { StartCanvas } from './StartCanvas';
@@ -38,12 +38,13 @@ const titles: Partial<Record<PanelName, string>> = {
 };
 const panels = {
   brushes:BrushPicker, editor:BrushSettings, colour:Colour, layers:Layers, adjust:Adjust,
-  more:WorkspaceMenu, preferences:Preferences, gallery:Gallery, new:NewCanvas,
+  more:WorkspaceMenu, gallery:Gallery, new:NewCanvas,
   export:ExportCanvas, focus:Focus, tags:Organise, starters:StartCanvas,
 };
 
 const contents = (w:Workspace, name:PanelName) => {
   switch(name) {
+    case 'preferences': return <PreferencesWindow value={w.prefs} onChange={w.preferences} onClose={w.close}/>;
     case 'picture':case 'scan': return <Picture w={w} initial={name==='scan'?'Scan a sketch':'Trace'}/>;
     case 'guides':return guides(w);
     case 'tools':return (['select','shapes','fill','text','annotate','hand'] as const).map(id=>
