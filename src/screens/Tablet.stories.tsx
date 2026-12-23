@@ -4,7 +4,7 @@ import { asDrawn, Screen } from './screen.fixture';
 const meta = {
   title: 'Screens/Tablet',
   component: Screen,
-  parameters: asDrawn('Tools stay in one column on the side of the drawing hand. Every target is 44 px.'),
+  parameters: asDrawn('Tools stay in one column on the left, or on the right when Drawing hand is Left. Every target is 44 px.'),
 } satisfies Meta<typeof Screen>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -26,3 +26,7 @@ export const First: Story = { name: 'R16 · First open', args: { screen: 'r16-ta
 export const Paper: Story = { name: 'R17 · Paper', args: { screen: 'r17-tablet-paper' } };
 export const More: Story = { name: 'R18 · More menu', args: { screen: 'r18-tablet-more-menu' } };
 export const Upright: Story = { name: 'R10 · Upright', args: { screen: 'r10-tablet-upright' } };
+export const SizePanel: Story = { name: 'R19 · Size and opacity', args: { screen: 'r19-tablet-size-and-opacity' } };
+export const Minimal: Story = { name: 'R20 · Minimal layout', args: { screen: 'r20-tablet-minimal-layout' } };
+export const MinimalPen: Story = { name: 'R21 · Minimal, pen pressed again', args: { screen: 'r21-tablet-minimal-pen-pressed-again' } };
+export const MinimalMore: Story = { name: 'R22 · Minimal, More menu', args: { screen: 'r22-tablet-minimal-more-menu' } };

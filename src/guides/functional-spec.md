@@ -4,7 +4,7 @@ What the standalone Paper app does, screen by screen. Use it next to the [design
 
 - **Covers:** Paper as its own app on computers, tablets and phones.
 - **Leaves out:** the version inside Writer. Screen [Q](../screens/html/q-inside-writer.html) shows the idea, and it needs its own spec.
-- **State:** 22 December 2026. The design is approved. Section 3 tracks the running app. Section 6 describes the target behaviour.
+- **State:** 23 December 2026. The design was approved on 22 December. The size and opacity button and the Minimal layout were redrawn on 23 December and are waiting for review: A2, O10, R19 to R22, S20 and S21. Section 3 tracks the running app. Section 6 describes the target behaviour.
 - **Screen letters** such as B or S1 are links. In Storybook they open the screen. On GitHub they open its HTML.
 - **Proposed** marks a choice to confirm before building. Smaller details that a still picture can't show, such as what a key does or what happens after an error, were written for this spec and can change too.
 
@@ -45,7 +45,7 @@ These change what gets built. Each has a proposal, so work can start.
 | Shared React UI, `src/workspace` | The editor and the Drawing app stories use the same controls, bars, panels, windows and gallery tiles |
 | Editor, `src/editor` | Connects the controls to pen and touch input, the active layer and the current frame. Preferences and the last starter stay on the device |
 | Parts to build, `src/screens/parts` | HTML references for parts still to build |
-| Screens, `src/screens/html` | All 101 approved screens as HTML |
+| Screens, `src/screens/html` | All 109 screens as HTML |
 | Standalone app, `src/app` | First open starts with an editable butterfly. Drawing and handwriting documents share one local library. Existing handwriting stays editable in its original format |
 
 ### Running workflows
@@ -65,6 +65,8 @@ The screens win. Bring these in line when you next touch the part.
 
 | Part | On the screen, missing or different in React |
 | --- | --- |
+| Size and opacity | One button beside Colour that opens a panel (6.6). React still has `SizeBar`, two upright sliders on the canvas |
+| Layouts | The Minimal layout, and the hidden buttons at the top of the More menu (6.19) |
 | Layers | Groups, New group, Picture as layer, Mask, Background row, Rename, Colour label, Save as element, Export layer, choosing several, the Elements tab |
 | Flipbook | Rows for each layer and Import pictures as frames |
 | Brushes | Import brushes, New brush and the Erasers set. Duplicate in the brush editor adds a copy to My brushes |
@@ -203,11 +205,11 @@ Handwriting uses `src/browser`. The layered editor uses the same gesture convent
 
 ### 6.6 Tools and their options
 
-Screens: [M](../screens/html/m-options-for-each-tool.html), [A](../screens/html/a-drawing.html)
+Screens: [M](../screens/html/m-options-for-each-tool.html), [A](../screens/html/a-drawing.html), [A2](../screens/html/a2-size-and-opacity.html), [R19](../screens/html/r19-tablet-size-and-opacity.html), [S20](../screens/html/s20-phone-size-and-opacity.html)
 
 | Tool | Options |
 | --- | --- |
-| Brush | Size and opacity on the side bar. Everything else in Brushes |
+| Brush | Size and opacity in their own panel. Everything else in Brushes |
 | Eraser | Hard edge, Soft edge, Whole strokes, strength |
 | Select | See 6.11 |
 | Shapes | Line, Rectangle, Ellipse, Line by points, Keep square, Draw with current brush, Fill inside |
@@ -217,6 +219,10 @@ Screens: [M](../screens/html/m-options-for-each-tool.html), [A](../screens/html/
 
 - Tapping the tool in use opens its panel: Brush opens Brushes, Colour opens Colour.
 - Each tool remembers its last size, opacity and options.
+- Size and opacity is one button beside Colour. It shows a short stroke as thick as the tool in use.
+- Its panel shows a real stroke, then Size and Opacity as flat sliders. The stroke changes while a slider moves. The next stroke on the canvas uses the new values.
+- Pressing the page beside the panel starts drawing at once, as with other panels on a tablet (6.5).
+- The button is off for tools with no size, such as Select. **Proposed**
 - Text stays editable until Turn into drawing. That can be undone.
 - On a hidden or locked layer, tools don't draw. **Proposed:** the layer's eye or padlock blinks once and a short message says why.
 
@@ -391,25 +397,34 @@ Engine: not needed. Layer fading is a view setting, so it never reaches the file
 
 ### 6.19 Buttons, menus and layouts
 
-Screens: [O2](../screens/html/o2-preferences-buttons.html), [O3](../screens/html/o3-preferences-quick-menu.html), [O4](../screens/html/o4-preferences-layer-menu.html), [O5](../screens/html/o5-arrange-buttons.html), [O6](../screens/html/o6-more-menu.html), [O7](../screens/html/o7-layouts.html), [O8](../screens/html/o8-painting-layout-in-use.html), [O9](../screens/html/o9-left-hand-sides-swapped.html), [S6](../screens/html/s6-phone-arrange-buttons.html), [S7](../screens/html/s7-phone-layouts.html), [R8](../screens/html/r8-tablet-layouts.html)
+Screens: [O2](../screens/html/o2-preferences-buttons.html), [O3](../screens/html/o3-preferences-quick-menu.html), [O4](../screens/html/o4-preferences-layer-menu.html), [O5](../screens/html/o5-arrange-buttons.html), [O6](../screens/html/o6-more-menu.html), [O7](../screens/html/o7-layouts.html), [O8](../screens/html/o8-painting-layout-in-use.html), [O9](../screens/html/o9-left-hand-sides-swapped.html), [O10](../screens/html/o10-minimal-layout-in-use.html), [R20](../screens/html/r20-tablet-minimal-layout.html), [R21](../screens/html/r21-tablet-minimal-pen-pressed-again.html), [R22](../screens/html/r22-tablet-minimal-more-menu.html), [S21](../screens/html/s21-phone-minimal-layout.html), [S6](../screens/html/s6-phone-arrange-buttons.html), [S7](../screens/html/s7-phone-layouts.html), [R8](../screens/html/r8-tablet-layouts.html)
 
-- Five bars can move or hide: Drawing tools, Size and opacity, Top bar, Zoom, Colour strip. Three menus can change: Quick menu, Layer menu, More menu.
+- Four bars can move or hide: Drawing tools, Top bar, Zoom, Colour strip. Size and opacity is a button on Drawing tools. Three menus can change: Quick menu, Layer menu, More menu.
 - For a bar: position, button size (Small, Medium, Large), names under buttons, hide while drawing, and which buttons it has, in what order.
 - The quick menu has 4, 6 or 8 spots around the current colour. It opens with the pen button or touch and hold.
 - The layer menu can show or hide icons and shortcuts, and drop items.
 - Arrange buttons does the same by dragging on the drawing screen. Phones use a list.
 - Preferences can always be reached from the More menu. It can't be removed.
-- Drawing hand mirrors any layout: the size bar, zoom and side panels swap sides. The top row stays.
+- **Proposed:** a button that the layout leaves out shows as an icon at the top of the More menu, so nothing is lost.
+- Drawing hand mirrors any layout: the tools, zoom and side panels swap sides. The top row stays.
 - Ready-made layouts can't be overwritten. Changing one makes a copy when it is saved.
 
 | Layout | Where things sit |
 | --- | --- |
-| Standard | Tools at the bottom, size on the left, zoom bottom right |
+| Standard | Tools at the bottom, zoom bottom right |
 | Tracing | As Standard, ready for picture options above the tools |
-| Minimal | One short bar at the bottom. **Proposed:** Brush, Eraser, Colour, Undo |
-| Sketching | Tools in a column on the left, size on the right, short top bar |
-| Painting | Size on the left, Brush, Smudge, Eraser, Fill, Pick colour, Select, Undo and Redo on the right, colour strip at the bottom |
+| Minimal | The page fills the window. One short bar at the bottom: Pen, Eraser, Colour, Undo. Back and More sit in the top corners |
+| Sketching | Tools in a column on the left, short top bar |
+| Painting | Brush, Smudge, Eraser, Fill, Pick colour, Select, Undo and Redo on the right, colour strip at the bottom |
 | Diagrams | Tools in a row under the top bar, colour strip at the bottom, zoom bottom right |
+
+**Minimal**
+
+- It has no title bar, no zoom bar and no frame around the page. The title can be changed from the More menu.
+- Pressing the pen again opens a small panel: Pen, Pencil or Marker, then Size and Opacity. **Proposed**
+- Everything else is in the More menu: hidden tools as icons first, then the usual rows.
+- Fingers still move and zoom. Undo and redo also work with two and three fingers.
+- Another layout can be chosen from the More menu at any time.
 
 Engine: not needed. Check an imported layout like any other file, and ignore buttons this version doesn't know.
 
@@ -445,7 +460,7 @@ Single letters do nothing while someone is typing.
 | | Computer | Tablet | Phone |
 | --- | --- | --- | --- |
 | Screens drawn at | 1440 × 880 | 1194 × 834, and upright | 390 × 844 |
-| Tools | Labelled column | One column on the left, with size and opacity in it. It moves to the right when Drawing hand is Left | Bar at the bottom: Brush, Eraser, More tools, Colour, Layers, Undo, Redo |
+| Tools | Labelled column | One column on the left, with the size and opacity button in it. It moves to the right when Drawing hand is Left | Bar at the bottom: Brush, Eraser, More tools, Colour, Size and opacity, Undo, Redo. Layers is in the top row |
 | Panels | Beside the canvas or floating | Beside the column | Sheets that rise from the bottom |
 | Targets | 28 px | 44 px | 44 px |
 | Turning the device | Not needed | Tools keep their side | Upright only. **Proposed** |

@@ -2,15 +2,14 @@
 
 How the standalone Paper app looks and behaves, in numbers you can build from. What each feature does is in the [functional spec](./functional-spec.md).
 
-The 101 approved screens in `src/screens/html` are the visual reference.
+The 109 screens in `src/screens/html` are the visual reference.
 Compare them with **Drawing app** in Storybook to check individual React
 controls in `src/workspace`. **Sketchbook → Drawing** uses the same controls
 with the editor and an in-memory gallery. Make changes to the shared React
 components and check both stories against the corresponding screen.
 
 On tablets the paper fits alongside a 70 px column of labelled tools. The
-column stays on the side opposite the drawing hand. Brush size and opacity
-stay in place as the first stroke hides the welcome prompt or Starters button.
+column stays on the side opposite the drawing hand. The tools stay in place as the first stroke hides the welcome prompt or Starters button.
 Keep the top bar, drawing surface and tool column interactive when a side
 panel is open. The sizes below describe the reference screens.
 The live tablet editor uses a 400 px brush panel with one column of previews
@@ -80,8 +79,17 @@ Give the drawing the strongest colours. Use quiet neutral controls with a clear 
 
 - Space goes in steps of 4: 4, 8, 12, 16, 24.
 - Corners are square. Only switches, slider knobs and colour dots are round, and the top of a phone sheet has a 16 px corner.
-- The size and opacity bar is drawn 22 px wide. Its touch area is still 44 px.
+- Sliders lie flat, with their name on the left and their value on the right. On touch screens the slider is 44 px tall with a 14 × 30 handle.
 - Lines are 1 px in `--rule`. Bars have a line and no shadow. Panels and menus have the same line and a soft shadow: `0 8px 28px rgb(17 17 17 / 9%), 0 1px 3px rgb(17 17 17 / 5%)`.
+
+### Size and opacity
+
+One button, not two sliders on the canvas. See [A2](../screens/html/a2-size-and-opacity.html), [R19](../screens/html/r19-tablet-size-and-opacity.html) and [S20](../screens/html/s20-phone-size-and-opacity.html).
+
+- The button sits next to Colour and shows a short stroke as thick as the brush. It is drawn in `--ink`, or in white when its panel is open.
+- The panel has three things: a real stroke in the current brush, colour, size and opacity, then Size, then Opacity.
+- Size goes from thin to thick along the slider. Opacity is a plain line. Both show their value, in px and %.
+- The panel is 288 px wide with a mouse, 328 px on a tablet and full width on a phone. It has no title and no close button.
 
 ## 5. Icons
 
@@ -97,6 +105,7 @@ Give the drawing the strongest colours. Use quiet neutral controls with a clear 
 | Gallery | Search `search`, Tag `tag`, Album `folder`, Favourite `star`, Select several `circle-check`, Sort `arrow-up-down`, Slideshow `play` |
 | More menu | Preferences `settings`, Arrange buttons `move`, Focus `focus`, Time-lapse `clapperboard`, Flip view `flip-vertical-2` |
 
+- Size and opacity has no Lucide icon. Draw the stroke from the panel's button in the HTML, with a line 1.5 to 8.5 wide on a 24 grid.
 - Symmetry is `asterisk`. Colour label is `palette`.
 - Give a new action a new icon. Don't borrow one from this table.
 - Common tools are icons only, each with a name for screen readers and a tooltip.
@@ -125,7 +134,8 @@ An empty list says what it will hold and gives one button to start. An empty can
 | --- | --- | --- | --- |
 | Example | [A](../screens/html/a-drawing.html) | [R1](../screens/html/r1-tablet-drawing.html) | [S2](../screens/html/s2-phone-drawing.html) |
 | Tools | One bar centred at the bottom | One column opposite the drawing hand | One bar at the bottom |
-| Size and opacity | Bar on the left edge | In the tool column | Bar on the left edge |
+| Size and opacity | Button beside Colour, panel above it | Button under Colour, panel beside it | Button beside Colour, panel above the bar |
+| Minimal layout | [O10](../screens/html/o10-minimal-layout-in-use.html) | [R20](../screens/html/r20-tablet-minimal-layout.html) | [S21](../screens/html/s21-phone-minimal-layout.html) |
 | Panels | Float beside their button, or sit on the right | Open beside the column | Rise from the bottom as a sheet |
 | Options for the tool | Bar above the tools | Bar at the bottom | Row above the tools |
 
@@ -182,14 +192,14 @@ Each file in `src/screens/html` is one screen. They share `screens.css`. The Rea
 | `.g`, chosen `.g.on` | `IconButton` |
 | `.pri`, `.sec` | `Action` |
 | `.chip` in a group | `Chips` |
-| `.bar` | `.bar`, or `Toolbar`, `OptionBar`, `SizeBar`, `ZoomBar`, `ColourStrip` |
+| `.bar` | `.bar`, or `Toolbar`, `OptionBar`, `ZoomBar`, `ColourStrip` |
 | `.pop` as a menu | `Menu` |
 | `.pop` as a window | `Modal`, `Window` |
 | `.pk` | `PaperPicker` |
 | `.st` | `StarterStrip` |
 | `.ttl`, `.t`, `.cap` | Text styles in section 3 |
 | `role="switch"` | `Switch` |
-| `role="slider"`, range inputs | `Slider`, `UprightSlider` |
+| `role="slider"`, range inputs | `Slider`. `SizeBar` and `UprightSlider` are no longer in the design |
 
 1. Open the screen in Storybook, under Screens. The code panel names its HTML file.
 2. Look for the part under Drawing app. If it is there, use it. The functional spec lists where it still differs.

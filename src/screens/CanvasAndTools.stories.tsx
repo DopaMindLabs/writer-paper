@@ -10,6 +10,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Drawing: Story = { name: 'A · Drawing', args: { screen: 'a-drawing' } };
+export const SizePanel: Story = { name: 'A2 · Size and opacity', args: { screen: 'a2-size-and-opacity' } };
 export const Selection: Story = { name: 'I · Select and transform', args: { screen: 'i-select-and-transform' } };
 export const Perspective: Story = { name: 'K · Perspective and rulers', args: { screen: 'k-perspective-and-rulers' } };
 export const Symmetry: Story = { name: 'J · Symmetry', args: { screen: 'j-symmetry' } };

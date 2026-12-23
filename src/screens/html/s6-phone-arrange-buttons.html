@@ -61,7 +61,6 @@
         <div style="padding: 0 16px">
           <div role="group" aria-label="Bar" style="display: flex; gap: 6px; flex-wrap: wrap">
             <button style="height: 44px; flex: 1; padding: 0 4px" class="chip on" aria-pressed="true">Tools</button
-            ><button style="height: 44px; flex: 1; padding: 0 4px" class="chip" aria-pressed="false">Size</button
             ><button style="height: 44px; flex: 1; padding: 0 4px" class="chip" aria-pressed="false">Top</button
             ><button style="height: 44px; flex: 1; padding: 0 4px" class="chip" aria-pressed="false">Menus</button>
           </div>
@@ -108,12 +107,22 @@
           </button>
         </div>
         <div class="r lg" style="height: 48px; gap: 12px; border-bottom: 1px solid var(--rule-s); padding-left: 16px">
-          <button aria-label="Move Layers" style="display: flex; color: var(--ink-3)">
+          <button aria-label="Move Size and opacity" style="display: flex; color: var(--ink-3)">
             <svg width="18" height="18" aria-hidden="true"><use href="#i-grip-vertical"></use></svg></button
           ><span style="display: flex; width: 20px; justify-content: center"
-            ><svg width="20" height="20" aria-hidden="true"><use href="#i-layers"></use></svg></span
-          ><span style="flex: 1; font-size: 14px">Layers</span
-          ><button class="g" aria-label="Take Layers off" title="Take Layers off">
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="4.7"
+            >
+              <path d="M4 16C6 6 10 6 12 12S18 18 20 8"></path></svg></span
+          ><span style="flex: 1; font-size: 14px">Size and opacity</span
+          ><button class="g" aria-label="Take Size and opacity off" title="Take Size and opacity off">
             <svg aria-hidden="true"><use href="#i-minus"></use></svg>
           </button>
         </div>
@@ -202,8 +211,24 @@
               box-sizing: border-box;
             "
           ></span></a
-        ><button class="g" aria-label="Layers" title="Layers">
-          <svg aria-hidden="true"><use href="#i-layers"></use></svg></button
+        ><a
+          class="g"
+          href="./s20-phone-size-and-opacity.html"
+          aria-label="Size and opacity"
+          title="Size and opacity"
+          aria-expanded="false"
+          style="color: var(--ink)"
+          ><svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="4.7"
+          >
+            <path d="M4 16C6 6 10 6 12 12S18 18 20 8"></path></svg></a
         ><button class="g" aria-label="Undo" title="Undo">
           <svg aria-hidden="true"><use href="#i-undo-2"></use></svg></button
         ><button class="g" aria-label="Redo" title="Redo">
@@ -289,21 +314,6 @@
           <circle cx="15" cy="12" r="1"></circle>
           <circle cx="15" cy="5" r="1"></circle>
           <circle cx="15" cy="19" r="1"></circle>
-        </symbol>
-        <symbol
-          id="i-layers"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path
-            d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
-          ></path>
-          <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path>
-          <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path>
         </symbol>
         <symbol
           id="i-minus"

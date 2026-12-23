@@ -28,3 +28,5 @@ export const First: Story = { name: 'S16 · First open', args: { screen: 's16-ph
 export const Blank: Story = { name: 'S17 · New canvas', args: { screen: 's17-phone-new-canvas' } };
 export const Elements: Story = { name: 'S18 · Elements', args: { screen: 's18-phone-elements' } };
 export const Paper: Story = { name: 'S19 · Paper', args: { screen: 's19-phone-paper' } };
+export const SizePanel: Story = { name: 'S20 · Size and opacity', args: { screen: 's20-phone-size-and-opacity' } };
+export const Minimal: Story = { name: 'S21 · Minimal layout', args: { screen: 's21-phone-minimal-layout' } };
