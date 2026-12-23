@@ -50,3 +50,11 @@ export const Phone: Story = {
     await expect(canvas.getByRole('button',{name:'Whole strokes'})).toBeVisible();
   },
 };
+
+export const GalleryShortcut: Story = {
+  play:async ({canvas,userEvent}) => {
+    await userEvent.click(canvas.getByRole('button',{name:'Squiggle'}));
+    await userEvent.keyboard('{Control>}k{/Control}');
+    await expect(await canvas.findByRole('dialog',{name:'gallery'})).toBeVisible();
+  },
+};
