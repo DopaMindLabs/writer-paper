@@ -2,16 +2,14 @@ import { ChevronUp, Minus, Plus } from 'lucide-react';
 import { Chips } from '../controls/Chips';
 import { IconButton } from '../controls/IconButton';
 import { Switch } from '../controls/Switch';
-import { allTools, type ToolId } from '../tools';
+import { allTools, configurableTools } from '../tools';
 import type { PreferenceSectionProps } from './preferences';
-
-const ids = Object.keys(allTools) as ToolId[];
 
 /** The bar keeps at least one tool. Preferences itself can never be hidden. */
 export const ButtonPreferences = ({ value, onChange }: PreferenceSectionProps) => {
   const { tools } = value;
-  const spare = ids.filter((id) => id !== 'hand' && id !== 'layers' && !tools.includes(id));
-  const row = (id: ToolId, action: 'add' | 'remove') => {
+  const spare = configurableTools.filter((id) => !tools.includes(id));
+  const row = (id: (typeof configurableTools)[number], action: 'add' | 'remove') => {
     const { icon: Icon, label } = allTools[id];
     const index = tools.indexOf(id);
     return (

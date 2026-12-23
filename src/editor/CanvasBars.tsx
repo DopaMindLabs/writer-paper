@@ -9,7 +9,7 @@ import { fit, type Workspace } from './useWorkspace';
 const tools = (w:Workspace):readonly ToolId[] => {
   if (w.focus) return (['brush','eraser','select'] as const).filter(key => w.focus?.tools.includes(allTools[key].label));
   if (w.device==='phone') return ['brush','eraser'];
-  const list=w.prefs.tools.filter(id=>id!=='layers' && id!=='hand');
+  const list=w.prefs.tools;
   return w.device==='tablet' ? [...list,'hand'] : list;
 };
 

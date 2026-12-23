@@ -49,6 +49,9 @@ export const ButtonsAndMenus: Story = {
     const click = (name: string) => userEvent.click(canvas.getByRole('button', { name }));
     await click('Left');
     await click('Add Annotate');
+    await expect(canvas.queryByRole('button', { name: 'Add Annotate' })).toBeNull();
+    await expect(canvas.queryByRole('button', { name: 'Add Move canvas' })).toBeNull();
+    await expect(canvas.queryByRole('button', { name: 'Add Layers' })).toBeNull();
     await click('Move Annotate earlier');
     await userEvent.click(canvas.getByRole('switch', { name: 'Hide while drawing' }));
     for (const name of ['Eraser', 'Select', 'Shapes', 'Fill', 'Text', 'Annotate']) await click(`Remove ${name}`);
