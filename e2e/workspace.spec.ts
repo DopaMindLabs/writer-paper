@@ -4,6 +4,8 @@ import { workspace } from './workspace';
 test('opens directly on the butterfly and keeps the first mark through reload', async ({page}) => {
   const {draw,saved,click} = await workspace(page,true);
   await expect(page.getByText('Draw the other half')).toBeVisible();
+  await click('Another drawing');
+  await expect(page.getByText('Draw the other half')).toBeVisible();
   await draw();
   await saved();
   await reload(page);
@@ -41,11 +43,11 @@ test('organises, searches, copies and removes canvases alongside handwriting', a
   await click('Clear search',/^All canvases 2/);
   await page.getByLabel('Import JSON').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{}')});
   await expect(page.getByText(/Could not open bad/)).toBeVisible();
-  await click('Dismiss','Select several',/^Panels ·|^Panels \d/,'Delete');
+  await click('Dismiss','Select several',/^Panels Today ·/,'Delete');
   await expect(page.getByRole('status')).toContainText('deleted');
   await click('Undo');
   await expect(button(/^Panels /)).toHaveCount(2);
-  await click('Select several',/^Panels \d/,'Delete');
+  await click('Select several',/^Panels Today ·/,'Delete');
   await expect(button(/^Panels /)).toHaveCount(1);
   await click('Select several',/^Panels copy /,'Duplicate');
   await click(/^Panels copy copy /);
@@ -89,7 +91,7 @@ test('applies preferences to new canvases and remembers them on a tablet', async
   await reload(page);
   await expect(page.getByRole('main')).toHaveAttribute('data-hand','Left');
   await click('Layers');
-  await expect(page.getByRole('listitem')).toHaveCount(2);
+  await expect(page.getByRole('listitem').filter({has:page.getByRole('button',{name:/ options$/})})).toHaveCount(2);
   await flush(page);
   await page.close();
 });
@@ -147,7 +149,7 @@ test('zooms, pans, mirrors, enters full screen and finds tools with keyboard and
   await draw();
   await click('Zoom out','80%, back to 100%','Zoom in','Fit canvas','Full screen','Exit full screen');
   await menu('Flip view');
-  await expect(canvas).toHaveAttribute('style',/scale\(-1/);
+  await expect(canvas.locator('..')).toHaveAttribute('style',/scale\(-1/);
   await menu('Move canvas');
   await draw();
   await page.keyboard.press('Control+0');

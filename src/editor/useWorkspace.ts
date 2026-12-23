@@ -21,10 +21,11 @@ export interface DrawingProps {
   busy?:boolean;
   failed?:boolean;
   leave?:()=>void;
+  shuffle?:()=>void;
   children?: ReactNode;
 }
 
-type Panel = 'recording' | 'elements' | 'size' | 'layouts' | 'arrange' | 'rename' | 'dimensions' | 'guides' | 'adjust' | 'more' | 'layers' | 'export' | 'fullScreen' | 'starters' | 'brushes' | 'colour' | 'editor' | 'tools' | 'preferences' | 'gallery' |
+type Panel = 'quick' | 'recording' | 'elements' | 'size' | 'layouts' | 'arrange' | 'rename' | 'dimensions' | 'guides' | 'adjust' | 'more' | 'layers' | 'export' | 'fullScreen' | 'starters' | 'brushes' | 'colour' | 'editor' | 'tools' | 'preferences' | 'gallery' |
   'new' | 'focus' | 'picture' | 'scan' | 'tags' | null;
 const viewport = (): 'phone' | 'tablet' | 'desktop' => window.innerWidth < 640 ? 'phone' :
   window.innerWidth <= 1440 && navigator.maxTouchPoints > 0 ? 'tablet' : 'desktop';
@@ -117,6 +118,7 @@ export function useWorkspace(props:DrawingProps) {
   const tools = useInstruments(prefs.layout==='Minimal');
   const currentDevice = useSyncExternalStore(listen,viewport);
   const device = useContext(DeviceContext) ?? currentDevice;
+  const [anchor,pointAt] = useState({x:0,y:0});
   const [requested, show] = useState<Panel>(null);
   // A shortcut right after undo can arrive before IndexedDB has committed the edit.
   const panel = requested === 'gallery' && props.status !== 'Saved' ? null : requested;
@@ -163,7 +165,7 @@ export function useWorkspace(props:DrawingProps) {
     setPrefs(next);
     if (!storePreferences(next,storage)) drawing.report('Preferences could not be saved on this device.');
   }
-  return {...drawing,...tools,props,device,...bars,panel,open,close,tool,full,expand,view,move,zoom,focus,concentrate,
+  return {...drawing,...tools,anchor,pointAt,props,device,...bars,panel,open,close,tool,full,expand,view,move,zoom,focus,concentrate,
     storage,elements,setElements,prefs,preferences:settings,starting,start,starter,chooseStarter,painting,mark};
 }
 export type Workspace = ReturnType<typeof useWorkspace>;

@@ -42,7 +42,7 @@ export const Menu = <Label extends string>({ label, groups, onSelect, current, c
             type="button"
             role="menuitem" aria-current={name===current || undefined}
             onClick={() => { onSelect(name); }}
-            className={cn('flex min-h-[max(32px,var(--hit))] w-full items-center gap-2.5 px-3.5 text-left text-ink-2 hover:bg-[var(--chosen)] hover:text-ink', name===current && 'chosen-row')}
+            className={cn('flex min-h-[max(30px,var(--hit))] w-full items-center gap-2.5 px-3.5 text-left text-ink-2 hover:bg-[var(--chosen)] hover:text-ink', name===current && 'chosen-row')}
           >
             <Icon aria-hidden="true" strokeWidth={1.5} className="size-[var(--glyph)]" />
             <span className="flex-1">{name}</span>

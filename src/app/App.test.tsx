@@ -4,7 +4,7 @@ import { createDocument, serializeDocument } from '@dopamindlabs/writer-paper/co
 import { frame, setupSurface } from '../../test/surface';
 import { newCanvas } from '@dopamindlabs/writer-paper/drawing';
 import { App } from './App';
-import { page, type Page } from './pages';
+import { page, welcomePage, type Page } from './pages';
 import * as files from './files';
 
 vi.mock('@dopamindlabs/writer-paper/drawing/export', () => ({renderOverlay:vi.fn(),renderDrawing:() => document.createElement('canvas')}));
@@ -48,6 +48,27 @@ const saved = async () => {
 };
 const title = () => screen.getByLabelText('Page title');
 const rename = (value: string) => fireEvent.change(title(), {target:{value}});
+
+it('shuffles the welcome drawing without adding unused butterflies to the gallery', async ()=>{
+  const start=welcomePage();
+  const save=vi.fn<(item:Page)=>Promise<void>>().mockResolvedValue(undefined);
+  render(<App initial={[start]} store={{save,read:async()=>[],remove:vi.fn(),batch:vi.fn()}}/>);
+  click('Another drawing');
+  expect(screen.getByText('Draw the other half')).toBeVisible();
+  expect(save).not.toHaveBeenCalled();
+  const surface=screen.getByLabelText('Drawing surface');
+  Object.assign(surface,{setPointerCapture:vi.fn()});
+  Object.assign(surface.parentElement ?? surface,{getBoundingClientRect:()=>new DOMRect(0,0,1160,780)});
+  fireEvent.pointerDown(surface,{clientX:700,clientY:120,pointerId:1});
+  fireEvent.pointerUp(surface,{clientX:820,clientY:200,pointerId:1});
+  await saved();
+  expect(save).toHaveBeenCalledTimes(1);
+  const doc=save.mock.calls[0][0].paper;
+  if (doc.version!==2 || start.paper.version!==2) throw new Error('Expected editable illustrations');
+  expect(doc.frames[0].layers[0].marks[0]).not.toEqual(start.paper.frames[0].layers[0].marks[0]);
+  expect(doc.frames[0].layers[1].marks).toHaveLength(1);
+  expect(screen.queryByText('Draw the other half')).toBeNull();
+});
 
 it('keeps unsaved changes editable and retries the same page', async () => {
   const {save, initial} = editor();

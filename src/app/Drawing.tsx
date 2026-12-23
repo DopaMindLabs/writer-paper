@@ -26,14 +26,16 @@ export function Drawing(props:DrawingProps) {
       aria-busy={props.status==='Saving…'} data-device={w.device} data-hand={w.prefs.hand} data-full={w.full}>
       <EditorHeader w={w}/>
       {w.focus && <FocusSession plan={w.focus} busy={w.painting} end={()=>w.concentrate(null)}/>}
-      <section className="desk">
-        <DrawingCanvas w={w}/>
-        <CanvasBars w={w}/>
-        {!w.full && <CanvasOptions w={w}/>}
-        {starters(w)}
-      </section>
+      <div className="work-area">
+        <section className="desk">
+          <DrawingCanvas w={w}/>
+          <CanvasBars w={w}/>
+          {!w.full && <CanvasOptions w={w}/>}
+          {starters(w)}
+        </section>
+        <CanvasPanels w={w}/>
+      </div>
       {w.flipbook && !w.focus && !w.full && <Frames w={w}/>}
-      <CanvasPanels w={w}/>
     </main>
   </Surface>;
 }

@@ -84,7 +84,7 @@ export const library = () => {
   };
 };
 
-export const welcomePage = () => ({...page('Butterfly',firstCanvas()),welcome:true});
+export const welcomePage = (variation=0) => ({...page('Butterfly',firstCanvas(variation)),welcome:true});
 
 export const initialPages = async (store: ReturnType<typeof library>) => {
   const pages = await store.read();

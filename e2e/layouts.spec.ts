@@ -103,7 +103,7 @@ test('tags, moves and exports a selection, then undoes removal of the open canva
   await menu('Duplicate');
   await saved();
   await click('Gallery');
-  const select=async ()=>click('Select several',/^Untitled \d/,/^Untitled copy /);
+  const select=async ()=>click('Select several',/^Untitled Today ·/,/^Untitled copy Today ·/);
   await select();
   await click('Tags');
   await page.getByLabel('Tag',{exact:true}).fill('Sky');

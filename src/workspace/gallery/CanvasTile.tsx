@@ -19,9 +19,9 @@ export const CanvasTile = ({ title, detail, drawing, frame, match = '', selected
   const at = match ? title.toLowerCase().indexOf(match.toLowerCase()) : -1;
   return (
     <button type="button" onClick={onOpen} aria-pressed={selected} className="block w-full text-left">
-      <span className={cn('relative grid aspect-4/3 place-items-center overflow-hidden bg-white outline',
+      <span className={cn('relative grid aspect-[7/5] place-items-center overflow-hidden bg-white outline',
         selected ? 'outline-2 outline-ink' : 'outline-rule')}>
-        <DrawingImage drawing={drawing} frame={frame} width={260} className="absolute inset-0 h-full object-contain" />
+        <DrawingImage drawing={drawing} frame={frame} width={260} className="absolute inset-0 h-full object-cover" />
         {drawing.frames.length > 1 && (
           <span className="absolute right-2 bottom-2 grid size-6 place-items-center bg-white text-[#111]">
             <Film role="img" aria-label="Flipbook" strokeWidth={1.5} className="size-3.5" />

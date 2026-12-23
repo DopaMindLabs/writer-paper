@@ -46,6 +46,8 @@ export const TopBar = ({ title, onTitle, notice, minimal, show = topActions.desk
         {id === 'fullScreen' && <span className="divider" />}
         <IconButton
           {...actions[id]}
+          aria-expanded={id==='export' || id==='fullScreen' ? undefined : open === id}
+          aria-haspopup={id==='fullScreen'?undefined:'dialog'}
           pressed={id === 'export' || id === 'fullScreen' ? undefined : open === id}
           onClick={() => { onAction(id); }}
         />

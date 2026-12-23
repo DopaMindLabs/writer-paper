@@ -157,7 +157,7 @@ test('uses layer and size shortcuts and saves just a selection', async ({page}) 
   for (const key of [']','[','3','0','Control+j','Control+e']) await page.keyboard.press(key);
   await saved();
   await click('Layers');
-  await expect(page.getByRole('listitem')).toHaveCount(1);
+  await expect(page.getByRole('listitem').filter({has:page.getByRole('button',{name:/ options$/})})).toHaveCount(1);
   await click('Close');
   await draw(0.7,0.78);
   await click('Select','Rectangle');
@@ -189,12 +189,16 @@ test('maps taps, touch and hold, pen gestures and pinch to the chosen tools', as
   await touch(2);
   await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[points[0],{...points[1],x:600}]});
   await touch(0);
-  await expect(canvas).toHaveAttribute('style',/scale\(2\.3/);
+  await expect(canvas.locator('..')).toHaveAttribute('style',/scale\(2\.3/);
   await menu('Fit canvas');
   await touch(1);
-  await expect(page.getByRole('menu')).toBeVisible();
+  const radial = page.getByRole('group',{name:'Quick menu'});
+  await expect(radial).toBeVisible();
   await touch(0);
-  await page.getByRole('menuitem',{name:'Preferences'}).click();
+  await radial.getByRole('button',{name:'Flip view'}).click();
+  await expect(canvas.locator('..')).toHaveAttribute('style',/scale\(-1/);
+  await menu('Fit canvas');
+  await menu('Preferences');
   await click('Pen and touch');
   await toggle('Show brush outline','Draw with the pen only');
   await page.getByLabel('Pen button').selectOption('Pick colour');

@@ -12,7 +12,7 @@ interface Props {
 export const SearchBox = ({value,onChange,menu,className}:Props) => (
   <div className={cn('paper-search flex shrink-0 items-center gap-2 border-rule bg-paper',
     menu ? 'border-b px-3.5 py-1.5' : 'h-[var(--control)] border px-2.5', className)}>
-    <Search aria-hidden="true" strokeWidth={1.5} className="size-3.5 text-ink-3" />
+    <Search aria-hidden="true" strokeWidth={1.5} className={cn('text-ink-3',menu?'size-[var(--glyph)]':'size-3.5')} />
     <input type={menu?'search':'text'} aria-label={menu?'Find a tool':'Search'} placeholder="Search"
       className="h-[var(--hit)] min-w-0 flex-1 appearance-none placeholder:text-ink-3"
       value={value} onChange={event=>onChange(event.currentTarget.value)} />

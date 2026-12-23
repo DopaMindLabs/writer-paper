@@ -4,15 +4,16 @@ import { workspace } from './workspace';
 
 test.use({hasTouch:true,viewport:{width:1024,height:768}});
 
-test('fits the whole page beside labelled tools and leaves it clear for drawing', async ({page}) => {
+test('fits the whole page beside icon tools and leaves it clear for drawing', async ({page}) => {
   const {button,canvas,click,menu} = await workspace(page);
   const rail = page.getByRole('group',{name:'Drawing tools'});
   const bounds = await canvas.boundingBox();
   expect(bounds?.width).toBeGreaterThan(870);
   expect(bounds?.height).toBeGreaterThan(650);
   await expect(page.getByLabel('Start with')).toBeHidden();
-  await expect(button('Brush')).toHaveText('Brush');
-  await expect(button('Move canvas')).toBeInViewport();
+  await expect(rail).toHaveText('');
+  await expect(rail).toHaveCSS('width','54px');
+  await expect(button('Brush')).toHaveAttribute('title','Brush');
   await expect(button('Size and opacity')).toBeInViewport({ratio:1});
   await expect(button('Finger drawing')).toHaveCount(0);
   await expect(page.getByRole('group',{name:'Zoom'})).toHaveCount(0);
@@ -45,7 +46,7 @@ test('switches tablet panels directly and draws on the first contact outside a p
   const {button,click,draw,saved} = await workspace(page);
   const panel = page.getByRole('dialog');
   await click('Brush');
-  expect((await panel.boundingBox())?.width).toBeLessThan(430);
+  await expect(panel).toHaveCSS('width','760px');
   await click('Graphite 2B');
   await expect(panel).toBeHidden();
   await click('Colour','Layers','Guides');
@@ -99,8 +100,8 @@ test('previews ink without decoding the underlying picture for every point', asy
 });
 
 test('keeps an off-centre pinch anchored and pans without drawing', async ({page}) => {
-  const {canvas,button,click,menu} = await workspace(page);
-  const relative = () => canvas.evaluate(el => {
+  const {canvas,button,menu} = await workspace(page);
+  const relative = () => canvas.locator('..').evaluate(el => {
     const rect = el.getBoundingClientRect();
     return [(320-rect.left)/rect.width,(330-rect.top)/rect.height];
   });
@@ -110,12 +111,12 @@ test('keeps an off-centre pinch anchored and pans without drawing', async ({page
   await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points});
   await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[points[0],{...points[1],x:560}]});
   await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  await expect(canvas).toHaveAttribute('style',/scale\(2/);
+  await expect(canvas.locator('..')).toHaveAttribute('style',/scale\(2/);
   const end = await relative();
   expect(end[0]).toBeCloseTo(start[0],2);
   expect(end[1]).toBeCloseTo(start[1],2);
   await menu('Fit canvas');
-  await click('Move canvas');
+  await menu('Move canvas');
   await page.mouse.move(320,330);
   await page.mouse.down();
   await page.mouse.move(420,420,{steps:4});
@@ -129,7 +130,7 @@ test('keeps an off-centre pinch anchored and pans without drawing', async ({page
 test('keeps the butterfly and the ink in place when drawing starts', async ({page}) => {
   const {canvas,button,saved} = await workspace(page,true);
   await expect(page.getByText('Draw the other half')).toBeVisible();
-  await expect(button('Brush')).toBeVisible();
+  await expect(button('Brush')).toHaveCount(0);
   const bounds = await canvas.boundingBox();
   await canvas.tap({position:{x:350,y:245}});
   await saved();

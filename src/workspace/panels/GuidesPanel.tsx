@@ -1,5 +1,5 @@
 import {
-  Asterisk, Box, Circle, Globe, Pyramid, Ruler, Spline, Square, Waypoints,
+  Asterisk, Box, Ellipse, Globe, Pyramid, Ruler, Spline, Square, LineSquiggle,
 } from 'lucide-react';
 import type { Paper } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@/lib/utils';
@@ -25,7 +25,7 @@ const lines = { Grey:'#89969e', Blue:'#537dad', Green:'#36836d', Red:'#b95548' }
 const guides = [
   [
     { icon: Ruler, label: 'Straight ruler' }, { icon: Spline, label: 'Curved ruler' },
-    { icon: Waypoints, label: 'French curve' }, { icon: Circle, label: 'Ellipse' },
+    { icon: LineSquiggle, label: 'French curve' }, { icon: Ellipse, label: 'Ellipse' },
   ],
   [
     { icon: Square, label: 'One-point perspective' }, { icon: Box, label: 'Two-point perspective' },

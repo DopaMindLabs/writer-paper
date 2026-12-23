@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
+import { StoryPages, notes } from '../../app/storyPages';
+import { cell } from '../samples.fixture';
 import { Notice } from '../controls/Notice';
 import { about, Held, onSurface } from '../story.fixture';
 import { TopBar, topActions } from './TopBar';
@@ -14,6 +16,21 @@ const meta = {
 } satisfies Meta<typeof TopBar>;
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const InTheEditor:Story={
+  render:args=><StoryPages initial={[{...notes,title:args.title,paper:cell()}]}/>,
+  parameters:{controls:{disable:true},docs:{story:{inline:false,iframeHeight:720}}},
+  play:async ({canvas,userEvent})=>{
+    const button=(name:string)=>canvas.getByRole('button',{name});
+    for (const name of ['Guides','Adjust','Layers','More']) {
+      await userEvent.click(button(name));
+      await waitFor(()=>expect(canvas.getByRole('dialog',{name:name.toLowerCase()})).toBeVisible());
+      await expect(canvas.getAllByRole('dialog')).toHaveLength(1);
+    }
+    await userEvent.keyboard('{Escape}');
+    await expect(button('More')).toHaveFocus();
+  },
+};
 
 export const Desktop: Story = {
   play: async ({ canvas, userEvent, args }) => {

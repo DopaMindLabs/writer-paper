@@ -30,9 +30,19 @@ const counts = (values:readonly string[]) => {
   return [...names].map(([name,count]) => ({name,count}));
 };
 
-const date = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const date = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short'});
+const older = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric'});
+function modified(timestamp:number) {
+  const day=new Date(timestamp);
+  const today=new Date();
+  const yesterday=new Date(today);
+  yesterday.setDate(today.getDate()-1);
+  if (day.toDateString()===today.toDateString()) return 'Today';
+  if (day.toDateString()===yesterday.toDateString()) return 'Yesterday';
+  return day.getFullYear()===today.getFullYear()?date.format(day):older.format(day);
+}
 
-const tile = (item:Page, query:string, {open,selected}:{open:()=>void;selected?:boolean}) => {
+const tile = (item:Page, query:string, {open,selected,phone}:{open:()=>void;selected?:boolean;phone:boolean}) => {
   const title = item.title || 'Untitled';
   if (item.paper.version === 1) return <button className="w-full text-left aria-pressed:outline-2" aria-pressed={selected} onClick={open}>
     <span className="mb-2 grid aspect-4/3 place-items-center border border-rule bg-paper-2">
@@ -41,8 +51,9 @@ const tile = (item:Page, query:string, {open,selected}:{open:()=>void;selected?:
     <span className="title block truncate text-base">{title}</span>
   </button>;
   const {width,height} = item.paper;
+  const description=item.paper.frames.length>1?item.paper.frames.length+' frames':width+' × '+height;
   return <CanvasTile drawing={item.paper} frame={item.frame} title={title} selected={selected} match={query.trim()}
-    detail={date.format(item.modified)+' · '+(item.paper.frames.length>1?item.paper.frames.length+' frames':width+' × '+height)} onOpen={open}/>;
+    detail={modified(item.modified)+(phone?'':' · '+description)} onOpen={open}/>;
 };
 
 function notice({error,report,message,undo}:ReturnType<typeof useGalleryActions>) {
@@ -101,7 +112,7 @@ export const Gallery = ({w}:{readonly w:Workspace}) => {
       </div>}
       <div className="tiles">
         {show.map(item=><article key={item.id} className="min-w-0">
-          {tile(item,query,{open:()=>pick(item),selected:ids?.includes(item.id)})}
+          {tile(item,query,{open:()=>pick(item),selected:ids?.includes(item.id),phone:w.device==='phone'})}
         </article>)}
         {!show.length && <p className="col-span-full">{pages.some(item=>!item.welcome)?'No matching canvases. Try another search.':'No canvases yet.'}</p>}
       </div>

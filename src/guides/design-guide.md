@@ -8,12 +8,11 @@ controls in `src/workspace`. **Sketchbook → Drawing** uses the same controls
 with the editor and an in-memory gallery. Make changes to the shared React
 components and check both stories against the corresponding screen.
 
-On tablets the paper fits alongside a 70 px column of labelled tools. The
-column stays on the side opposite the drawing hand. The tools stay in place as the first stroke hides the welcome prompt or Starters button.
-Keep the top bar, drawing surface and tool column interactive when a side
-panel is open. The sizes below describe the reference screens.
-The live tablet editor uses a 400 px brush panel with one column of previews
-to keep the drawing accessible alongside the labelled tool column.
+The tablet toolbar uses the 54 px icon column shown in R1. The column
+stays opposite the drawing hand. Brush previews use the grid in R4.
+The top bar stays usable when a panel is open. In the live editor,
+Guides, Adjust, Layers and More share a side column attached to the top bar.
+The canvas and its controls fit in the remaining space.
 
 ## 1. The idea
 
@@ -74,16 +73,17 @@ Give the drawing the strongest colours. Use quiet neutral controls with a clear 
 | Layers, Elements | 288 wide | 328 wide | Elements in a sheet. Layers not drawn |
 | Colour | 328 × 480 | 400 × 522 | Sheet |
 | Brushes | 720 × 458 | 760 × 546 | Sheet |
-| Guides | 248 wide | 280 wide | Above the tools |
-| More menu, Tags | 248 wide | 280 wide | Sheet |
+| Guides | 288 wide | 328 wide | Above the tools |
+| More menu | 288 wide | 328 wide | Sheet |
 | Size and opacity | 288 wide | 328 wide | Above the tools |
 
 - Space goes in steps of 4: 4, 8, 12, 16, 24.
-- A panel hangs 8 px below the top row, 12 px from the right edge. On a tablet it starts level with the top of the tool column, 76 px from the edge.
+- On desktop and tablet the open side panel starts at the bottom edge of the top row. Use a single dividing rule and no shadow. Switching top buttons replaces the panel in place. Press the active button again or Escape to close it.
+- A tablet brush or colour picker starts level with the tool column, 76 px from the edge.
 - The last icon in a heading lines up with the right edge of what is below it.
 - Corners are square. Only switches, slider knobs and colour dots are round, and the top of a phone sheet has a 16 px corner.
 - Sliders lie flat, with their name on the left and their value on the right. On touch screens the slider is 44 px tall with a 14 × 30 handle.
-- Lines are 1 px in `--rule`. Bars have a line and no shadow. Panels and menus have the same line and a soft shadow: `0 8px 28px rgb(17 17 17 / 9%), 0 1px 3px rgb(17 17 17 / 5%)`.
+- Lines are 1 px in `--rule`. Bars have a line and no shadow. Floating tool pickers and windows have the same line and a soft shadow: `0 8px 28px rgb(17 17 17 / 9%), 0 1px 3px rgb(17 17 17 / 5%)`.
 
 ### Size and opacity
 
@@ -157,7 +157,7 @@ An empty list says what it will hold and gives one button to start. An empty can
 | Tools | One bar centred at the bottom | One column opposite the drawing hand | One bar at the bottom |
 | Size and opacity | Button beside Colour, panel above it | Button under Colour, panel beside it | Button beside Colour, panel above the bar |
 | Minimal layout | [O10](../screens/html/o10-minimal-layout-in-use.html) | [R20](../screens/html/r20-tablet-minimal-layout.html) | [S21](../screens/html/s21-phone-minimal-layout.html) |
-| Panels | Hang from the top row, float above the tools, or sit on the right | Open beside the column. Guides and More hang from the top row | Two kinds, below |
+| Panels | Top controls share one side panel. Tool pickers open above the tools | The side panel meets the top row. Tool pickers open beside the column | Two kinds, below |
 | Options for the tool | Bar above the tools | Bar at the bottom | Row above the tools |
 
 - On tablets, the most used controls sit under one hand and never move from screen to screen.

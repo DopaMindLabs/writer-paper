@@ -52,6 +52,7 @@ function mount(options:Partial<DrawingProps> = {}) {
   render(<Host/>);
   const surface = screen.getByLabelText('Drawing surface');
   Object.assign(surface, {setPointerCapture:vi.fn(), getBoundingClientRect:() => new DOMRect(10,20,960,540)});
+  if (surface.parentElement) surface.parentElement.getBoundingClientRect=surface.getBoundingClientRect;
   return {surface, save};
 }
 
@@ -100,8 +101,8 @@ it('blocks hidden and locked ink, cancels interrupted gestures and reports faile
     fireEvent.pointerDown(surface);
     fireEvent.pointerUp(surface);
     expect(save).not.toHaveBeenCalled();
-    expect(screen.queryByRole('dialog')).toBeNull();
-    click('Layers',name==='Hide Ink' ? 'Show Ink' : name);
+    expect(screen.getByRole('dialog',{name:'layers'})).toBeVisible();
+    click(name==='Hide Ink' ? 'Show Ink' : name);
   }
   click('Close');
   save.mockClear();
@@ -150,6 +151,19 @@ it('opens an unsaved example and lets the user choose a blank or handwriting pag
     fireEvent.change(screen.getByLabelText('Choose picture'),{target:{files:[new File(['x'],'scan.jpg')]}});
   });
   expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+it('imports directly from the welcome header and keeps the prompt on a bad file',async ()=>{
+  const [item]=await initialPages({...library(),read:async()=>[]});
+  mount({item});
+  const open=async (text:string)=>act(async()=>{
+    fireEvent.change(screen.getByLabelText('Import'),{target:{files:[new File([text],'Sketch.json')]}});
+  });
+  await open('broken');
+  expect(screen.getByRole('alert')).toHaveTextContent('Could not open Sketch.json');
+  expect(screen.getByText('Draw the other half')).toBeVisible();
+  await open(JSON.stringify(newCanvas()));
+  expect(host.select).toHaveBeenCalledWith(expect.objectContaining({title:'Sketch'}));
 });
 
 it('imports and traces pictures, reporting invalid images without losing the drawing', async () => {
@@ -233,9 +247,65 @@ it('navigates and transforms a selection using the keyboard and pointer', async 
   expect(screen.queryByLabelText('Text to place')).toBeNull();
 });
 
+it('repaints the visible part of the drawing when the desk changes size',async () => {
+  const {surface,save}=mount();
+  await act(frame);
+  const desk=surface.closest('.artboard');
+  if (!desk) throw new Error('Missing artboard');
+  desk.getBoundingClientRect=()=>new DOMRect(10,20,464,254);
+  const preview=Object.assign(document.createElement('canvas'),{width:960,height:540});
+  vi.mocked(renderDrawing).mockReturnValueOnce(preview);
+  fireEvent(window,new Event('resize'));
+  expect(renderDrawing).toHaveBeenLastCalledWith(expect.anything(),expect.objectContaining({
+    view:{x:0,y:0,width:960,height:540},scale:1,
+  }));
+  expect(surface).toMatchObject({width:960,height:540});
+  expect(surface.style.width).toBe('50%');
+  expect(surface.style.height).toBe('50%');
+  expect(save).not.toHaveBeenCalled();
+});
+
+it('uses the pen menu for canvas actions and switches from a selection to its layer mask',()=>{
+  const {surface,save}=mount();
+  const quick=(name:string)=>{
+    fireEvent.pointerDown(surface,{pointerType:'pen',button:2,clientX:240,clientY:180});
+    click(name);
+  };
+  stroke(surface);
+  quick('Undo');
+  expect(screen.getByRole('button',{name:'Redo'})).toBeEnabled();
+  click('Redo');
+  quick('Colour');
+  click('Close');
+  quick('Pick colour');
+  stroke(surface);
+  expect(screen.getByRole('button',{name:'Colour'})).toHaveAttribute('title','Colour, #4499ff');
+  quick('Flip view');
+  expect(surface.parentElement?.style.transform).toContain('scale(-1');
+  quick('Move canvas');
+  expect(surface.style.cursor).toBe('grab');
+  quick('Select');
+  click('Invert','Layers','Mask selection');
+  const layer=()=>save.mock.calls.at(-1)?.[0].frames[0].layers[0];
+  expect(layer()?.mask).toHaveLength(4);
+  click('Mask selection');
+  expect(layer()?.mask).toBeUndefined();
+});
+
+it('fades other layers during focus without changing their saved opacity', async ()=>{
+  const {save}=mount();
+  click('Layers','New layer','Close');
+  menu('Focus');
+  toggle('Fade the other layers');
+  click('Start');
+  await act(frame);
+  expect(vi.mocked(renderDrawing).mock.calls.at(-1)?.[0].frames[0].layers.map(layer=>layer.opacity)).toEqual([0.25,1]);
+  expect(save.mock.calls.at(-1)?.[0].frames[0].layers[0].opacity).toBe(1);
+});
+
 it('interrupts drawing for pinch, wheel zoom and panning', () => {
   const {surface,save} = mount();
-  const desk = surface.parentElement;
+  const desk = surface.parentElement?.parentElement;
   if (!desk) throw new Error('Missing artboard');
   const held = new Set<number>();
   Object.assign(desk,{setPointerCapture:(id:number) => held.add(id),hasPointerCapture:(id:number) => held.has(id)});
@@ -247,7 +317,7 @@ it('interrupts drawing for pinch, wheel zoom and panning', () => {
   fireEvent.pointerUp(surface,touch(2,330));
   fireEvent.pointerUp(surface,touch(1,130));
   expect(held.size).toBe(2);
-  expect(surface.style.transform).toContain('scale(2');
+  expect(surface.parentElement?.style.transform).toContain('scale(2');
   expect(save).not.toHaveBeenCalled();
   fireEvent.wheel(desk,{ctrlKey:true,deltaY:-1});
   fireEvent.wheel(desk,{metaKey:true,deltaY:1});
@@ -389,7 +459,7 @@ it('recovers unsaved work and sends drawing and layer backups to the download ta
 it('uses pen and touch preferences to undo, redo and open tools without drawing stray strokes', async () => {
   vi.useFakeTimers();
   const {surface,save} = mount();
-  const parent = surface.parentElement;
+  const parent = surface.parentElement?.parentElement;
   if (!parent) throw new Error('No artboard');
   Object.assign(parent,{setPointerCapture:vi.fn()});
   stroke(surface);
@@ -405,7 +475,10 @@ it('uses pen and touch preferences to undo, redo and open tools without drawing 
   fireEvent.pointerDown(surface,touch(1));
   await act(async () => vi.advanceTimersByTime(600));
   fireEvent.pointerUp(surface,touch(1));
-  fireEvent.click(screen.getByRole('menuitem',{name:'Preferences'}));
+  click('Eraser');
+  expect(screen.getByRole('button',{name:'Eraser'})).toHaveAttribute('aria-pressed','true');
+  click('Brush');
+  menu('Preferences');
   click('Pen and touch');
   change('Pen button','Pick colour');
   click('Close');
@@ -478,7 +551,7 @@ function slide(name:string,n:number) {
   fireEvent.change(scope().getByRole('slider',{name}),{target:{value:String(n)}});
 }
 
-it('keeps canvas controls live beside a tablet panel and dismisses without dropping the pen', async () => {
+it('keeps a docked tablet panel open without dropping the pen', async () => {
   vi.stubGlobal('navigator',{...navigator,maxTouchPoints:5});
   const {surface,save}=mount();
   expect(screen.queryByRole('button',{name:'Finger drawing'})).toBeNull();
@@ -499,7 +572,8 @@ it('keeps canvas controls live beside a tablet panel and dismisses without dropp
   fireEvent(surface,move);
   await act(frame);
   fireEvent.pointerUp(surface,{clientX:150,clientY:80,pointerId:6});
-  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(screen.getByRole('dialog',{name:'layers'})).toBeVisible();
+  click('Close');
   expect(save.mock.calls.at(-1)?.[0].frames[0].layers[1].marks[0]).toMatchObject({
     brush:{name:'marker'},points:[{x:200},{x:240},{x:260},{x:280}],
   });
@@ -512,11 +586,13 @@ it('keeps canvas controls live beside a tablet panel and dismisses without dropp
 
 it('tunes a brush and uses its saved pressure, texture and variation settings', () => {
   const {surface,save}=mount();
-  click('Brush','Pencils','Find a brush');
+  menu('Preferences');
+  click('Pen and touch');
+  toggle('Draw with the pen only');
+  click('Close','Brush','Pencils','Find a brush');
   change('Search brushes','graphite');
   click('Graphite 2B','Find a brush','Steady','Snap angles');
   slide('Steadiness',23);
-  toggle('Draw with the pen only');
   click('Edit Graphite 2B','Flat');
   slide('Rotation',12);
   toggle('Turn with the stroke');
@@ -761,5 +837,6 @@ it('toggles symmetrical strokes',()=>{
   click('Both');
   stroke(surface);
   expect(save.mock.lastCall?.[0].frames[0].layers[0].marks.length).toBeGreaterThan(1);
-  click('Guides','Both');
+  click('Both');
+  fireEvent.keyDown(window,{key:'Escape'});
 });

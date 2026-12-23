@@ -8,13 +8,15 @@ const meta = {
   component: Welcome,
   decorators: [onSurface],
   parameters: about('Sits below the drawing until the first stroke. The phone layout stacks the same actions.'),
-  args: { onBlank: fn(), onTrace: fn(), onScan: fn(), onSample: fn() },
+  args: { onShuffle: fn(), onBlank: fn(), onTrace: fn(), onScan: fn(), onSample: fn() },
 } satisfies Meta<typeof Welcome>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Desktop: Story = {
   play: async ({canvas, userEvent, args}) => {
+    await userEvent.click(canvas.getByRole('button', {name:'Another drawing'}));
+    await expect(args.onShuffle).toHaveBeenCalledOnce();
     await userEvent.click(canvas.getByRole('button', {name:'Blank canvas'}));
     await expect(args.onBlank).toHaveBeenCalled();
     await userEvent.click(canvas.getByRole('button', {name:'Trace a picture'}));
