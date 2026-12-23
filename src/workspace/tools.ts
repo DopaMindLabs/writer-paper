@@ -18,5 +18,6 @@ export const allTools = {
 
 export type ToolId = keyof typeof allTools;
 export const standardTools = ['brush', 'eraser', 'select', 'shapes', 'fill', 'text'] as const;
+export const configurableTools = [...standardTools, 'annotate'] as const satisfies readonly ToolId[];
 export const phoneTools: readonly ToolId[] = ['brush', 'eraser'];
 export const focusTools: readonly ToolId[] = ['brush', 'eraser'];

@@ -1,20 +1,10 @@
 import { createContext } from 'react';
-import { z } from 'zod';
 import { newCanvas, starter, type DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
-import { allTools, standardTools, starterNames, type StarterName, type ToolId } from './tools';
+import { standardTools, starterNames, type StarterName } from './tools';
+import { preferenceSchema, type PaperPreferences } from '../workspace/windows/preferences';
 
-import { openings, gestures, gestureActions } from '../workspace/windows/preferences';
+export type { PaperPreferences };
 
-const schema = z.object({
-  paper:z.object({
-    style:z.enum(['blank','dots','grid','ruled']),spacing:z.number().positive(),strength:z.number().min(0).max(1),
-    colour:z.string().regex(/^#[0-9a-f]{6}$/i),scale:z.boolean(),snap:z.boolean(),includeInExport:z.boolean(),
-  }),
-  opensWith:z.enum(openings),hand:z.enum(['Left','Right']),penOnly:z.boolean(),brushOutline:z.boolean(),
-  tools:z.array(z.enum(Object.keys(allTools) as ToolId[])).min(1),hideWhileDrawing:z.boolean(),
-  gestures:z.record(z.enum(gestures),z.enum(gestureActions)),
-});
-export type PaperPreferences = Omit<z.infer<typeof schema>,'tools'> & {tools:readonly ToolId[]};
 type SettingsStore = Pick<Storage,'getItem'|'setItem'>;
 const browser:SettingsStore = {
   getItem:key => localStorage.getItem(key),
@@ -26,8 +16,11 @@ const previous = 'paper.starter';
 export const preferences = (store:SettingsStore = browser):PaperPreferences => {
   try {
     const raw = store.getItem(key);
-    if (raw) return schema.parse(JSON.parse(raw));
-  } catch { /* An older schema or storage disabled. Use defaults for this session. */ }
+    if (raw) {
+      const value: unknown = JSON.parse(raw);
+      return preferenceSchema.parse(value);
+    }
+  } catch { /* Corrupt or unavailable settings must not prevent drawing. */ }
   return {paper:newCanvas().paper,opensWith:'Last one used',hand:'Right',penOnly:false,brushOutline:false,
     tools:standardTools,hideWhileDrawing:false,gestures:{
       'Two-finger tap':'Undo','Three-finger tap':'Redo','Touch and hold':'Quick menu',

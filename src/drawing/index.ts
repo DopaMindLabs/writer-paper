@@ -1,5 +1,5 @@
 export type * from './model.js';
-export { parseDrawing, serializeDrawing, validateDrawing } from './model.js';
+export { paperSchema, parseDrawing, serializeDrawing, validateDrawing } from './model.js';
 export * from './document.js';
 export * from './brushes.js';
 export * from './colour.js';

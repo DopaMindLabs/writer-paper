@@ -1,22 +1,26 @@
-import type { Paper } from '@dopamindlabs/writer-paper/drawing';
-import type { ToolId } from '../tools';
+import { z } from 'zod';
+import { paperSchema } from '@dopamindlabs/writer-paper/drawing';
+import { configurableTools } from '../tools';
 
 export const openings = ['Last one used', 'Squiggle', 'Blot', 'Other half', 'Nothing'] as const;
 export const gestures = ['Two-finger tap', 'Three-finger tap', 'Touch and hold', 'Pen double tap', 'Pen button'] as const;
 export const gestureActions = ['Nothing', 'Undo', 'Redo', 'Pick colour', 'Eraser', 'Quick menu'] as const;
 
-export interface PaperPreferences {
-  paper: Paper;
-  opensWith: (typeof openings)[number];
-  penOnly: boolean;
-  brushOutline: boolean;
-  gestures: Record<(typeof gestures)[number], (typeof gestureActions)[number]>;
-  hand: 'Left' | 'Right';
-  tools: readonly ToolId[];
-  hideWhileDrawing: boolean;
-}
+export const preferenceSchema = z.strictObject({
+  paper: paperSchema,
+  opensWith: z.enum(openings),
+  penOnly: z.boolean(),
+  brushOutline: z.boolean(),
+  gestures: z.record(z.enum(gestures), z.enum(gestureActions)),
+  hand: z.enum(['Left', 'Right']),
+  tools: z.array(z.enum(configurableTools)).min(1).max(configurableTools.length)
+    .refine(ids => new Set(ids).size === ids.length).readonly(),
+  hideWhileDrawing: z.boolean(),
+});
+
+export type PaperPreferences = z.infer<typeof preferenceSchema>;
 
 export interface PreferenceSectionProps {
-  value: PaperPreferences;
-  onChange: (fields: Partial<PaperPreferences>) => void;
+  readonly value: PaperPreferences;
+  readonly onChange: (fields: Partial<PaperPreferences>) => void;
 }
