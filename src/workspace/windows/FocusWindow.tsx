@@ -5,18 +5,20 @@ import { Chips } from '../controls/Chips';
 import { Field } from '../controls/Field';
 import { Switch } from '../controls/Switch';
 import { Window } from '../controls/Window';
+import { optionNames } from '../options';
 
-const times = ['No limit', '5 min', '15 min', '25 min', '30 min', '45 min', '60 min'] as const;
+const durations = { 'No limit': null, '5 min': 5, '15 min': 15, '25 min': 25, '30 min': 30, '45 min': 45, '60 min': 60 };
+const times = optionNames(durations);
 const icons = { Brush, Eraser, Colour: Palette, Undo: Undo2, Layers, Select: Lasso };
-const tools = Object.keys(icons) as (keyof typeof icons)[];
+const tools = optionNames(icons);
 
 export interface FocusPlan {
-  goal: string;
+  readonly goal: string;
   /** Null means no limit. */
-  minutes: number | null;
-  tools: readonly string[];
-  fadeLayers: boolean;
-  showTime: boolean;
+  readonly minutes: number | null;
+  readonly tools: readonly (keyof typeof icons)[];
+  readonly fadeLayers: boolean;
+  readonly showTime: boolean;
 }
 
 export interface FocusWindowProps {
@@ -36,7 +38,7 @@ export const FocusWindow = ({ goal: first = '', onStart, onClose }: FocusWindowP
     <Window title="Focus" onClose={onClose} className="w-[520px] max-w-full"
       footer={<><Action onClick={onClose}>Cancel</Action>
         <Action kind="primary" onClick={() => {
-          onStart({ goal: goal.trim(), minutes: time === 'No limit' ? null : parseInt(time), tools: kept, fadeLayers, showTime });
+          onStart({ goal: goal.trim(), minutes: durations[time], tools: kept, fadeLayers, showTime });
         }}>Start</Action></>}>
       <div className="flex flex-col gap-6 overflow-y-auto p-6">
         <Field label="One thing to draw" value={goal} maxLength={120} onChange={aim} />
