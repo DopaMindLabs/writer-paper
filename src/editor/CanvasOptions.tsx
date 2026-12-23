@@ -2,6 +2,7 @@ import { addMarks, select } from '@dopamindlabs/writer-paper/drawing';
 import { ClipboardPaste, SquaresUnite, SquaresSubtract } from 'lucide-react';
 import { IconButton } from '../workspace/controls/IconButton';
 import { OptionBar } from '../workspace/bars/OptionBar';
+import { hasOption } from '../workspace/options';
 import { modes, type OptionSet } from './tools';
 import { changeOption, revise } from './gestures';
 import type { Workspace } from './useWorkspace';
@@ -24,12 +25,11 @@ const option = (w: Workspace, set: OptionSet, name: string) => {
 };
 
 const canPaste = (w:Workspace) => w.settings.tool === 'select' && w.clipboard.length > 0 && !w.layer.locked;
-const hasOptions = (tool:string): tool is OptionSet => Object.hasOwn(modes, tool);
 
 export const CanvasOptions = ({w}: {readonly w:Workspace}) => {
   const {settings:s, frame, active} = w;
   const tool = s.tool;
-  if (!hasOptions(tool)) return null;
+  if (!hasOption(modes, tool)) return null;
   const set = tool === 'select' && w.ids.length && s.mode.select.length === 1 ? 'transform' : tool;
   return <OptionBar label="Tool options" className="tool-options" set={set} pressed={s.mode[set]}
     onOption={name => option(w,set,name)}>
