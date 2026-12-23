@@ -61,7 +61,7 @@ function usePreview(w:Workspace) {
       pending.current = requestAnimationFrame(() => redraw());
     };
     paint();
-    loadDrawingFonts(doc,frame,onion)?.then(paint, () => undefined);
+    loadDrawingFonts(doc,frame,onion)?.then(paint, paint);
     return () => { live = false; cancelAnimationFrame(pending.current); };
   },[doc,active,frame,ids,selecting,onion,flipbook,adjust,focus]);
   const stop = () => cancelAnimationFrame(pending.current);

@@ -33,7 +33,7 @@ export const useRendered = ({ drawing, width, frame = 0, layer, selection, onion
       canvas.getContext('2d')?.drawImage(image, 0, 0);
     };
     draw();
-    loadDrawingFonts(drawing, frame, onion)?.then(draw, () => undefined);
+    loadDrawingFonts(drawing, frame, onion)?.then(draw, draw);
     return () => { live = false; };
   }, [drawing, width, frame, layer, selection, onion]);
   return node;
