@@ -23,7 +23,7 @@ const browser:SettingsStore = {
 export const SettingsStorage = createContext<SettingsStore>(browser);
 const key = 'paper.preferences';
 const previous = 'paper.starter';
-export function preferences(store:SettingsStore = browser):PaperPreferences {
+export const preferences = (store:SettingsStore = browser):PaperPreferences => {
   try {
     const raw = store.getItem(key);
     if (raw) return schema.parse(JSON.parse(raw));
@@ -33,20 +33,20 @@ export function preferences(store:SettingsStore = browser):PaperPreferences {
       'Two-finger tap':'Undo','Three-finger tap':'Redo','Touch and hold':'Quick menu',
       'Pen double tap':'Eraser','Pen button':'Quick menu',
     }};
-}
-export function storePreferences(value:PaperPreferences,store:SettingsStore = browser) {
+};
+export const storePreferences = (value:PaperPreferences,store:SettingsStore = browser) => {
   try { store.setItem(key,JSON.stringify(value)); }
   catch { return false; }
   return true;
-}
-export function rememberStarter(name:StarterName,store:SettingsStore = browser) {
+};
+export const rememberStarter = (name:StarterName,store:SettingsStore = browser) => {
   try { store.setItem(previous,name); } catch { /* Optional when storage is disabled. */ }
-}
+};
 const kinds = { Squiggle:'squiggle',Blot:'blot','Other half':'half',Circles:'circles' } as const;
-export function addStarter(doc:DrawingDocument,name:StarterName) {
+export const addStarter = (doc:DrawingDocument,name:StarterName) => {
   if (name !== 'Blank') doc.frames[0].layers.unshift(starter(kinds[name],{x:doc.width,y:doc.height},Date.now()%1000));
-}
-export function openCanvas(doc:DrawingDocument,prefs:PaperPreferences,store:SettingsStore = browser) {
+};
+export const openCanvas = (doc:DrawingDocument,prefs:PaperPreferences,store:SettingsStore = browser) => {
   let name:string = prefs.opensWith;
   if (name === 'Last one used') {
     try { name = store.getItem(previous) ?? 'Blank'; } catch { return doc; }
@@ -54,4 +54,4 @@ export function openCanvas(doc:DrawingDocument,prefs:PaperPreferences,store:Sett
   const choice = starterNames.find(item => item === name);
   if (choice) addStarter(doc,choice);
   return doc;
-}
+};
