@@ -42,11 +42,13 @@
 .drawing .drawing-page canvas {
   position:absolute; inset:0; width:100%; height:100%; max-width:none; touch-action:none;
 }
-.drawing .drawing-page {
+.drawing .artboard > :is(.drawing-page,svg) {
   position:relative;
   grid-area:1/1;
   height:auto;
   max-width:none;
+}
+.drawing .drawing-page {
   touch-action:none;
   background:var(--check);
   outline:1px solid var(--color-rule);
@@ -67,12 +69,12 @@
 .drawing .opening-header .notice { position:absolute; inset:var(--header) 0 auto; z-index:1; padding:6px 12px; background:var(--color-paper); }
 .drawing[data-welcome=true] .desk { background:var(--color-paper); }
 .drawing[data-welcome=true] .drawing-page { outline:none; }
-.drawing .wing-guide { grid-area:1/1; pointer-events:none; }
+.drawing .wing-guide { pointer-events:none; }
 .drawing[data-example=true][data-full=false] .artboard { --inset:0px; inset:0 var(--rail) var(--welcome-space); }
 .drawing[data-device=desktop][data-example=true][data-full=false] .artboard { top:-24px; }
 .drawing[data-device=tablet][data-example=true][data-full=false] .artboard { top:-30px; }
-.drawing[data-example=true] :is(.drawing-page,.wing-guide) { max-width:960px; }
-.drawing[data-device=tablet][data-example=true] :is(.drawing-page,.wing-guide) { max-width:880px; }
+.drawing[data-example=true] .artboard { --page-limit:960px; }
+.drawing[data-device=tablet][data-example=true] .artboard { --page-limit:880px; }
 .drawing .welcome { position:absolute; inset:auto 0 0; height:var(--welcome-space); padding-top:12px; }
 .drawing .desk:has(.tool-options) .welcome { display:none; }
 
@@ -146,7 +148,7 @@
 .drawing[data-device=phone][data-example=true][data-full=false] .artboard {
   --inset:0px; inset:0 0 var(--welcome-space);
 }
-.drawing[data-device=phone][data-example=true] :is(.drawing-page,.wing-guide) { max-width:570px; }
+.drawing[data-device=phone][data-example=true] .artboard { --page-limit:570px; }
 .drawing[data-device=phone] .welcome { padding-top:0; }
 .drawing[data-device=phone] .welcome h1 { font-size:clamp(24px,7.7vw,30px); }
 .drawing[data-device=phone] .desk:has(>.starters) .artboard { bottom:calc(var(--dock) + 124px); }

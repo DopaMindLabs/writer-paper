@@ -135,6 +135,23 @@ export const Tablet: Story = {
 
 export const TabletWelcome:Story={...Welcome,decorators:Tablet.decorators,globals:Tablet.globals};
 
+export const TabletZoomed:Story={
+  ...TabletWelcome,
+  play:async ({canvas})=>{
+    const surface=canvas.getByLabelText('Drawing surface');
+    const paper=surface.parentElement;
+    if (!paper) throw new Error('Missing drawing page');
+    const width=paper.getBoundingClientRect().width;
+    for (let i=0;i<10;i++) {
+      await fireEvent.wheel(surface,{ctrlKey:true,deltaY:-1});
+      await new Promise(resolve=>requestAnimationFrame(resolve));
+    }
+    await waitFor(()=>expect(paper.getBoundingClientRect().width).toBeCloseTo(width*8,0));
+    await expect(Math.abs(surface.clientWidth-surface.getBoundingClientRect().width)).toBeLessThan(1);
+    await expect(canvas.getByText('Draw the other half')).toBeVisible();
+  },
+};
+
 export const TabletQuickMenu:Story={
   ...Tablet,
   play:async context=>{

@@ -37,6 +37,7 @@ function listen(fn: () => void) {
   return () => window.removeEventListener('resize',fn);
 }
 export const fit = {zoom:1,x:0,y:0,flipped:false};
+export const clampZoom = (value:number) => Math.min(8,Math.max(0.1,value));
 
 function useDrawing(props:DrawingProps) {
   const {initial, save, frame:current = 0, item} = props;
@@ -159,7 +160,7 @@ export function useWorkspace(props:DrawingProps) {
     if (id === 'brush' && tools.settings.tool === 'brush') open(bars.minimal ? 'size' : 'brushes');
     else { tools.set({tool:id}); close(); }
   }
-  const zoom = (amount:number) => move(old => ({...old,zoom:Math.min(8,Math.max(0.1,amount))}));
+  const zoom = (amount:number) => move(old => ({...old,zoom:clampZoom(amount)}));
   function settings(changes:Partial<PaperPreferences>) {
     const next = {...prefs,...changes};
     setPrefs(next);
