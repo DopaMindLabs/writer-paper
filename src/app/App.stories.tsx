@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import { App } from './App';
-import { notes, StoryPages, studio } from './storyPages';
+import { notes, StoryPages, studio } from '@/app/storybook/storyPages.fixture';
 
 const meta = {
   title: 'Sketchbook/App',

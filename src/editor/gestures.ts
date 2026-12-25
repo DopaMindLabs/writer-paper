@@ -4,7 +4,7 @@ import {
   type Layer, type Mark, type Paper, type Sample, type Symmetry, type Ruler,
 } from '@dopamindlabs/writer-paper/drawing';
 import { modes, type ToolId, type OptionSet } from './tools';
-import { hasOption } from '../workspace/options';
+import { hasOption } from '@/shared/utils/options';
 
 type StrokeSettings = {mode:'freehand'|'steady'|'tidy'; steadiness:number; snapAngles:boolean};
 

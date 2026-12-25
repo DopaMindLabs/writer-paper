@@ -1,13 +1,14 @@
 import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { brush, createDrawing, type DrawingDocument, type Adjustments, type BrushPreset, type Mark } from '@dopamindlabs/writer-paper/drawing';
 import type { Capture } from '@dopamindlabs/writer-paper/drawing/export';
-import { readElements } from './elements';
-import { topActions, type TopAction } from '../workspace/bars/TopBar';
-import type { Page, Batch } from '../app/pages';
+import { readElements } from '@/features/layers/services';
+import { topActions, type TopAction } from './topActions';
+import type { Page, Batch } from '@/core/storage/pages';
 import { defaults, type Settings } from './gestures';
-import type { FocusPlan, StarterName, ToolId } from './tools';
-import { preferences, SettingsStorage, storePreferences } from './preferences';
-import type { PaperPreferences } from './preferences';
+import type { ToolId } from './tools';
+import type { FocusPlan } from '@/features/focus';
+import type { StarterName } from '@/features/templates/data';
+import { preferences, SettingsStorage, storePreferences, type PaperPreferences } from '@/features/settings/services';
 
 export interface DrawingProps {
   initial: DrawingDocument;
