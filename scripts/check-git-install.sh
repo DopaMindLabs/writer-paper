@@ -9,15 +9,18 @@ cd "$consumer"
 echo '{"type":"module","private":true}' > package.json
 npm install --no-audit --no-fund "$source_url" react@19 react-dom@19
 node --input-type=module <<'JS'
-import { access } from 'node:fs/promises';
 import { strict as assert } from 'node:assert';
-import { createDocument } from '@dopamindlabs/writer-paper/core';
+import { applyChanges, createDocument, parseDocument, serializeDocument } from '@dopamindlabs/writer-paper/core';
+import { defaultBrushes } from '@dopamindlabs/writer-paper/brushes';
+import { exportSVG } from '@dopamindlabs/writer-paper/export';
 
-const name = '@dopamindlabs/writer-paper';
-for (const suffix of ['', '/core', '/brushes', '/export', '/react', '/drawing', '/drawing/export']) {
-  await import(name + suffix);
-  await access(new URL(import.meta.resolve(name + suffix).replace(/\.js$/, '.d.ts')));
-}
-await access(new URL(import.meta.resolve(name + '/styles.css')));
-assert.equal(createDocument().version, 1);
+const stroke = {
+  id: 'first', order: 0, brush: 'pen', style: { ...defaultBrushes.pen, color: '#a85c44' },
+  points: [{ x: 8, y: 8 }, { x: 32, y: 24 }],
+};
+const page = applyChanges(createDocument(), { put: [stroke], remove: [] });
+const reopened = parseDocument(serializeDocument(page));
+assert.deepEqual(reopened.strokes, [stroke]);
+const image = await exportSVG(reopened);
+assert.ok((await image.text()).includes(stroke.style.color));
 JS

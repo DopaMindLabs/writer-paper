@@ -1,0 +1,33 @@
+import { Meta, ColorPalette, ColorItem, Typeset } from '@storybook/addon-docs/blocks';
+import { inks } from '@/features/handwriting';
+import { defaultBrushes } from '@dopamindlabs/writer-paper/brushes';
+
+<Meta title="Guides/Foundations" />
+
+# Visual foundations
+
+## Ink and paper
+
+The colour picker offers six inks. The drawing engine supplies a separate default style for each instrument. These swatches read from the same values as the controls and engine.
+
+<ColorPalette>
+  <ColorItem title="Drawing inks" subtitle="Brush colour choices" colors={Object.fromEntries(inks)} />
+  <ColorItem title="Starting colours" subtitle="Before a custom colour is chosen" colors={Object.fromEntries(Object.entries(defaultBrushes).map(([name, brush]) => [name, brush.color]))} />
+</ColorPalette>
+
+A ring marks the active swatch. Pair a pressed state with an accessible name so choosing ink never depends on colour alone.
+Check the [high-contrast surface](?path=/story/paper-handwriting--high-contrast) before changing how ink appears on paper.
+
+## Type and hierarchy
+
+Use Georgia for the wordmark. Keep controls in the system font so they match the platform. Page titles use 16 px semibold, controls use 14 px and secondary status text uses 12 px.
+
+<Typeset fontFamily="Georgia, serif" fontSizes={[23]} fontWeight={700} sampleText="Writer Paper" />
+<Typeset fontFamily="system-ui, sans-serif" fontSizes={[16]} fontWeight={600} sampleText="Alpine study" />
+<Typeset fontFamily="system-ui, sans-serif" fontSizes={[14, 12]} sampleText="Your pages · Recent" />
+
+## Responsive layout
+
+On wide screens, centre the tools above the drawing and the brush settings below it. Keep history and paper guides in opposite corners. At 940 px and below, the header drops the wordmark text. At 720 px and below, history and guides move down towards the drawing hand. Test short landscape windows as well as portrait phones.
+
+Use the actual [drawing tools](?path=/story/sketchbook-tools--pen) to check spacing, focus outlines and hit areas. The selected tool has a dark fill. The lighter pressed state marks independent settings such as finger drawing.

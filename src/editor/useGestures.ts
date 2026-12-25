@@ -1,7 +1,7 @@
 import { useEffect, useRef, type PointerEvent } from 'react';
 import { distance, type Coord } from '@dopamindlabs/writer-paper/drawing';
 import type { Workspace } from './useWorkspace';
-import type { PaperPreferences } from './preferences';
+import type { PaperPreferences } from '@/features/settings/services';
 
 type Gesture = keyof PaperPreferences['gestures'];
 function activate(w:Workspace,gesture:Gesture,point:Coord) {

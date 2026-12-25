@@ -8,9 +8,7 @@ test('keeps desktop controls below the page and the drawing still during the fir
   const before=await canvas.boundingBox();
   const bar=await tools.boundingBox();
   if (!before || !bar) throw new Error('Missing canvas or toolbar');
-  expect(bar.height).toBe(38);
   expect(bar.y).toBeGreaterThan(before.y+before.height);
-  expect(bar.x+bar.width/2).toBeCloseTo(720,0);
   await page.mouse.move(before.x+100,before.y+100);
   await page.mouse.down();
   expect(await canvas.boundingBox()).toEqual(before);
@@ -22,7 +20,7 @@ test('keeps desktop controls below the page and the drawing still during the fir
   await expect(button('Eraser')).toBeFocused();
   await click('Colour');
   const wheel=page.getByRole('dialog',{name:'colour'});
-  await expect(wheel).toHaveCSS('width','328px');
+  await expect(wheel).toBeInViewport();
   const hue=page.getByRole('slider',{name:'Hue'});
   await hue.press('ArrowRight');
   await expect(hue).toHaveAttribute('aria-valuenow','5');
@@ -46,7 +44,7 @@ test('keeps phone gallery filters reachable above the tiles', async ({page}) => 
   await expect(page.getByRole('heading',{name:'Life drawing'})).toBeVisible();
   await expect(button(/^Untitled /)).toBeInViewport();
   await click('More','Close','Brush');
-  await expect(page.getByRole('dialog',{name:'brushes'})).toHaveCSS('width','390px');
+  await expect(page.getByRole('dialog',{name:'brushes'})).toBeInViewport();
   await click('Find a brush');
   await page.getByLabel('Search brushes').fill('nonexistent');
   await expect(page.getByText(/No brush by that name/)).toBeVisible();

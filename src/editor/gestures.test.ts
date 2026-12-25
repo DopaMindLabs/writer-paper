@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest';
 import { makeLayer, newCanvas, validateDrawing } from '@dopamindlabs/writer-paper/drawing';
 import { box, changeOption, defaults, draw, revise, selection } from './gestures';
-import { addStarter, openCanvas, preferences, rememberStarter, storePreferences } from './preferences';
+import { addStarter, openCanvas, preferences, rememberStarter, storePreferences } from '@/features/settings/services';
 
 const points = [{x:40,y:40,pressure:0.6},{x:70,y:60,pressure:0.8},{x:90,y:90,pressure:0.6}];
 function setup() {
