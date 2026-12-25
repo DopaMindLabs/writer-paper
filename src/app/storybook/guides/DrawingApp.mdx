@@ -1,0 +1,57 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Drawing app" />
+
+# Drawing app
+
+Try the [first opening](?path=/story/sketchbook-drawing--welcome), the [working canvas](?path=/story/sketchbook-drawing--canvas) or the [gallery](?path=/story/sketchbook-drawing--gallery). They use the same controls and drawing engine as the standalone app. The individual stories below let you test one control at a time.
+
+- What the app does: [Functional spec](?path=/docs/guides-functional-spec--docs)
+- How it looks: [Design guide](?path=/docs/guides-design-guide--docs)
+- Every approved screen, as HTML: [Screens](?path=/docs/screens-canvas-and-tools--docs)
+- Parts that are drawn but not in React yet: [Parts to build](?path=/docs/parts-to-build-layers-and-elements--docs)
+
+## Compare the app with its design
+
+| Approved screen | Working React example |
+| --- | --- |
+| [X1 · First open](?path=/story/screens-starting-and-paper--first-open) | [Desktop](?path=/story/sketchbook-drawing--welcome) and [phone](?path=/story/sketchbook-drawing--phone-welcome) |
+| Butterfly | [Sunset garden](?path=/story/sketchbook-drawing--butterfly), [Moonlit garden](?path=/story/sketchbook-drawing--moonlit-butterfly), [Rose garden](?path=/story/sketchbook-drawing--pink-butterfly) and [moonlit tracing guide](?path=/story/sketchbook-drawing--blue-butterfly) |
+| [A · Drawing](?path=/story/screens-canvas-and-tools--drawing) | [Canvas](?path=/story/sketchbook-drawing--canvas), [tablet](?path=/story/sketchbook-drawing--tablet) and [phone](?path=/story/sketchbook-drawing--phone) |
+| Top bar | [Switch panels](?path=/story/drawing-app-bars-top-bar--in-the-editor), [Adjust](?path=/story/sketchbook-drawing--adjust), [Layers](?path=/story/sketchbook-drawing--layers) and [Guides](?path=/story/sketchbook-drawing--guides) |
+| More | [Desktop](?path=/story/sketchbook-drawing--more), [tablet](?path=/story/sketchbook-drawing--tablet-more) and [phone](?path=/story/sketchbook-drawing--phone-more) |
+| R1 · Pen button | [Quick menu](?path=/story/sketchbook-drawing--tablet-quick-menu) |
+| R3 and R4 · Tablet panels | [Layers](?path=/story/sketchbook-drawing--tablet-layers) and [Brushes](?path=/story/sketchbook-drawing--tablet-brushes) |
+| Zoom | [Inspect fine strokes](?path=/story/sketchbook-drawing--zoomed) or [the butterfly at 800% on a tablet](?path=/story/sketchbook-drawing--tablet-zoomed) |
+| [D · Brushes](?path=/story/screens-brushes-and-colour--brushes) | [Brush previews](?path=/story/sketchbook-drawing--brushes) |
+| [F1 · Colour](?path=/story/screens-brushes-and-colour--colour) | [Colour wheel](?path=/story/sketchbook-drawing--colour-wheel) |
+| [B · Gallery](?path=/story/screens-gallery-and-search--gallery) | [Desktop](?path=/story/sketchbook-drawing--gallery), [tablet](?path=/story/sketchbook-drawing--tablet-gallery) and [phone](?path=/story/sketchbook-drawing--phone-gallery) |
+| [O · Preferences](?path=/story/screens-buttons-and-layouts--preferences) | [Open Preferences from More](?path=/story/sketchbook-drawing--preferences) |
+
+Compare [Size and opacity](?path=/story/sketchbook-drawing--size-and-opacity) on [tablet](?path=/story/sketchbook-drawing--tablet-size) and [phone](?path=/story/sketchbook-drawing--phone-size). The preview follows the current brush. Successful saves stay silent. Try a [failed save](?path=/story/sketchbook-drawing--save-failed) or [deletion with Undo](?path=/story/sketchbook-drawing--deleted).
+
+[Minimal](?path=/story/sketchbook-drawing--minimal) leaves four tools on the page. Open the [pen controls](?path=/story/sketchbook-drawing--minimal-pen) or the [remaining tools in More](?path=/story/sketchbook-drawing--minimal-more).
+
+In [Buttons and menus](?path=/story/drawing-app-windows-preferences--buttons-and-menus), each tool can appear once and at least one stays on the bar. The layout places **Move canvas** and **Layers** separately.
+
+Try [editing the second frame](?path=/story/drawing-app-panels-layers--second-frame). Layer actions from the menu and keyboard apply to the frame on screen. The [Blend menu](?path=/story/drawing-app-panels-layers--editing) shows the selected layer’s blend mode.
+
+Start [Focus with no time limit](?path=/story/sketchbook-drawing--untimed-focus) to keep just the chosen tools on screen. The timer only runs when you pick a duration.
+
+## Find a part
+
+| Group | Parts |
+| --- | --- |
+| Canvas | [Drawing surface](?path=/docs/drawing-app-canvas--docs) |
+| Controls | [Icon button](?path=/docs/drawing-app-controls-icon-button--docs), [slider](?path=/docs/drawing-app-controls-slider--docs), [switch](?path=/docs/drawing-app-controls-switch--docs), [chips](?path=/docs/drawing-app-controls-chips--docs) [notices](?path=/docs/drawing-app-controls-notice--docs) and other small pieces |
+| Bars | [First open](?path=/story/drawing-app-bars-welcome--desktop), [drawing tools](?path=/docs/drawing-app-bars-toolbar--docs), [tool options](?path=/docs/drawing-app-bars-tool-options--docs), [size and opacity](?path=/docs/drawing-app-panels-size-and-opacity--docs), [top bar](?path=/docs/drawing-app-bars-top-bar--docs) |
+| Panels | [Brushes](?path=/docs/drawing-app-panels-brushes--docs), [colour](?path=/docs/drawing-app-panels-colour--docs), [layers](?path=/docs/drawing-app-panels-layers--docs), [adjust](?path=/docs/drawing-app-panels-adjust--docs), [guides](?path=/docs/drawing-app-panels-guides--docs), [flipbook](?path=/docs/drawing-app-panels-flipbook--docs) |
+| Windows | [Layouts](?path=/docs/drawing-app-windows-layouts--docs), [New canvas](?path=/docs/drawing-app-windows-new-canvas--docs), [export](?path=/docs/drawing-app-windows-export--docs), [focus](?path=/docs/drawing-app-windows-focus--docs), [brush editor](?path=/docs/drawing-app-windows-brush-editor--docs), [preferences](?path=/docs/drawing-app-windows-preferences--docs) |
+| Gallery | [Heading](?path=/docs/drawing-app-gallery-heading--docs), [Canvas tile](?path=/docs/drawing-app-gallery-canvas-tile--docs), [side list](?path=/docs/drawing-app-gallery-side-list--docs) |
+
+## Build a part
+
+1. Start from its screen or its story in Parts to build. The HTML shows sizes, order and words. Its inline styles are not for copying.
+2. Wrap it in Surface. Its `touch` setting makes targets 44 px for tablets and phones, and `theme` switches to dark.
+3. Build the component in the feature that owns it, such as `src/features/brushes/components`. Use Writer UI for icons and common controls. Connect the component to the workspace in `src/editor`.
+4. Write a story with its normal, empty and failed states, then remove its story from Parts to build.

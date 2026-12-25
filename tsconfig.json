@@ -12,7 +12,7 @@
     "skipLibCheck": true,
     "verbatimModuleSyntax": true,
     "paths": { "@/*": ["./src/*"] },
-    "types": ["node", "vitest/globals", "vite/client"]
+    "types": ["node", "vitest/globals", "@testing-library/jest-dom/vitest"]
   },
-  "include": ["src", "test", ".storybook/*.ts", "vite.config.ts", "playwright*.ts", "e2e"]
+  "include": ["src", "scripts/*.test.ts", ".storybook/*.ts", "vite.config.ts", "playwright*.ts", "e2e"]
 }

@@ -9,7 +9,7 @@ clearing data or moving to another device.
 
 ## Standalone apps
 
-Use Node.js 24 and npm ci. All targets share src/app and src/main.tsx.
+Use Node.js 24 and `npm ci`. All targets start from `src/main.tsx`.
 On first open, finish the illustrated butterfly or choose **Blank canvas**.
 **Another drawing** cycles through the sunset, moonlit and rose gardens.
 The butterfly and your ink are separate editable layers. The first stroke saves the drawing
@@ -40,7 +40,7 @@ the handwriting editor. Use **Pages → New drawing** to return to drawing.
   SVG embeds an image. PDF can include all frames. JSON imports are limited
   to 64 MB. Handwriting keeps its own JSON, PNG and vector SVG exports.
 
-Section 3 of the [functional spec](src/guides/functional-spec.md) records
+Section 3 of the [functional spec](src/app/storybook/guides/functional-spec.md) records
 what is connected and which approved designs still need implementation.
 
 | Target | Commands | Output |
@@ -139,6 +139,39 @@ Desktop and mobile commands use `npm run build:native` to populate
 `native-dist/` without a web manifest or service worker. CI checks the native
 output and exercises installation, offline drawing and update timing in Chromium.
 
+## Source structure
+
+Paper follows [Writer’s feature-first layout](https://github.com/DopaMindLabs/writer/tree/d48bb715f5df333ae35fd1761e0a5ff6e661e4f4/src).
+Start with the feature that owns the behaviour. For example, the gallery keeps its
+components, stories and tests in `src/features/gallery/components` and its selection
+and undo logic in `src/features/gallery/hooks`.
+
+| Folder | Responsibility |
+| --- | --- |
+| `src/app` | App composition, screens, global styles and Storybook guides and references |
+| `src/features` | Brushes, canvas, colour, drawing, export, flipbook, focus, gallery, handwriting, installation, layers, settings and templates |
+| `src/editor` | Workspace state, canvas rendering, tools and gestures used across features |
+| `src/core` | The embeddable drawing and handwriting engine in `src/core/engine`, device storage and offline support |
+| `src/shared` | Paper controls, hooks and utilities used by multiple features |
+
+Import another feature from its `index.ts` with a path such as `@/features/gallery`.
+The small entry points `layers/services`, `settings/services` and `templates/data`
+let storage and editor code use the same logic without loading the screens.
+ESLint checks these boundaries in `scripts/featureImports.mjs`.
+
+The standalone app and Storybook use [Writer UI](https://github.com/DopaMindLabs/writer-ui)
+for design tokens, buttons, inputs, chips, swatches, switch rows and icons. Import Lucide
+icons from `@dopamindlabs/writer-ui/icons` and `IconButton` from
+`@dopamindlabs/writer-ui/icon`. Add missing icons in Writer UI first. Pin its full
+Git commit in `devDependencies` and commit the updated lockfile. The embeddable
+package keeps its existing public entry points and has no Writer UI dependency.
+
+Writer UI groups launcher artwork by platform under `@dopamindlabs/writer-ui/icons`.
+Vite and Storybook serve the `brush-` files from `web` without the prefix to keep
+installed icon URLs stable. Tauri uses the brush artwork in `desktop`. Capacitor
+copies the resources from `android` and `ios` and uses `desktop/brush.png` for
+the splash screen. Update the artwork in Writer UI and refresh the Git pin here.
+
 ## Coverage checks
 
 Run `npm ci` with Node.js 24 and `npx playwright install chromium` first.
@@ -153,7 +186,8 @@ GitHub Actions runs both checks on pull requests, pushes to `develop` and
 `npm run check` includes the unit check. Vitest maps the package entry points
 to TypeScript. CI separately installs the compiled package from Git. Writer's
 unit minimums are 98.2% lines, 97.09% statements, 96.73% functions and 92.01%
-branches. The standalone `src/app` files must also reach 95% on each measure.
+branches. The standalone app must also reach 95% on each measure across
+`app`, `features`, `editor`, device storage, offline support and shared runtime code.
 
 The browser check builds the PWA and Storybook in `coverage-web/` with web
 source maps. Release archives and Vercel use a separate build. The report
@@ -170,20 +204,20 @@ CI rejects uncommitted increases and never rewrites the baseline.
 ## Storybook design reference
 
 The approved HTML screens in **Screens** define how Paper looks. The **Drawing app**
-stories and the standalone app use the same React controls from `src/workspace`.
+stories and the standalone app use the same feature components and shared controls.
 **Sketchbook → Drawing** connects them to the editor with an in-memory gallery.
-The app owns input, drawing state and storage in `src/editor` and `src/app`.
+The editor owns input and drawing state. Device storage lives in `src/core/storage`.
 Web and native builds exclude Storybook, fixtures and the HTML references.
 
 Run `npm ci` with Node.js 24, then `npm run storybook` and open
 [Start here](http://localhost:6006/?path=/docs/guides-start-here--docs).
 
 - **Guides** covers typography, ink colours, responsive layouts and accessibility.
-  It also holds the [functional spec](src/guides/functional-spec.md) and
-  [design guide](src/guides/design-guide.md) of the new standalone drawing app.
-- **Screens** shows its 114 approved screens as HTML, from `src/screens/html`.
+  It also holds the [functional spec](src/app/storybook/guides/functional-spec.md) and
+  [design guide](src/app/storybook/guides/design-guide.md) of the new standalone drawing app.
+- **Screens** shows its 114 approved screens as HTML, from `src/app/storybook/screens/html`.
 - **Parts to build** shows the parts of those screens that have no React version yet.
-- **Drawing app** shows the shared React components in `src/workspace`.
+- **Drawing app** shows the shared React components in `src/features`.
 - **Primitives** shows button and input variants, sizes and disabled states.
 - **Paper** documents the reusable handwriting surface and embedded toolbar.
 - **Sketchbook** demonstrates the app, drawing tools, library and export dialog.
@@ -193,8 +227,7 @@ Run `npm run check` to build the library and both sites, lint, type-check and
 run tests. Use `npm run build-storybook` to build the reference separately in
 `storybook-static/`. The GitHub Actions artifact
 contains the Storybook archive. Serve its contents over HTTP to browse it.
-Button and Input come from [Writer](https://github.com/DopaMindLabs/writer/tree/f34b1bf/src/components/ui)
-and are covered by LICENSE. See NOTICE.md for the library’s licensing status.
+See [NOTICE.md](NOTICE.md) for the library’s licensing status.
 
 ## Use in another project
 

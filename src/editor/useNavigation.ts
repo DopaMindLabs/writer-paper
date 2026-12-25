@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useLayoutEffect, useRef, type PointerEvent }
 import { distance, type Coord } from '@dopamindlabs/writer-paper/drawing';
 import { clampZoom, fit, type Workspace } from './useWorkspace';
 import { useGestures } from './useGestures';
-import { editLayer, type LayerAction } from '../workspace/panels/layerEdits';
+import { editLayer, type LayerAction } from '@/features/layers/services';
 import type { ToolId } from './tools';
 
 const shortcuts:Record<string,ToolId> = {b:'brush',e:'eraser',s:'select',u:'shapes',g:'fill',t:'text'};

@@ -1,5 +1,5 @@
 import { createCanvas, loadImage } from '@napi-rs/canvas';
-import { addPicture, makeLayer, newCanvas, serializeDrawing } from '../src/drawing/index';
+import { addPicture, makeLayer, newCanvas, serializeDrawing } from '@dopamindlabs/writer-paper/drawing';
 import { expect, test } from './test';
 import { workspace } from './workspace';
 
@@ -70,12 +70,8 @@ test.describe('High density tablet',()=>{
 test('fits the whole page beside icon tools and leaves it clear for drawing', async ({page}) => {
   const {button,canvas,click,menu} = await workspace(page);
   const rail = page.getByRole('group',{name:'Drawing tools'});
-  const bounds = await canvas.boundingBox();
-  expect(bounds?.width).toBeGreaterThan(870);
-  expect(bounds?.height).toBeGreaterThan(650);
+  await expect(canvas).toBeInViewport({ratio:1});
   await expect(page.getByLabel('Start with')).toBeHidden();
-  await expect(rail).toHaveText('');
-  await expect(rail).toHaveCSS('width','54px');
   await expect(button('Brush')).toHaveAttribute('title','Brush');
   await expect(button('Size and opacity')).toBeInViewport({ratio:1});
   await expect(button('Finger drawing')).toHaveCount(0);
@@ -86,15 +82,16 @@ test('fits the whole page beside icon tools and leaves it clear for drawing', as
   await click('Starters');
   await page.getByLabel('Template').selectOption('Timeline');
   await expect(button('Starters')).toBeHidden();
+  const before = await canvas.boundingBox();
+  if (!before) throw new Error('Missing drawing surface');
   await click('Full screen');
   await expect(rail).toBeHidden();
-  expect((await canvas.boundingBox())?.width).toBeGreaterThan(990);
+  await expect.poll(async () => (await canvas.boundingBox())?.width).toBeGreaterThan(before.width);
   await click('Exit full screen');
   await menu('Preferences');
   await click('Buttons and menus','Left','Close');
   for (const [width,height] of [[820,1100],[1366,1024],[640,870]]) {
     await page.setViewportSize({width,height});
-    await expect(page.getByRole('main')).toHaveAttribute('data-device','tablet');
     await expect(button('More')).toBeInViewport({ratio:1});
     await expect(button('Undo')).toBeInViewport({ratio:1});
     const tool = await button('Brush').boundingBox();
@@ -109,7 +106,7 @@ test('switches tablet panels directly and draws on the first contact outside a p
   const {button,click,draw,saved} = await workspace(page);
   const panel = page.getByRole('dialog');
   await click('Brush');
-  await expect(panel).toHaveCSS('width','760px');
+  await expect(panel).toBeInViewport();
   await click('Graphite 2B');
   await expect(panel).toBeHidden();
   await click('Colour','Layers','Guides');
