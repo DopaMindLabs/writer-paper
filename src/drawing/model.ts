@@ -126,6 +126,7 @@ const bucket = z.strictObject({
 });
 const mark = z.discriminatedUnion('kind', [shape, text, picture, stroke, bucket]);
 
+export const marksSchema = z.array(mark).max(25000);
 const balance = z.tuple([
   z.number().min(-1).max(1),
   z.number().min(-1).max(1),
@@ -175,10 +176,10 @@ const layer = z.strictObject({
   label: colour.optional(),
   mask: path.optional(),
   adjust: adjustment.optional(),
-  marks: z.array(mark).max(25000),
+  marks: marksSchema,
 });
 const frame = z.strictObject({ layers: z.array(layer).min(1).max(256) });
-const paper = z.strictObject({
+export const paperSchema = z.strictObject({
   style: z.enum(['blank', 'dots', 'ruled', 'grid']),
   spacing: size,
   strength: unit,
@@ -201,7 +202,7 @@ const schema = z.strictObject({
   dpi: z.number().min(1).max(9600),
   infinite: z.boolean(),
   background: colour.or(z.literal('transparent')),
-  paper,
+  paper: paperSchema,
   frames: z.array(frame).min(1).max(1000),
   fps: z.number().min(1).max(120),
   loop: z.boolean(),
@@ -222,7 +223,7 @@ export type BrushPreset = z.infer<typeof brushSchema>;
 export type Sample = z.infer<typeof sample>;
 export type Coord = z.infer<typeof point>;
 export type Matrix = z.infer<typeof matrix>;
-export type Paper = z.infer<typeof paper>;
+export type Paper = z.infer<typeof paperSchema>;
 export type Adjustments = z.infer<typeof adjustment>;
 export type Bitmap = z.infer<typeof bitmap>;
 

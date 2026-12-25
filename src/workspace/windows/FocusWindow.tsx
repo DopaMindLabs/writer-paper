@@ -1,0 +1,58 @@
+import { Brush, Eraser, Layers, Lasso, Palette, Paintbrush, SwatchBook, Undo2 } from 'lucide-react';
+import { useState } from 'react';
+import { Action } from '../controls/Action';
+import { Chips } from '../controls/Chips';
+import { Field } from '../controls/Field';
+import { Switch } from '../controls/Switch';
+import { Window } from '../controls/Window';
+import { optionNames } from '../options';
+
+const durations = { 'No limit': null, '5 min': 5, '15 min': 15, '25 min': 25, '30 min': 30, '45 min': 45, '60 min': 60 };
+const times = optionNames(durations);
+const icons = { Brush, Eraser, Colour: Palette, Size: Paintbrush, 'Colour strip':SwatchBook, Undo: Undo2, Layers, Select: Lasso };
+const tools = optionNames(icons);
+
+export interface FocusPlan {
+  readonly goal: string;
+  /** Null means no limit. */
+  readonly minutes: number | null;
+  readonly tools: readonly (keyof typeof icons)[];
+  readonly fadeLayers: boolean;
+  readonly showTime: boolean;
+}
+
+export interface FocusWindowProps {
+  goal?: string;
+  onStart: (plan: FocusPlan) => void;
+  onClose: () => void;
+}
+
+/** One goal, few tools. Everything else leaves the screen until it ends. */
+export const FocusWindow = ({ goal: first = '', onStart, onClose }: FocusWindowProps) => {
+  const [goal, aim] = useState(first);
+  const [time, limit] = useState<(typeof times)[number]>('No limit');
+  const [kept, keep] = useState<readonly (keyof typeof icons)[]>(['Brush', 'Eraser', 'Colour', 'Undo']);
+  const [fadeLayers, fade] = useState(false);
+  const [showTime, show] = useState(true);
+  return (
+    <Window title="Focus" onClose={onClose} className="w-[520px] max-w-full"
+      footer={<Action kind="primary" onClick={() => {
+          onStart({ goal: goal.trim(), minutes: durations[time], tools: kept, fadeLayers, showTime });
+        }}>Start</Action>}>
+      <div className="flex flex-col gap-6 overflow-y-auto p-6">
+        <Field label="One thing to draw" value={goal} maxLength={120} onChange={aim} />
+        <div><h3 className="caption mb-2">For</h3><Chips label="For" options={times} value={time} onChange={limit} /></div>
+        <div>
+          <h3 className="caption mb-2">Keep on screen</h3>
+          <Chips label="Keep on screen" options={tools} value={kept} icons={icons} onChange={(tool) => {
+            keep(kept.includes(tool) ? kept.filter((item) => item !== tool) : [...kept, tool]);
+          }} />
+        </div>
+        <div>
+          <Switch label="Fade the other layers" checked={fadeLayers} onChange={fade} />
+          <Switch label="Show time" checked={showTime} onChange={show} />
+        </div>
+      </div>
+    </Window>
+  );
+};

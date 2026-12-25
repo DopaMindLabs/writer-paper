@@ -11,6 +11,7 @@ export type {
 } from './types.js';
 export {
   createDocument,
+  normalize as validateDocument,
   parseDocument,
   serializeDocument,
   applyChanges,

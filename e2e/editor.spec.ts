@@ -1,14 +1,14 @@
 import type { Page } from '@playwright/test';
-import { expect, reload, test } from './test';
+import { handwriting, expect, reload, test } from './test';
 
 function button(page: Page, name: string) {
   return page.getByRole('button', {name, exact:true});
 }
 
 async function newPage(page: Page) {
-  await page.goto('/');
+  await handwriting(page);
   await button(page, 'New page').click();
-  await expect(page.getByText('Saved', {exact:true})).toBeVisible();
+  await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
 }
 
 test('customises a brush, lassos a stroke and restores deleted ink', async ({page}) => {
@@ -59,7 +59,7 @@ test('customises a brush, lassos a stroke and restores deleted ink', async ({pag
 });
 
 test('rejects invalid imports and keeps pages on cancellation or deletion failure', async ({page}) => {
-  await page.goto('/');
+  await handwriting(page);
   await button(page, 'Pages').click();
   const dialog = page.getByRole('dialog');
   await expect(button(page, 'Delete Alpine study')).toBeDisabled();
@@ -102,8 +102,8 @@ test('retries a failed save and recovers the new title after reopening', async (
     };
   });
   await page.getByLabel('Page title').fill('Recovery');
-  await page.getByRole('button', {name:/Retry or export/}).click();
-  await expect(page.getByText('Saved', {exact:true})).toBeVisible();
+  await page.getByRole('button', {name:'Try again'}).click();
+  await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
   await reload(page);
   await expect(page.getByLabel('Page title')).toHaveValue('Recovery');
 });
@@ -130,24 +130,24 @@ test('shows a recovery message for corrupt local metadata without replacing the 
 });
 
 test('keeps an untitled page intact when a backup exceeds the import limit', async ({page}) => {
-  await page.goto('/');
+  await handwriting(page);
   await page.getByLabel('Page title').fill('');
-  await expect(page.getByText('Saved', {exact:true})).toBeVisible();
+  await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
   await button(page, 'Pages').click();
   await page.getByLabel('Import JSON').evaluate(input => {
     if (!(input instanceof HTMLInputElement)) throw new Error('Missing file input');
     const transfer = new DataTransfer();
-    transfer.items.add(new File([new ArrayBuffer(32 * 1024 * 1024 + 1)], 'large.json'));
+    transfer.items.add(new File([new ArrayBuffer(64 * 1024 * 1024 + 1)], 'large.json'));
     input.files = transfer.files;
     input.dispatchEvent(new Event('change', {bubbles:true}));
   });
-  await expect(page.getByRole('alert')).toContainText('32 MB');
+  await expect(page.getByRole('alert')).toContainText('64 MB');
   await button(page, 'Untitled').click();
   await expect(page.getByLabel('Page title')).toHaveValue('');
 });
 
 test('allows an editable backup when a canvas redraw fails', async ({page}) => {
-  await page.goto('/');
+  await handwriting(page);
   await expect(button(page, 'Zoom in')).toBeVisible();
   await page.evaluate(() => {
     const original = CanvasRenderingContext2D.prototype.resetTransform;

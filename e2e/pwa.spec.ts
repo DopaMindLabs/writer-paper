@@ -1,8 +1,8 @@
 import { chromium, type Page } from '@playwright/test';
-import { expect, flush, reload, test, track } from './test';
+import { handwriting, expect, flush, reload, test, track } from './test';
 
 async function openReady(page: Page) {
-  await page.goto('/');
+  await handwriting(page);
   await page.getByRole('button', {name: 'Pages', exact: true}).click();
   await expect(page.getByText('Ready to use offline')).toBeVisible();
   await page.getByRole('button', {name: 'Close'}).click();
@@ -82,7 +82,7 @@ test('draws offline, restores local ink on a cold launch and exports it', async 
   await page.mouse.down();
   await page.mouse.move(500, 360, {steps: 10});
   await page.mouse.up();
-  await expect(page.getByText('Saved', {exact:true})).toBeVisible();
+  await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
   await flush(page);
   await page.close();
   const next = await track(await context.newPage());
@@ -149,7 +149,7 @@ test('allows an editable backup when the browser blocks service workers', async 
   await page.addInitScript(() => {
     navigator.serviceWorker.register = async () => { throw new Error('Service worker disabled'); };
   });
-  await page.goto('/');
+  await handwriting(page);
   await page.getByRole('button', {name:'Pages', exact:true}).click();
   await expect(page.getByText('Offline access unavailable')).toBeVisible();
   await page.getByRole('button', {name:'Close'}).click();
@@ -166,7 +166,7 @@ test('recognises iOS standalone mode even without an active offline worker', asy
       value: async () => new EventTarget(),
     });
   });
-  await page.goto('/');
+  await handwriting(page);
   await page.getByRole('button', {name:'Pages', exact:true}).click();
   await expect(page.getByText('Offline access unavailable')).toBeVisible();
   await expect(page.getByText('How to install')).toHaveCount(0);

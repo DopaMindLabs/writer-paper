@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { SettingsStorage } from '../editor/preferences';
 import { createDocument } from '@dopamindlabs/writer-paper/core';
 import { App } from './App';
 import { landscape } from './example';
@@ -9,13 +11,17 @@ export const notes: Page = { id: 'notes', title: 'Field notes', modified: 2, pap
 
 // App owns its current page list. Never open IndexedDB from a story.
 export function StoryPages({ initial = [study, notes], fail = false }: {initial?: Page[]; fail?: boolean}) {
-  return <App initial={initial} store={{
-    read: async () => initial,
-    save: async () => {
-      if (fail) throw new Error('Simulated storage error');
-    },
-    remove: async () => undefined,
-  }}/>;
+  const [memory] = useState(() => new Map<string,string>());
+  return <SettingsStorage value={{getItem:key => memory.get(key) ?? null,setItem:(key,value) => memory.set(key,value)}}>
+    <App initial={initial} store={{
+      batch:async () => undefined,
+      read: async () => initial,
+      save: async () => {
+        if (fail) throw new Error('Simulated storage error');
+      },
+      remove: async () => undefined,
+    }}/>
+  </SettingsStorage>;
 }
 
 export const studio = { layout: 'fullscreen', controls: { disable: true } };

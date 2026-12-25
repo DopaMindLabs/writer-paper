@@ -1,7 +1,8 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { FilePlus2, Upload, Trash2, X, Files, FilePenLine } from 'lucide-react';
+import { newCanvas } from '@dopamindlabs/writer-paper/drawing';
+import { Layers, FilePlus2, Upload, Trash2, X, Files, FilePenLine } from 'lucide-react';
 import { Button } from '../components/ui/Button';
-import { fromFile } from './files';
+import { fromFile, maxImportMB } from './files';
 import { page, type Page } from './pages';
 
 type Props = { children?: ReactNode; pages: Page[]; select: (p: Page) => void; remove: (id: string) => Promise<void> };
@@ -22,17 +23,20 @@ export function Library({children, pages, select, remove}: Props) {
       <header><h2>Your pages</h2><button aria-label="Close" onClick={() => dialog.current?.close()}><X/></button></header>
       <div className="actions">
         <Button kind="bare" className="solid" onClick={() => open(page())}><FilePlus2/> New page</Button>
+        <Button kind="bare" onClick={() => open(page('Drawing', newCanvas({width:1200, height:900})))}>
+          <Layers/> New drawing
+        </Button>
         <label className="import"><Upload/> Import JSON
           <input type="file" aria-label="Import JSON" accept=".json,application/json" onChange={event => {
             const file = event.target.files?.[0];
             event.target.value = '';
-            if (file) fromFile(file).then(open).catch(() => report('Choose a valid Paper v1 JSON file up to 32 MB.'));
+            if (file) fromFile(file).then(open).catch(() => report('Choose a valid Paper v1 or v2 JSON file up to '+maxImportMB+' MB.'));
           }}/>
         </label>
       </div>
       {error && <p role="alert">{error}</p>}
       {pages.map(item => <div className="row" key={item.id}>
-        <button onClick={() => open(item)}><FilePenLine/><span>{item.title || 'Untitled'}</span></button>
+        <button onClick={() => open(item)}>{item.paper.version === 2 ? <Layers/> : <FilePenLine/>}<span>{item.title || 'Untitled'}</span></button>
         {confirm === item.id ? <>
           <button onClick={() => request('')}>Cancel</button>
           <button className="danger" onClick={() => {

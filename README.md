@@ -2,17 +2,46 @@
 
 Standalone handwriting controller, React surface and drawing library extracted
 from [Writer PR #307](https://github.com/DopaMindLabs/writer/tree/7e5b804e770c4dae721a028558f40e17b3a00552/packages/writer-paper).
-The standalone sketchbook uses the same public API as Writer. Each installation
-saves pages locally in IndexedDB. Start a blank page with + or edit the example.
-Use Pages to reopen, delete or import a page. Export JSON for editable backups
-and PNG or SVG for sharing. Clearing app data removes local pages. There is no
-account or automatic sync between installations.
+The standalone app and Writer use the same public drawing and handwriting APIs.
+Each installation saves canvases and pages in IndexedDB. Clearing app data removes
+these local copies. Export a Paper file (JSON) for an editable backup before
+clearing data or moving to another device.
 
 ## Standalone apps
 
 Use Node.js 24 and npm ci. All targets share src/app and src/main.tsx.
-The sketchbook edits version 1 handwriting pages. The version 2 drawing API
-remains available separately to library consumers.
+On first open, finish the illustrated butterfly or choose **Blank canvas**.
+**Another drawing** cycles through the sunset, moonlit and rose gardens.
+The butterfly and your ink are separate editable layers. The first stroke saves the drawing
+without moving the paper. Open **Gallery** to switch canvases, search typed text
+and tags or import JSON. **Gallery options** includes handwritten pages and installation. Existing pages open in
+the handwriting editor. Use **Pages → New drawing** to return to drawing.
+
+- Tap the active **Brush** to choose a preset. Open **Size and opacity** beside
+  **Colour** to see a sample stroke as you adjust it. On tablets the icon-only toolbar
+  sits opposite your drawing hand. Change finger input in **Preferences**.
+  Pinch around a detail to enlarge it. **Fit canvas** brings the page back.
+  Touch and hold or press the pen button for the quick menu. Choose **Move canvas**
+  there or in **More** to pan with one pointer.
+  **Starters** offers templates and pictures on a blank page.
+- Use the drawing tools for brush strokes, shapes, fills, selection and text.
+  Open **More** for pictures, annotations, focus, preferences and flipbooks.
+  Phones put additional drawing tools in **More tools**.
+- **Layers** and **Adjust** affect the current frame. The guide panel controls
+  paper, rulers and symmetry. **More → Canvas size → Paper settings** sets
+  line colour, snapping and export visibility on the open canvas.
+  **Preferences** sets the paper defaults for new canvases.
+- In **Gallery**, use **Select several** to tag, move, duplicate, export or delete
+  canvases. Undo a deletion in the gallery within ten seconds.
+- Choose **More → Layouts → Minimal** for Pen, Eraser, Colour and Undo.
+  Press the active Pen again for Pencil, Marker, Size and Opacity.
+  Other tools remain available in **More**.
+- **Export** offers Paper, PNG, JPEG, SVG, PSD, TIFF, PDF and BMP. A drawing
+  SVG embeds an image. PDF can include all frames. JSON imports are limited
+  to 64 MB. Handwriting keeps its own JSON, PNG and vector SVG exports.
+
+Section 3 of the [functional spec](src/guides/functional-spec.md) records
+what is connected and which approved designs still need implementation.
 
 | Target | Commands | Output |
 | --- | --- | --- |
@@ -103,7 +132,7 @@ The development server and Storybook do not register a service worker.
 
 The service worker caches only the built app files. The browser stores drawings
 separately in IndexedDB. An update waits until all open Paper windows close.
-Finish editing, confirm the header says Saved and close all windows to apply it.
+Finish editing, resolve any save failure and close all windows to apply the update.
 Export a backup if a save fails. Clearing site data removes local drawings.
 
 Desktop and mobile commands use `npm run build:native` to populate
@@ -140,11 +169,21 @@ CI rejects uncommitted increases and never rewrites the baseline.
 
 ## Storybook design reference
 
-Storybook is the source of truth for components, visual foundations and interaction
-guides. Run `npm ci` with Node.js 24, then `npm run storybook` and open
+The approved HTML screens in **Screens** define how Paper looks. The **Drawing app**
+stories and the standalone app use the same React controls from `src/workspace`.
+**Sketchbook → Drawing** connects them to the editor with an in-memory gallery.
+The app owns input, drawing state and storage in `src/editor` and `src/app`.
+Web and native builds exclude Storybook, fixtures and the HTML references.
+
+Run `npm ci` with Node.js 24, then `npm run storybook` and open
 [Start here](http://localhost:6006/?path=/docs/guides-start-here--docs).
 
 - **Guides** covers typography, ink colours, responsive layouts and accessibility.
+  It also holds the [functional spec](src/guides/functional-spec.md) and
+  [design guide](src/guides/design-guide.md) of the new standalone drawing app.
+- **Screens** shows its 114 approved screens as HTML, from `src/screens/html`.
+- **Parts to build** shows the parts of those screens that have no React version yet.
+- **Drawing app** shows the shared React components in `src/workspace`.
 - **Primitives** shows button and input variants, sizes and disabled states.
 - **Paper** documents the reusable handwriting surface and embedded toolbar.
 - **Sketchbook** demonstrates the app, drawing tools, library and export dialog.
@@ -206,6 +245,9 @@ The drawing imports below expose the tools to a host.
 The host supplies controls, input samples, fonts, camera or file access and storage.
 The new model uses `DrawingDocument` version 2. Keep these files separate from
 notebook JSON. Neither parser converts the other format.
+For already decoded JSON, use `validateDocument` from `/core` for handwriting
+(version 1) and `validateDrawing` from `/drawing` for layered drawings
+(version 2). The gallery rejects missing and unknown versions.
 
 ```ts
 import {
@@ -291,6 +333,10 @@ override these choices. Use `layers: [0, 2]` or
 Use `exportLayers` for separate PNG, PSD or TIFF files. It returns an array
 of `{index, name, blob}` in layer order. With `transparent: true`, `trim: true`
 crops empty edges. PDF and PSD encoders load on demand.
+
+For live previews, `renderOverlay(ctx, marks, {scale})` paints new marks on
+an existing 2D context. Restore the last committed frame before each preview.
+Use the full renderer for effects that rely on layer order or underlying pixels.
 
 The renderer defaults to a browser canvas. Tests can pass a compatible
 `canvas(width, height)` factory. Render at most 24 million pixels per canvas
