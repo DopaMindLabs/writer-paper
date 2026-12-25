@@ -186,10 +186,12 @@ test('maps taps, touch and hold, pen gestures and pinch to the chosen tools', as
   await touch(3);
   await touch(0);
   await expect(button('Undo')).toBeEnabled();
+  const width = () => canvas.locator('..').evaluate(el => el.getBoundingClientRect().width);
+  const initial = await width();
   await touch(2);
   await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[points[0],{...points[1],x:600}]});
   await touch(0);
-  await expect(canvas.locator('..')).toHaveAttribute('style',/scale\(2\.3/);
+  await expect.poll(width).toBeCloseTo(initial*2.3,0);
   await menu('Fit canvas');
   await touch(1);
   const radial = page.getByRole('group',{name:'Quick menu'});

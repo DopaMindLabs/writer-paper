@@ -265,6 +265,27 @@ it('repaints the visible part of the drawing when the desk changes size',async (
   expect(save).not.toHaveBeenCalled();
 });
 
+it('follows the visible part of a magnified browser window as it scrolls',async ()=>{
+  const viewport=Object.assign(new EventTarget(),{offsetLeft:10,offsetTop:20,width:480,height:270,scale:2});
+  vi.stubGlobal('visualViewport',viewport);
+  vi.stubGlobal('devicePixelRatio',2);
+  const {surface,save}=mount();
+  const desk=surface.closest('.artboard');
+  if (!desk) throw new Error('Missing artboard');
+  desk.getBoundingClientRect=surface.getBoundingClientRect;
+  await act(frame);
+  const region=()=>vi.mocked(renderDrawing).mock.calls.at(-1)?.[1];
+  expect(region()).toMatchObject({scale:2,view:{x:0,y:0,width:992,height:572}});
+  viewport.offsetLeft=490;
+  viewport.offsetTop=290;
+  act(()=>{ viewport.dispatchEvent(new Event('scroll')); });
+  expect(region()).toMatchObject({scale:2,view:{x:928,y:508,width:992,height:572}});
+  viewport.scale=1;
+  act(()=>{ viewport.dispatchEvent(new Event('resize')); });
+  expect(region()).toMatchObject({scale:1,view:{x:0,y:0,width:1920,height:1080}});
+  expect(save).not.toHaveBeenCalled();
+});
+
 it('uses the pen menu for canvas actions and switches from a selection to its layer mask',()=>{
   const {surface,save}=mount();
   const quick=(name:string)=>{
@@ -303,6 +324,34 @@ it('fades other layers during focus without changing their saved opacity', async
   expect(save.mock.calls.at(-1)?.[0].frames[0].layers[0].opacity).toBe(1);
 });
 
+it('keeps pinch moves that arrive before the previous animation frame has committed', () => {
+  const {surface}=mount();
+  const desk=surface.closest('.artboard');
+  if (!desk) throw new Error('Missing artboard');
+  Object.assign(desk,{setPointerCapture:vi.fn(),hasPointerCapture:()=>true});
+  const touch=(pointerId:number,clientX:number)=>({pointerId,clientX,pointerType:'touch',clientY:100});
+  fireEvent.pointerDown(surface,touch(1,100));
+  fireEvent.pointerDown(surface,touch(2,200));
+  act(()=>{
+    fireEvent.pointerMove(surface,touch(2,250));
+    frame();
+    fireEvent.pointerMove(surface,touch(2,400));
+    frame();
+  });
+  fireEvent.pointerUp(surface,touch(2,400));
+  fireEvent.pointerUp(surface,touch(1,100));
+  expect(surface.parentElement?.style.getPropertyValue('--zoom')).toBe('3');
+  expect(surface.parentElement?.style.left).toBe('780px');
+});
+
+it('applies each zoom step in a burst of trackpad events',()=>{
+  const {surface}=mount();
+  act(()=>{
+    for (let i=0;i<10;i++) fireEvent.wheel(surface,{ctrlKey:true,deltaY:-1});
+  });
+  expect(surface.parentElement?.style.getPropertyValue('--zoom')).toBe('8');
+});
+
 it('interrupts drawing for pinch, wheel zoom and panning', () => {
   const {surface,save} = mount();
   const desk = surface.parentElement?.parentElement;
@@ -317,7 +366,8 @@ it('interrupts drawing for pinch, wheel zoom and panning', () => {
   fireEvent.pointerUp(surface,touch(2,330));
   fireEvent.pointerUp(surface,touch(1,130));
   expect(held.size).toBe(2);
-  expect(surface.parentElement?.style.transform).toContain('scale(2');
+  expect(surface.parentElement?.style.getPropertyValue('--zoom')).toBe('2');
+  expect(surface.parentElement?.style.left).toBe('360px');
   expect(save).not.toHaveBeenCalled();
   fireEvent.wheel(desk,{ctrlKey:true,deltaY:-1});
   fireEvent.wheel(desk,{metaKey:true,deltaY:1});

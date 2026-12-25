@@ -1,8 +1,71 @@
+import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { addPicture, makeLayer, newCanvas, serializeDrawing } from '../src/drawing/index';
 import { expect, test } from './test';
 import { workspace } from './workspace';
 
 test.use({hasTouch:true,viewport:{width:1024,height:768}});
+
+// Check what the browser actually presents, including any compositing blur.
+async function checkStrokeEdge(screenshot:Buffer) {
+  const image=await loadImage(screenshot);
+  const ctx=createCanvas(image.width,image.height).getContext('2d');
+  ctx.drawImage(image,0,0);
+  const row=ctx.getImageData(0,image.height/2,image.width,1).data;
+  const red=row.filter((_,i)=>i%4===0);
+  expect(red.filter(value=>value<45).length).toBeGreaterThan(8);
+  expect(red.filter(value=>value>235).length).toBeGreaterThan(60);
+  expect(red.filter(value=>value>=45 && value<=235).length).toBeLessThanOrEqual(8);
+}
+
+test.describe('High density tablet',()=>{
+  test.use({deviceScaleFactor:2,isMobile:true});
+  for (const welcome of [true,false]) {
+    test('lays out the canvas at pinch size for '+(welcome?'the butterfly':'a new stroke'),async ({page})=>{
+      const {canvas,draw,saved}=await workspace(page,welcome);
+      if (!welcome) {
+        await draw(0.35,0.65);
+        await saved();
+      }
+      const paper=canvas.locator('..');
+      const width=()=>paper.evaluate(el=>el.getBoundingClientRect().width);
+      const start=await paper.boundingBox();
+      if (!start) throw new Error('Missing drawing page');
+      const client=await page.context().newCDPSession(page);
+      const finger={
+        x:Math.round(start.x+start.width*(welcome?497/1160:0.5)),
+        y:Math.round(start.y+start.height*(welcome?455/780:0.5)),id:1,
+      };
+      const points=(gap:number)=>[finger,{...finger,x:finger.x+gap,id:2}];
+      await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points(55)});
+      await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:points(440)});
+      await expect.poll(width).toBeCloseTo(start.width*8,0);
+      const geometry=()=>canvas.evaluate((el:HTMLCanvasElement)=>{
+        const displayed=el.getBoundingClientRect().width;
+        return {stretch:Math.abs(el.clientWidth-displayed),density:el.width/displayed,pixels:el.width*el.height};
+      });
+      await expect.poll(geometry).toMatchObject({density:expect.closeTo(2,1)});
+      expect((await geometry()).stretch).toBeLessThan(1);
+      if (!welcome) {
+        const clip={x:finger.x-48,y:finger.y-4,width:96,height:8};
+        await checkStrokeEdge(await page.screenshot({clip,scale:'device'}));
+      }
+      await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      expect((await geometry()).pixels).toBeLessThan(6020000);
+      if (welcome) expect(await page.locator('.wing-guide').boundingBox()).toEqual(await paper.boundingBox());
+      await expect(page.getByText('Could not draw',{exact:false})).toHaveCount(0);
+    });
+  }
+  test('redraws visible ink at the magnified browser density',async ({page})=>{
+    const {canvas,draw}=await workspace(page);
+    await draw();
+    const client=await page.context().newCDPSession(page);
+    const density=()=>canvas.evaluate((el:HTMLCanvasElement)=>el.width/el.getBoundingClientRect().width);
+    await client.send('Emulation.setPageScaleFactor',{pageScaleFactor:2});
+    await expect.poll(density).toBeCloseTo(4,1);
+    await client.send('Emulation.setPageScaleFactor',{pageScaleFactor:1});
+    await expect.poll(density).toBeCloseTo(2,1);
+  });
+});
 
 test('fits the whole page beside icon tools and leaves it clear for drawing', async ({page}) => {
   const {button,canvas,click,menu} = await workspace(page);
@@ -106,12 +169,14 @@ test('keeps an off-centre pinch anchored and pans without drawing', async ({page
     return [(320-rect.left)/rect.width,(330-rect.top)/rect.height];
   });
   const start = await relative();
+  const width = () => canvas.locator('..').evaluate(el => el.getBoundingClientRect().width);
+  const initial = await width();
   const client = await page.context().newCDPSession(page);
   const points = [{x:320,y:330,id:1},{x:440,y:330,id:2}];
   await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points});
   await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[points[0],{...points[1],x:560}]});
   await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  await expect(canvas.locator('..')).toHaveAttribute('style',/scale\(2/);
+  await expect.poll(width).toBeCloseTo(initial*2,0);
   const end = await relative();
   expect(end[0]).toBeCloseTo(start[0],2);
   expect(end[1]).toBeCloseTo(start[1],2);

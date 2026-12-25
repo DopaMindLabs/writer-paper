@@ -195,7 +195,8 @@ Engine: ready. `newCanvas`, `paperSize` and `snapToPaper`.
 Screens: [A](../screens/html/a-drawing.html), [A3](../screens/html/a3-a-change-could-not-be-saved.html), [R23](../screens/html/r23-tablet-a-change-could-not-be-saved.html), [S22](../screens/html/s22-phone-a-change-could-not-be-saved.html), [P](../screens/html/p-full-screen-dark.html), [R1](../screens/html/r1-tablet-drawing.html), [R10](../screens/html/r10-tablet-upright.html), [S2](../screens/html/s2-phone-drawing.html)
 
 - Two fingers move, zoom and turn the canvas. On a computer, Space and drag moves it, and Ctrl or ⌘ with the wheel zooms.
-- Zoom redraws visible marks at the display density within a six megapixel preview budget. Flood fills retain the full page so a fill that starts offscreen still reaches the viewport. Imported pictures keep their original detail.
+- During a pinch, the page and tracing guide resize together. Paper redraws the visible marks at the new size before displaying each frame. The same behaviour applies to the welcome illustration and new drawings.
+- The preview accounts for screen density and browser magnification within a six megapixel budget. Flood fills retain the full page so a fill that starts offscreen still reaches the viewport. Imported pictures keep their original detail.
 - Zoom goes from 10% to 800%. Tapping the number goes back to 100%. Fit canvas shows all of it.
 - Full screen hides the bars and frame strip. Its own button or Escape brings it back.
 - Flip view mirrors the screen to check a drawing. It never changes the drawing.

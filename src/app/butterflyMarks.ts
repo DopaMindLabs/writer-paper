@@ -7,13 +7,14 @@ export function point(x:number,y:number):Coord {
 }
 
 // Each contour starts with a point, then control points and an end for each cubic.
-// Short petals need fewer vertices than the long arcs around the wing.
+// For n equal steps the cubic's chord error is at most 3 * bend / (4 * n²).
+// Allow for rounding to hundredths and 8× zoom on a 2× tablet screen.
 function curve([x,y,...rest]:number[]) {
   const path=[point(x,y)];
   for (let i=0;i<rest.length;i+=6) {
     const [a,b,c,d,u,v]=rest.slice(i,i+6);
-    const length=Math.hypot(a-x,b-y)+Math.hypot(c-a,d-b)+Math.hypot(u-c,v-d);
-    const steps=Math.min(32,Math.ceil(Math.sqrt(length)));
+    const bend=Math.max(Math.hypot(x-2*a+c,y-2*b+d),Math.hypot(a-2*c+u,b-2*d+v));
+    const steps=Math.max(1,Math.min(128,Math.ceil(Math.sqrt(32*bend))));
     for (let step=1;step<=steps;step++) {
       const t=step/steps, r=1-t;
       path.push(point(r**3*x+3*r*r*t*a+3*r*t*t*c+t**3*u,r**3*y+3*r*r*t*b+3*r*t*t*d+t**3*v));

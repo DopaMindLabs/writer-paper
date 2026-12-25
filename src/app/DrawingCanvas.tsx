@@ -40,6 +40,7 @@ function commit(w:Workspace, stroke:Stroke) {
 function usePreview(w:Workspace) {
   const pending = useRef(0);
   const view = useRef<ReturnType<typeof previewFrame> | null>(null);
+  const placement = useRef(w.view);
   const {doc,active,frame,ids,settings,onion,flipbook,adjust,focus} = w;
   const selecting = settings.tool === 'select';
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -62,19 +63,32 @@ function usePreview(w:Workspace) {
       cancelAnimationFrame(pending.current);
       pending.current = requestAnimationFrame(() => redraw());
     };
-    paint();
+    // Navigation already batches pointer moves per frame. Paint the new crop
+    // before the browser can show the previous pixels at the new page size.
+    if (placement.current !== w.view) {
+      placement.current = w.view;
+      view.current = null;
+      redraw();
+    } else paint();
     loadDrawingFonts(doc,frame,onion)?.then(paint, paint);
     return () => { live = false; cancelAnimationFrame(pending.current); };
   },[doc,active,frame,ids,selecting,onion,flipbook,adjust,focus,w.view]);
   useLayoutEffect(() => {
-    const page = canvas.current?.parentElement;
-    if (!page?.parentElement) return;
+    const desk = canvas.current?.closest('.artboard');
+    if (!desk) return;
     const resize = () => { view.current = null; redraw(); };
     const observer = new ResizeObserver(resize);
-    observer.observe(page);
-    observer.observe(page.parentElement);
+    observer.observe(desk);
+    const viewport = window.visualViewport;
+    viewport?.addEventListener('resize',resize);
+    viewport?.addEventListener('scroll',resize);
     window.addEventListener('resize',resize);
-    return () => { observer.disconnect(); window.removeEventListener('resize',resize); };
+    return () => {
+      observer.disconnect();
+      viewport?.removeEventListener('resize',resize);
+      viewport?.removeEventListener('scroll',resize);
+      window.removeEventListener('resize',resize);
+    };
   },[]);
   const stop = () => cancelAnimationFrame(pending.current);
   function schedule(stroke:Gesture) {
@@ -144,9 +158,12 @@ export function DrawingCanvas({w}:{w:Workspace}) {
   const nav = useNavigation(w,cancel);
   const {zoom,x,y,flipped} = w.view;
   const ratio = w.doc.width/w.doc.height;
+  // Give WebKit the final layout size. A scaled ancestor can magnify a
+  // composited canvas even when its backing store has enough pixels.
   const fit = {
-    aspectRatio:ratio, width:'min(100cqw - var(--inset), (100cqh - var(--inset)) * '+ratio+')',
-    transform:'translate('+x+'px,'+y+'px) scale('+(flipped ? -zoom : zoom)+','+zoom+')',
+    aspectRatio:ratio, left:x, top:y, '--zoom':zoom,
+    width:`calc(min(100cqw - var(--inset), (100cqh - var(--inset)) * ${ratio}, var(--page-limit, 100cqw)) * var(--zoom))`,
+    transform:flipped ? 'scale(-1,1)' : undefined,
   };
   return <div className="artboard" {...nav.bind}>
     <div className="drawing-page" style={fit}>

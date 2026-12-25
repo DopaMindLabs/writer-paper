@@ -54,11 +54,24 @@ export function paperBounds(canvas:HTMLCanvasElement) {
   return (canvas.parentElement ?? canvas).getBoundingClientRect();
 }
 
+// Browser magnification can change independently of Paper's own pinch zoom.
+// Crop to the part still on screen so the extra pixels fit the preview budget.
+function screenBounds(desk:DOMRect) {
+  const density = window.devicePixelRatio;
+  const viewport = window.visualViewport;
+  if (!viewport || viewport.scale <= 1) return {desk,density};
+  const left = Math.max(desk.left,viewport.offsetLeft);
+  const top = Math.max(desk.top,viewport.offsetTop);
+  const right = Math.min(desk.right,viewport.offsetLeft+viewport.width);
+  const bottom = Math.min(desk.bottom,viewport.offsetTop+viewport.height);
+  return {desk:new DOMRect(left,top,Math.max(0,right-left),Math.max(0,bottom-top)),density:density*viewport.scale};
+}
+
 export function previewFrame(w:Workspace, surface:HTMLCanvasElement) {
   const page = paperBounds(surface);
+  const desk = surface.closest('.artboard')?.getBoundingClientRect() ?? page;
   const {view,scale} = previewRegion(w.doc,{
-    page,desk:surface.closest('.artboard')?.getBoundingClientRect() ?? page,
-    flipped:w.view.flipped,density:window.devicePixelRatio,
+    page,flipped:w.view.flipped,...screenBounds(desk),
   },w.frame);
   const options = {preview:true,scale,view,frame:w.frame,
     onion:w.onion && w.flipbook ? {before:1,after:1,opacity:0.25} : undefined};

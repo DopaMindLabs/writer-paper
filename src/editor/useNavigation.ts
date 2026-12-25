@@ -1,6 +1,6 @@
-import { useEffect, useEffectEvent, useRef, type PointerEvent } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, type PointerEvent } from 'react';
 import { distance, type Coord } from '@dopamindlabs/writer-paper/drawing';
-import { fit, type Workspace } from './useWorkspace';
+import { clampZoom, fit, type Workspace } from './useWorkspace';
 import { useGestures } from './useGestures';
 import { editLayer, type LayerAction } from '../workspace/panels/layerEdits';
 import type { ToolId } from './tools';
@@ -65,34 +65,35 @@ const useKeys = (w:Workspace) => {
   return space;
 };
 
-type View = typeof fit;
-
 const usePan = (w:Workspace) => {
   const centre = useRef<Coord>({x:0,y:0});
-  const pending = useRef<View | null>(null);
+  // Pointer events can arrive after a frame is submitted but before React
+  // commits it. Accumulate from the latest gesture position across frames.
+  const latest = useRef(w.view);
   const frame = useRef(0);
   useEffect(() => () => cancelAnimationFrame(frame.current),[]);
   const start = (artboard:Element) => {
+    if (!frame.current) latest.current = w.view;
     const rect = artboard.querySelector('.drawing-page')?.getBoundingClientRect();
     if (rect) centre.current = {x:rect.left+rect.width/2-w.view.x,y:rect.top+rect.height/2-w.view.y};
   };
   const flush = () => {
+    if (!frame.current) return;
     cancelAnimationFrame(frame.current);
     frame.current = 0;
-    if (pending.current) w.move(pending.current);
-    pending.current = null;
+    w.move(latest.current);
   };
   const move = (previous:Coord,next:Coord,other?:Coord) => {
-    const old = pending.current ?? w.view;
+    const old = latest.current;
     const ratio = other ? distance(next,other)/Math.max(1,distance(previous,other)) : 1;
-    const zoom = Math.min(8,Math.max(0.1,old.zoom*ratio));
+    const zoom = clampZoom(old.zoom*ratio);
     // Scale around the old midpoint, then translate to the new midpoint.
     const delta = (k:'x'|'y') => {
       if (!other) return old[k]+next[k]-previous[k];
       const anchor = (other[k]+previous[k])/2-centre.current[k]-old[k];
       return old[k]+(next[k]-previous[k])/2+anchor*(1-zoom/old.zoom);
     };
-    pending.current = {...old,zoom,x:delta('x'),y:delta('y')};
+    latest.current = {...old,zoom,x:delta('x'),y:delta('y')};
     if (!frame.current) frame.current=requestAnimationFrame(flush);
   };
   return {start,move,flush};
@@ -112,9 +113,10 @@ function useWheelZoom(w:Workspace) {
   const zoom = useEffectEvent((event:WheelEvent) => {
     if (!event.ctrlKey && !event.metaKey) return;
     event.preventDefault();
-    w.zoom(w.view.zoom * (event.deltaY > 0 ? 0.8 : 1.25));
+    const factor = event.deltaY > 0 ? 0.8 : 1.25;
+    w.move(old => ({...old,zoom:clampZoom(old.zoom*factor)}));
   });
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node=ref.current;
     const wheel=(event:WheelEvent)=>zoom(event);
     node?.addEventListener('wheel',wheel,{passive:false});
