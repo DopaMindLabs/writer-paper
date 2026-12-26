@@ -1,3 +1,6 @@
+@use 'sass:map';
+@use '@dopamindlabs/writer-ui/palettes.scss' as ui;
+
 @import '@fontsource/geist/400.css';
 @import '@fontsource/geist/500.css';
 @import '@fontsource/geist/600.css';
@@ -6,16 +9,14 @@
 
 /* The shared Tailwind colours are scoped here, so Button and Input follow the theme. */
 .paper-ui {
-  --paper: light-dark(#fff, #111);
-  --paper-2: light-dark(#fafafa, #1a1a1a);
-  --ink: light-dark(#111, #f5f5f5);
-  --ink-2: light-dark(#404040, #c8c8c8);
-  --ink-3: light-dark(#737373, #9a9a9a);
-  --ink-4: light-dark(#737373, #9a9a9a);
-  --rule: light-dark(#e5e5e5, #2c2c2c);
-  --chosen: light-dark(#f0f0f0, #1f1f1f);
+  @each $name in paper, paper-2, ink, ink-2, rule {
+    --#{$name}: light-dark(#{map.get(ui.$light, $name)}, #{map.get(ui.$dark, $name)});
+  }
+  --ink-3: light-dark(#{map.get(ui.$light, ink-3)}, #9a9a9a);
+  --ink-4: var(--ink-3);
+  --edge: var(--ink-3);
+  --chosen: light-dark(#{map.get(ui.$light, rule-s)}, #{map.get(ui.$dark, rule-s)});
   --desk: light-dark(#f4f4f4, #0a0a0a);
-  --edge: light-dark(#737373, #9a9a9a);
   --thumb: 10px;
   --hit: 28px;
   --glyph: 16px;
@@ -23,9 +24,11 @@
   --header: 44px;
   --font-sans: Geist, system-ui, sans-serif;
   --serif: 'Source Serif 4', Georgia, serif;
-  --check: conic-gradient(#ececec 25%, #fff 0 50%, #ececec 0 75%, #fff 0) 0 0 / 8px 8px;
-  background: var(--paper);
-  color: var(--ink);
+  $tile: map.get(ui.$checkerboard, dark);
+  $base: map.get(ui.$checkerboard, light);
+  --check: conic-gradient(#{$tile} 25%, #{$base} 0 50%, #{$tile} 0 75%, #{$base} 0) 0 0 / 8px 8px;
+  background: ui.token(paper);
+  color: ui.token(ink);
   font: 13px/18px Geist, system-ui, sans-serif;
 }
 .paper-ui[data-theme='system'] { color-scheme: light dark; }

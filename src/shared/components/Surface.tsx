@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import '@/app/styles/surface.css';
+import './Surface.scss';
 
 export interface SurfaceProps {
   children?: ReactNode;
