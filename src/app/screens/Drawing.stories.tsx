@@ -106,12 +106,12 @@ export const ColourWheel: Story = {
   },
 };
 
-export const Preferences: Story = {
+export const Settings: Story = {
   render:Canvas.render,
   play:async ({canvas,userEvent})=>{
     await userEvent.click(canvas.getByRole('button',{name:'More'}));
-    await userEvent.click(await canvas.findByRole('menuitem',{name:'Preferences'}));
-    await expect(await canvas.findByRole('heading',{name:'Preferences'})).toBeVisible();
+    await userEvent.click(await canvas.findByRole('menuitem',{name:'Settings'}));
+    await expect(await canvas.findByRole('heading',{name:'Settings'})).toBeVisible();
   },
 };
 
@@ -236,7 +236,7 @@ export const More:Story={
     await studyColour(context);
     const {canvas,userEvent}=context;
     await userEvent.click(canvas.getByRole('button',{name:'More'}));
-    await waitFor(()=>expect(canvas.getByRole('menuitem',{name:'Preferences'})).toBeVisible());
+    await waitFor(()=>expect(canvas.getByRole('menuitem',{name:'Settings'})).toBeVisible());
   },
 };
 export const TabletMore:Story={...Tablet,play:More.play};

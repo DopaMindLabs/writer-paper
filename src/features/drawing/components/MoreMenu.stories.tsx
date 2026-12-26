@@ -18,8 +18,8 @@ type Story = StoryObj<typeof meta>;
 
 export const Desktop: Story = {
   play: async ({ canvas, userEvent, args }) => {
-    await userEvent.click(canvas.getByRole('menuitem', { name: 'Preferences' }));
-    await expect(args.onSelect).toHaveBeenCalledWith('Preferences');
+    await userEvent.click(canvas.getByRole('menuitem', { name: 'Settings' }));
+    await expect(args.onSelect).toHaveBeenCalledWith('Settings');
   },
 };
 export const Tablet: Story = {

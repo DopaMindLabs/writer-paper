@@ -47,7 +47,7 @@ it('creates flat and gradient fills and both typed and freehand annotations', ()
     settings.mode=changeOption(settings,'fill',name);
     mark('fill');
   }
-  for (const name of ['Box','Arrow','Scale bar','Draw around','Number','Highlight','Label']) {
+  for (const name of ['Box','Arrow','Scale bar','Freehand','Number','Highlight','Label']) {
     settings.mode=changeOption(settings,'annotate',name);
     mark('annotate');
   }

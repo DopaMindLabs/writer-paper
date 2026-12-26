@@ -466,10 +466,10 @@ it('previews focus on a phone, starts flipbooks and reopens preferences', async 
   click('More tools','Text');
   click('More','Adjust','Close','More','Full screen');
   click('Exit full screen');
-  menu('Preferences');
-  click('Buttons and menus','Left','Pen and touch');
+  menu('Settings');
+  click('Buttons','Left','Back','Pen and touch');
   fireEvent.click(screen.getByRole('switch',{name:'Show brush outline'}));
-  click('Close');
+  click('Back','Back');
   fireEvent.pointerMove(surface,{clientX:60,clientY:100});
   expect(document.querySelector('.brush-outline')).toBeVisible();
   fireEvent.pointerLeave(surface);
@@ -528,10 +528,10 @@ it('uses pen and touch preferences to undo, redo and open tools without drawing 
   click('Eraser');
   expect(screen.getByRole('button',{name:'Eraser'})).toHaveAttribute('aria-pressed','true');
   click('Brush');
-  menu('Preferences');
+  menu('Settings');
   click('Pen and touch');
   change('Pen button','Pick colour');
-  click('Close');
+  click('Back');
   fireEvent.pointerDown(surface,{pointerType:'pen',button:2});
   stroke(surface);
   expect(screen.getByRole('button',{name:'Colour'})).toHaveAttribute('title','Colour, #4499ff');
@@ -636,10 +636,10 @@ it('keeps a docked tablet panel open without dropping the pen', async () => {
 
 it('tunes a brush and uses its saved pressure, texture and variation settings', () => {
   const {surface,save}=mount();
-  menu('Preferences');
+  menu('Settings');
   click('Pen and touch');
   toggle('Draw with the pen only');
-  click('Close','Brush','Pencils','Find a brush');
+  click('Back','Brush','Pencils','Find a brush');
   change('Search brushes','graphite');
   click('Graphite 2B','Find a brush','Steady','Snap angles');
   slide('Steadiness',23);
@@ -690,16 +690,16 @@ it('samples palettes, edits colour channels and adjusts a chosen layer', () => {
 
 it('stores drawing preferences and applies custom dimensions without altering existing pages', async () => {
   const {save}=mount();
-  menu('Preferences');
+  menu('Settings');
   click('Grid','Green lines','Squiggle');
   slide('Spacing',39);
   slide('Strength',32);
   for (const name of ['Scale with the canvas','Snap to the lines','Show in exports']) toggle(name);
-  click('Buttons and menus','Move Text earlier','Remove Fill','Add Fill');
+  click('Buttons','Move Text earlier','Remove Fill','Add Fill');
   toggle('Hide while drawing');
   click('Pen and touch');
   toggle('Draw with the pen only');
-  click('Close');
+  click('Back');
   menu('New canvas');
   click(/^Screen /,'Portrait','Landscape');
   change('Unit','mm');
@@ -713,7 +713,7 @@ it('stores drawing preferences and applies custom dimensions without altering ex
   expect(save).not.toHaveBeenCalled();
   click('Gallery');
   await act(frame);
-  click('New tag','Close','Gallery','New album','Close','Gallery','Preferences','Close');
+  click('New tag','Close','Gallery','New album','Close','Gallery','Settings','Back');
 });
 
 it('reorders and joins layers, then edits the timing and order of frames', () => {
@@ -813,9 +813,9 @@ it('keeps a four-button Minimal bar and exposes the other tools through More', (
   click('Pick colour');
   stroke(surface);
   menu('Layouts');
-  click('Change buttons','Close');
+  click('Change buttons','Back');
   menu('Arrange buttons');
-  click('Close');
+  click('Back');
   menu('Layouts');
   click('Standard','Use Standard');
   expect(screen.getByLabelText('Canvas title')).toBeVisible();

@@ -25,7 +25,7 @@ test('places shapes, fills, styled text and annotations and switches back to ink
   await menu('Annotate');
   await click('Box');
   await draw();
-  await click('Draw around');
+  await click('Freehand');
   await draw();
   await click('Add picture','Close','Eraser','Soft edge');
   await draw();
@@ -200,11 +200,11 @@ test('maps taps, touch and hold, pen gestures and pinch to the chosen tools', as
   await radial.getByRole('button',{name:'Flip view'}).click();
   await expect(canvas.locator('..')).toHaveAttribute('style',/scale\(-1/);
   await menu('Fit canvas');
-  await menu('Preferences');
+  await menu('Settings');
   await click('Pen and touch');
   await toggle('Show brush outline','Draw with the pen only');
   await page.getByLabel('Pen button').selectOption('Pick colour');
-  await click('Close');
+  await click('Back');
   await canvas.hover();
   await expect(page.locator('.brush-outline')).toBeVisible();
   await canvas.dispatchEvent('pointerdown',{pointerType:'pen',button:2});

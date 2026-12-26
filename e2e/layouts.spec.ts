@@ -22,9 +22,9 @@ test('remembers Minimal and restores the standard controls from More',async ({pa
   await click('Pick colour');
   await page.getByLabel('Drawing surface').click();
   await menu('Layouts');
-  await click('Change buttons','Close');
+  await click('Change buttons','Back');
   await menu('Arrange buttons');
-  await click('Close');
+  await click('Back');
   await menu('Layouts');
   await click('Standard','Use Standard');
   await expect(button('Size and opacity')).toBeVisible();

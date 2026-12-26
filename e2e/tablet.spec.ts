@@ -88,8 +88,8 @@ test('fits the whole page beside icon tools and leaves it clear for drawing', as
   await expect(rail).toBeHidden();
   await expect.poll(async () => (await canvas.boundingBox())?.width).toBeGreaterThan(before.width);
   await click('Exit full screen');
-  await menu('Preferences');
-  await click('Buttons and menus','Left','Close');
+  await menu('Settings');
+  await click('Buttons','Left','Back');
   for (const [width,height] of [[820,1100],[1366,1024],[640,870]]) {
     await page.setViewportSize({width,height});
     await expect(button('More')).toBeInViewport({ratio:1});
