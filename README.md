@@ -19,18 +19,18 @@ the handwriting editor. Use **Pages → New drawing** to return to drawing.
 
 - Tap the active **Brush** to choose a preset. Open **Size and opacity** beside
   **Colour** to see a sample stroke as you adjust it. On tablets the icon-only toolbar
-  sits opposite your drawing hand. Change finger input in **Preferences**.
+  sits opposite your drawing hand. Change finger input in **Settings**.
   Pinch around a detail to enlarge it. **Fit canvas** brings the page back.
   Touch and hold or press the pen button for the quick menu. Choose **Move canvas**
   there or in **More** to pan with one pointer.
   **Starters** offers templates and pictures on a blank page.
 - Use the drawing tools for brush strokes, shapes, fills, selection and text.
-  Open **More** for pictures, annotations, focus, preferences and flipbooks.
+  Open **More** for pictures, annotations, focus, settings and flipbooks.
   Phones put additional drawing tools in **More tools**.
 - **Layers** and **Adjust** affect the current frame. The guide panel controls
   paper, rulers and symmetry. **More → Canvas size → Paper settings** sets
   line colour, snapping and export visibility on the open canvas.
-  **Preferences** sets the paper defaults for new canvases.
+  **Settings** sets the paper defaults for new canvases.
 - In **Gallery**, use **Select several** to tag, move, duplicate, export or delete
   canvases. Undo a deletion in the gallery within ten seconds.
 - Choose **More → Layouts → Minimal** for Pen, Eraser, Colour and Undo.
