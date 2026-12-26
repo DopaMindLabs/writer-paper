@@ -10,7 +10,7 @@ export interface SettingRowProps {
 
 /** The name at the left and its control at the right. */
 export const SettingRow = ({ label, disabled, children }: SettingRowProps) => (
-  <div className="setting-row">
+  <div className="setting-row" {...(disabled && { role: 'group', 'aria-disabled': true })}>
     <span className={cn('flex-1', disabled && 'opacity-40')}>{label}</span>
     {children}
   </div>

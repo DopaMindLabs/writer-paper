@@ -198,7 +198,7 @@ test('offers compact options and imports pictures on the phone', async ({page}) 
   await saved();
   await click('Gallery','New canvas');
   await expect(button(/^Screen/)).toBeVisible();
-  await click('Close');
+  await click('Back');
 });
 
 test('can export or retry after a failed save without losing the open canvas', async ({page}) => {

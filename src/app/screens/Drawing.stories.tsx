@@ -111,7 +111,7 @@ export const Settings: Story = {
   play:async ({canvas,userEvent})=>{
     await userEvent.click(canvas.getByRole('button',{name:'More'}));
     await userEvent.click(await canvas.findByRole('menuitem',{name:'Settings'}));
-    await expect(await canvas.findByRole('heading',{name:'Settings'})).toBeVisible();
+    await waitFor(()=>expect(canvas.getByRole('heading',{name:'Settings'})).toBeVisible());
   },
 };
 
