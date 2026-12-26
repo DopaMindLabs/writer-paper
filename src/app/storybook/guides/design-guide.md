@@ -43,6 +43,7 @@ hides the guide and keeps the centre of the butterfly still.
 | Body text | `--ink-2` | `text-ink-2` | `#404040` | `#c8c8c8` |
 | Main text, chosen button | `--ink` | `text-ink` | `#111111` | `#f5f5f5` |
 
+- `src/shared/components/Surface.scss` uses Writer UI’s Sass maps for light and dark colours. The same rules apply in the app and Storybook. Keep Tailwind directives in `src/app/styles/index.css`.
 - The canvas starts white in both themes. Dark changes the app, never the drawing.
 - `--ink-3` on `--desk` falls just short of the contrast text needs. Put captions on `--paper`, or use `--ink-2`.
 - No brown or beige backgrounds.
