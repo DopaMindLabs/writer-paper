@@ -63,3 +63,11 @@ export const Variation: Story = {
     await expect(angle).toHaveAttribute('aria-valuetext', '35%');
   },
 };
+export const TabletPage: Story = {
+  args: { page: true },
+  parameters: { layout: 'fullscreen', surface: { touch: true, pad: false, className: 'h-dvh' } },
+};
+export const PhonePage: Story = {
+  args: { page: true },
+  parameters: { layout: 'fullscreen', surface: { phone: true, pad: false, className: 'h-dvh w-[390px] max-w-full' } },
+};

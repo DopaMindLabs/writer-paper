@@ -1,6 +1,6 @@
 import {
   Blocks, Clapperboard, Copy, FlipVertical2, Focus, ImagePlus, LayoutTemplate, Move, Pencil, Proportions,
-  Settings, Tag,
+  Settings, Tags,
 } from '@dopamindlabs/writer-ui/icons';
 import { useState } from 'react';
 import { cn } from '@dopamindlabs/writer-ui/cn';
@@ -10,7 +10,7 @@ import { SearchBox } from '@/shared/components/controls/SearchBox';
 
 export const moreGroups = [
   [
-    { icon: Pencil, label: 'Rename' }, { icon: Copy, label: 'Duplicate' }, { icon: Tag, label: 'Tags' },
+    { icon: Pencil, label: 'Rename' }, { icon: Copy, label: 'Duplicate' }, { icon: Tags, label: 'Tags' },
     { icon: Proportions, label: 'Canvas size' },
   ],
   [
@@ -19,7 +19,7 @@ export const moreGroups = [
   ],
   [
     { icon: Focus, label: 'Focus' }, { icon: LayoutTemplate, label: 'Layouts' }, { icon: Move, label: 'Arrange buttons' },
-    { icon: Settings, label: 'Preferences' },
+    { icon: Settings, label: 'Settings' },
   ],
 ] as const;
 

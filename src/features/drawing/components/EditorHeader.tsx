@@ -21,7 +21,7 @@ export const EditorHeader = ({w}:{readonly w:Workspace}) => {
     {notice(w)}
     <ImportButton label="Import" onImport={file=>fromFile(file).then(select)
       .catch(()=>w.report('Could not open '+file.name+'. Choose a Paper JSON file.'))}/>
-    <IconButton variant="tool" label="Preferences" icon={Settings} onClick={()=>w.open('preferences')}/>
+    <IconButton variant="tool" label="Settings" icon={Settings} onClick={()=>w.open('settings')}/>
   </header>;
   return <TopBar title={item.title} onTitle={title=>select({...item,title})} notice={notice(w)}
     minimal={w.minimal} onBack={()=>w.open('gallery')} show={w.top}

@@ -17,4 +17,4 @@ export const NewCanvas: Story = { name: 'C · New canvas', args: { screen: 'c-ne
 export const Templates: Story = { name: 'X5 · Templates', args: { screen: 'x5-templates' } };
 export const PaperSwitch: Story = { name: 'X6 · Paper, switched while drawing', args: { screen: 'x6-paper-switched-while-drawing' } };
 export const PaperZoom: Story = { name: 'X7 · Zoomed in, paper scales with drawing', args: { screen: 'x7-zoomed-in-paper-scales-with-drawing' } };
-export const PaperPref: Story = { name: 'X8 · Preferences, paper', args: { screen: 'x8-preferences-paper' } };
+export const PaperPref: Story = { name: 'X8 · Settings, canvas', args: { screen: 'x8-settings-canvas' } };

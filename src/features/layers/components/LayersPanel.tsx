@@ -1,4 +1,4 @@
-import { CircleDashed, FolderPlus, Grid2x2Check, ImagePlus, Lock, Plus } from '@dopamindlabs/writer-ui/icons';
+import { Eclipse, FolderPlus, Grid2x2Check, ImagePlus, Lock, Plus } from '@dopamindlabs/writer-ui/icons';
 import { useState, type ReactNode } from 'react';
 import { makeLayer, type Coord, type DrawingDocument, type Layer } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@dopamindlabs/writer-ui/cn';
@@ -76,7 +76,7 @@ export const LayersPanel = (props:LayersPanelProps) => {
           <BlendChoice disabled={layer.locked} value={layer.blend} onChange={blend => change({blend})}/>
           <IconButton variant="tool" icon={Grid2x2Check} label="Lock transparency" active={layer.alphaLock}
             onClick={() => { change({ alphaLock: !layer.alphaLock }); }} />
-          <IconButton variant="tool" icon={CircleDashed} label="Mask selection" active={!!layer.mask}
+          <IconButton variant="tool" icon={Eclipse} label="Mask selection" active={!!layer.mask}
             disabled={layer.locked || !(props.selection || layer.mask)} onClick={()=>change({mask:layer.mask?undefined:props.selection})}/>
           <IconButton variant="tool" icon={Lock} label="Lock layer" active={layer.locked}
             onClick={() => { change({ locked: !layer.locked }); }} />

@@ -34,5 +34,5 @@ export const Dots: Story = {
 export const Preferences:Story={args:{compact:false,onGuide:undefined}};
 export const PaperOnly: Story = {
   args: { onGuide: undefined, dpi: undefined },
-  parameters: { surface: { touch: true, className: 'w-[390px]' } },
+  parameters: { surface: { phone: true, className: 'w-[390px]' } },
 };

@@ -26,7 +26,7 @@ export interface DrawingProps {
   children?: ReactNode;
 }
 
-type Panel = 'quick' | 'recording' | 'elements' | 'size' | 'layouts' | 'arrange' | 'rename' | 'dimensions' | 'guides' | 'adjust' | 'more' | 'layers' | 'export' | 'fullScreen' | 'starters' | 'brushes' | 'colour' | 'editor' | 'tools' | 'preferences' | 'gallery' |
+type Panel = 'quick' | 'recording' | 'elements' | 'size' | 'layouts' | 'arrange' | 'rename' | 'dimensions' | 'guides' | 'adjust' | 'more' | 'layers' | 'export' | 'fullScreen' | 'starters' | 'brushes' | 'colour' | 'editor' | 'tools' | 'settings' | 'gallery' |
   'new' | 'focus' | 'picture' | 'scan' | 'tags' | null;
 const viewport = (): 'phone' | 'tablet' | 'desktop' => window.innerWidth < 640 ? 'phone' :
   window.innerWidth <= 1440 && navigator.maxTouchPoints > 0 ? 'tablet' : 'desktop';
@@ -165,7 +165,7 @@ export function useWorkspace(props:DrawingProps) {
   function settings(changes:Partial<PaperPreferences>) {
     const next = {...prefs,...changes};
     setPrefs(next);
-    if (!storePreferences(next,storage)) drawing.report('Preferences could not be saved on this device.');
+    if (!storePreferences(next,storage)) drawing.report('Settings could not be saved on this device.');
   }
   return {...drawing,...tools,anchor,pointAt,props,device,...bars,panel,open,close,tool,full,expand,view,move,zoom,focus,concentrate,
     storage,elements,setElements,prefs,preferences:settings,starting,start,starter,chooseStarter,painting,mark};

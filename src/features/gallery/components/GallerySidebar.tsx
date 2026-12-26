@@ -17,7 +17,7 @@ export interface GallerySidebarProps {
   onOpen: (name: string) => void;
   query: string;
   onQuery: (query: string) => void;
-  onAction: (action: 'New canvas' | 'New album' | 'New tag' | 'Preferences') => void;
+  onAction: (action: 'New canvas' | 'New album' | 'New tag' | 'Settings') => void;
   /** Takes the place of albums and tags while searching. */
   filters?: ReactNode;
   extra?: ReactNode;
@@ -30,7 +30,7 @@ export const GallerySidebar = (props: GallerySidebarProps) => {
     const Icon = icon;
     return (
       <button key={name} type="button" aria-current={name === current || undefined} onClick={() => { onOpen(name); }}
-        className={cn('flex min-h-[max(32px,var(--hit))] w-full items-center gap-2.5 px-5 text-left text-ink-2',
+        className={cn('list-row flex min-h-[max(32px,var(--hit))] w-full items-center gap-2.5 px-5 text-left text-ink-2',
           name === current && 'chosen-row')}>
         <Icon aria-hidden="true" strokeWidth={1.5} className="size-3.5" />
         <span className="min-w-0 flex-1 truncate">{name}</span>{' '}<span className="caption">{count}</span>
@@ -54,7 +54,7 @@ export const GallerySidebar = (props: GallerySidebarProps) => {
           {list(Tag, tags)}
         </>}
       </div>
-      <div className="flex items-center justify-between pr-3"><IconButton variant="tool" icon={Settings} label="Preferences" onClick={() => { onAction('Preferences'); }} className="m-3" />{props.extra}</div>
+      <div className="flex items-center justify-between pr-3"><IconButton variant="tool" icon={Settings} label="Settings" onClick={() => { onAction('Settings'); }} className="m-3" />{props.extra}</div>
     </nav>
   );
 };

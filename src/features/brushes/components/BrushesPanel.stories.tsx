@@ -53,7 +53,7 @@ export const Tablet: Story = {
 };
 export const Phone: Story = {
   args: { narrow: true },
-  parameters: { surface: { touch: true, className: 'float flex h-[560px] w-[390px]' } },
+  parameters: { surface: { phone: true, className: 'float flex h-[560px] w-[390px]' } },
   play: async ({ canvas, userEvent, args }) => {
     const pencil = canvas.getByRole('button', { name: 'Soft pencil' });
     await userEvent.click(pencil);

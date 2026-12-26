@@ -1,4 +1,4 @@
-import { CornerLeftDown, Ellipsis, Eye, EyeOff, Lock } from '@dopamindlabs/writer-ui/icons';
+import { CornerLeftDown, EllipsisVertical, Eye, EyeOff, Lock } from '@dopamindlabs/writer-ui/icons';
 import type { DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { IconButton } from '@dopamindlabs/writer-ui/icon';
@@ -30,7 +30,7 @@ export const LayerRow = ({ drawing, index, frame, selected, menuOpen, onSelect, 
         {layer.name}
       </button>
       {layer.locked && <Lock role="img" aria-label="Locked" className="size-3.5 flex-none text-ink-2" />}
-      <IconButton variant="tool" icon={Ellipsis} label={`${layer.name} options`} active={selected && menuOpen} onClick={onMenu}
+      <IconButton variant="tool" icon={EllipsisVertical} label={`${layer.name} options`} active={selected && menuOpen} onClick={onMenu}
           className={selected ? undefined : 'layer-options'} />
       <IconButton variant="tool"
         icon={layer.visible ? Eye : EyeOff}

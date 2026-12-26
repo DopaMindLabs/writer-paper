@@ -4,7 +4,7 @@ import { newCanvas } from '@dopamindlabs/writer-paper/drawing';
 import { standardTools } from '@/editor/tools';
 import type { PaperPreferences } from '@/features/settings/data/preferences';
 import { about, Held, onSurface } from '@/app/storybook/story.fixture';
-import { PreferencesWindow } from './PreferencesWindow';
+import { SettingsPage } from './SettingsPage';
 
 const standard: PaperPreferences = {
   paper: newCanvas().paper, opensWith: 'Last one used', penOnly: true, brushOutline: true, hand: 'Right',
@@ -16,17 +16,17 @@ const standard: PaperPreferences = {
 };
 
 const meta = {
-  title: 'Drawing app/Windows/Preferences',
-  component: PreferencesWindow,
+  title: 'Drawing app/Pages/Settings',
+  component: SettingsPage,
   decorators: [onSurface],
-  parameters: { ...about('Changes apply at once. The tool list has buttons for moving and removing, so nothing depends on dragging.'), surface: { className: 'float' } },
-  args: { value: standard, onChange: fn(), onClose: fn() },
+  parameters: { ...about('A full page on every device, as in Writer. Changes apply at once. The tool list has buttons for moving and removing, so nothing depends on dragging.'), layout: 'fullscreen', surface: { pad: false, className: 'h-dvh' } },
+  args: { value: standard, onChange: fn(), onLayout: fn(), onClose: fn() },
   render: (args) => (
     <Held start={args.value}>{(value, set) => (
-      <PreferencesWindow {...args} value={value} onChange={(fields) => { set({ ...value, ...fields }); }} />
+      <SettingsPage {...args} value={value} onChange={(fields) => { set({ ...value, ...fields }); }} />
     )}</Held>
   ),
-} satisfies Meta<typeof PreferencesWindow>;
+} satisfies Meta<typeof SettingsPage>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
@@ -43,8 +43,8 @@ export const Canvas: Story = {
     await expect(canvas.getByRole('switch', { name: 'Snap to the lines' })).toBeChecked();
   },
 };
-export const ButtonsAndMenus: Story = {
-  args: { section: 'Buttons and menus' },
+export const Buttons: Story = {
+  args: { section: 'Buttons' },
   play: async ({ canvas, userEvent }) => {
     const click = (name: string) => userEvent.click(canvas.getByRole('button', { name }));
     await click('Left');
@@ -66,4 +66,34 @@ export const PenAndTouch: Story = {
     for (const control of canvas.getAllByRole('switch')) await userEvent.click(control);
   },
 };
-export const Dark: Story = { args: { section: 'Pen and touch' }, parameters: { surface: { theme: 'dark', className: 'float' } } };
+export const Layouts: Story = {
+  args: { section: 'Buttons' },
+  play: async ({ canvas, userEvent, args }) => {
+    const click = (name: string) => userEvent.click(canvas.getByRole('button', { name }));
+    await click('Layout, Standard');
+    await click('Change buttons');
+    await click('Layout, Standard');
+    await click('Left');
+    await click('Minimal');
+    await click('Use Minimal');
+    await expect(args.onLayout).toHaveBeenCalledWith('Minimal');
+    await expect(canvas.getByRole('button', { name: 'Left' })).toHaveAttribute('aria-pressed', 'true');
+  },
+};
+export const Tablet: Story = { parameters: { surface: { touch: true, pad: false, className: 'h-dvh' } } };
+export const Phone: Story = {
+  args: { phone: true },
+  parameters: { surface: { phone: true, pad: false, className: 'h-dvh w-[390px] max-w-full' } },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Canvas' }));
+    await expect(canvas.getByRole('heading', { name: 'Canvas' })).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Back' }));
+    await expect(canvas.getByRole('heading', { name: 'Settings' })).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Back' }));
+    await expect(args.onClose).toHaveBeenCalled();
+  },
+};
+export const PhonePen: Story = { args: { phone: true, section: 'Pen and touch' }, parameters: Phone.parameters };
+export const PhoneCanvas: Story = { args: { phone: true, section: 'Canvas' }, parameters: Phone.parameters };
+export const PhoneLayouts: Story = { args: { phone: true, section: 'Layouts' }, parameters: Phone.parameters };
+export const Dark: Story = { args: { section: 'Pen and touch' }, parameters: { surface: { theme: 'dark', pad: false, className: 'h-dvh' } } };

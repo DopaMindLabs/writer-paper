@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="./screens.css" />
   </head>
   <body>
-    <div class="tk" style="width: 390px; height: 844px">
+    <div class="tk touch phone" style="width: 390px; height: 844px">
       <header
         class="r lg"
         style="
@@ -21,7 +21,7 @@
         <h1 class="ttl" style="font-size: 18px; margin-left: 10px">Paper</h1>
         <span style="flex: 1"></span
         ><button class="g" aria-label="Albums and tags" title="Albums and tags">
-          <svg aria-hidden="true"><use href="#i-folder"></use></svg></button
+          <svg aria-hidden="true"><use href="#i-panel-left"></use></svg></button
         ><button class="g" aria-label="More" title="More">
           <svg aria-hidden="true"><use href="#i-ellipsis"></use></svg>
         </button>
@@ -30,15 +30,10 @@
         <a
           href="./s15-phone-search.html"
           class="r"
-          style="
-            height: 44px;
-            gap: 10px;
-            padding: 0 14px;
-            border: 1px solid var(--rule);
-            color: var(--ink-3);
-            font-size: 14px;
-          "
-          ><svg width="18" height="18" aria-hidden="true"><use href="#i-search"></use></svg>Search</a
+          style="height: 44px; gap: 10px; border-bottom: 1px solid var(--rule); color: var(--ink-3); font-size: 16px"
+          ><svg width="18" height="18" aria-hidden="true">
+            <use href="#i-search"></use></svg
+          >Search</a
         >
       </div>
       <main style="padding: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px">
@@ -106,7 +101,8 @@
                 align-items: center;
                 justify-content: center;
               "
-              ><svg width="14" height="14" aria-hidden="true"><use href="#i-film"></use></svg></span></span
+              ><svg width="14" height="14" aria-hidden="true">
+                <use href="#i-film"></use></svg></span></span
           ><span class="ttl" style="display: block; font-size: 15px; margin-top: 8px">Bird in flight</span
           ><span class="cap">14 Dec</span></a
         ><a href="./s2-phone-drawing.html" style="display: block"
@@ -161,14 +157,17 @@
         "
       >
         <a class="pri" href="./s2-phone-drawing.html" style="height: 44px; flex: 1"
-          ><svg width="16" height="16" aria-hidden="true"><use href="#i-plus"></use></svg>New canvas</a
+          ><svg width="16" height="16" aria-hidden="true">
+            <use href="#i-plus"></use></svg
+          >New canvas</a
         ><a
           class="sec"
           href="./s4-phone-scan-a-sketch.html"
           aria-label="Scan a sketch"
           title="Scan a sketch"
           style="height: 44px; width: 52px; padding: 0 !important"
-          ><svg width="18" height="18" aria-hidden="true"><use href="#i-scan-line"></use></svg
+          ><svg width="18" height="18" aria-hidden="true">
+            <use href="#i-scan-line"></use></svg
         ></a>
       </div>
     </div>
@@ -207,7 +206,7 @@
           <path d="M17 16.5h4"></path>
         </symbol>
         <symbol
-          id="i-folder"
+          id="i-panel-left"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -215,9 +214,8 @@
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <path
-            d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-          ></path>
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M9 3v18"></path>
         </symbol>
         <symbol
           id="i-plus"

@@ -1,5 +1,5 @@
 import {
-  Copy, Layers, Minus, Pause, Play, Plus, Repeat, SkipBack, SkipForward, Trash2,
+  Copy, Layers2, Minus, Pause, Play, Plus, Repeat, SkipBack, SkipForward, Trash2,
 } from '@dopamindlabs/writer-ui/icons';
 import { useEffect, useEffectEvent, useState } from 'react';
 import {
@@ -51,7 +51,7 @@ export const FlipbookStrip = ({ drawing, frame, onFrame, onPreview, onEdit, onio
           play(null); onFrame(Math.max(0, frame - 1));
         }} />
         <span className="divider" />
-        <IconButton variant="tool" icon={Layers} label="Show frames before and after" active={onion} onClick={() => { onOnion(!onion); }} />
+        <IconButton variant="tool" icon={Layers2} label="Show frames before and after" active={onion} onClick={() => { onOnion(!onion); }} />
       </div>
       <ol aria-label="Frames" className="flex gap-1.5 overflow-x-auto p-3">
         {drawing.frames.map((_, index) => (

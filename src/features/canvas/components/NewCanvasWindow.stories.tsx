@@ -44,3 +44,11 @@ export const TooLarge: Story = {
   },
 };
 export const Dark: Story = { parameters: { surface: { theme: 'dark', className: 'float' } } };
+export const TabletPage: Story = {
+  args: { page: true },
+  parameters: { layout: 'fullscreen', surface: { touch: true, pad: false, className: 'h-dvh' } },
+};
+export const PhonePage: Story = {
+  args: { page: true },
+  parameters: { layout: 'fullscreen', surface: { phone: true, pad: false, className: 'h-dvh w-[390px] max-w-full' } },
+};

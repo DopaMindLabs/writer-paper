@@ -8,7 +8,7 @@ import { Recording } from '@/features/flipbook';
 import { Focus } from '@/features/focus';
 import { Gallery, Organise } from '@/features/gallery';
 import { Adjust, Layers } from '@/features/layers';
-import { LayoutsWindow, PreferencesWindow } from '@/features/settings';
+import { SettingsPage } from '@/features/settings';
 import { StartCanvas } from '@/features/templates';
 import { QuickMenu } from './QuickMenu';
 import { Modal } from '@/shared/components/controls/Modal';
@@ -28,20 +28,18 @@ const panels = {
   rename:CanvasDetails, dimensions:CanvasDetails, recording:Recording,
 };
 
-const layouts = (w:Workspace) => <LayoutsWindow current={w.layout} hand={w.prefs.hand} onClose={w.close}
-  onArrange={()=>w.open('arrange')} onApply={(layout,hand)=>{
-    w.preferences({layout,hand});
+const sections = {settings:undefined,arrange:'Buttons',layouts:'Layouts'} as const;
+const settings = (w:Workspace,name:keyof typeof sections) => <SettingsPage value={w.prefs} onChange={w.preferences}
+  phone={w.device==='phone'} section={sections[name]} onClose={w.close} onLayout={layout=>{
+    w.preferences({layout});
     w.set({tool:'brush',ink:layout==='Minimal'?brush('pen',{colour:w.settings.ink.colour}):w.settings.ink});
     w.close();
   }}/>;
 
 const contents = (w:Workspace, name:PanelName) => {
   switch(name) {
-    case 'layouts':return layouts(w);
     case 'size':return <SizePanel preset={w.tip} onChange={w.resize} minimal={w.minimal}/>;
-    case 'preferences':case 'arrange':
-      return <PreferencesWindow value={w.prefs} onChange={w.preferences} onClose={w.close}
-        section={name==='arrange'?'Buttons and menus':'Canvas'}/>;
+    case 'settings':case 'arrange':case 'layouts':return settings(w,name);
     case 'picture':case 'scan': return <Picture w={w} initial={name==='scan'?'Scan a sketch':'Trace'}/>;
     case 'tools':return (['select','shapes','fill','text','annotate','hand'] as const).map(id=>
       <button key={id} className="flex min-h-11 items-center gap-3" onClick={()=>w.tool(id)}>
@@ -74,15 +72,23 @@ function quickMenu(w:Workspace) {
   </Modal>;
 }
 
+/** Side panels and tool pickers sit beside the drawing. Settings and, on touch screens, the big windows are pages. */
+function placement(w:Workspace,name:PanelName) {
+  const phone=w.device==='phone';
+  const page=name in sections || (w.device!=='desktop' && ['new','export','editor'].includes(name));
+  const dock=phone ? ['size','guides'].includes(name) :
+    ['brushes','colour','layers','elements','guides','size','adjust','more','starters'].includes(name);
+  return {
+    page,dock,
+    pinned:!phone && ['guides','adjust','layers','elements','more'].includes(name),
+    sheet:phone && !dock && !page && name!=='gallery',
+  };
+}
+
 export const CanvasPanels = ({w}:{readonly w:Workspace}) => {
   const name=w.panel;
   if (!name || name==='fullScreen') return null;
   if (name==='quick') return quickMenu(w);
-  const phone=w.device==='phone';
-  const dock=phone ? ['size','guides'].includes(name) :
-    ['brushes','colour','layers','elements','guides','size','adjust','more','starters'].includes(name);
-  const pinned=!phone && ['guides','adjust','layers','elements','more'].includes(name);
-  const title=phone && name==='more' ? w.props.item.title || 'Untitled' : titles[name];
-  return <Panel key={name} name={name} title={title} dock={dock} pinned={pinned}
-    sheet={phone && !dock && name!=='gallery'} close={w.close}>{contents(w,name)}</Panel>;
+  const title=w.device==='phone' && name==='more' ? w.props.item.title || 'Untitled' : titles[name];
+  return <Panel key={name} name={name} title={title} {...placement(w,name)} close={w.close}>{contents(w,name)}</Panel>;
 };

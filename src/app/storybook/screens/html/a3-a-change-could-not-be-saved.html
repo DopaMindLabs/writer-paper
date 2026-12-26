@@ -21,7 +21,7 @@
         "
       >
         <a class="g" href="./b-gallery.html" aria-label="Gallery" title="Gallery"
-          ><svg aria-hidden="true"><use href="#i-chevron-left"></use></svg
+          ><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg
         ></a>
         <h1 class="ttl" style="font-size: 15px; margin-left: 6px">Pyramidal cell</h1>
         <div
@@ -36,7 +36,9 @@
             transform: translate(-50%, -50%);
           "
         >
-          <svg width="16" height="16" aria-hidden="true"><use href="#i-circle-alert"></use></svg
+          <span style="display: flex; color: var(--warn)"
+            ><svg width="16" height="16" aria-hidden="true">
+              <use href="#i-triangle-alert"></use></svg></span
           ><span style="font-size: 13px; line-height: 18px; color: var(--ink)">Couldn't save your last changes</span
           ><button class="sec" style="height: 28px; padding: 0 12px !important; margin-left: 4px">Try again</button>
         </div>
@@ -44,12 +46,13 @@
         ><a class="g" href="./x6-paper-switched-while-drawing.html" aria-label="Guides" title="Guides"
           ><svg aria-hidden="true"><use href="#i-ruler"></use></svg></a
         ><a class="g" href="./h-adjust-colour.html" aria-label="Adjust" title="Adjust"
-          ><svg aria-hidden="true"><use href="#i-sliders-horizontal"></use></svg></a
+          ><svg aria-hidden="true">
+            <use href="#i-sliders-horizontal"></use></svg></a
         ><a class="g" href="./g-layers.html" aria-label="Layers" title="Layers"
           ><svg aria-hidden="true"><use href="#i-layers"></use></svg></a
         ><span aria-hidden="true" class="vr"></span
         ><a class="g" href="./p-full-screen-dark.html" aria-label="Full screen" title="Full screen"
-          ><svg aria-hidden="true"><use href="#i-expand"></use></svg></a
+          ><svg aria-hidden="true"><use href="#i-maximize-2"></use></svg></a
         ><a class="g" href="./n-export.html" aria-label="Export" title="Export"
           ><svg aria-hidden="true"><use href="#i-share"></use></svg></a
         ><a class="g" href="./o6-more-menu.html" aria-label="More" title="More"
@@ -149,6 +152,18 @@
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
         <symbol
+          id="i-arrow-left"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m12 19-7-7 7-7"></path>
+          <path d="M19 12H5"></path>
+        </symbol>
+        <symbol
           id="i-brush"
           viewBox="0 0 24 24"
           fill="none"
@@ -160,30 +175,6 @@
           <path d="m11 10 3 3"></path>
           <path d="M6.5 21A3.5 3.5 0 1 0 3 17.5a2.62 2.62 0 0 1-.708 1.792A1 1 0 0 0 3 21z"></path>
           <path d="M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031"></path>
-        </symbol>
-        <symbol
-          id="i-chevron-left"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="m15 18-6-6 6-6"></path>
-        </symbol>
-        <symbol
-          id="i-circle-alert"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="12" x2="12" y1="8" y2="12"></line>
-          <line x1="12" x2="12.01" y1="16" y2="16"></line>
         </symbol>
         <symbol
           id="i-ellipsis"
@@ -213,24 +204,6 @@
           <path d="m5.082 11.09 8.828 8.828"></path>
         </symbol>
         <symbol
-          id="i-expand"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="m15 15 6 6"></path>
-          <path d="m15 9 6-6"></path>
-          <path d="M21 16v5h-5"></path>
-          <path d="M21 8V3h-5"></path>
-          <path d="M3 16v5h5"></path>
-          <path d="m3 21 6-6"></path>
-          <path d="M3 8V3h5"></path>
-          <path d="M9 9 3 3"></path>
-        </symbol>
-        <symbol
           id="i-lasso"
           viewBox="0 0 24 24"
           fill="none"
@@ -257,6 +230,20 @@
           ></path>
           <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path>
           <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path>
+        </symbol>
+        <symbol
+          id="i-maximize-2"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M15 3h6v6"></path>
+          <path d="m21 3-7 7"></path>
+          <path d="m3 21 7-7"></path>
+          <path d="M9 21H3v-6"></path>
         </symbol>
         <symbol
           id="i-minus"
@@ -386,6 +373,19 @@
           <path d="M21 5h-7"></path>
           <path d="M8 10v4"></path>
           <path d="M8 12H3"></path>
+        </symbol>
+        <symbol
+          id="i-triangle-alert"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>
+          <path d="M12 9v4"></path>
+          <path d="M12 17h.01"></path>
         </symbol>
         <symbol
           id="i-type"

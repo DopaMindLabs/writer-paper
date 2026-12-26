@@ -72,7 +72,7 @@ export const draw = (layer: Layer, stroke: Stroke, options: { settings: Settings
       bold:s.mode.text.includes('Bold'), italic:s.mode.text.includes('Italic'), underline:s.mode.text.includes('Underline')})]);
     return;
   }
-  if (s.tool === 'annotate' && s.mode.annotate[0] !== 'Draw around') {
+  if (s.tool === 'annotate' && s.mode.annotate[0] !== 'Freehand') {
     const kind = drawingOption(annotations, s.mode.annotate[0]);
     return addMarks(layer,annotate(kind,[a,b],s.text || String(layer.marks.length+1)));
   }

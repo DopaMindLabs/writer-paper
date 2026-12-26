@@ -65,3 +65,11 @@ export const Share:Story={
     await expect(args.onShare).toHaveBeenCalled();
   },
 };
+export const TabletPage: Story = {
+  args: { page: true },
+  parameters: { layout: 'fullscreen', surface: { touch: true, pad: false, className: 'h-dvh' } },
+};
+export const PhonePage: Story = {
+  args: { page: true },
+  parameters: { layout: 'fullscreen', surface: { phone: true, pad: false, className: 'h-dvh w-[390px] max-w-full' } },
+};

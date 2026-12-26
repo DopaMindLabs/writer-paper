@@ -1,5 +1,5 @@
 import {
-  Asterisk, Box, Ellipse, Globe, Pyramid, Ruler, Spline, Square, LineSquiggle,
+  Asterisk, Box, Ellipse, Globe, Pyramid, Ruler, Spline, SquareSquare, LineSquiggle,
 } from '@dopamindlabs/writer-ui/icons';
 import type { Paper } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@dopamindlabs/writer-ui/cn';
@@ -28,7 +28,7 @@ const guides = [
     { icon: LineSquiggle, label: 'French curve' }, { icon: Ellipse, label: 'Ellipse' },
   ],
   [
-    { icon: Square, label: 'One-point perspective' }, { icon: Box, label: 'Two-point perspective' },
+    { icon: SquareSquare, label: 'One-point perspective' }, { icon: Box, label: 'Two-point perspective' },
     { icon: Pyramid, label: 'Three-point perspective' }, { icon: Globe, label: 'Fisheye perspective' },
   ],
   [{ icon: Asterisk, label: 'Symmetry' }],

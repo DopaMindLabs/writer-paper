@@ -99,7 +99,7 @@ export const Gallery = ({w}:{readonly w:Workspace}) => {
     <GallerySidebar albums={counts(pages.flatMap(p=>p.album??[]))} tags={counts(pages.flatMap(p=>p.tags??[]))}
       canvases={pages.filter(p=>!p.welcome).length} canOrganise={attached} elements={attached?w.elements.length:undefined} query={query} onQuery={search} current={filter}
       onOpen={name=>{ if (name==='Elements') w.open('elements'); else choose(name); expand(false); }}
-      onAction={name=>w.open(name==='New canvas'?'new':name==='Preferences'?'preferences':'tags')}
+      onAction={name=>w.open(name==='New canvas'?'new':name==='Settings'?'settings':'tags')}
       extra={<IconButton variant="tool" icon={Ellipsis} label="Gallery options" active={extras} onClick={()=>toggle(!extras)}/>}/>
     <div className="gallery-main flex min-h-0 min-w-0 flex-1 flex-col">
       <GalleryHeader title={filter} count={ids?.length??0} selecting={!!ids} expanded={expanded} sorted={sorted}

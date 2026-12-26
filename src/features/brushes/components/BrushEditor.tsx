@@ -25,18 +25,20 @@ export interface BrushEditorProps {
   preset: BrushPreset;
   onChange: (preset: BrushPreset) => void;
   onDuplicate: () => void;
+  /** Tablets and phones give it the whole screen. */
+  page?: boolean;
   onClose: () => void;
   saved?: readonly BrushPreset[];
   section?: BrushSection;
 }
 
-export const BrushEditor = ({ preset, onChange, onDuplicate, onClose, saved = [], section = 'Shape' }: BrushEditorProps) => {
+export const BrushEditor = ({ preset, onChange, onDuplicate, onClose, saved = [], section = 'Shape', page }: BrushEditorProps) => {
   const [open, show] = useState(section);
   const Body = brushSections[open];
   const [original] = useState(() => saved.find(b=>b.name===preset.name) ?? preset);
   const presetName = brushCatalogue.find(([id]) => id === preset.name)?.[0];
   return (
-    <Window title={brushLabel(preset.name)} onClose={onClose} className="h-[600px] w-[900px] max-w-full" actions={<>
+    <Window title={brushLabel(preset.name)} page={page} onClose={onClose} className="h-[600px] w-[900px] max-w-full" actions={<>
       <IconButton variant="tool" icon={Copy} label="Duplicate" disabled={saved.length>=256} onClick={onDuplicate} />
       <IconButton variant="tool" icon={RotateCcw} label="Reset" onClick={() => { onChange({...presetName ? brush(presetName) : original, colour:preset.colour}); }} />
     </>}>

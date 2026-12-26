@@ -27,7 +27,7 @@ export const Tablet: Story = {
 };
 export const Phone: Story = {
   args: { shortcuts: [actions.adjust,actions.fullScreen,actions.export] },
-  parameters: { surface: { touch: true, className: 'w-[390px]' } },
+  parameters: { surface: { phone: true, className: 'w-[390px]' } },
 };
 export const Searching: Story = {
   play: async ({ canvas, userEvent }) => {

@@ -7,7 +7,7 @@ export interface CanvasSizesProps {
 }
 
 export const CanvasSizes = ({ value, onChange }: CanvasSizesProps) => (
-  <div role="group" aria-label="Sizes" className="w-[clamp(200px,32vw,300px)] flex-none max-md:flex max-md:w-full max-md:overflow-x-auto border-r border-rule bg-paper-2 py-3">
+  <div role="group" aria-label="Sizes" className="page-list w-[clamp(200px,32vw,300px)] flex-none max-md:flex max-md:w-full max-md:overflow-x-auto border-r border-rule bg-paper-2 py-3">
     {canvasPresets.map((preset) => {
       const scale = 28 / Math.max(preset.width, preset.height);
       return (

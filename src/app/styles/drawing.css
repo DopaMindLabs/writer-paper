@@ -178,7 +178,7 @@
   width:480px; max-height:calc(100dvh - 40px); overscroll-behavior:contain;
 }
 .drawing dialog[aria-label=editor] { width:900px; }
-.drawing dialog:is([aria-label=preferences],[aria-label=arrange],[aria-label=new]) { width:820px; }
+.drawing dialog[aria-label=new] { width:820px; }
 .drawing dialog[aria-label=export] { width:760px; }
 .drawing dialog[aria-label=focus] { width:520px; }
 .drawing dialog[data-dock] {
@@ -189,7 +189,6 @@
   width:220px; height:220px; right:auto; bottom:auto; border:0; max-height:none;
   background:transparent; overflow:visible; box-shadow:none; padding:0;
 }
-.drawing dialog[aria-label=layouts] { width:600px; }
 .drawing dialog[aria-label=size] { width:288px; }
 .drawing dialog[aria-label=more] .panel-body { padding:0; }
 .drawing dialog[aria-label=more] .panel-body > div { flex:1; }
@@ -258,6 +257,7 @@
 }
 .drawing dialog[data-sheet]:is([aria-label=layers],[aria-label=elements],[aria-label=adjust],[aria-label=brushes],[aria-label=colour]) { height:min(76dvh,680px); }
 .drawing dialog[data-sheet] h2 { font-size:18px; }
+.drawing dialog[data-page] { width:100%; box-shadow:none; }
 .drawing .panel-body { display:flex; flex-direction:column; padding:16px; gap:12px; overflow:auto; }
 .drawing .panel-body > * { flex:none; }
 .drawing .panel-body > label:not(:has(.caption)) { display:flex; align-items:center; gap:12px; }
