@@ -8,10 +8,10 @@ import {
   type Stroke,
 } from '../core/index.js';
 import { translate } from '../core/geometry.js';
-import { InkStore } from '../core/store.js';
+import { InkStore } from '../core/InkStore.js';
 import type { PaperController, PaperEvents, PaperOptions, PaperState, Viewport } from './types.js';
-import { Surface, isTheme, viewport } from './view.js';
-import { bindInput } from './input.js';
+import { Surface, isTheme, viewport } from './Surface.js';
+import { bindInput } from './bindInput.js';
 
 const mounts = new WeakSet<HTMLElement>();
 const brush = (s: unknown): s is Brush => typeof s === 'string' && Object.hasOwn(defaultBrushes, s);

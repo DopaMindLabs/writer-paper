@@ -8,7 +8,7 @@ import {
   fromBitmap,
 } from './canvas.js';
 import { adjustImage } from './effects.js';
-import { floodFill } from './fill.js';
+import { floodFill } from './floodFill.js';
 import {
   validateDrawing,
   marksSchema,
@@ -20,7 +20,7 @@ import {
   type TextMark,
   type Paper,
 } from './model.js';
-import { renderStroke } from './stamps.js';
+import { renderStroke } from './renderStroke.js';
 import { distance } from './precision.js';
 
 export interface RenderOptions {

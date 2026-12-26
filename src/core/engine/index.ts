@@ -17,6 +17,6 @@ export type {
   PaperState,
   Viewport,
 } from './browser/types.js';
-export { createPaper } from './browser/controller.js';
+export { createPaper } from './browser/createPaper.js';
 
 export type { DisplayPalette } from './browser/types.js';

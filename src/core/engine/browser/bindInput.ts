@@ -1,9 +1,9 @@
 import { PaperError } from '../core/document.js';
 import { bounds, extent, inLasso, touches } from '../core/geometry.js';
 import type { Point, Stroke, ChangeSet, Tool } from '../core/index.js';
-import type { InkStore } from '../core/store.js';
+import type { InkStore } from '../core/InkStore.js';
 import type { PaperController, Viewport } from './types.js';
-import { anchorZoom, type Surface } from './view.js';
+import { anchorZoom, type Surface } from './Surface.js';
 
 interface Active {
   id: number;

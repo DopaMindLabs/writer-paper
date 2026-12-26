@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { WebInstall } from './WebInstall';
-import { watchOffline } from '@/core/pwa/offline';
+import { watchOffline } from '@/core/pwa/watchOffline';
 
 afterEach(() => vi.unstubAllGlobals());
 

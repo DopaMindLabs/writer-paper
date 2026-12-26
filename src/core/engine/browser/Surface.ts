@@ -1,6 +1,6 @@
 import { check, PaperError } from '../core/document.js';
 import { extent } from '../core/geometry.js';
-import type { InkStore } from '../core/store.js';
+import type { InkStore } from '../core/InkStore.js';
 import type { Point, Stroke, Guide } from '../core/index.js';
 import type { PaperState, Viewport, DisplayPalette } from './types.js';
 import { guides, paint } from './ink.js';

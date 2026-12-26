@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CloudOff, Download, RefreshCw, WifiOff } from '@dopamindlabs/writer-ui/icons';
 import { Button } from '@dopamindlabs/writer-ui/Button';
-import type { OfflineState } from '@/core/pwa/offline';
+import type { OfflineState } from '@/core/pwa/watchOffline';
 import './install.css';
 
 export type InstallProps = {

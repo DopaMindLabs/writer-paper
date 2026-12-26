@@ -1,3 +1,3 @@
 export { firstCanvas, paintedWings } from './firstCanvas';
-export { landscape } from './example';
+export { landscape } from './landscape';
 export { starterNames, type StarterName } from './starters';
