@@ -1,11 +1,11 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterAll, beforeAll, expect, it, vi } from 'vitest';
 import { createDocument, serializeDocument } from '@dopamindlabs/writer-paper/core';
-import { frame, setupSurface } from '../../test/surface';
+import { frame, setupSurface } from '@/core/engine/browser/surface.fixture';
 import { newCanvas } from '@dopamindlabs/writer-paper/drawing';
 import { App } from './App';
-import { page, welcomePage, type Page } from './pages';
-import * as files from './files';
+import { page, welcomePage, type Page } from '@/core/storage/pages';
+import * as files from '@/core/storage/files';
 
 vi.mock('@dopamindlabs/writer-paper/drawing/export', () => ({renderOverlay:vi.fn(),renderDrawing:() => document.createElement('canvas')}));
 const draw = setupSurface();

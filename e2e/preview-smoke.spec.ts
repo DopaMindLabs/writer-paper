@@ -32,7 +32,7 @@ test('opens the Storybook guide and an interactive sketchbook', async ({ page })
   await preview.getByRole('link', { name: 'Sketchbook', exact: true }).click();
   await expect(page).toHaveURL(/\/storybook\/\?path=\/story\/sketchbook-app--desktop$/);
   await expect(preview.getByLabel('Page title')).toHaveValue('Alpine study');
-  const mark = preview.locator('img[src$="mark.svg"]');
-  await expect(mark).toHaveJSProperty('src', new URL('/storybook/mark.svg', page.url()).href);
+  const mark = preview.locator('img[src$="icon.svg"]');
+  await expect(mark).toHaveJSProperty('src', new URL('/storybook/icon.svg', page.url()).href);
   await expect.poll(() => mark.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
 });

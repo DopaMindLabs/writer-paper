@@ -1,4 +1,4 @@
-import { newCanvas, newFrame, serializeDrawing } from '../src/drawing/index';
+import { newCanvas, newFrame, serializeDrawing } from '@dopamindlabs/writer-paper/drawing';
 import { expect, reload, test } from './test';
 
 for (const width of [375, 1280]) {
@@ -18,9 +18,13 @@ for (const width of [375, 1280]) {
     await page.getByLabel('Hex').fill('#cc0000');
     await page.getByLabel('Hex').press('Enter');
     await click('Close');
+    const preview = page.getByRole('button',{name:'Size and opacity',exact:true}).locator('svg');
+    const strokeWidth = () => preview.evaluate(icon => parseFloat(getComputedStyle(icon).strokeWidth));
+    const previousWidth = await strokeWidth();
     await click('Size and opacity');
     await page.getByRole('slider',{name:'Size',exact:true}).press('End');
     await page.keyboard.press('Escape');
+    await expect.poll(strokeWidth).toBeGreaterThan(previousWidth);
     const canvas = page.getByLabel('Drawing surface');
     const rect = await canvas.boundingBox();
     if (!rect) throw new Error('Missing canvas');

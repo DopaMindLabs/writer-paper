@@ -23,7 +23,3 @@ desktop/gen/
 test-results/
 playwright-report/
 .preview-auth/
-desktop/icons/Square*
-desktop/icons/StoreLogo.png
-desktop/icons/ios/*
-!desktop/icons/ios/AppIcon-512@2x.png

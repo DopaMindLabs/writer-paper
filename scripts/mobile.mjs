@@ -1,6 +1,11 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, copyFileSync, readFileSync, readdirSync, writeFileSync, cpSync } from 'node:fs';
 import { argv, execPath } from 'node:process';
+import { fileURLToPath } from 'node:url';
+
+const androidIcons = fileURLToPath(import.meta.resolve('@dopamindlabs/writer-ui/icons/android'));
+const iosIcon = fileURLToPath(import.meta.resolve('@dopamindlabs/writer-ui/icons/ios/brush-1024.png'));
+const splashIcon = fileURLToPath(import.meta.resolve('@dopamindlabs/writer-ui/icons/desktop/brush.png'));
 
 const platform = argv[2];
 if (platform !== 'android' && platform !== 'ios') throw new Error('Expected android or ios');
@@ -18,17 +23,17 @@ function update(path, pattern, replacement) {
 
 if (platform === 'android') {
   const res = 'android/app/src/main/res';
-  cpSync('desktop/icons/android', res, {recursive: true});
+  cpSync(androidIcons, res, {recursive: true});
   for (const name of readdirSync(res)) {
     const splash = res + '/' + name + '/splash.png';
-    if (existsSync(splash)) copyFileSync('desktop/icons/icon.png', splash);
+    if (existsSync(splash)) copyFileSync(splashIcon, splash);
   }
   update('android/app/build.gradle', /versionName "[^"]+"/, 'versionName "' + version + '"');
 } else {
   const assets = 'ios/App/App/Assets.xcassets';
-  copyFileSync('desktop/icons/ios/AppIcon-512@2x.png', assets + '/AppIcon.appiconset/AppIcon-512@2x.png');
+  copyFileSync(iosIcon, assets + '/AppIcon.appiconset/AppIcon-512@2x.png');
   for (const name of readdirSync(assets + '/Splash.imageset')) {
-    if (name.endsWith('.png')) copyFileSync('desktop/icons/icon.png', assets + '/Splash.imageset/' + name);
+    if (name.endsWith('.png')) copyFileSync(splashIcon, assets + '/Splash.imageset/' + name);
   }
   update('ios/App/App.xcodeproj/project.pbxproj', /MARKETING_VERSION = [^;]+;/g, 'MARKETING_VERSION = ' + version + ';');
 }

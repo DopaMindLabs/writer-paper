@@ -1,9 +1,9 @@
-import './index.css';
+import '@/app/styles/index.css';
 import { createRoot } from 'react-dom/client';
-import { WebInstall } from './app/WebInstall';
-import { App } from './app/App';
-import { initialPages, library } from './app/pages';
-import './app/app.css';
+import { WebInstall } from '@/features/installation';
+import { App } from '@/app/App';
+import { initialPages, library } from '@/core/storage/pages';
+import '@/app/styles/app.css';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Missing root');
