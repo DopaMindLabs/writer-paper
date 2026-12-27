@@ -7,7 +7,7 @@ import { about, Held, onSurface } from '@/app/storybook/story.fixture';
 import { SettingsPage } from './SettingsPage';
 
 const standard: PaperPreferences = {
-  paper: newCanvas().paper, opensWith: 'Last one used', penOnly: true, brushOutline: true, hand: 'Right',
+  paper: newCanvas().paper, opensWith: 'Last one used', layout: 'Standard', penOnly: true, brushOutline: true, hand: 'Right',
   tools: standardTools, hideWhileDrawing: true,
   gestures: {
     'Two-finger tap': 'Undo', 'Three-finger tap': 'Redo', 'Touch and hold': 'Pick colour',

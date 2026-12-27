@@ -14,7 +14,7 @@ export const preferenceSchema = z.strictObject({
   penOnly: z.boolean(),
   brushOutline: z.boolean(),
   gestures: z.record(z.enum(gestures), z.enum(gestureActions)),
-  layout: z.enum(layouts).optional(),
+  layout: z.enum(layouts),
   hand: z.enum(['Left', 'Right']),
   tools: z.array(z.enum(configurableTools)).min(1).max(configurableTools.length)
     .refine(ids => new Set(ids).size === ids.length).readonly(),

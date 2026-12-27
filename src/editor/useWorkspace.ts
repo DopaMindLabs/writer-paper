@@ -102,7 +102,7 @@ function useInstruments(minimal:boolean) {
   return {settings,set,tip,resize,change,colour,previous,recent,used,picking,dropper};
 }
 
-function layoutFor(device:ReturnType<typeof viewport>,layout:NonNullable<PaperPreferences['layout']>,prefs:PaperPreferences) {
+function layoutFor(device:ReturnType<typeof viewport>,layout:PaperPreferences['layout'],prefs:PaperPreferences) {
   const minimal=layout==='Minimal';
   const upright=device==='tablet' || (device==='desktop' && ['Painting','Sketching'].includes(layout));
   const top:readonly TopAction[]=minimal ? ['more'] :
@@ -136,7 +136,7 @@ export function useWorkspace(props:DrawingProps) {
     if (drawing.playing !== null) drawing.seek(drawing.frame);
     setFocus(plan);
   }
-  const layout = focus || props.item.welcome ? 'Standard' : prefs.layout ?? 'Standard';
+  const layout = focus || props.item.welcome ? 'Standard' : prefs.layout;
   const bars=layoutFor(device,layout,prefs);
   const [starter, chooseStarter] = useState<StarterName>('Blank');
   const [starting, start] = useState(!props.item.welcome && props.initial.frames.length === 1 &&

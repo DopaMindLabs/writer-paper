@@ -33,9 +33,8 @@ These change what gets built. Each has a proposal, so work can start.
 | 5 | Time-lapse and flipbook videos come out as WebM, which iPhone Photos doesn't save | Make MP4 files on iPhone and iPad |
 | 6 | The website's security settings block the camera, which Scan a sketch and Camera need | Allow it for Paper's own address only |
 | 7 | A way back after deleting a canvas | A notice with Undo for ten seconds: [U4](../screens/html/u4-canvas-deleted-with-a-way-back.html). A Recently deleted list, kept for 30 days, is not drawn |
-| 8 | Pages people already made in the Sketchbook | Turn each into a canvas when the new app first opens, and keep the original until that works |
-| 9 | Mute notifications in Focus. An app can't silence other apps | The switch is off the screen since 23 December |
-| 10 | Slideshow and Sort had a button but no screen | Sort: a small menu (last changed, name, date made). Slideshow: its button is off the screen since 23 December |
+| 8 | Mute notifications in Focus. An app can't silence other apps | The switch is off the screen since 23 December |
+| 9 | Slideshow and Sort had a button but no screen | Sort: a small menu (last changed, name, date made). Slideshow: its button is off the screen since 23 December |
 
 ## 3. What exists today
 
@@ -47,7 +46,7 @@ These change what gets built. Each has a proposal, so work can start.
 | Editor, `src/editor` | Connects the controls to pen and touch input, the active layer and the current frame. Settings and the last starter stay on the device |
 | Parts to build, `src/app/storybook/screens/parts` | HTML references for parts still to build |
 | Screens, `src/app/storybook/screens/html` | All 128 screens as HTML |
-| Standalone app, `src/app` | First open starts with an editable butterfly. Drawing and handwriting documents share one local library. Existing handwriting stays editable in its original format |
+| Standalone app, `src/app` | First open starts with an editable butterfly. Drawing and handwriting documents share one local library. Handwriting pages open in their own editor |
 
 ### Running workflows
 

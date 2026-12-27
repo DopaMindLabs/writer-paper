@@ -22,7 +22,7 @@ export const preferences = (store:SettingsStore = browser):PaperPreferences => {
       return preferenceSchema.parse(value);
     }
   } catch { /* Corrupt or unavailable settings must not prevent drawing. */ }
-  return {paper:newCanvas().paper,opensWith:'Last one used',hand:'Right',penOnly:false,brushOutline:false,
+  return {paper:newCanvas().paper,opensWith:'Last one used',layout:'Standard',hand:'Right',penOnly:false,brushOutline:false,
     tools:standardTools,hideWhileDrawing:false,gestures:{
       'Two-finger tap':'Undo','Three-finger tap':'Redo','Touch and hold':'Quick menu',
       'Pen double tap':'Eraser','Pen button':'Quick menu',

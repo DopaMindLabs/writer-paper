@@ -43,7 +43,7 @@ const body = ({ open, show, chosen, choose, ...settings }: Body) => {
 export const SettingsPage = ({ value, onChange, section, phone, onLayout, onClose }: SettingsPageProps) => {
   const [list, showList] = useState(phone && !section);
   const [open, setOpen] = useState<SettingsSection>(section ?? 'Canvas');
-  const [chosen, choose] = useState<Layout>(value.layout ?? 'Standard');
+  const [chosen, choose] = useState<Layout>(value.layout);
   const show = (next: SettingsSection) => { setOpen(next); showList(false); };
   const layouts = open === 'Layouts';
   const content = body({ value, onChange, open, show, chosen, choose });

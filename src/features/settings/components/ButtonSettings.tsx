@@ -37,9 +37,9 @@ export const ButtonSettings = ({ value, onChange, onLayouts }: ButtonSettingsPro
   return <>
     <div className="setting-group pt-2">
       <SettingRow label="Layout">
-        <button type="button" onClick={onLayouts} aria-label={`Layout, ${value.layout ?? 'Standard'}`}
+        <button type="button" onClick={onLayouts} aria-label={`Layout, ${value.layout}`}
           className="flex min-h-[var(--hit)] items-center gap-1.5">
-          {value.layout ?? 'Standard'}<ChevronRight aria-hidden="true" strokeWidth={1.5} className="size-3.5 text-ink-3" />
+          {value.layout}<ChevronRight aria-hidden="true" strokeWidth={1.5} className="size-3.5 text-ink-3" />
         </button>
       </SettingRow>
       <HandSetting value={value} onChange={onChange} />
