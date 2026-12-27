@@ -1,4 +1,4 @@
-import { Eraser, CaretsToAxisDashedVertical, Hand, Lasso, Pipette, Undo2 } from '@dopamindlabs/writer-ui/icons';
+import { CaretsToAxisDashedVertical, Eraser, Hand, Lasso, Pipette, Undo2 } from '@dopamindlabs/writer-ui/icons';
 import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 
 const items = [

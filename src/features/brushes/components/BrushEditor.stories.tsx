@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fireEvent, fn } from 'storybook/test';
 import { brush } from '@dopamindlabs/writer-paper/drawing';
-import { about, Held, onSurface } from '@/app/storybook/story.fixture';
+import { about, Held, onSurface, phonePage, tabletPage } from '@/app/storybook/story.fixture';
 import { BrushEditor } from './BrushEditor';
 
 const meta = {
@@ -63,11 +63,5 @@ export const Variation: Story = {
     await expect(angle).toHaveAttribute('aria-valuetext', '35%');
   },
 };
-export const TabletPage: Story = {
-  args: { page: true },
-  parameters: { layout: 'fullscreen', surface: { touch: true, pad: false, className: 'h-dvh' } },
-};
-export const PhonePage: Story = {
-  args: { page: true },
-  parameters: { layout: 'fullscreen', surface: { phone: true, pad: false, className: 'h-dvh w-[390px] max-w-full' } },
-};
+export const TabletPage: Story = { args: { page: true }, parameters: tabletPage };
+export const PhonePage: Story = { args: { page: true }, parameters: phonePage };

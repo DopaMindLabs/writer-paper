@@ -6,7 +6,6 @@ export interface SettingsListProps<T extends string> {
   onOpen: (item: T) => void;
 }
 
-/** Phones show the sections first. Each one opens as its own page. */
 export const SettingsList = <T extends string>({ items, onOpen }: SettingsListProps<T>) => (
   <SettingGroup title="Drawing">
     {items.map((item) => (

@@ -1,6 +1,4 @@
-import {
-  Ellipsis, Maximize2, Layers, Ruler, Share, SlidersHorizontal,
-} from '@dopamindlabs/writer-ui/icons';
+import { Ellipsis, Layers, Maximize2, Ruler, Share, SlidersHorizontal } from '@dopamindlabs/writer-ui/icons';
 
 export type TopAction = 'guides' | 'adjust' | 'layers' | 'fullScreen' | 'export' | 'more';
 export const actions = {

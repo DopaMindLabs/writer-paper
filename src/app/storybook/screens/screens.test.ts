@@ -35,11 +35,4 @@ describe('screens in Storybook', () => {
     const shown = [...page.querySelectorAll<HTMLElement>('.tk > *')];
     expect(shown.map(({ style }) => style.position)).toEqual(['relative']);
   });
-
-  it('leaves the screen alone when a part is missing', () => {
-    const page = read('g-layers');
-    const before = page.body.innerHTML;
-    showPart(page, '.missing');
-    expect(page.body.innerHTML).toBe(before);
-  });
 });

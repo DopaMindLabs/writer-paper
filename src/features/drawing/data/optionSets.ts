@@ -1,8 +1,9 @@
 import {
-  SquareDashed, Brush, Check, Circle, CircleDashed, CircleDot, Copy, Crop, Ellipse, CaretsToAxisDashedHorizontal,
-  CaretsToAxisDashedVertical, Highlighter, ImagePlus, Lasso, Layers, MoveRight, MoveUpRight, PaintBucket, PenLine, Proportions, RulerDimensionLine, Scissors,
-  Signature, Slash, Square, SquaresSubtract, SquaresUnite, SquaresIntersect, Tag, Trash, WandSparkles, LetterB,
-  Italic, NumberMark, Underline, Scaling, type LucideIcon,
+  Brush, CaretsToAxisDashedHorizontal, CaretsToAxisDashedVertical, Check, Circle, CircleDashed, CircleDot,
+  Copy, Crop, Ellipse, Highlighter, ImagePlus, Italic, Lasso, Layers, LetterB, MoveRight, MoveUpRight,
+  NumberMark, PaintBucket, PenLine, Proportions, RulerDimensionLine, Scaling, Scissors, Signature, Slash,
+  Square, SquareDashed, SquaresIntersect, SquaresSubtract, SquaresUnite, Tag, Trash, Underline,
+  WandSparkles, type LucideIcon,
 } from '@dopamindlabs/writer-ui/icons';
 
 export interface Option {

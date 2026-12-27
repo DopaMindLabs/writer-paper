@@ -23,14 +23,13 @@ export interface FocusPlan {
 
 export interface FocusWindowProps {
   goal?: string;
-  /** The colour in use, shown on its own choice. */
-  colour?: string;
+  colour: string;
   onStart: (plan: FocusPlan) => void;
   onClose: () => void;
 }
 
 /** One goal, few tools. Everything else leaves the screen until it ends. */
-export const FocusWindow = ({ goal: first = '', colour = '#a85c44', onStart, onClose }: FocusWindowProps) => {
+export const FocusWindow = ({ goal: first = '', colour, onStart, onClose }: FocusWindowProps) => {
   const [goal, aim] = useState(first);
   const [time, limit] = useState<(typeof times)[number]>('No limit');
   const [kept, keep] = useState<readonly (typeof tools)[number][]>(['Brush', 'Eraser', 'Colour', 'Undo']);

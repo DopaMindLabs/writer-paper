@@ -3,7 +3,7 @@ import { expect, fireEvent, fn } from 'storybook/test';
 import { newCanvas } from '@dopamindlabs/writer-paper/drawing';
 import { standardTools } from '@/editor/tools';
 import type { PaperPreferences } from '@/features/settings/data/preferences';
-import { about, Held, onSurface } from '@/app/storybook/story.fixture';
+import { about, Held, onSurface, phonePage, tabletPage } from '@/app/storybook/story.fixture';
 import { SettingsPage } from './SettingsPage';
 
 const standard: PaperPreferences = {
@@ -80,10 +80,10 @@ export const Layouts: Story = {
     await expect(canvas.getByRole('button', { name: 'Left' })).toHaveAttribute('aria-pressed', 'true');
   },
 };
-export const Tablet: Story = { parameters: { surface: { touch: true, pad: false, className: 'h-dvh' } } };
+export const Tablet: Story = { parameters: tabletPage };
 export const Phone: Story = {
   args: { phone: true },
-  parameters: { surface: { phone: true, pad: false, className: 'h-dvh w-[390px] max-w-full' } },
+  parameters: phonePage,
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Canvas' }));
     await expect(canvas.getByRole('heading', { name: 'Canvas' })).toBeVisible();
@@ -93,7 +93,7 @@ export const Phone: Story = {
     await expect(args.onClose).toHaveBeenCalled();
   },
 };
-export const PhonePen: Story = { args: { phone: true, section: 'Pen and touch' }, parameters: Phone.parameters };
-export const PhoneCanvas: Story = { args: { phone: true, section: 'Canvas' }, parameters: Phone.parameters };
-export const PhoneLayouts: Story = { args: { phone: true, section: 'Layouts' }, parameters: Phone.parameters };
+export const PhonePen: Story = { args: { phone: true, section: 'Pen and touch' }, parameters: phonePage };
+export const PhoneCanvas: Story = { args: { phone: true, section: 'Canvas' }, parameters: phonePage };
+export const PhoneLayouts: Story = { args: { phone: true, section: 'Layouts' }, parameters: phonePage };
 export const Dark: Story = { args: { section: 'Pen and touch' }, parameters: { surface: { theme: 'dark', pad: false, className: 'h-dvh' } } };

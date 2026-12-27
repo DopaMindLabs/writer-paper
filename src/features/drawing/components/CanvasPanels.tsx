@@ -28,9 +28,9 @@ const panels = {
   rename:CanvasDetails, dimensions:CanvasDetails, recording:Recording,
 };
 
-const sections = {settings:undefined,arrange:'Buttons',layouts:'Layouts'} as const;
-const settings = (w:Workspace,name:keyof typeof sections) => <SettingsPage value={w.prefs} onChange={w.preferences}
-  phone={w.device==='phone'} section={sections[name]} onClose={w.close} onLayout={layout=>{
+const settingsSections = {settings:undefined,arrange:'Buttons',layouts:'Layouts'} as const;
+const settingsPage = (w:Workspace,name:keyof typeof settingsSections) => <SettingsPage value={w.prefs} onChange={w.preferences}
+  phone={w.device==='phone'} section={settingsSections[name]} onClose={w.close} onLayout={layout=>{
     w.preferences({layout});
     w.set({tool:'brush',ink:layout==='Minimal'?brush('pen',{colour:w.settings.ink.colour}):w.settings.ink});
     w.close();
@@ -39,7 +39,7 @@ const settings = (w:Workspace,name:keyof typeof sections) => <SettingsPage value
 const contents = (w:Workspace, name:PanelName) => {
   switch(name) {
     case 'size':return <SizePanel preset={w.tip} onChange={w.resize} minimal={w.minimal}/>;
-    case 'settings':case 'arrange':case 'layouts':return settings(w,name);
+    case 'settings':case 'arrange':case 'layouts':return settingsPage(w,name);
     case 'picture':case 'scan': return <Picture w={w} initial={name==='scan'?'Scan a sketch':'Trace'}/>;
     case 'tools':return (['select','shapes','fill','text','annotate','hand'] as const).map(id=>
       <button key={id} className="flex min-h-11 items-center gap-3" onClick={()=>w.tool(id)}>
@@ -72,10 +72,9 @@ function quickMenu(w:Workspace) {
   </Modal>;
 }
 
-/** Side panels and tool pickers sit beside the drawing. Settings and, on touch screens, the big windows are pages. */
 function placement(w:Workspace,name:PanelName) {
   const phone=w.device==='phone';
-  const page=name in sections || (w.device!=='desktop' && ['new','export','editor'].includes(name));
+  const page=name in settingsSections || (w.device!=='desktop' && ['new','export','editor'].includes(name));
   const dock=phone ? ['size','guides'].includes(name) :
     ['brushes','colour','layers','elements','guides','size','adjust','more','starters'].includes(name);
   return {

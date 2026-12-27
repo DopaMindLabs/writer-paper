@@ -4,7 +4,7 @@ What the standalone Paper app does, screen by screen. Use it next to the [design
 
 - **Covers:** Paper as its own app on computers, tablets and phones.
 - **Leaves out:** the version inside Writer. Screen [Q](../screens/html/q-inside-writer.html) shows the idea, and it needs its own spec.
-- **State:** 23 December 2026. The design was approved on 22 December. On 23 December the size and opacity button and the Minimal layout were redrawn, then every screen was reviewed for consistency twice. Later that day tablets and phones got full pages in place of large windows, and every screen was compared with Writer: Preferences became Settings, a page on every device, icons with words or letters went, and Guides, Tags and More moved into the side column that Layers uses. All of this is waiting for review. On 26 December the React parts and stories were matched to these screens. New screens: A2, A3, N2, O10, R19 to R34, S20 to S25 and U4. Section 3 tracks the running app. Section 6 describes the target behaviour.
+- **State:** 26 December 2026. The design was approved on 22 December. The changes made since then are waiting for review: the size and opacity button, the Minimal layout, full pages on tablets and phones, Settings in place of Preferences, and the icons shared with Writer. New screens: A2, A3, N2, O10, R19 to R34, S20 to S25 and U4. Section 3 tracks the running app. Section 6 describes the target behaviour.
 - **Screen letters** such as B or S1 are links. In Storybook they open the screen. On GitHub they open its HTML.
 - **Proposed** marks a choice to confirm before building. Smaller details that a still picture can't show, such as what a key does or what happens after an error, were written for this spec and can change too.
 

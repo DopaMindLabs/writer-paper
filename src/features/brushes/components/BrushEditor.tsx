@@ -25,7 +25,6 @@ export interface BrushEditorProps {
   preset: BrushPreset;
   onChange: (preset: BrushPreset) => void;
   onDuplicate: () => void;
-  /** Tablets and phones give it the whole screen. */
   page?: boolean;
   onClose: () => void;
   saved?: readonly BrushPreset[];

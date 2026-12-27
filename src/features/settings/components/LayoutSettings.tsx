@@ -5,7 +5,7 @@ import { HandSetting } from './HandSetting';
 import { SettingGroup } from './SettingGroup';
 
 export interface LayoutSettingsProps extends PreferenceSectionProps {
-  chosen: Layout;
+  chosenLayout: Layout;
   onChoose: (layout: Layout) => void;
 }
 
@@ -28,14 +28,14 @@ const picture = (layout:Layout) => {
 };
 
 /** The layout in use has a tick. The chosen one has an outline until it is applied. */
-export const LayoutSettings = ({ value, onChange, chosen, onChoose }: LayoutSettingsProps) => <>
+export const LayoutSettings = ({ value, onChange, chosenLayout, onChoose }: LayoutSettingsProps) => <>
   <HandSetting value={value} onChange={onChange} />
   <SettingGroup title="Ready-made">
     <div className="mt-2 grid grid-cols-2 gap-x-6 gap-y-5 max-sm:gap-x-4 sm:grid-cols-3">
       {layouts.map((name) => {
         const inUse = name === value.layout;
         return (
-          <button key={name} type="button" aria-pressed={chosen === name} aria-current={inUse || undefined}
+          <button key={name} type="button" aria-pressed={chosenLayout === name} aria-current={inUse || undefined}
             className="text-left text-ink-2 aria-pressed:font-medium aria-pressed:text-ink aria-pressed:[&>svg]:outline-2 aria-pressed:[&>svg]:outline-ink"
             onClick={() => { onChoose(name); }}>
             {picture(name)}

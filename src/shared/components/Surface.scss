@@ -72,11 +72,10 @@
 .paper-ui .divider { flex: none; width: 1px; height: 16px; margin: 0 6px; background: var(--rule); }
 .paper-ui [data-upright] > .divider { width: 12px; height: 1px; margin: 6px 0; }
 
-/* Writer's switch, with a bigger track on touch screens. */
+/* Writer UI's switch has no touch size. */
 .paper-ui[data-touch] [role='switch'] > span { width: 44px; height: 24px; padding-inline: 1px; }
 .paper-ui[data-touch] [role='switch'] > span > span { width: 20px; height: 20px; }
 
-/* Menu and list rows are easier to read at arm's length on a phone. */
 .paper-ui[data-phone] :is(.list-row, [role='menuitem'], .paper-search input) { font-size: 16px; line-height: 22px; }
 
 /* Range inputs keep native keyboard and touch behaviour. Tracks are drawn behind them. */

@@ -12,49 +12,50 @@ import { PenSettings } from './PenSettings';
 import { SettingsList } from './SettingsList';
 import './Settings.scss';
 
-const names = ['Canvas', 'Buttons', 'Pen and touch'] as const;
-export type SettingsSection = (typeof names)[number] | 'Layouts';
+const drawingSections = ['Canvas', 'Buttons', 'Pen and touch'] as const;
+export type SettingsSection = (typeof drawingSections)[number] | 'Layouts';
 
 export interface SettingsPageProps extends PreferenceSectionProps {
-  /** Opens here. Phones start with the list of sections when it is left out. */
+  /** Phones start with the list of sections when this is left out. */
   section?: SettingsSection;
   phone?: boolean;
   onLayout: (layout: Layout) => void;
   onClose: () => void;
 }
 
-interface Body extends PreferenceSectionProps {
-  open: SettingsSection;
-  show: (section: SettingsSection) => void;
-  chosen: Layout;
-  choose: (layout: Layout) => void;
+interface SectionContentOptions extends PreferenceSectionProps {
+  section: SettingsSection;
+  onOpen: (section: SettingsSection) => void;
+  chosenLayout: Layout;
+  onChooseLayout: (layout: Layout) => void;
 }
 
-const body = ({ open, show, chosen, choose, ...settings }: Body) => {
-  switch (open) {
-    case 'Canvas': return <CanvasSettings {...settings} />;
-    case 'Buttons': return <ButtonSettings {...settings} onLayouts={() => { show('Layouts'); }} />;
-    case 'Pen and touch': return <PenSettings {...settings} />;
-    case 'Layouts': return <LayoutSettings {...settings} chosen={chosen} onChoose={choose} />;
+const sectionContent = ({ section, onOpen, chosenLayout, onChooseLayout, ...preferences }: SectionContentOptions) => {
+  switch (section) {
+    case 'Canvas': return <CanvasSettings {...preferences} />;
+    case 'Buttons': return <ButtonSettings {...preferences} onLayouts={() => { onOpen('Layouts'); }} />;
+    case 'Pen and touch': return <PenSettings {...preferences} />;
+    case 'Layouts': return <LayoutSettings {...preferences} chosenLayout={chosenLayout} onChoose={onChooseLayout} />;
   }
 };
 
-/** Changes apply at once, so there is no Save button. A layout is applied by its own button. */
 export const SettingsPage = ({ value, onChange, section, phone, onLayout, onClose }: SettingsPageProps) => {
-  const [list, showList] = useState(phone && !section);
-  const [open, setOpen] = useState<SettingsSection>(section ?? 'Canvas');
-  const [chosen, choose] = useState<Layout>(value.layout);
-  const show = (next: SettingsSection) => { setOpen(next); showList(false); };
-  const layouts = open === 'Layouts';
-  const content = body({ value, onChange, open, show, chosen, choose });
-  const apply = layouts && <Action kind="primary" onClick={() => { onLayout(chosen); }}>Use {chosen}</Action>;
-  if (phone && list) return (
+  const [listOpen, setListOpen] = useState(!section);
+  const [openSection, setOpenSection] = useState<SettingsSection>(section ?? 'Canvas');
+  const [chosenLayout, setChosenLayout] = useState(value.layout);
+  const open = (next: SettingsSection) => { setOpenSection(next); setListOpen(false); };
+  const layoutsOpen = openSection === 'Layouts';
+  const content = sectionContent({
+    value, onChange, section: openSection, onOpen: open, chosenLayout, onChooseLayout: setChosenLayout,
+  });
+  const applyButton = layoutsOpen && <Action kind="primary" onClick={() => { onLayout(chosenLayout); }}>Use {chosenLayout}</Action>;
+  if (phone && listOpen) return (
     <Window page title="Settings" onClose={onClose}>
-      <div className="settings-body"><SettingsList items={names} onOpen={show} /></div>
+      <div className="settings-body"><SettingsList items={drawingSections} onOpen={open} /></div>
     </Window>
   );
   if (phone) return (
-    <Window page title={open} footer={apply} onClose={open === section ? onClose : () => { showList(true); }}>
+    <Window page title={openSection} footer={applyButton} onClose={openSection === section ? onClose : () => { setListOpen(true); }}>
       <div className="settings-body">{content}</div>
     </Window>
   );
@@ -66,13 +67,13 @@ export const SettingsPage = ({ value, onChange, section, phone, onLayout, onClos
           <h1 className="title">Settings</h1>
         </header>
         <h2 className="caption">Drawing</h2>
-        <Sections label="Settings" items={names} value={layouts ? 'Buttons' : open} onChange={show} />
+        <Sections label="Settings" items={drawingSections} value={layoutsOpen ? 'Buttons' : openSection} onChange={open} />
       </div>
       <div className="settings-main">
         <header>
-          <h2 className="title">{layouts && <span className="text-ink-3">Buttons / </span>}{open}</h2>
-          {layouts && <Action onClick={() => { show('Buttons'); }}>Change buttons</Action>}
-          {apply}
+          <h2 className="title">{layoutsOpen && <span className="text-ink-3">Buttons / </span>}{openSection}</h2>
+          {layoutsOpen && <Action onClick={() => { open('Buttons'); }}>Change buttons</Action>}
+          {applyButton}
         </header>
         <div className="settings-body">{content}</div>
       </div>

@@ -1,5 +1,6 @@
 import {
-  ArrowDownToLine, ArrowDown, ArrowUp, CornerLeftDown, Copy, Eraser, CaretsToAxisDashedHorizontal, CaretsToAxisDashedVertical, Trash,
+  ArrowDown, ArrowDownToLine, ArrowUp, CaretsToAxisDashedHorizontal, CaretsToAxisDashedVertical, Copy,
+  CornerLeftDown, Eraser, Trash,
 } from '@dopamindlabs/writer-ui/icons';
 import {
   deleteLayer, duplicateLayer, moveLayer, transform, type DrawingDocument,

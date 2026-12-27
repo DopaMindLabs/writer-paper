@@ -6,7 +6,7 @@ const screen = () => new DOMParser().parseFromString(
   'text/html',
 );
 
-describe('Storybook screen previews', () => {
+describe('showPart', () => {
   it('shows only the requested controls, in the order they appear on the screen', () => {
     const page = screen();
     showPart(page, 'button');

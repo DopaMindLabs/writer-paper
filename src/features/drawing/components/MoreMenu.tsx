@@ -1,6 +1,6 @@
 import {
-  Blocks, Clapperboard, Copy, CaretsToAxisDashedVertical, Focus, ImagePlus, LayoutTemplate, Move, Pencil, Proportions,
-  Settings, Tags,
+  Blocks, CaretsToAxisDashedVertical, Clapperboard, Copy, Focus, ImagePlus, LayoutTemplate, Move, Pencil,
+  Proportions, Settings, Tags,
 } from '@dopamindlabs/writer-ui/icons';
 import { useState } from 'react';
 import { cn } from '@dopamindlabs/writer-ui/cn';

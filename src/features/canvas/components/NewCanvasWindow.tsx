@@ -18,7 +18,6 @@ import { CanvasSizes } from './CanvasSizes';
 export interface NewCanvasWindowProps {
   paper?: Paper;
   onCreate: (drawing: DrawingDocument, kind: 'Drawing' | 'Flipbook') => void;
-  /** Tablets and phones give it the whole screen. */
   page?: boolean;
   onClose: () => void;
 }

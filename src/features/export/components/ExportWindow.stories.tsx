@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { cell } from '@/app/storybook/samples.fixture';
-import { about, onSurface } from '@/app/storybook/story.fixture';
+import { about, onSurface, phonePage, tabletPage } from '@/app/storybook/story.fixture';
 import { ExportWindow } from './ExportWindow';
 
 const meta = {
@@ -65,11 +65,5 @@ export const Share:Story={
     await expect(args.onShare).toHaveBeenCalled();
   },
 };
-export const TabletPage: Story = {
-  args: { page: true },
-  parameters: { layout: 'fullscreen', surface: { touch: true, pad: false, className: 'h-dvh' } },
-};
-export const PhonePage: Story = {
-  args: { page: true },
-  parameters: { layout: 'fullscreen', surface: { phone: true, pad: false, className: 'h-dvh w-[390px] max-w-full' } },
-};
+export const TabletPage: Story = { args: { page: true }, parameters: tabletPage };
+export const PhonePage: Story = { args: { page: true }, parameters: phonePage };

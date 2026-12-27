@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fireEvent, fn } from 'storybook/test';
-import { about, onSurface } from '@/app/storybook/story.fixture';
+import { about, onSurface, phonePage, tabletPage } from '@/app/storybook/story.fixture';
 import { NewCanvasWindow } from './NewCanvasWindow';
 
 const meta = {
@@ -44,11 +44,5 @@ export const TooLarge: Story = {
   },
 };
 export const Dark: Story = { parameters: { surface: { theme: 'dark', className: 'float' } } };
-export const TabletPage: Story = {
-  args: { page: true },
-  parameters: { layout: 'fullscreen', surface: { touch: true, pad: false, className: 'h-dvh' } },
-};
-export const PhonePage: Story = {
-  args: { page: true },
-  parameters: { layout: 'fullscreen', surface: { phone: true, pad: false, className: 'h-dvh w-[390px] max-w-full' } },
-};
+export const TabletPage: Story = { args: { page: true }, parameters: tabletPage };
+export const PhonePage: Story = { args: { page: true }, parameters: phonePage };

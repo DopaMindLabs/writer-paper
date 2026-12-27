@@ -64,7 +64,7 @@ test('organises, searches, copies and removes canvases alongside handwriting', a
   await expect(page.getByLabel('Page title')).toBeVisible();
 });
 
-test('applies preferences to new canvases and remembers them on a tablet', async ({browser}) => {
+test('applies settings to new canvases and remembers them on a tablet', async ({browser}) => {
   const page = await browser.newPage({viewport:{width:1024,height:820},hasTouch:true});
   await track(page);
   const {click,toggle,slide,menu,button,saved} = await workspace(page);

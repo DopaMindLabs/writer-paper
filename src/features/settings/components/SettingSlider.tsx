@@ -5,7 +5,6 @@ export type SettingSliderProps = Pick<SliderProps, 'label' | 'value' | 'onChange
   format: (value: number) => string;
 };
 
-/** Phones put the slider on its own line, so it keeps its full length. */
 export const SettingSlider = (props: SettingSliderProps) => (
   <SettingRow label={props.label} disabled={props.disabled}>
     <span className="caption tabular-nums" aria-hidden="true">{props.format(props.value)}</span>

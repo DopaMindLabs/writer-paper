@@ -25,3 +25,5 @@ export const editing = (drawing: DrawingDocument, set: (drawing: DrawingDocument
 export const about = (component: string) => ({ docs: { description: { component } } });
 export const touch = { surface: { touch: true } };
 export const dark = { surface: { theme: 'dark' } };
+export const tabletPage = { layout: 'fullscreen', surface: { touch: true, pad: false, className: 'h-dvh' } };
+export const phonePage = { layout: 'fullscreen', surface: { phone: true, pad: false, className: 'h-dvh w-[390px] max-w-full' } };

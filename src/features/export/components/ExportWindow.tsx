@@ -17,7 +17,6 @@ export interface ExportWindowProps {
   selection?: number[];
   onExport: Send;
   onShare?: Send;
-  /** Tablets and phones give it the whole screen. */
   page?: boolean;
   onClose: () => void;
 }

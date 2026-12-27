@@ -451,7 +451,7 @@ it('copies just the drawing from More and preserves organisation when copying a 
   })]);
 });
 
-it('previews focus on a phone, starts flipbooks and reopens preferences', async () => {
+it('previews focus on a phone, starts flipbooks and reopens settings', async () => {
   vi.stubGlobal('innerWidth',390);
   vi.useFakeTimers();
   const {surface} = mount();
@@ -506,7 +506,7 @@ it('recovers unsaved work and sends drawing and layer backups to the download ta
   expect(link.mock.instances.map(node => node instanceof HTMLAnchorElement && node.download)).toEqual(['Study.png','Study.json','Study.json','Study.svg']);
 });
 
-it('uses pen and touch preferences to undo, redo and open tools without drawing stray strokes', async () => {
+it('uses pen and touch settings to undo, redo and open tools without drawing stray strokes', async () => {
   vi.useFakeTimers();
   const {surface,save} = mount();
   const parent = surface.parentElement?.parentElement;
@@ -688,7 +688,7 @@ it('samples palettes, edits colour channels and adjusts a chosen layer', () => {
   });
 });
 
-it('stores drawing preferences and applies custom dimensions without altering existing pages', async () => {
+it('stores drawing settings and applies custom dimensions without altering existing pages', async () => {
   const {save}=mount();
   menu('Settings');
   click('Grid','Green lines','Squiggle');
