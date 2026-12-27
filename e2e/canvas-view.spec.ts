@@ -97,11 +97,11 @@ test('opens the quick menu at the pen and keeps the pen button independent of pa
 
 test('fits the colourful butterfly illustration and its removable tracing guide on a phone',async ({page})=>{
   await page.setViewportSize({width:390,height:844});
-  const {canvas,click,draw}=await workspace(page,true);
+  const {canvas,pixels,click,draw}=await workspace(page,true);
   const guide=page.locator('.wing-guide');
   await expect(guide).toBeInViewport({ratio:1});
   await expect(canvas).toBeInViewport({ratio:1});
-  const colour=()=>canvas.evaluate((node:HTMLCanvasElement)=>{
+  const colour=()=>pixels.evaluate((node:HTMLCanvasElement)=>{
     const ctx=node.getContext('2d');
     if (!ctx) throw new Error('Missing canvas');
     const pixels=ctx.getImageData(0,0,node.width/2,node.height).data;
@@ -148,7 +148,7 @@ test('opens a Paper file directly from the first header on a phone',async ({page
 test.describe('High density drawing',()=>{
   test.use({viewport:{width:1000,height:730},deviceScaleFactor:2});
   test('rasterises the visible region again as the user zooms, draws and fits',async ({page})=>{
-    const {click,canvas,button,saved}=await workspace(page);
+    const {click,canvas,pixels,button,saved}=await workspace(page);
     const doc=newCanvas({width:200,height:150});
     doc.frames[0].layers[0].marks.push(makeShape('line',[{x:100,y:0},{x:100,y:150}],{width:0.25}));
     await click('Gallery');
@@ -156,12 +156,12 @@ test.describe('High density drawing',()=>{
       name:'Fine line.json',mimeType:'application/json',buffer:Buffer.from(serializeDrawing(doc)),
     });
     await expect(page.getByLabel('Canvas title')).toHaveValue('Fine line');
-    const density=()=>canvas.evaluate((el:HTMLCanvasElement)=>el.width/el.getBoundingClientRect().width);
+    const density=()=>pixels.evaluate((el:HTMLCanvasElement)=>el.width/el.getBoundingClientRect().width);
     await expect.poll(density).toBeCloseTo(2,1);
     for(let i=0;i<7;i++) await click('Zoom in');
     await expect(button('477%, back to 100%')).toBeVisible();
     await expect.poll(density).toBeCloseTo(2,1);
-    const line=await canvas.evaluate((el:HTMLCanvasElement)=>{
+    const line=await pixels.evaluate((el:HTMLCanvasElement)=>{
       const ctx=el.getContext('2d');
       if(!ctx) throw new Error('Missing canvas');
       const pixels=ctx.getImageData(0,el.height/2,el.width,1).data;
@@ -180,7 +180,7 @@ test.describe('High density drawing',()=>{
     await expect(button('Undo')).toBeEnabled();
     await click('Fit canvas');
     await expect.poll(density).toBeCloseTo(2,1);
-    await expect.poll(()=>canvas.evaluate((el:HTMLCanvasElement)=>{
+    await expect.poll(()=>pixels.evaluate((el:HTMLCanvasElement)=>{
       const ctx=el.getContext('2d');
       return ctx?.getImageData(el.width*0.55,el.height/2,1,1).data[0];
     })).toBeLessThan(245);

@@ -25,7 +25,7 @@ body:
     id: feature-description
     attributes:
       label: Feature Description
-      description: Describe the problem this feature would solve for the sketchbook, drawing library or handwriting controls.
+      description: Describe the problem this feature would solve for the sketchbook or drawing library.
     validations:
       required: true
   - type: textarea

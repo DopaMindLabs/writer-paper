@@ -1,4 +1,6 @@
 import { context } from './context.fixture';
+import 'konva/napi-backend';
+import Konva from 'konva';
 import { createCanvas } from '@napi-rs/canvas';
 import { it, expect, vi, afterEach } from 'vitest';
 import { readPsd } from 'ag-psd';
@@ -21,16 +23,13 @@ import {
 } from '@dopamindlabs/writer-paper/drawing';
 import {
   renderDrawing,
-  renderOverlay,
   adjustColour,
-  pickColour,
   mergeDown,
   exportDrawing,
   recordTimeLapse,
   timeLapseAt,
   exportVideo,
 } from '@dopamindlabs/writer-paper/drawing/export';
-const canvas = (w: number, h: number) => createCanvas(w, h) as unknown as HTMLCanvasElement;
 const a = { x: 4, y: 4 },
   b = { x: 20, y: 20 };
 const bounds: [Coord, Coord] = [a, b];
@@ -38,7 +37,7 @@ const red = makeShape('rectangle', bounds, { fill: '#ff0000' });
 const blank = () => newCanvas({ width: 32, height: 32, background: 'transparent' });
 const pixel = (out: HTMLCanvasElement, x = 10, y = 10) =>
   Array.from(context(out).getImageData(x, y, 1, 1).data);
-const output = (doc: DrawingDocument) => renderDrawing(doc, { canvas });
+const output = (doc: DrawingDocument) => renderDrawing(doc);
 afterEach(() => {
   vi.unstubAllGlobals();
 });
@@ -90,7 +89,6 @@ it('renders annotations and layered objects with masks, adjustment, guides and f
   top.clip = true;
   expect(pixel(output(doc))).toEqual([0, 255, 0, 255]);
   expect(pixel(output(doc), 16, 10)).toEqual([255, 0, 0, 255]);
-  expect(pickColour(context(output(doc)), { x: 10, y: 10 })).toBe('#00ff00');
   base.visible = false;
   expect(pixel(output(doc))[3]).toBe(0);
   base.visible = true;
@@ -134,26 +132,25 @@ it('renders annotations and layered objects with masks, adjustment, guides and f
   ).toEqual([128, 128, 128]);
   duplicateFrame(doc, 0);
   doc.frames[1].layers = [makeLayer('empty')];
-  const options = { canvas, preview: true, frame: 1, onion: { before: 1, after: 0, opacity: 0.5 } };
+  const options = { preview: true, frame: 1, onion: { before: 1, after: 0, opacity: 0.5 } };
   expect(pixel(renderDrawing(doc, options))[3]).toBeGreaterThan(0);
   expect(pixel(renderDrawing(doc, { ...options, preview: false }))[3]).toBe(0);
   doc.paper = { ...doc.paper, strength: 1, style: 'grid', scale: false, spacing: 10 };
-  expect(pixel(renderDrawing(doc, { canvas, preview: true, frame: 1 }))[3]).toBe(255);
+  expect(pixel(renderDrawing(doc, { preview: true, frame: 1 }))[3]).toBe(255);
   doc.paper.style = 'dots';
   doc.paper.scale = true;
   doc.infinite = true;
   expect(
     pixel(
       renderDrawing(doc, {
-        canvas,
         includeGuides: true,
         frame: 1,
         view: { x: -10, y: -10, width: 32, height: 32 },
       }),
     )[3],
   ).toBe(255);
-  expect(() => renderDrawing(doc, { canvas, frame: 3 })).toThrow();
-  expect(() => renderDrawing(doc, { canvas, scale: 999 })).toThrow();
+  expect(() => renderDrawing(doc, { frame: 3 })).toThrow();
+  expect(() => renderDrawing(doc, { scale: 999 })).toThrow();
 });
 it('merges composited pixels, exports only selected marks and decodes multipage and layered files', async () => {
   const doc = blank();
@@ -164,8 +161,8 @@ it('merges composited pixels, exports only selected marks and decodes multipage 
     { monochrome: true, width: 32, height: 32 },
   );
   const selection = { layer: 0, indices: [0] };
-  expect(pixel(renderDrawing(doc, { canvas, selection }))).toEqual([255, 0, 0, 255]);
-  const psd = await exportDrawing(doc, { format: 'psd', canvas });
+  expect(pixel(renderDrawing(doc, { selection }))).toEqual([255, 0, 0, 255]);
+  const psd = await exportDrawing(doc, { format: 'psd' });
   const decoded = readPsd(await psd.arrayBuffer(), {
     useImageData: true,
     skipLayerImageData: true,
@@ -174,25 +171,24 @@ it('merges composited pixels, exports only selected marks and decodes multipage 
   expect(decoded.children?.map((l) => l.name)).toEqual(['Ink', 'image']);
   const trimmed = await exportDrawing(doc, {
     format: 'svg',
-    canvas,
     trim: true,
     transparent: true,
     selection,
   });
   expect(await trimmed.text()).toContain('width="18"');
   expect(
-    await (await exportDrawing(doc, { format: 'svg', canvas, trim: true, layers: [] })).text(),
+    await (await exportDrawing(doc, { format: 'svg', trim: true, layers: [] })).text(),
   ).toContain('width="32"');
-  expect(() => mergeDown(doc, 0, { canvas })).toThrow();
+  expect(() => mergeDown(doc, 0)).toThrow();
   const before = pixel(output(doc));
-  mergeDown(doc, 1, { canvas });
+  mergeDown(doc, 1);
   expect(doc.frames[0].layers).toHaveLength(1);
   expect(pixel(output(doc))).toEqual(before);
   duplicateFrame(doc, 0);
-  const pdf = await exportDrawing(doc, { format: 'pdf', allFrames: true, canvas });
+  const pdf = await exportDrawing(doc, { format: 'pdf', allFrames: true });
   expect((await PDFDocument.load(await pdf.arrayBuffer())).getPageCount()).toBe(2);
   const tiff = new DataView(
-    await (await exportDrawing(doc, { format: 'tiff', canvas })).arrayBuffer(),
+    await (await exportDrawing(doc, { format: 'tiff' })).arrayBuffer(),
   );
   expect(tiff.getUint16(2, true)).toBe(42);
   expect(tiff.getUint32(10 + 12 * tiff.getUint16(8, true), true)).toBeGreaterThan(8);
@@ -218,8 +214,10 @@ it('records only while active and stops both recording and video tracks', async 
   expect(timeLapseAt(sequence, 2).dpi).toBe(97);
   expect(() => timeLapseAt([], 0)).toThrow();
   const stop = vi.fn();
-  const video = (w: number, h: number) =>
-    Object.assign(canvas(w, h), { captureStream: () => ({ getTracks: () => [{ stop }] }) });
+  const captureStream = () => ({ getTracks: () => [{ stop }] });
+  vi.spyOn(Konva.Util, 'createCanvasElement').mockImplementation(
+    () => Object.assign(createCanvas(1, 1), { captureStream }) as unknown as HTMLCanvasElement,
+  );
   vi.stubGlobal(
     'MediaRecorder',
     class {
@@ -237,33 +235,21 @@ it('records only while active and stops both recording and video tracks', async 
       }
     },
   );
-  const out = await exportVideo(sequence, { canvas: video, durationMs: 40 });
+  const out = await exportVideo(sequence, { durationMs: 40 });
   expect(await out.text()).toBe('done');
   expect(stop).toHaveBeenCalledOnce();
   const signal = AbortSignal.abort();
-  await expect(exportVideo(editor.getDocument(), { canvas: video, signal })).rejects.toThrow();
+  await expect(exportVideo(editor.getDocument(), { signal })).rejects.toThrow();
   expect(stop).toHaveBeenCalledTimes(2);
-  await expect(exportVideo(sequence, { canvas: video, realTime: true })).resolves.toHaveProperty(
+  await expect(exportVideo(sequence, { realTime: true })).resolves.toHaveProperty(
     'type',
     'video/webm',
   );
-  await expect(exportVideo(sequence, { canvas, durationMs: 500 })).rejects.toThrow('WebM');
   expect(recordTimeLapse(editor).stop()).toHaveLength(1);
-  await expect(exportVideo(editor.getDocument(), { canvas: video })).resolves.toHaveProperty(
+  await expect(exportVideo(editor.getDocument())).resolves.toHaveProperty(
     'type',
     'video/webm',
   );
-});
-
-it('paints live marks over existing pixels and restores the transform', () => {
-  const out = output(blank());
-  const ctx = context(out);
-  renderOverlay(ctx, [{ ...red, hidden: true }, { ...red, preserveAlpha: true }]);
-  expect(pixel(out)[3]).toBe(0);
-  renderOverlay(ctx, [red], { scale: 0.5, canvas });
-  expect(pixel(out, 6, 6)).toEqual([255, 0, 0, 255]);
-  expect(pixel(out, 18, 18)[3]).toBe(0);
-  expect(ctx.getTransform().a).toBe(1);
-  expect(() => renderOverlay(ctx, [{ ...red, width: -1 }])).toThrow();
-  expect(() => renderOverlay(ctx, [red], { scale: 0 })).toThrow();
+  vi.restoreAllMocks();
+  await expect(exportVideo(sequence, { durationMs: 500 })).rejects.toThrow('WebM');
 });

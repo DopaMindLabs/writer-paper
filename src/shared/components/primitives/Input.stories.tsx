@@ -7,7 +7,7 @@ const meta = {
   parameters: {
     layout: 'padded',
     docs: { description: {
-      component: 'Pair the field with a visible label or an accessible name. A placeholder is a hint. In the sketchbook, the page title is editable in place and limited to 80 characters.',
+      component: 'Pair the field with a visible label or an accessible name. A placeholder is a hint. In the sketchbook, the canvas title is editable in place and limited to 80 characters.',
     } },
   },
   args: { 'aria-label': 'Title', placeholder: 'Type here…' },

@@ -46,7 +46,7 @@ These change what gets built. Each has a proposal, so work can start.
 | Editor, `src/editor` | Connects the controls to pen and touch input, the active layer and the current frame. Settings and the last starter stay on the device |
 | Parts to build, `src/app/storybook/screens/parts` | HTML references for parts still to build |
 | Screens, `src/app/storybook/screens/html` | All 128 screens as HTML |
-| Standalone app, `src/app` | First open starts with an editable butterfly. Drawing and handwriting documents share one local library. Handwriting pages open in their own editor |
+| Standalone app, `src/app` | First open starts with an editable butterfly. Canvases are kept in one library on the device |
 
 ### Running workflows
 
@@ -216,7 +216,7 @@ Screens: [A](../screens/html/a-drawing.html), [A3](../screens/html/a3-a-change-c
 
 While a pen is down, ignore resting fingers. Finger drawing can be switched off to pan with one finger. A pinch keeps the point under a stationary finger fixed. Pressing the exposed page beside a tablet panel starts drawing immediately. Escape dismisses the panel.
 
-Handwriting uses `src/core/engine/browser`. The layered editor uses the same gesture conventions and previews ordinary ink over a cached frame. Both editors save a completed stroke as one undoable edit.
+The editor shows drawings with `DrawingStage`, which paints with Konva. It keeps the pixels of each layer, so new ink is painted alone. A completed stroke is saved as one undoable edit.
 
 ### 6.6 Tools and their options
 

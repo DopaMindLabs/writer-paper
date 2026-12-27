@@ -27,7 +27,7 @@ const flood = (image: ImageData, seed: number, tolerance: number) => {
   }
   return queue.subarray(0, end);
 };
-export const floodFill = (ctx: Context, fill: Fill, base: Context) => {
+export const floodFill = (ctx: Context, fill: Fill, backdrop: HTMLCanvasElement) => {
   const { width, height } = ctx.canvas;
   const pt = inPixels(ctx, fill.at);
   if (pt.x < 0 || pt.y < 0 || pt.x >= width || pt.y >= height) return;
@@ -36,7 +36,7 @@ export const floodFill = (ctx: Context, fill: Fill, base: Context) => {
     ctx.save();
     ctx.resetTransform();
     ctx.globalCompositeOperation = 'destination-over';
-    ctx.drawImage(base.canvas, 0, 0);
+    ctx.drawImage(backdrop, 0, 0);
     ctx.restore();
   }
   const region = flood(

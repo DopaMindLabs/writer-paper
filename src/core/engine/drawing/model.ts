@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { check } from '../core/document.js';
+import { check } from './PaperError.js';
 
 const unit = z.number().min(0).max(1);
 const dim = z.int().min(1).max(32768);
@@ -126,7 +126,12 @@ const bucket = z.strictObject({
 });
 const mark = z.discriminatedUnion('kind', [shape, text, picture, stroke, bucket]);
 
-export const marksSchema = z.array(mark).max(25000);
+// Marks never change once saved, so an edit only checks the new ones.
+const savedMarks = new WeakSet<object>();
+const savedMark = z.custom<z.infer<typeof mark>>(
+  (value) => typeof value === 'object' && value !== null && savedMarks.has(value),
+);
+export const marksSchema = z.array(savedMark.or(mark)).max(25000);
 const balance = z.tuple([
   z.number().min(-1).max(1),
   z.number().min(-1).max(1),
@@ -231,6 +236,22 @@ export const validateDrawing = (value: unknown): DrawingDocument => {
   const result = schema.safeParse(value);
   check(result.success, 'INVALID_DOCUMENT', 'Invalid drawing');
   return result.data;
+};
+const freeze = (data: object) => {
+  const pending = [data];
+  let current: object | undefined;
+  while ((current = pending.pop()) !== undefined) {
+    for (const item of Object.values(current) as unknown[])
+      if (item && typeof item === 'object' && !savedMarks.has(item)) pending.push(item);
+    Object.freeze(current);
+  }
+};
+export const saveDrawing = (drawing: DrawingDocument) => {
+  const saved = validateDrawing(drawing);
+  freeze(saved);
+  for (const { layers } of saved.frames)
+    for (const { marks } of layers) for (const item of marks) savedMarks.add(item);
+  return saved;
 };
 const limit = 64 * 1024 * 1024;
 export const parseDrawing = (json: string): DrawingDocument => {

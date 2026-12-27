@@ -1,4 +1,4 @@
-import { check } from '../core/document.js';
+import { check } from './PaperError.js';
 import type {
   Shape,
   TextMark,
@@ -12,7 +12,7 @@ import type {
 } from './model.js';
 import { makeLayer } from './document.js';
 import { distance } from './precision.js';
-import { bounds } from '../core/geometry.js';
+import { bounds } from './geometry.js';
 import { drawStroke } from './brushes.js';
 
 type Style = Partial<Pick<Shape, 'width' | 'opacity' | 'colour' | 'fill'>>;

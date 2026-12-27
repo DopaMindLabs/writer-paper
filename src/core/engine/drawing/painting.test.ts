@@ -1,6 +1,6 @@
 import { context } from './context.fixture';
 import { it, expect } from 'vitest';
-import { createCanvas } from '@napi-rs/canvas';
+import 'konva/napi-backend';
 import {
   makeLayer,
   brush,
@@ -34,7 +34,6 @@ import {
   adjustSelection,
 } from '@dopamindlabs/writer-paper/drawing/export';
 
-const canvas = (w: number, h: number) => createCanvas(w, h) as unknown as HTMLCanvasElement;
 const a = { x: 2, y: 2 },
   b = { x: 18, y: 2 },
   c = { x: 18, y: 18 },
@@ -97,7 +96,7 @@ it('limits transparency lock to new marks and respects whole-stroke opacity', ()
   const doc = newCanvas({ width: 32, height: 32, background: 'transparent' });
   const l = doc.frames[0].layers[0];
   paint(l, [a, c], { brush: brush('highlighter', { width: 10, opacity: 0.4 }) });
-  const out = () => renderDrawing(doc, { canvas });
+  const out = () => renderDrawing(doc);
   expect(pixel(out(), 10, 10)[3]).toBeCloseTo(102, 0);
   addMarks(l, [
     makeShape(
@@ -126,14 +125,14 @@ it('turns text into an image and adjusts only selected objects', () => {
     makeText('A', { x: 20, y: 10 }),
   );
   const group = { layer: 0, indices: [1] };
-  rasteriseSelection(doc, group, { canvas });
+  rasteriseSelection(doc, group);
   expect(layer.marks[1].kind).toBe('picture');
-  adjustSelection(doc, { layer: 0, indices: [0] }, { canvas, adjust: { invert: true } });
-  expect(pixel(renderDrawing(doc, { canvas }), 10, 10)).toEqual([0, 255, 255, 255]);
-  expect(() => rasteriseSelection(doc, { layer: 1, indices: [0] }, { canvas })).toThrow();
-  expect(() => adjustSelection(doc, group, { canvas, adjust: { brightness: 2 } })).toThrow();
+  adjustSelection(doc, { layer: 0, indices: [0] }, { adjust: { invert: true } });
+  expect(pixel(renderDrawing(doc), 10, 10)).toEqual([0, 255, 255, 255]);
+  expect(() => rasteriseSelection(doc, { layer: 1, indices: [0] })).toThrow();
+  expect(() => adjustSelection(doc, group, { adjust: { brightness: 2 } })).toThrow();
   layer.locked = true;
-  expect(() => rasteriseSelection(doc, group, { canvas })).toThrow();
+  expect(() => rasteriseSelection(doc, group)).toThrow();
 });
 it('manages layers and imports a sequence without leaving an empty flipbook', () => {
   const doc = newCanvas();

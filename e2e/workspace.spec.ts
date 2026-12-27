@@ -14,7 +14,7 @@ test('opens directly on the butterfly and keeps the first mark through reload', 
   await expect(page.getByRole('button',{name:'Butterfly',exact:true})).toBeVisible();
 });
 
-test('organises, searches, copies and removes canvases alongside handwriting', async ({page}) => {
+test('organises, searches, copies and removes canvases', async ({page}) => {
   test.slow();
   const {click,menu,button,draw,saved} = await workspace(page);
   await click('Another one','Blot','Blank','Circles','Another one','Picture','Close');
@@ -56,12 +56,9 @@ test('organises, searches, copies and removes canvases alongside handwriting', a
   await menu('Tags');
   await click('Close');
   await saved();
-  await click('Gallery','Gallery options','See a sample','Pages','New drawing');
+  await click('Gallery','Gallery options','See a sample');
   await saved();
-  await click('Gallery','Alpine study','Pages','Drawing');
-  await saved();
-  await click('Gallery','Gallery options','New handwriting page');
-  await expect(page.getByLabel('Page title')).toBeVisible();
+  await expect(page.getByLabel('Canvas title')).toHaveValue('Alpine study');
 });
 
 test('applies settings to new canvases and remembers them on a tablet', async ({browser}) => {

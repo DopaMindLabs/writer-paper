@@ -1,5 +1,3 @@
-.studio .actions { flex-wrap:wrap; }
-
 /* Geometry for the live drawing surface. The shared controls own their appearance. */
 .drawing {
   --rail:0px;
@@ -39,7 +37,7 @@
   user-select:none;
   -webkit-touch-callout:none;
 }
-.drawing .drawing-page canvas {
+.drawing .drawing-page > div {
   position:absolute; inset:0; width:100%; height:100%; max-width:none; touch-action:none;
 }
 .drawing .artboard > :is(.drawing-page,svg) {

@@ -30,7 +30,7 @@ for (const width of [375, 1280]) {
     if (!rect) throw new Error('Missing canvas');
     expect(rect.width).toBeLessThanOrEqual(width);
     const y = rect.y + rect.height/2;
-    const red = () => canvas.evaluate((c: HTMLCanvasElement) => c.getContext('2d')?.getImageData(600,450,1,1).data[1]);
+    const red = () => canvas.locator('canvas').first().evaluate((c: HTMLCanvasElement) => c.getContext('2d')?.getImageData(600,450,1,1).data[1]);
     await page.mouse.move(rect.x + rect.width/4, y);
     await page.mouse.down();
     await page.mouse.move(rect.x + rect.width*0.75, y, {steps:6});

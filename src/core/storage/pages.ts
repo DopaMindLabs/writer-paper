@@ -1,24 +1,7 @@
-import { createStore, entries, set, del, setMany, delMany } from 'idb-keyval';
+import { createStore, entries, set, setMany, delMany } from 'idb-keyval';
 import { z } from 'zod';
-import { createDocument, validateDocument, serializeDocument, type PaperDocument } from '@dopamindlabs/writer-paper/core';
-import { validateDrawing, serializeDrawing, type DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
+import { parseDrawing, serializeDrawing, type DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
 import { firstCanvas } from '@/features/templates/data';
-
-type Content = PaperDocument | DrawingDocument;
-const header = z.object({ version: z.literal([1, 2]) });
-
-export const decode = (json: string): Content => {
-  const value: unknown = JSON.parse(json);
-  const format = header.safeParse(value);
-  if (!format.success) throw new Error('Unsupported Paper version');
-  switch (format.data.version) {
-    case 1: return validateDocument(value);
-    case 2: return validateDrawing(value);
-  }
-};
-
-export const encode = (paper: Content) =>
-  paper.version === 2 ? serializeDrawing(paper) : serializeDocument(paper);
 
 const titleLimit = 80;
 const pageId = z.uuid();
@@ -36,12 +19,12 @@ const storedPage = z.object({
 
 export type Page = Omit<z.infer<typeof storedPage>, 'paper'> & {
   readonly id: string;
-  readonly paper: Content;
+  readonly paper: DrawingDocument;
   readonly welcome?: boolean;
   readonly welcomeVariation?: number;
 };
 
-export const page = (title = 'Untitled', paper: Content = createDocument()): Page => ({
+export const page = (title: string, paper: DrawingDocument): Page => ({
   id: crypto.randomUUID(), title, paper, modified: Date.now(),
 });
 
@@ -55,18 +38,15 @@ const readPage = ([key, value]: [IDBValidKey, unknown]): Page => {
   const data = storedPage.safeParse(value);
   if (!id.success || !data.success) throw new Error('Invalid page metadata');
   const { paper: json, ...metadata } = data.data;
-  const paper = decode(json);
-  const { frame } = metadata;
-  if (frame !== undefined && (paper.version !== 2 || !paper.frames[frame])) {
-    throw new Error('Invalid frame');
-  }
+  const paper = parseDrawing(json);
+  if (!paper.frames[metadata.frame ?? 0]) throw new Error('Invalid frame');
   return { ...metadata, id: id.data, paper };
 };
 
 export type Batch = (operation:'save'|'remove', items:Page[])=>Promise<void>;
 
 const entry = ({id,title,modified,paper,frame,flipbook,album,tags}:Page):[string,unknown] =>
-  [id,storedPage.parse({title,modified,paper:encode(paper),frame,flipbook,album,tags})];
+  [id,storedPage.parse({title,modified,paper:serializeDrawing(paper),frame,flipbook,album,tags})];
 
 export const library = () => {
   const store = createStore('writer-paper', 'pages');
@@ -81,7 +61,6 @@ export const library = () => {
       return rows.map(readPage).sort((a,b) => b.modified - a.modified);
     },
     save: async (item:Page) => set(...entry(item),store),
-    remove: (id: string) => del(id, store),
   };
 };
 

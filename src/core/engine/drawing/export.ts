@@ -1,4 +1,4 @@
-import { check } from '../core/document.js';
+import { check } from './PaperError.js';
 import { editSelection } from './selection.js';
 import { type Adjustments, type DrawingDocument, type Frame, type Layer } from './model.js';
 import { context } from './canvas.js';
@@ -7,8 +7,7 @@ import { renderDrawing, marksFor, type RenderOptions } from './render.js';
 import { bmp } from './bitmapExport.js';
 import { addPicture } from './pictures.js';
 export { renderDrawing, type RenderOptions };
-export { renderOverlay } from './render.js';
-export { pickColour, readPicture, type CanvasFactory } from './canvas.js';
+export { readPicture } from './canvas.js';
 export { adjustColour } from './effects.js';
 export * from './motion.js';
 
@@ -66,7 +65,7 @@ export const exportDrawing = async (
   if (o.format === 'pdf') return pdf(doc, o);
   if (o.format === 'psd' || o.format === 'tiff') return layered(doc, o);
   const full = renderDrawing(doc, o);
-  const image = o.trim ? trim(full, o) : full;
+  const image = o.trim ? trim(full) : full;
   if (o.format === 'bmp') return bmp(read(image));
   if (o.format === 'svg') return svg(image);
   return raster(image, o.format === 'png' ? 'image/png' : 'image/jpeg');
@@ -104,7 +103,7 @@ export const flatten = (
   return layer;
 };
 type Target = NonNullable<RenderOptions['selection']>;
-type SelectionOptions = Pick<RenderOptions, 'frame' | 'canvas'>;
+type SelectionOptions = Pick<RenderOptions, 'frame'>;
 export const adjustSelection = (
   doc: DrawingDocument,
   selection: Target,
@@ -150,7 +149,7 @@ export const adjustSelection = (
       },
     ],
   };
-  const image = flatten(isolated, { canvas: options.canvas }).marks[0];
+  const image = flatten(isolated).marks[0];
   editSelection(layer, indices, 'delete');
   layer.marks.splice(Math.min(...indices), 0, image);
 };
@@ -164,7 +163,7 @@ export const rasteriseSelection = (
 export const mergeDown = (
   doc: DrawingDocument,
   index: number,
-  options: Pick<RenderOptions, 'frame' | 'canvas'> = {},
+  options: Pick<RenderOptions, 'frame'> = {},
 ) => {
   const frame = doc.frames[options.frame ?? 0];
   check(frame, 'INVALID_OPTION', 'Unknown frame');

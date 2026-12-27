@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { download } from '@/core/storage/files';
+import { exportCanvas } from '@/core/storage/files';
 import { copyTitle, type Page } from '@/core/storage/pages';
 import type { GalleryCommand } from '@/features/gallery/components/GalleryHeader';
 import type { DrawingProps } from '@/editor/useWorkspace';
@@ -43,7 +43,7 @@ export function useGalleryActions(props:DrawingProps) {
       } else if (name==='Duplicate') {
         await batch('save',selected.map(p=>({...p,id:crypto.randomUUID(),title:copyTitle(p.title),modified:Date.now()})));
       } else if (name==='Export') {
-        for (const item of selected) await download(item,'json');
+        for (const item of selected) await exportCanvas(item,{format:'paper'});
       } else {
         change('');
         return edit(name);

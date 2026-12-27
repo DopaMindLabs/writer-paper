@@ -1,6 +1,6 @@
 import { context } from './context.fixture';
 import { it, expect } from 'vitest';
-import { createCanvas } from '@napi-rs/canvas';
+import 'konva/napi-backend';
 import {
   newCanvas,
   makeShape,
@@ -10,8 +10,6 @@ import {
   brush,
 } from '@dopamindlabs/writer-paper/drawing';
 import { renderDrawing, exportDrawing } from '@dopamindlabs/writer-paper/drawing/export';
-const canvas = (width: number, height: number) =>
-  createCanvas(width, height) as unknown as HTMLCanvasElement;
 it('composites editable artwork and omits traced images from exports', async () => {
   const d = newCanvas({ width: 32, height: 32 });
   const box = makeShape(
@@ -30,7 +28,7 @@ it('composites editable artwork and omits traced images from exports', async () 
   );
   const pixel = (preview: boolean) =>
     Array.from(
-      context(renderDrawing(d, { canvas, preview })).getImageData(10, 10, 1, 1).data,
+      context(renderDrawing(d, { preview })).getImageData(10, 10, 1, 1).data,
     );
   expect(pixel(true)).toEqual([0, 0, 255, 255]);
   expect(pixel(false)).toEqual([255, 0, 0, 255]);
@@ -44,7 +42,7 @@ it('composites editable artwork and omits traced images from exports', async () 
     ),
   );
   for (const format of ['png', 'jpeg', 'bmp', 'tiff', 'pdf', 'psd', 'svg', 'paper'] as const) {
-    const blob = await exportDrawing(d, { canvas, format });
+    const blob = await exportDrawing(d, { format });
     expect(blob.size).toBeGreaterThan(36);
   }
 });

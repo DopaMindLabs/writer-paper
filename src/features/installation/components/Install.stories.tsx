@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { Install } from './Install';
-import '@/app/styles/app.css';
 
 const meta = {
   title: 'Sketchbook/Installation',
@@ -9,11 +8,11 @@ const meta = {
   args: { status: 'ready', installed: false },
   parameters: {
     docs: { description: {
-      component: 'The web edition shows installation and offline status in Pages. These examples simulate browser events without installing a worker. Open the production build over HTTPS to test the real install menu.',
+      component: 'The web edition shows installation and offline status in the gallery options. These examples simulate browser events without installing a worker. Open the production build over HTTPS to test the real install menu.',
     } },
   },
   decorators: [
-    Story => <div className="studio" style={{height: 'auto', width: 'min(370px, 85vw)'}}><Story/></div>,
+    Story => <div style={{width: 'min(370px, 85vw)'}}><Story/></div>,
   ],
 } satisfies Meta<typeof Install>;
 export default meta;

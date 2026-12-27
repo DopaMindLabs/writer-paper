@@ -1,8 +1,8 @@
 import type { BlendMode } from 'ag-psd';
-import { check } from '../core/document.js';
+import { check } from './PaperError.js';
 import { serializeDrawing, type DrawingDocument, type Layer } from './model.js';
-import { included, selectedLayer, renderScene, type RenderOptions } from './render.js';
-import { browserCanvas, context, type Context } from './canvas.js';
+import { included, selectedLayer, renderScene } from './render.js';
+import { createCanvas, context, type Context } from './canvas.js';
 import { tiff } from './bitmapExport.js';
 import type { DrawingExport } from './export.js';
 
@@ -52,9 +52,9 @@ const edges = (ctx: Context): Area => {
     ? { x: 0, y: 0, width, height }
     : { x, y, width: right - x + 1, height: bottom - y + 1 };
 };
-export const trim = (canvas: HTMLCanvasElement, o: RenderOptions) => {
+export const trim = (canvas: HTMLCanvasElement) => {
   const { x, y, width, height } = edges(context(canvas));
-  const out = (o.canvas ?? browserCanvas)(width, height);
+  const out = createCanvas(width, height);
   context(out).drawImage(canvas, -x, -y);
   return out;
 };
@@ -84,14 +84,14 @@ const channel = (ctx: Context, layer?: Layer) => ({
 });
 export const layered = async (doc: DrawingDocument, o: DrawingExport) => {
   const children: ReturnType<typeof channel>[] = [];
-  const canvas = renderScene(doc, o, (ctx, layer) => {
+  const canvas = renderScene(doc, o, { collect: (ctx, layer) => {
     check(
       ctx.canvas.width * ctx.canvas.height * (children.length + 1) <= 33554432,
       'EXPORT_FAILED',
       'Too many layer pixels',
     );
     children.push(channel(ctx, layer));
-  });
+  } });
   const area = o.trim
     ? edges(context(canvas))
     : { x: 0, y: 0, width: canvas.width, height: canvas.height };
