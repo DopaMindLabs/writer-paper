@@ -1,8 +1,8 @@
 import { chromium, type Page } from '@playwright/test';
-import { expect, flush, reload, test, track } from './test';
+import { handwriting, expect, flush, reload, test, track } from './test';
 
 async function openReady(page: Page) {
-  await page.goto('/');
+  await handwriting(page);
   await page.getByRole('button', {name: 'Pages', exact: true}).click();
   await expect(page.getByText('Ready to use offline')).toBeVisible();
   await page.getByRole('button', {name: 'Close'}).click();
@@ -35,6 +35,9 @@ test('offers a standalone manifest and working home screen icons', async ({page}
   });
   expect(manifest).toMatchObject({ name: 'Writer Paper', display: 'standalone', start_url: '/', scope: '/' });
   expect(manifest.icons).toEqual(expect.arrayContaining([
+    expect.objectContaining({src:'icon.svg', sizes:'any', purpose:'any'}),
+    expect.objectContaining({src:'icon-maskable.svg', sizes:'any', purpose:'maskable'}),
+    expect.objectContaining({src:'icon-monochrome.svg', sizes:'any', purpose:'monochrome'}),
     expect.objectContaining({sizes:'192x192', purpose:'any'}),
     expect.objectContaining({sizes:'512x512', purpose:'any'}),
     expect.objectContaining({sizes:'512x512', purpose:'maskable'}),
@@ -46,10 +49,11 @@ test('offers a standalone manifest and working home screen icons', async ({page}
       const image = new Image();
       image.src = src;
       await image.decode();
+      if (src.endsWith('.svg') && image.naturalWidth && image.naturalHeight) return 'any';
       return image.naturalWidth + 'x' + image.naturalHeight;
     }));
   }, manifest.icons);
-  expect(dimensions).toEqual(['192x192','512x512','512x512','180x180']);
+  expect(dimensions).toEqual(['any','192x192','512x512','any','512x512','any','180x180']);
 });
 
 test('opens Storybook alongside the installed app without caching the stories', async ({page}) => {
@@ -67,8 +71,8 @@ test('opens Storybook alongside the installed app without caching the stories', 
   await preview.getByRole('link', {name:'Sketchbook', exact:true}).click();
   await expect(page).toHaveURL(/\/storybook\/\?path=\/story\/sketchbook-app--desktop$/);
   await expect(preview.getByLabel('Page title')).toHaveValue('Alpine study');
-  const mark = preview.locator('img[src$="mark.svg"]');
-  await expect(mark).toHaveJSProperty('src', new URL('/storybook/mark.svg', page.url()).href);
+  const mark = preview.locator('img[src$="icon.svg"]');
+  await expect(mark).toHaveJSProperty('src', new URL('/storybook/icon.svg', page.url()).href);
   await expect.poll(() => mark.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
 });
 
@@ -82,7 +86,7 @@ test('draws offline, restores local ink on a cold launch and exports it', async 
   await page.mouse.down();
   await page.mouse.move(500, 360, {steps: 10});
   await page.mouse.up();
-  await expect(page.getByText('Saved', {exact:true})).toBeVisible();
+  await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
   await flush(page);
   await page.close();
   const next = await track(await context.newPage());
@@ -149,7 +153,7 @@ test('allows an editable backup when the browser blocks service workers', async 
   await page.addInitScript(() => {
     navigator.serviceWorker.register = async () => { throw new Error('Service worker disabled'); };
   });
-  await page.goto('/');
+  await handwriting(page);
   await page.getByRole('button', {name:'Pages', exact:true}).click();
   await expect(page.getByText('Offline access unavailable')).toBeVisible();
   await page.getByRole('button', {name:'Close'}).click();
@@ -166,7 +170,7 @@ test('recognises iOS standalone mode even without an active offline worker', asy
       value: async () => new EventTarget(),
     });
   });
-  await page.goto('/');
+  await handwriting(page);
   await page.getByRole('button', {name:'Pages', exact:true}).click();
   await expect(page.getByText('Offline access unavailable')).toBeVisible();
   await expect(page.getByText('How to install')).toHaveCount(0);

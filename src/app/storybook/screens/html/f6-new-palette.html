@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>F6 · New palette</title>
+    <link rel="stylesheet" href="./screens.css" />
+  </head>
+  <body>
+    <div class="tk" style="width: 560px; height: 744px">
+      <div role="dialog" aria-label="New palette" class="c" style="height: 100%">
+        <div style="padding: 14px 16px 14px 20px; border-bottom: 1px solid var(--rule)">
+          <div class="r" style="justify-content: space-between; height: 28px">
+            <h1 class="ttl" style="font-size: 17px">New palette</h1>
+            <span class="r"
+              ><a class="g" href="./f5-palette-library.html" aria-label="Close" title="Close"
+                ><svg aria-hidden="true"><use href="#i-x"></use></svg></a
+            ></span>
+          </div>
+        </div>
+        <div class="c" style="flex: 1; padding: 20px 24px; gap: 18px; box-sizing: border-box; min-height: 0">
+          <div role="group" aria-label="Colours from" style="display: flex; gap: 6px; flex-wrap: wrap">
+            <button class="chip on" aria-pressed="true">This drawing</button
+            ><button class="chip" aria-pressed="false">Recent colours</button
+            ><button class="chip" aria-pressed="false">A picture</button
+            ><button class="chip" aria-pressed="false">Pick my own</button>
+          </div>
+          <div style="position: relative; width: 512px; height: 300px; outline: 1px solid var(--rule)">
+            <div style="position: absolute; left: 43px; top: 7px; width: 426px; height: 286px">
+              <img
+                src="../images/neuron-clear.svg"
+                alt="The drawing the colours come from"
+                style="display: block; width: 100%; height: 100%"
+              /><button
+                aria-label="Colour 1, drag to pick another"
+                style="
+                  position: absolute;
+                  left: 37%;
+                  top: 25%;
+                  width: 22px;
+                  height: 22px;
+                  margin: -11px;
+                  border-radius: 50%;
+                  background: #aab5c4;
+                  border: 2px solid #fff;
+                  outline: 1px solid #111;
+                  box-sizing: border-box;
+                "
+              ></button
+              ><button
+                aria-label="Colour 2, drag to pick another"
+                style="
+                  position: absolute;
+                  left: 25.5%;
+                  top: 43.4%;
+                  width: 22px;
+                  height: 22px;
+                  margin: -11px;
+                  border-radius: 50%;
+                  background: #b0bfae;
+                  border: 2px solid #fff;
+                  outline: 1px solid #111;
+                  box-sizing: border-box;
+                "
+              ></button
+              ><button
+                aria-label="Colour 3, drag to pick another"
+                style="
+                  position: absolute;
+                  left: 50%;
+                  top: 43.4%;
+                  width: 22px;
+                  height: 22px;
+                  margin: -11px;
+                  border-radius: 50%;
+                  background: #161616;
+                  border: 2px solid #fff;
+                  outline: 1px solid #111;
+                  box-sizing: border-box;
+                "
+              ></button
+              ><button
+                aria-label="Colour 4, drag to pick another"
+                style="
+                  position: absolute;
+                  left: 50%;
+                  top: 61.7%;
+                  width: 22px;
+                  height: 22px;
+                  margin: -11px;
+                  border-radius: 50%;
+                  background: #a85c44;
+                  border: 2px solid #fff;
+                  outline: 1px solid #111;
+                  box-sizing: border-box;
+                "
+              ></button
+              ><button
+                aria-label="Colour 5, drag to pick another"
+                style="
+                  position: absolute;
+                  left: 58.7%;
+                  top: 60%;
+                  width: 22px;
+                  height: 22px;
+                  margin: -11px;
+                  border-radius: 50%;
+                  background: #b87263;
+                  border: 2px solid #fff;
+                  outline: 1px solid #111;
+                  box-sizing: border-box;
+                "
+              ></button
+              ><button
+                aria-label="Colour 6, drag to pick another"
+                style="
+                  position: absolute;
+                  left: 33%;
+                  top: 69%;
+                  width: 22px;
+                  height: 22px;
+                  margin: -11px;
+                  border-radius: 50%;
+                  background: #cfaea4;
+                  border: 2px solid #fff;
+                  outline: 1px solid #111;
+                  box-sizing: border-box;
+                "
+              ></button>
+            </div>
+          </div>
+          <div class="r" style="gap: 8px">
+            <div style="flex: 1; display: flex">
+              <button aria-label="#aab5c4, drag to move" style="flex: 1; height: 52px; background: #aab5c4"></button
+              ><button aria-label="#b0bfae, drag to move" style="flex: 1; height: 52px; background: #b0bfae"></button
+              ><button aria-label="#161616, drag to move" style="flex: 1; height: 52px; background: #161616"></button
+              ><button aria-label="#a85c44, drag to move" style="flex: 1; height: 52px; background: #a85c44"></button
+              ><button aria-label="#b87263, drag to move" style="flex: 1; height: 52px; background: #b87263"></button
+              ><button aria-label="#cfaea4, drag to move" style="flex: 1; height: 52px; background: #cfaea4"></button>
+            </div>
+            <button
+              aria-label="Add a colour"
+              title="Add a colour"
+              style="
+                width: 52px;
+                height: 52px;
+                border: 1px dashed var(--ink-3);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-sizing: border-box;
+              "
+            >
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-plus"></use></svg>
+            </button>
+          </div>
+          <div style="width: 100%">
+            <label for="f68116" class="cap" style="display: block; margin-bottom: 2px">Name</label>
+            <div class="r" style="border-bottom: 1px solid var(--rule); height: 28px">
+              <input id="f68116" value="Nerve cell" style="width: 100%; font-size: 14px; min-width: 0" /><span
+                class="cap"
+              ></span>
+            </div>
+          </div>
+          <div>
+            <div class="r" style="justify-content: space-between; gap: 12px; min-height: 32px">
+              <span class="t">Add to favourites</span
+              ><button
+                role="switch"
+                aria-checked="true"
+                aria-label="Add to favourites"
+                style="
+                  position: relative;
+                  width: 28px;
+                  height: 16px;
+                  border-radius: 99px;
+                  border: 1px solid var(--ink);
+                  background: var(--ink);
+                  flex-shrink: 0;
+                "
+              >
+                <span
+                  style="
+                    position: absolute;
+                    top: 1px;
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 99px;
+                    left: 13px;
+                    background: var(--paper);
+                  "
+                ></span>
+              </button>
+            </div>
+            <div class="r" style="justify-content: space-between; gap: 12px; min-height: 32px">
+              <span class="t">Show on canvas</span
+              ><button
+                role="switch"
+                aria-checked="false"
+                aria-label="Show on canvas"
+                style="
+                  position: relative;
+                  width: 28px;
+                  height: 16px;
+                  border-radius: 99px;
+                  border: 1px solid var(--ink-3);
+                  background: var(--paper);
+                  flex-shrink: 0;
+                "
+              >
+                <span
+                  style="
+                    position: absolute;
+                    top: 1px;
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 99px;
+                    left: 1px;
+                    background: var(--paper);
+                    box-shadow: 0 0 0 1px var(--ink-3);
+                  "
+                ></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="r" style="gap: 10px; padding: 14px 20px; border-top: 1px solid var(--rule)">
+          <span style="flex: 1"></span><a class="pri" href="./f4-colour-palettes.html">Save palette</a>
+        </div>
+      </div>
+    </div>
+    <!-- Lucide icons used above -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol
+          id="i-plus"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 12h14"></path>
+          <path d="M12 5v14"></path>
+        </symbol>
+        <symbol
+          id="i-x"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </symbol>
+      </defs>
+    </svg>
+  </body>
+</html>
