@@ -1,7 +1,7 @@
 import { Settings } from '@dopamindlabs/writer-ui/icons';
 import { ImportButton } from '@/shared/components/controls/ImportButton';
 import { fromFile } from '@/core/storage/files';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { Notice } from '@/shared/components/controls/Notice';
 import { TopBar } from './TopBar';
 import type { Workspace } from '@/editor/useWorkspace';

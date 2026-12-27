@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { SearchBox } from '@/shared/components/controls/SearchBox';
 import { Action } from '@/shared/components/controls/Action';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 
 export interface SidebarItem { name: string; count: number }
 

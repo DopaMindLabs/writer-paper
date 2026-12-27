@@ -2,7 +2,7 @@ import { Magnet, Search, Shapes, Signature, Spline, X } from '@dopamindlabs/writ
 import { useState } from 'react';
 import { brush, type BrushPreset } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { Sections } from '@/shared/components/controls/Sections';
 import { Slider } from '@/shared/components/controls/Slider';
 import { brushesIn, brushLabel, brushSets, type BrushSet } from '@/features/brushes/data/brushCatalogue';

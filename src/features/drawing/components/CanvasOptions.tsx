@@ -1,6 +1,6 @@
 import { addMarks, select } from '@dopamindlabs/writer-paper/drawing';
 import { ClipboardPaste, SquaresUnite, SquaresSubtract } from '@dopamindlabs/writer-ui/icons';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { OptionBar } from './OptionBar';
 import { hasOption } from '@/shared/utils/options';
 import { modes, type OptionSet } from '@/editor/tools';

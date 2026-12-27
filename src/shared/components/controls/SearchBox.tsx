@@ -1,6 +1,6 @@
 import { Search, X } from '@dopamindlabs/writer-ui/icons';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 
 interface Props {
   readonly value:string;

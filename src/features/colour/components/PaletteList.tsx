@@ -2,7 +2,7 @@ import { Plus } from '@dopamindlabs/writer-ui/icons';
 import { useState } from 'react';
 import type { Palette } from '@dopamindlabs/writer-paper/drawing';
 import { Chips } from '@/shared/components/controls/Chips';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { PaletteRow } from './PaletteRow';
 
 export interface PaletteListProps {

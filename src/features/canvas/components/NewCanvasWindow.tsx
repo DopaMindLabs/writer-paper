@@ -6,7 +6,7 @@ import { Action } from '@/shared/components/controls/Action';
 import { Chips } from '@/shared/components/controls/Chips';
 import { Choice } from '@/shared/components/controls/Choice';
 import { Field } from '@/shared/components/controls/Field';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { PaperPicker } from '@/shared/components/controls/PaperPicker';
 import { Swatch } from '@dopamindlabs/writer-ui/Swatch';
 import { cn } from '@dopamindlabs/writer-ui/cn';

@@ -1,6 +1,6 @@
 import { Minus, Plus, Scan } from '@dopamindlabs/writer-ui/icons';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 
 export interface ZoomBarProps {
   /** 1 is actual size. */

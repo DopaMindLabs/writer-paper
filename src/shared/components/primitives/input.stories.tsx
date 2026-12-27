@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Input } from '@dopamindlabs/writer-ui/input';
+import { Input } from '@dopamindlabs/writer-ui/Input';
 
 const meta = {
   title: 'Primitives/Input',

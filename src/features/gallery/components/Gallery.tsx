@@ -3,7 +3,7 @@ import { Ellipsis } from '@dopamindlabs/writer-ui/icons';
 import { fromFile, maxImportMB } from '@/core/storage/files';
 import { page, type Page } from '@/core/storage/pages';
 import { landscape } from '@/features/templates/data';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { Action } from '@/shared/components/controls/Action';
 import { GalleryHeader } from './GalleryHeader';
 import { Notice } from '@/shared/components/controls/Notice';

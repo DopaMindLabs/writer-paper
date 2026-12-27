@@ -128,7 +128,7 @@ One button, not two sliders on the canvas. See [A2](../screens/html/a2-size-and-
 Writer and Paper use [Lucide](https://lucide.dev/icons) line icons. Import them
 from `@dopamindlabs/writer-ui/icons`. The table uses Lucide’s catalogue names,
 so `arrow-left` is the React export `ArrowLeft`. For icon-only tools, use
-`IconButton` from `@dopamindlabs/writer-ui/icon` with `variant="tool"` and
+`IconButton` from `@dopamindlabs/writer-ui/IconButton` with `variant="tool"` and
 an accessible `label`. Set `active` for toggle buttons.
 
 | Where | Icons |
@@ -143,9 +143,9 @@ an accessible `label`. Set `active` for toggle buttons.
 | Guides | Symmetry `asterisk`, One-point perspective `square-square`, French curve `line-squiggle` |
 | Annotate | Freehand `signature`, Label `tag`, Arrow `move-up-right`, Box `square`, Highlight `highlighter`, Scale bar `ruler-dimension-line` |
 | Gallery | Search `search`, one tag `tag`, choosing tags `tags`, Album `folder`, Favourite `star`, Select several `circle-check`, Sort `arrow-up-down`, Import `import`, Albums and tags on a phone `panel-left` |
-| More menu | Tags `tags`, Settings `settings`, Arrange buttons `move`, Focus `focus`, Time-lapse `clapperboard`, Flip view `flip-vertical-2` |
+| More menu | Tags `tags`, Settings `settings`, Arrange buttons `move`, Focus `focus`, Time-lapse `clapperboard`, Flip view `carets-to-axis-dashed-vertical` |
 | Minimal | Pen `pen-tool`, Pencil `pencil`, Marker `highlighter` |
-| Notices | Failed `triangle-alert` |
+| Notices | Failed `triangle-exclamation-point` |
 
 - Size and opacity uses `StrokeSample` from the same icons entry point. Exclude it from the fixed Lucide stroke width so the preview follows the brush size from 1.5 to 8.5 on a 24 unit grid.
 - No words or letters in icons. The only ones left are Text, Bold, Italic, Underline and the 1 of Number, because the letter is what they do. The 1 is `NumberMark` in Writer UI.
@@ -180,7 +180,7 @@ There is one kind of notice: what happened in a few words, then one white button
 
 - **When:** something failed, or something was deleted and can come back. Never for good news such as saved, copied or exported.
 - **Where:** the middle of the top row. On a phone, a row of its own below the top row. In a window, the left of the foot.
-- **Look:** text in `--ink` on the bar it sits in. No box, no shadow, nothing floating over the drawing. A failure starts with `triangle-alert` in `--warn`. The words say what failed, so the colour is never the only sign.
+- **Look:** text in `--ink` on the bar it sits in. No box, no shadow, nothing floating over the drawing. A failure starts with `triangle-exclamation-point` in `--warn`. The words say what failed, so the colour is never the only sign.
 - **How long:** a failure stays until it is put right. Undo stays for ten seconds. **Proposed**
 - **Screen readers:** `role="alert"` for a failure, `role="status"` for Undo.
 
@@ -236,14 +236,14 @@ Paper and Writer are one family, so a person who knows one knows the other.
 | Same in both | How |
 | --- | --- |
 | Fonts, greys, lines, square corners | Sections 2 to 4 |
-| Back, Full screen, options for one row, failure icon | `arrow-left`, `maximize-2`, `ellipsis-vertical`, `triangle-alert` in orange |
+| Back, Full screen, options for one row, failure icon | `arrow-left`, `maximize-2`, `ellipsis-vertical`, `triangle-exclamation-point` in orange |
 | Settings | The same name, a full page, sections in groups at the left |
 | Buttons, switches, search | White button with a black outline, 28 × 16 switch, search as a line |
 | Phone sheets and rows | Grab handle, 16 px rows |
 
 Different on purpose:
 
-- **Delete** keeps `trash-2` in menus. Writer shows an X there. In Paper an X beside it closes the panel.
+- **Delete** keeps `trash` in menus. Writer shows an X there. In Paper an X beside it closes the panel.
 - **Saving** is silent. Writer's own header still says Saved in [Q](../screens/html/q-inside-writer.html).
 - **Windows** have an X and no Cancel button.
 - **Chosen picture tiles** have a 2 px outline, so a white tile stands out on white paper.

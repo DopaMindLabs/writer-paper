@@ -1,13 +1,13 @@
 import type { PaperController, PaperState } from '@dopamindlabs/writer-paper';
 import { Button } from '@dopamindlabs/writer-ui/Button';
-import { Palette, Trash2 } from '@dopamindlabs/writer-ui/icons';
+import { Palette, Trash } from '@dopamindlabs/writer-ui/icons';
 import { inks } from '@/features/handwriting/data/inks';
 
 export function Properties({api, state}: {api: PaperController; state: PaperState}) {
   const brush = state.tool;
   if (brush === 'lasso') return <div className="bar properties">
     <Button kind="bare" disabled={!state.selection.length} onClick={() => api.deleteSelection()}>
-      <Trash2/> Delete selection
+      <Trash/> Delete selection
     </Button>
   </div>;
   if (brush === 'hand' || brush === 'eraser') return null;

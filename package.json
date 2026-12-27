@@ -49,7 +49,7 @@
     "@capacitor/filesystem": "^8.1.7",
     "@capacitor/ios": "^8.7.1",
     "@capacitor/share": "^8.0.4",
-    "@dopamindlabs/writer-ui": "git+https://github.com/DopaMindLabs/writer-ui.git#68f703a077f65c09fccc553b89296961ff2b255a",
+    "@dopamindlabs/writer-ui": "git+https://github.com/DopaMindLabs/writer-ui.git#cc0f6250bf7dae56d780afb7fb27154820394e9c",
     "@eslint/js": "^10.0.1",
     "@fontsource/caveat": "^5.3.1",
     "@fontsource/geist": "^5.3.1",

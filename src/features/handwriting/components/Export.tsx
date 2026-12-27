@@ -1,4 +1,4 @@
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { useRef, useState } from 'react';
 import { Download, X } from '@dopamindlabs/writer-ui/icons';
 import { download } from '@/core/storage/files';

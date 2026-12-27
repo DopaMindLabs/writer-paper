@@ -1,9 +1,9 @@
 import { useRef, type ReactNode } from 'react';
 import type { PaperController, PaperDocument } from '@dopamindlabs/writer-paper';
 import { Paper } from '@dopamindlabs/writer-paper/react';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { Plus } from '@dopamindlabs/writer-ui/icons';
-import { Input } from '@dopamindlabs/writer-ui/input';
+import { Input } from '@dopamindlabs/writer-ui/Input';
 import { page, type Page } from '@/core/storage/pages';
 import { Notice } from '@/shared/components/controls/Notice';
 import { Surface } from '@/shared/components/Surface';

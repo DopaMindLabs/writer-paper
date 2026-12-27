@@ -1,7 +1,7 @@
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { useRef, useState, type ReactNode } from 'react';
 import { newCanvas } from '@dopamindlabs/writer-paper/drawing';
-import { Layers, FilePlus2, Upload, Trash2, X, Files, FilePenLine } from '@dopamindlabs/writer-ui/icons';
+import { Layers, FilePlusCorner, Upload, Trash, X, Files, FilePenLine } from '@dopamindlabs/writer-ui/icons';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { fromFile, maxImportMB } from '@/core/storage/files';
 import { page, type Page } from '@/core/storage/pages';
@@ -23,7 +23,7 @@ export function Library({children, pages, select, remove}: Props) {
     <dialog ref={dialog} aria-label="Your pages" onClose={() => { report(''); request(''); }}>
       <header><h2>Your pages</h2><IconButton variant="tool" icon={X} label="Close" onClick={() => dialog.current?.close()}/></header>
       <div className="actions">
-        <Button kind="bare" className="solid" onClick={() => open(page())}><FilePlus2/> New page</Button>
+        <Button kind="bare" className="solid" onClick={() => open(page())}><FilePlusCorner/> New page</Button>
         <Button kind="bare" onClick={() => open(page('Drawing', newCanvas({width:1200, height:900})))}>
           <Layers/> New drawing
         </Button>
@@ -43,7 +43,7 @@ export function Library({children, pages, select, remove}: Props) {
           <button className="danger" onClick={() => {
             remove(item.id).then(() => request('')).catch(() => report('Could not delete this page.'));
           }}>Delete</button>
-        </> : <IconButton variant="tool" icon={Trash2} label={'Delete ' + item.title} disabled={pages.length === 1}
+        </> : <IconButton variant="tool" icon={Trash} label={'Delete ' + item.title} disabled={pages.length === 1}
           onClick={() => request(item.id)}/>}
       </div>)}
       <small>Saved on this device. Export JSON to keep an editable backup.</small>

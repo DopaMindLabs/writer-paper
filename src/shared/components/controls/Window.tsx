@@ -1,7 +1,7 @@
 import { ArrowLeft, X } from '@dopamindlabs/writer-ui/icons';
 import { useId, type ReactNode } from 'react';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 
 export interface WindowProps {
   title: ReactNode;

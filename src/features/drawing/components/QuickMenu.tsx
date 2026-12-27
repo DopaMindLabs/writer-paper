@@ -1,9 +1,9 @@
-import { Eraser, FlipVertical2, Hand, Lasso, Pipette, Undo2 } from '@dopamindlabs/writer-ui/icons';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { Eraser, CaretsToAxisDashedVertical, Hand, Lasso, Pipette, Undo2 } from '@dopamindlabs/writer-ui/icons';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 
 const items = [
   { icon: Undo2, label: 'Undo' }, { icon: Pipette, label: 'Pick colour' }, { icon: Eraser, label: 'Eraser' },
-  { icon: Lasso, label: 'Select' }, { icon: Hand, label: 'Move canvas' }, { icon: FlipVertical2, label: 'Flip view' },
+  { icon: Lasso, label: 'Select' }, { icon: Hand, label: 'Move canvas' }, { icon: CaretsToAxisDashedVertical, label: 'Flip view' },
 ];
 
 export interface QuickMenuProps {

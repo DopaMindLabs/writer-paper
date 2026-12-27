@@ -1,5 +1,5 @@
 import type { InputHTMLAttributes } from 'react';
-import { Input } from '@dopamindlabs/writer-ui/input';
+import { Input } from '@dopamindlabs/writer-ui/Input';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 
 export interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange'> {

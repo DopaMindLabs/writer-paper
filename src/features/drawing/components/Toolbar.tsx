@@ -2,7 +2,7 @@ import { Fragment, type KeyboardEvent } from 'react';
 import { Blend, Pipette, PencilRuler, Pen, Layers, Redo2, Undo2 } from '@dopamindlabs/writer-ui/icons';
 import { SizeButton, type SizeButtonProps } from '@/features/brushes';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { allTools, standardTools, type ToolId } from '@/editor/tools';
 
 export interface ToolbarProps {

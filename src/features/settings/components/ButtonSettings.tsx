@@ -1,5 +1,5 @@
 import { ChevronRight, ChevronUp, Minus, Plus } from '@dopamindlabs/writer-ui/icons';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { SwitchRow } from '@dopamindlabs/writer-ui/SwitchRow';
 import { allTools, configurableTools } from '@/editor/tools';
 import type { PreferenceSectionProps } from '@/features/settings/data/preferences';

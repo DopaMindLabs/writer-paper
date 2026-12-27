@@ -1,12 +1,12 @@
 import {
-  Copy, Layers2, Minus, Pause, Play, Plus, Repeat, SkipBack, SkipForward, Trash2,
+  Copy, Layers2, Minus, Pause, Play, Plus, Repeat, SkipBack, SkipForward, Trash,
 } from '@dopamindlabs/writer-ui/icons';
 import { useEffect, useEffectEvent, useState } from 'react';
 import {
   deleteFrame, duplicateFrame, frameAt, newFrame, type DrawingDocument,
 } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { DrawingImage } from '@/shared/components/DrawingImage';
 
 export interface FlipbookStripProps {
@@ -46,7 +46,7 @@ export const FlipbookStrip = ({ drawing, frame, onFrame, onPreview, onEdit, onio
           onEdit((draft) => { duplicateFrame(draft, frame); });
           play(null); onFrame(frame + 1);
         }} />
-        <IconButton variant="tool" icon={Trash2} label="Delete frame" disabled={!last} className="disabled:opacity-40" onClick={() => {
+        <IconButton variant="tool" icon={Trash} label="Delete frame" disabled={!last} className="disabled:opacity-40" onClick={() => {
           onEdit((draft) => { deleteFrame(draft, frame); });
           play(null); onFrame(Math.max(0, frame - 1));
         }} />

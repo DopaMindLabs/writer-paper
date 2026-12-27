@@ -1,5 +1,5 @@
 import { ArrowLeft } from '@dopamindlabs/writer-ui/icons';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { useState } from 'react';
 import { Action } from '@/shared/components/controls/Action';
 import { Sections } from '@/shared/components/controls/Sections';

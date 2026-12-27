@@ -1,6 +1,6 @@
 import { Children, type ReactNode } from 'react';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { optionSets, type Option, type OptionSet } from '@/features/drawing/data/optionSets';
 
 export interface OptionBarProps {

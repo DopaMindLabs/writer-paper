@@ -2,7 +2,7 @@ import { Eclipse, FolderPlus, Grid2x2Check, ImagePlus, Lock, Plus } from '@dopam
 import { useState, type ReactNode } from 'react';
 import { makeLayer, type Coord, type DrawingDocument, type Layer } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { Menu } from '@/shared/components/controls/Menu';
 import { Slider } from '@/shared/components/controls/Slider';
 import { Window } from '@/shared/components/controls/Window';

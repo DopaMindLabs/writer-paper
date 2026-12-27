@@ -4,7 +4,7 @@ import { harmony, type Palette } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { ColourStrip } from './ColourStrip';
 import { Chips } from '@/shared/components/controls/Chips';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { Sections } from '@/shared/components/controls/Sections';
 import { Swatch } from '@dopamindlabs/writer-ui/Swatch';
 import { optionNames } from '@/shared/utils/options';

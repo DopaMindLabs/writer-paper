@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { Brush } from '@dopamindlabs/writer-ui/icons';
 import { about, dark, onSurface, touch } from '@/app/storybook/story.fixture';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 
 const meta = {
   title: 'Drawing app/Controls/Icon button',

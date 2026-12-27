@@ -1,4 +1,4 @@
-import { FilePlus2, Film, LayoutGrid, Redo2, Scan } from '@dopamindlabs/writer-ui/icons';
+import { FilePlusCorner, Film, LayoutGrid, Redo2, Scan } from '@dopamindlabs/writer-ui/icons';
 import { actions, topActions } from '@/editor/topActions';
 import { MoreMenu, moreGroups } from './MoreMenu';
 import { allTools, standardTools } from '@/editor/tools';
@@ -43,7 +43,7 @@ export const WorkspaceMenu = ({w}:{readonly w:Workspace}) => {
       w.move(fit);
       w.start(false);
     }},
-    {icon:FilePlus2,label:'New canvas',run:()=>w.open('new')},
+    {icon:FilePlusCorner,label:'New canvas',run:()=>w.open('new')},
     {icon:LayoutGrid,label:'Gallery',run:()=>w.open('gallery')},
     {...allTools.hand,run:()=>w.tool('hand')},
     {...allTools.annotate,run:()=>w.tool('annotate')},

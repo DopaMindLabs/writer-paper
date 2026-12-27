@@ -1,15 +1,15 @@
 import { useState, useSyncExternalStore } from 'react';
 import type { PaperController } from '@dopamindlabs/writer-paper';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { PenTool, Pencil, Highlighter, Eraser, Lasso, Hand, Minus, Plus, Maximize,
-  Undo2, Redo2, Grid2x2, AlignJustify, Square, Fingerprint } from '@dopamindlabs/writer-ui/icons';
+  Undo2, Redo2, Grid2x2, TextAlignJustify, Square, FingerprintPattern } from '@dopamindlabs/writer-ui/icons';
 import { Properties } from './Properties';
 
 const tools = [
   ['pen', PenTool, 'Pen'], ['pencil', Pencil, 'Pencil'], ['highlighter', Highlighter, 'Highlighter'],
   ['eraser', Eraser, 'Eraser'], ['lasso', Lasso, 'Select'], ['hand', Hand, 'Pan'],
 ] as const;
-const guides = [['off', Square, 'Blank'], ['ruled', AlignJustify, 'Ruled'], ['grid', Grid2x2, 'Grid']] as const;
+const guides = [['off', Square, 'Blank'], ['ruled', TextAlignJustify, 'Ruled'], ['grid', Grid2x2, 'Grid']] as const;
 
 export function Toolbar({api}: {api: PaperController}) {
   const s = useSyncExternalStore(fn => api.on('state', fn), () => api.getState());
@@ -27,7 +27,7 @@ export function Toolbar({api}: {api: PaperController}) {
       {tools.map(([tool, Icon, label]) => <IconButton variant="tool" key={tool} icon={Icon} label={label}
         active={s.tool === tool} onClick={() => api.setTool(tool)}/>)}
       <i/>
-      <IconButton variant="tool" icon={Fingerprint} label="Finger drawing" active={s.fingerDrawing}
+      <IconButton variant="tool" icon={FingerprintPattern} label="Finger drawing" active={s.fingerDrawing}
         onClick={() => api.setFingerDrawing(!s.fingerDrawing)}/>
     </div>
     <Properties api={api} state={s}/>

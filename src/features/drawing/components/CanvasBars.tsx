@@ -1,6 +1,6 @@
 import { LayoutTemplate, Minimize2 } from '@dopamindlabs/writer-ui/icons';
 import { brush, palettes } from '@dopamindlabs/writer-paper/drawing';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { ColourStrip } from '@/features/colour';
 import { Toolbar } from './Toolbar';
 import { ZoomBar } from './ZoomBar';

@@ -1,6 +1,6 @@
 import { Image, LayoutTemplate, Shuffle } from '@dopamindlabs/writer-ui/icons';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { DrawingImage } from '@/shared/components/DrawingImage';
 import { starterPreviews, type StarterName } from '@/features/templates/data/starters';
 

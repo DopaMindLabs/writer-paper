@@ -1,7 +1,7 @@
 import { SquarePen } from '@dopamindlabs/writer-ui/icons';
 import type { BrushPreset } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { brushLabel } from '@/features/brushes/data/brushCatalogue';
 import { BrushPreview } from './BrushPreview';
 

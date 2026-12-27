@@ -28,11 +28,11 @@
     "licenseFile": "../LICENSE",
     "resources": { "../LICENSE": "LICENSE" },
     "icon": [
-      "../node_modules/@dopamindlabs/writer-ui/icons/desktop/brush-32x32.png",
-      "../node_modules/@dopamindlabs/writer-ui/icons/desktop/brush-128x128.png",
-      "../node_modules/@dopamindlabs/writer-ui/icons/desktop/brush-128x128@2x.png",
-      "../node_modules/@dopamindlabs/writer-ui/icons/desktop/brush.icns",
-      "../node_modules/@dopamindlabs/writer-ui/icons/desktop/brush.ico"
+      "../node_modules/@dopamindlabs/writer-ui/icons/desktop/pencil-32x32.png",
+      "../node_modules/@dopamindlabs/writer-ui/icons/desktop/pencil-128x128.png",
+      "../node_modules/@dopamindlabs/writer-ui/icons/desktop/pencil-128x128@2x.png",
+      "../node_modules/@dopamindlabs/writer-ui/icons/desktop/pencil.icns",
+      "../node_modules/@dopamindlabs/writer-ui/icons/desktop/pencil.ico"
     ],
     "macOS": {"minimumSystemVersion":"14.0"}
   }

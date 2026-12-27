@@ -13,7 +13,7 @@ const meta = {
       control: 'inline-radio',
       options: ['primary', 'secondary', 'ghost', 'dangerous', 'bare'],
     },
-    size: { control: 'inline-radio', options: ['xs', 'sm', 'md', 'lg', 'none'] },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg', 'none'] },
     disabled: { control: 'boolean' },
   },
 } satisfies Meta<typeof Button>;
@@ -29,7 +29,7 @@ export const Dangerous: Story = { args: { kind: 'dangerous', children: 'Delete p
 export const Bare: Story = { args: { kind: 'bare', size: 'none', children: 'Cancel' } };
 
 const kinds: ButtonKind[] = ['primary', 'secondary', 'ghost', 'dangerous', 'bare'];
-const sizes: ButtonSize[] = ['xs', 'sm', 'md', 'lg', 'none'];
+const sizes: ButtonSize[] = ['sm', 'md', 'lg', 'none'];
 
 export const Matrix: Story = {
   render: () => (

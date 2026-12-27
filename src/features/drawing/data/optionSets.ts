@@ -1,7 +1,7 @@
 import {
-  BoxSelect, Brush, Check, Circle, CircleDashed, CircleDot, Copy, Crop, Ellipse, FlipHorizontal2,
-  FlipVertical2, Highlighter, ImagePlus, Lasso, Layers, MoveRight, MoveUpRight, PaintBucket, PenLine, Proportions, RulerDimensionLine, Scissors,
-  Signature, Slash, Square, SquaresSubtract, SquaresUnite, SquaresIntersect, Tag, Trash2, WandSparkles, Bold,
+  SquareDashed, Brush, Check, Circle, CircleDashed, CircleDot, Copy, Crop, Ellipse, CaretsToAxisDashedHorizontal,
+  CaretsToAxisDashedVertical, Highlighter, ImagePlus, Lasso, Layers, MoveRight, MoveUpRight, PaintBucket, PenLine, Proportions, RulerDimensionLine, Scissors,
+  Signature, Slash, Square, SquaresSubtract, SquaresUnite, SquaresIntersect, Tag, Trash, WandSparkles, LetterB,
   Italic, NumberMark, Underline, Scaling, type LucideIcon,
 } from '@dopamindlabs/writer-ui/icons';
 
@@ -21,7 +21,7 @@ export const optionSets = {
   ]],
   select: [
     [
-      { icon: BoxSelect, label: 'Rectangle' }, { icon: Ellipse, label: 'Ellipse' },
+      { icon: SquareDashed, label: 'Rectangle' }, { icon: Ellipse, label: 'Ellipse' },
       { icon: Lasso, label: 'Draw around' }, { icon: WandSparkles, label: 'Similar colour' },
     ],
     [
@@ -31,13 +31,13 @@ export const optionSets = {
   ],
   transform: [
     [
-      { icon: FlipVertical2, label: 'Flip across', once: true },
-      { icon: FlipHorizontal2, label: 'Flip down', once: true },
+      { icon: CaretsToAxisDashedVertical, label: 'Flip across', once: true },
+      { icon: CaretsToAxisDashedHorizontal, label: 'Flip down', once: true },
       { icon: Scaling, label: 'Resize', once: true }, { icon: Crop, label: 'Crop canvas to this', once: true },
     ],
     [
       { icon: Copy, label: 'Duplicate', once: true }, { icon: Scissors, label: 'Cut', once: true },
-      { icon: Trash2, label: 'Delete', once: true },
+      { icon: Trash, label: 'Delete', once: true },
     ],
     [{ icon: Check, label: 'Done', once: true }],
   ],
@@ -56,7 +56,7 @@ export const optionSets = {
     [{ icon: Layers, label: 'Look at all layers' }],
   ],
   text: [
-    [{ icon: Bold, label: 'Bold' }, { icon: Italic, label: 'Italic' }, { icon: Underline, label: 'Underline' }],
+    [{ icon: LetterB, label: 'Bold' }, { icon: Italic, label: 'Italic' }, { icon: Underline, label: 'Underline' }],
   ],
   annotate: [
     [

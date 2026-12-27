@@ -1,7 +1,7 @@
 import { Copy, RotateCcw } from '@dopamindlabs/writer-ui/icons';
 import { useState } from 'react';
 import { brush, type BrushPreset } from '@dopamindlabs/writer-paper/drawing';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { Sections } from '@/shared/components/controls/Sections';
 import { Window } from '@/shared/components/controls/Window';
 import { brushCatalogue, brushLabel } from '@/features/brushes/data/brushCatalogue';

@@ -1,10 +1,10 @@
 import {
-  Blocks, Clapperboard, Copy, FlipVertical2, Focus, ImagePlus, LayoutTemplate, Move, Pencil, Proportions,
+  Blocks, Clapperboard, Copy, CaretsToAxisDashedVertical, Focus, ImagePlus, LayoutTemplate, Move, Pencil, Proportions,
   Settings, Tags,
 } from '@dopamindlabs/writer-ui/icons';
 import { useState } from 'react';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { Menu, type MenuEntry } from '@/shared/components/controls/Menu';
 import { SearchBox } from '@/shared/components/controls/SearchBox';
 
@@ -15,7 +15,7 @@ export const moreGroups = [
   ],
   [
     { icon: ImagePlus, label: 'Add picture' }, { icon: Blocks, label: 'Elements' },
-    { icon: FlipVertical2, label: 'Flip view' }, { icon: Clapperboard, label: 'Time-lapse' },
+    { icon: CaretsToAxisDashedVertical, label: 'Flip view' }, { icon: Clapperboard, label: 'Time-lapse' },
   ],
   [
     { icon: Focus, label: 'Focus' }, { icon: LayoutTemplate, label: 'Layouts' }, { icon: Move, label: 'Arrange buttons' },
