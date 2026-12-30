@@ -37,7 +37,7 @@ it('finds text in a drawing and filters by album and tag without leaving the gal
   const study = { ...page('Field', canvas), tags: ['Ink'], album: 'Birds', modified: +new Date(2026, 5, 9) };
   const sketch = { ...page('Sketch', newCanvas()), modified: +new Date(2026, 4, 1) };
   const old = { ...page('Archive', newCanvas()), modified: +new Date(2025, 0, 3) };
-  mount([study, sketch, old, page('Notes')]);
+  mount([study, sketch, old, page('Notes', newCanvas())]);
   expect(screen.getByText(/^Yesterday/)).toBeVisible();
   expect(screen.getByText(/^1 May ·/)).toBeVisible();
   expect(screen.getByText(/^3 Jan 2025/)).toBeVisible();
@@ -56,9 +56,9 @@ it('finds text in a drawing and filters by album and tag without leaving the gal
 
 it('preserves selection after a failed move and applies trimmed tags once to each selected page', async () => {
   const item = { ...page('Field', newCanvas()), tags: ['Ink'] };
-  const notes = page('Notes');
+  const notes = page('Notes', newCanvas());
   const batch = mount([item, notes]);
-  click('Select several', /^Field /, 'Notes', 'Notes', 'Move to album');
+  click('Select several', /^Field /, /^Notes /, /^Notes /, 'Move to album');
   expect(screen.getByRole('button', { name: 'Apply' })).toBeDisabled();
   fireEvent.change(screen.getByLabelText('Album'), { target: { value: ' Birds ' } });
   batch.mockRejectedValueOnce(new Error('disk'));
@@ -66,16 +66,16 @@ it('preserves selection after a failed move and applies trimmed tags once to eac
   expect(screen.getByRole('alert')).toHaveTextContent('Could not organise the canvases');
   await act(async () => click('Apply'));
   expect(batch).toHaveBeenLastCalledWith('save', [{ ...item, album: 'Birds' }]);
-  click('Select several', /^Field /, 'Notes', 'Tags');
+  click('Select several', /^Field /, /^Notes /, 'Tags');
   fireEvent.change(screen.getByLabelText('Tag'), { target: { value: ' Ink ' } });
   await act(async () => click('Apply'));
   expect(batch).toHaveBeenLastCalledWith('save', [item, { ...notes, tags: ['Ink'] }]);
 });
 
 it('allows another undo after the store fails to restore a batch', async () => {
-  const pages = [page(''), page('Notes')];
+  const pages = [page('', newCanvas()), page('Notes', newCanvas())];
   const batch = mount(pages);
-  click('Select several', 'Untitled', 'Notes');
+  click('Select several', /^Untitled /, /^Notes /);
   await act(async () => click('Delete'));
   expect(screen.getByRole('status')).toHaveTextContent('2 canvases deleted');
   batch.mockRejectedValueOnce(new Error('disk'));

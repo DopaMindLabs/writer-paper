@@ -1,4 +1,4 @@
-import { check } from '../core/document.js';
+import { check } from './PaperError.js';
 import type { Coord, Sample, Paper } from './model.js';
 export interface Ruler {
   kind: 'line' | 'curve' | 'french' | 'ellipse' | 'perspective' | 'fisheye';

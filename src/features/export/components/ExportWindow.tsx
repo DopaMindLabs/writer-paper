@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import type { DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
 import type { DrawingExport, DrawingFormat } from '@dopamindlabs/writer-paper/drawing/export';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { Action } from '@/shared/components/controls/Action';
 import { Chips } from '@/shared/components/controls/Chips';
 import { SwitchRow } from '@dopamindlabs/writer-ui/SwitchRow';
+import { Checkbox } from '@dopamindlabs/writer-ui/Checkbox';
 import { Notice } from '@/shared/components/controls/Notice';
 import { Window } from '@/shared/components/controls/Window';
 import { DrawingImage } from '@/shared/components/DrawingImage';
@@ -17,6 +19,7 @@ export interface ExportWindowProps {
   selection?: number[];
   onExport: Send;
   onShare?: Send;
+  page?: boolean;
   onClose: () => void;
 }
 
@@ -69,7 +72,7 @@ function layerChoices({layers,frame,drawing,setIndices}:ReturnType<typeof useExp
   return <div role="group" aria-label="Chosen layers" className="max-h-32 shrink-0 overflow-y-auto">
     {drawing.frames[frame].layers.map(({name},index)=>
       <label key={index} className="flex min-h-[var(--hit)] items-center gap-2">
-        <input type="checkbox" checked={layers.includes(index)} disabled={layers.length===1 && layers[0]===index}
+        <Checkbox checked={layers.includes(index)} disabled={layers.length===1 && layers[0]===index}
           onChange={e=>setIndices(e.target.checked?[...layers,index]:layers.filter(i=>i!==index))}/>
         {name}
       </label>)}
@@ -81,19 +84,19 @@ export const ExportWindow = (props:ExportWindowProps) => {
   const {format,choose,size,scaleTo,scale,part,pick,all,setAll,clear,setClear,withoutTraces,setTraces,seeThrough,
     layers,chosen,multi,footer,options,frame,drawing}=settings;
   return (
-    <Window title="Export" onClose={props.onClose} className="w-[760px] max-w-full" footer={footer}>
+    <Window title="Export" page={props.page} onClose={props.onClose} className="w-[760px] max-w-full" footer={footer}>
       <div className="flex min-h-0 flex-1 overflow-auto max-md:flex-col">
-        <div role="group" aria-label="File type" className="w-[280px] flex-none max-md:grid max-md:w-full max-md:grid-cols-4 max-md:[&_span]:hidden border-r border-rule bg-paper-2 py-3">
+        <div role="group" aria-label="File type" className="page-list w-[280px] flex-none max-md:grid max-md:w-full max-md:grid-cols-4 max-md:[&_span]:hidden border-r border-rule bg-paper-2 py-3">
           {formats.map(([id, name, note]) => (
-            <button key={id} type="button" aria-pressed={id === format} onClick={() => choose(id)}
+            <ButtonBase key={id} aria-pressed={id === format} onClick={() => choose(id)}
               className={cn('flex min-h-[var(--hit)] w-full items-center justify-between px-5 py-2.5 max-md:justify-center max-md:px-1', id === format && 'chosen-row')}>
               {name}<span className="text-xs">{note}</span>
-            </button>
+            </ButtonBase>
           ))}
         </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-4 px-4 py-4 sm:px-7 sm:py-6">
-          <div className="grid h-[150px] shrink-0 place-items-center overflow-hidden border border-rule" style={{ background: 'var(--check)' }}>
-            <DrawingImage drawing={drawing} frame={frame} width={222} layers={layers} selection={chosen} label={part+' preview'} className="h-[148px] w-[222px] object-contain" />
+        <div className={cn('flex min-w-0 flex-1 flex-col gap-4 px-4 py-4 sm:px-7 sm:py-6', props.page && 'mx-auto max-w-[696px]')}>
+          <div className={cn('grid shrink-0 place-items-center overflow-hidden border border-rule', props.page ? 'h-[min(360px,38dvh)]' : 'h-[150px]')} style={{ background: 'var(--check)' }}>
+            <DrawingImage drawing={drawing} frame={frame} width={props.page ? 500 : 222} layers={layers} selection={chosen} label={part+' preview'} className={cn('object-contain', props.page ? 'h-[min(336px,36dvh)] w-full' : 'h-[148px] w-[222px]')} />
           </div>
           <Chips label="Include" options={options} value={part} onChange={pick} />
           {layerChoices(settings)}

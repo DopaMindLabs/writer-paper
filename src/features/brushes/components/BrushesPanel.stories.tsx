@@ -53,7 +53,7 @@ export const Tablet: Story = {
 };
 export const Phone: Story = {
   args: { narrow: true },
-  parameters: { surface: { touch: true, className: 'float flex h-[560px] w-[390px]' } },
+  parameters: { surface: { phone: true, className: 'float flex h-[560px] w-[390px]' } },
   play: async ({ canvas, userEvent, args }) => {
     const pencil = canvas.getByRole('button', { name: 'Soft pencil' });
     await userEvent.click(pencil);
@@ -62,6 +62,8 @@ export const Phone: Story = {
     await expect(canvas.queryByRole('button', { name: 'Edit Watercolour' })).not.toBeInTheDocument();
     await userEvent.click(canvas.getByRole('button', { name: 'Edit Soft pencil' }));
     await expect(args.onEdit).toHaveBeenCalledOnce();
+    await userEvent.click(canvas.getByRole('button', { name: 'Smudge' }));
+    await expect(canvas.getByRole('button', { name: 'Edit Smudge' })).toBeVisible();
   },
 };
 export const Saved: Story = {

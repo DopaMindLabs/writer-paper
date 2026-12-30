@@ -1,5 +1,6 @@
-import { check } from '../core/document.js';
+import { check } from './PaperError.js';
 import {
+  saveDrawing,
   validateDrawing,
   type DrawingDocument,
   type Layer,
@@ -102,16 +103,12 @@ export const frameAt = (doc: DrawingDocument, milliseconds: number) => {
   const index = Math.floor((milliseconds * doc.fps) / 1000);
   return doc.loop ? index % doc.frames.length : Math.min(doc.frames.length - 1, index);
 };
-const freeze = (data: DrawingDocument) => {
-  const pending: object[] = [data];
-  let current: object | undefined;
-  while ((current = pending.pop()) !== undefined) {
-    for (const item of Object.values(current) as unknown[])
-      if (item && typeof item === 'object') pending.push(item);
-    Object.freeze(current);
-  }
-  return data;
-};
+const draftOf = (doc: DrawingDocument): DrawingDocument => ({
+  ...structuredClone({ ...doc, frames: [] }),
+  frames: doc.frames.map(({ layers }) => ({
+    layers: layers.map(({ marks, ...layer }) => ({ ...structuredClone(layer), marks: [...marks] })),
+  })),
+});
 export interface DrawingEvent {
   readonly origin: 'edit' | 'undo' | 'redo' | 'external';
   readonly drawing: DrawingDocument;
@@ -126,7 +123,7 @@ class DrawingController {
   private current: DrawingDocument;
   private readOnly = false;
   constructor(initial: DrawingDocument) {
-    this.current = freeze(validateDrawing(initial));
+    this.current = saveDrawing(initial);
   }
   getDocument() {
     return this.current;
@@ -152,20 +149,20 @@ class DrawingController {
   }
   edit(change: Edit) {
     check(!this.readOnly, 'READ_ONLY', 'Drawing is read only');
-    const draft = structuredClone(this.current);
+    const draft = draftOf(this.current);
     change(draft);
-    const next = validateDrawing(draft);
+    const next = saveDrawing(draft);
     if (JSON.stringify(next) === JSON.stringify(this.current)) return;
     this.past.push(this.current);
     if (this.past.length > 100) this.past.shift();
     this.future = [];
-    this.current = freeze(next);
+    this.current = next;
     this.emit('edit');
   }
   applyExternal(drawing: DrawingDocument) {
-    const next = validateDrawing(drawing);
+    const next = saveDrawing(drawing);
     if (JSON.stringify(next) === JSON.stringify(this.current)) return;
-    this.current = freeze(next);
+    this.current = next;
     this.past = [];
     this.future = [];
     this.emit('external');

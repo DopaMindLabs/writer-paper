@@ -1,9 +1,10 @@
-import { Eraser, FlipVertical2, Hand, Lasso, Pipette, Undo2 } from '@dopamindlabs/writer-ui/icons';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { CaretsToAxisDashedVertical, Eraser, Hand, Lasso, Pipette, Undo2 } from '@dopamindlabs/writer-ui/icons';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
+import { Swatch } from '@dopamindlabs/writer-ui/Swatch';
 
 const items = [
   { icon: Undo2, label: 'Undo' }, { icon: Pipette, label: 'Pick colour' }, { icon: Eraser, label: 'Eraser' },
-  { icon: Lasso, label: 'Select' }, { icon: Hand, label: 'Move canvas' }, { icon: FlipVertical2, label: 'Flip view' },
+  { icon: Lasso, label: 'Select' }, { icon: Hand, label: 'Move canvas' }, { icon: CaretsToAxisDashedVertical, label: 'Flip view' },
 ];
 
 export interface QuickMenuProps {
@@ -14,12 +15,10 @@ export interface QuickMenuProps {
 /** Opens under the pen with the pen button or touch and hold. Six actions around the current colour. */
 export const QuickMenu = ({ colour, onSelect }: QuickMenuProps) => (
   <div role="group" aria-label="Quick menu" className="float relative size-[220px] rounded-full">
-    <button
-      type="button"
-      aria-label="Colour"
-      title="Colour"
-      onClick={() => { onSelect('Colour'); }}
-      style={{ background: colour }}
+    <Swatch
+      label="Colour"
+      colour={colour}
+      onSelect={() => onSelect('Colour')}
       className="absolute inset-0 m-auto size-12 rounded-full border border-black/15"
     />
     {items.map((item, index) => {

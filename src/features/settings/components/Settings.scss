@@ -1,0 +1,48 @@
+/* Screens X8, R24 and S23. */
+.paper-ui .settings-page { display: flex; height: 100%; background: var(--paper); }
+.paper-ui .settings-side { flex: none; width: 240px; background: var(--paper-2); border-right: 1px solid var(--rule); }
+.paper-ui :is(.settings-side, .settings-main) > header { display: flex; flex: none; align-items: center; gap: 10px; height: 56px; }
+.paper-ui .settings-side > header { padding: 0 12px; }
+.paper-ui .settings-side > h2 { padding: 14px 20px 2px; }
+.paper-ui .settings-side nav { padding-top: 4px; }
+.paper-ui .settings-side nav button { padding: 0 20px; min-height: max(32px, var(--hit)); }
+.paper-ui .settings-main { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.paper-ui .settings-main > header { padding: 0 40px; border-bottom: 1px solid var(--rule); }
+.paper-ui .settings-page .title { font-size: 24px; line-height: 32px; }
+.paper-ui .settings-main .title { flex: 1; }
+.paper-ui .settings-body { flex: 1; min-height: 0; width: 100%; max-width: 880px; padding: 0 40px 40px; overflow-y: auto; }
+
+.paper-ui .setting-group > h3 { padding: 22px 0 4px; }
+.paper-ui :is(.setting-row, .settings-body [role='switch']) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  font-weight: 500;
+  text-align: left;
+}
+.paper-ui .setting-group > :is(.setting-row, [role='switch']):last-child { border-bottom: 0; }
+.paper-ui .setting-row :is(button, select) { font-weight: 400; }
+.paper-ui .setting-slider { width: 240px; margin-left: 6px; }
+
+.paper-ui[data-touch] {
+  .settings-side { width: 216px; }
+  :is(.settings-side, .settings-main) > header { height: var(--header); }
+  .settings-side > header { padding: 0 4px; gap: 4px; }
+  .settings-side > h2, .settings-side nav button { padding-inline: 16px; }
+  .settings-main > header { padding: 0 24px; }
+  .settings-page .title { font-size: 22px; }
+  .settings-page { font-size: 14px; line-height: 20px; }
+  .settings-body { padding: 0 24px 40px; max-width: none; }
+  .setting-row, .settings-body [role='switch'] { min-height: 52px; }
+}
+.paper-ui[data-phone] {
+  .settings-body { padding: 0 16px 32px; }
+  .setting-row, .settings-body [role='switch'] { font-size: 16px; line-height: 22px; font-weight: 400; }
+  .setting-row:has(.setting-slider) { flex-wrap: wrap; padding-top: 14px; }
+  .setting-row select { font-size: 16px; }
+  .setting-slider { width: 100%; margin-left: 0; }
+}

@@ -1,12 +1,13 @@
 import {
-  Copy, Layers, Minus, Pause, Play, Plus, Repeat, SkipBack, SkipForward, Trash2,
+  Copy, Layers2, Minus, Pause, Play, Plus, Repeat, SkipBack, SkipForward, Trash,
 } from '@dopamindlabs/writer-ui/icons';
 import { useEffect, useEffectEvent, useState } from 'react';
 import {
   deleteFrame, duplicateFrame, frameAt, newFrame, type DrawingDocument,
 } from '@dopamindlabs/writer-paper/drawing';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { DrawingImage } from '@/shared/components/DrawingImage';
 
 export interface FlipbookStripProps {
@@ -46,23 +47,23 @@ export const FlipbookStrip = ({ drawing, frame, onFrame, onPreview, onEdit, onio
           onEdit((draft) => { duplicateFrame(draft, frame); });
           play(null); onFrame(frame + 1);
         }} />
-        <IconButton variant="tool" icon={Trash2} label="Delete frame" disabled={!last} className="disabled:opacity-40" onClick={() => {
+        <IconButton variant="tool" icon={Trash} label="Delete frame" disabled={!last} className="disabled:opacity-40" onClick={() => {
           onEdit((draft) => { deleteFrame(draft, frame); });
           play(null); onFrame(Math.max(0, frame - 1));
         }} />
         <span className="divider" />
-        <IconButton variant="tool" icon={Layers} label="Show frames before and after" active={onion} onClick={() => { onOnion(!onion); }} />
+        <IconButton variant="tool" icon={Layers2} label="Show frames before and after" active={onion} onClick={() => { onOnion(!onion); }} />
       </div>
       <ol aria-label="Frames" className="flex gap-1.5 overflow-x-auto p-3">
         {drawing.frames.map((_, index) => (
           <li key={index} className="w-[72px] flex-none">
-            <button type="button" aria-label={`Frame ${index + 1}`} aria-current={index === frame || undefined}
+            <ButtonBase aria-label={`Frame ${index + 1}`} aria-current={index === frame || undefined}
               onClick={() => { play(null); onFrame(index); }} className="caption block w-full text-center">
               <span className={index === frame ? 'font-medium text-ink' : ''}>{index + 1}</span>
               <span className={cn('mt-1 block outline', index === frame ? 'outline-2 outline-ink' : 'outline-rule')}>
                 <DrawingImage drawing={drawing} width={72} frame={index} className="h-12 object-contain" />
               </span>
-            </button>
+            </ButtonBase>
           </li>
         ))}
       </ol>

@@ -1,5 +1,6 @@
-import { makeShape, newCanvas, serializeDrawing } from '@dopamindlabs/writer-paper/drawing';
-import { expect, test } from './test';
+import type { Locator } from '@playwright/test';
+import { brush, drawStroke, makeShape, newCanvas, serializeDrawing } from '@dopamindlabs/writer-paper/drawing';
+import { expect, reload, test } from './test';
 import { workspace } from './workspace';
 
 for (const tablet of [false,true]) {
@@ -97,11 +98,11 @@ test('opens the quick menu at the pen and keeps the pen button independent of pa
 
 test('fits the colourful butterfly illustration and its removable tracing guide on a phone',async ({page})=>{
   await page.setViewportSize({width:390,height:844});
-  const {canvas,click,draw}=await workspace(page,true);
+  const {canvas,pixels,click,draw}=await workspace(page,true);
   const guide=page.locator('.wing-guide');
   await expect(guide).toBeInViewport({ratio:1});
   await expect(canvas).toBeInViewport({ratio:1});
-  const colour=()=>canvas.evaluate((node:HTMLCanvasElement)=>{
+  const colour=()=>pixels.evaluate((node:HTMLCanvasElement)=>{
     const ctx=node.getContext('2d');
     if (!ctx) throw new Error('Missing canvas');
     const pixels=ctx.getImageData(0,0,node.width/2,node.height).data;
@@ -137,10 +138,14 @@ test('opens a Paper file directly from the first header on a phone',async ({page
   const {button}=await workspace(page,true);
   await expect(button('Another drawing')).toBeInViewport({ratio:1});
   await expect(button('See a sample')).toBeInViewport({ratio:1});
-  const input=page.getByLabel('Import',{exact:true});
-  await input.setInputFiles({name:'Broken.json',mimeType:'application/json',buffer:Buffer.from('{}')});
+  const open = button('Open Paper file');
+  await expect(open).toHaveAttribute('title', 'Import');
+  const choose = page.waitForEvent('filechooser');
+  await open.press('Enter');
+  const picker = await choose;
+  await picker.setFiles({name:'Broken.json',mimeType:'application/json',buffer:Buffer.from('{}')});
   await expect(page.getByRole('alert')).toContainText('Could not open Broken.json');
-  await input.setInputFiles({name:'Notes.json',mimeType:'application/json',buffer:Buffer.from(serializeDrawing(newCanvas()))});
+  await page.getByLabel('Import',{exact:true}).setInputFiles({name:'Notes.json',mimeType:'application/json',buffer:Buffer.from(serializeDrawing(newCanvas()))});
   await expect(page.getByLabel('Canvas title')).toHaveValue('Notes');
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
@@ -148,7 +153,7 @@ test('opens a Paper file directly from the first header on a phone',async ({page
 test.describe('High density drawing',()=>{
   test.use({viewport:{width:1000,height:730},deviceScaleFactor:2});
   test('rasterises the visible region again as the user zooms, draws and fits',async ({page})=>{
-    const {click,canvas,button,saved}=await workspace(page);
+    const {click,canvas,pixels,button,saved}=await workspace(page);
     const doc=newCanvas({width:200,height:150});
     doc.frames[0].layers[0].marks.push(makeShape('line',[{x:100,y:0},{x:100,y:150}],{width:0.25}));
     await click('Gallery');
@@ -156,12 +161,12 @@ test.describe('High density drawing',()=>{
       name:'Fine line.json',mimeType:'application/json',buffer:Buffer.from(serializeDrawing(doc)),
     });
     await expect(page.getByLabel('Canvas title')).toHaveValue('Fine line');
-    const density=()=>canvas.evaluate((el:HTMLCanvasElement)=>el.width/el.getBoundingClientRect().width);
+    const density=()=>pixels.evaluate((el:HTMLCanvasElement)=>el.width/el.getBoundingClientRect().width);
     await expect.poll(density).toBeCloseTo(2,1);
     for(let i=0;i<7;i++) await click('Zoom in');
     await expect(button('477%, back to 100%')).toBeVisible();
     await expect.poll(density).toBeCloseTo(2,1);
-    const line=await canvas.evaluate((el:HTMLCanvasElement)=>{
+    const line=await pixels.evaluate((el:HTMLCanvasElement)=>{
       const ctx=el.getContext('2d');
       if(!ctx) throw new Error('Missing canvas');
       const pixels=ctx.getImageData(0,el.height/2,el.width,1).data;
@@ -180,9 +185,129 @@ test.describe('High density drawing',()=>{
     await expect(button('Undo')).toBeEnabled();
     await click('Fit canvas');
     await expect.poll(density).toBeCloseTo(2,1);
-    await expect.poll(()=>canvas.evaluate((el:HTMLCanvasElement)=>{
+    await expect.poll(()=>pixels.evaluate((el:HTMLCanvasElement)=>{
       const ctx=el.getContext('2d');
       return ctx?.getImageData(el.width*0.55,el.height/2,1,1).data[0];
     })).toBeLessThan(245);
   });
+});
+
+async function expectSolid(pixels: Locator, grey: number) {
+  await expect.poll(() => pixels.evaluate((el: HTMLCanvasElement, value) => {
+    const data = el.getContext('2d')?.getImageData(0, 0, el.width, el.height).data;
+    return data?.every((byte, i) => byte === (i % 4 === 3 ? 255 : value));
+  }, grey)).toBe(true);
+}
+
+test.describe('Bucket fill at fractional scale', () => {
+  test.use({viewport:{width:1250,height:804}, deviceScaleFactor:2});
+  test('recolours black ink and a matching fill without leaving dark specks', async ({page}) => {
+    const {draw,click,canvas,pixels,saved}=await workspace(page);
+    await draw(0.17,0.65);
+    await draw(0.76,0.87);
+    await click('Fill');
+    const position={x:50,y:50};
+    await canvas.click({position});
+    await saved();
+    await click('Colour');
+    await page.getByLabel('Hex').fill('#ffffff');
+    await page.getByLabel('Hex').press('Enter');
+    await click('Close');
+    await canvas.click({position});
+    await saved();
+    await expectSolid(pixels, 255);
+    await click('Undo');
+    await expectSolid(pixels, 22);
+    await click('Redo');
+    await saved();
+    await reload(page);
+    await expectSolid(pixels, 255);
+  });
+
+  test('fills a fresh canvas solid black even when canvas reads contain noise', async ({page}) => {
+    const {click, canvas, pixels, saved} = await workspace(page);
+    await click('Blot');
+    await saved();
+    await click('Gallery', 'New canvas', 'Create');
+    await saved();
+    await expectSolid(pixels, 255);
+    await click('Colour');
+    await page.getByLabel('Hex').fill('#000000');
+    await page.getByLabel('Hex').press('Enter');
+    await click('Close', 'Fill');
+    // Simulate a browser changing a few colour bits when reading transparent pixels.
+    await page.evaluate(() => {
+      const read = CanvasRenderingContext2D.prototype.getImageData;
+      CanvasRenderingContext2D.prototype.getImageData = function (...args) {
+        const image = read.apply(this, args);
+        for (let i = 4000; i < image.data.length; i += 40000) {
+          if (!image.data[i + 3]) image.data[i] ^= 1;
+        }
+        return image;
+      };
+    });
+    await canvas.click();
+    await saved();
+    await expectSolid(pixels, 0);
+    await click('Undo');
+    await expectSolid(pixels, 255);
+    await click('Redo');
+    await expectSolid(pixels, 0);
+
+    // Re-run the flood on a layer with a mark but no visible ink.
+    await click('Undo', 'Eraser');
+    await canvas.click();
+    await click('Fill');
+    await canvas.click();
+    await saved();
+    await expectSolid(pixels, 0);
+  });
+});
+
+test('keeps a bucket fill against black ink when zooming at the pointer', async ({page}) => {
+  const {click, button, canvas, pixels, saved} = await workspace(page);
+  const doc = newCanvas({width:960,height:640});
+  doc.frames[0].layers[0].marks.push(drawStroke(
+    [{x:480,y:-10},{x:480,y:650}], brush('pen',{colour:'#000000',width:10.5}),
+  ));
+  await click('Gallery');
+  await page.getByLabel('Import JSON').setInputFiles({
+    name:'Ink.json',mimeType:'application/json',buffer:Buffer.from(serializeDrawing(doc)),
+  });
+  await expect(page.getByLabel('Canvas title')).toHaveValue('Ink');
+  await click('Colour');
+  await page.getByLabel('Hex').fill('#0000ff');
+  await page.getByLabel('Hex').press('Enter');
+  await click('Close','Fill');
+  const paper = canvas.locator('..');
+  const start = await paper.boundingBox();
+  if (!start) throw new Error('Missing drawing page');
+  const x = Math.round(start.x + start.width / 4);
+  await page.mouse.click(x, start.y + start.height / 2);
+  await saved();
+  const row = () => pixels.evaluate((el:HTMLCanvasElement) => {
+    const data = el.getContext('2d')?.getImageData(0,el.height/2,el.width,1).data;
+    if (!data) throw new Error('Missing canvas');
+    const left = data.slice(0,Math.floor(el.width/2)*4);
+    return {
+      blue:data[2], black:data[4*Math.floor(el.width/2)+2], white:data.at(-4),
+      fringe:Math.max(...left.filter((_,i)=>i%4===0)),
+    };
+  });
+  const clean = {blue:255,black:0,white:255,fringe:0};
+  await expect.poll(row).toEqual(clean);
+  for (const [delta, percent] of [[-100,125],[100,100]]) {
+    await page.mouse.wheel(0,delta);
+    await expect(button(percent+'%, back to 100%')).toBeVisible();
+    const box = await paper.boundingBox();
+    if (!box) throw new Error('Missing drawing page');
+    expect((x-box.x)/box.width).toBeCloseTo((x-start.x)/start.width,3);
+    await expect.poll(row).toEqual(clean);
+  }
+  await page.keyboard.press('+');
+  await expect(button('125%, back to 100%')).toBeVisible();
+  await page.keyboard.press('-');
+  await expect(button('100%, back to 100%')).toBeVisible();
+  await click('Undo');
+  await expect(button('Undo')).toBeDisabled();
 });

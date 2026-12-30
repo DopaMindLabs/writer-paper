@@ -1,3 +1,4 @@
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 
 export interface SectionsProps<T extends string> {
@@ -16,9 +17,8 @@ export const Sections = <T extends string>({ label, items, value, onChange, acro
     className={cn(across ? 'flex gap-[18px] overflow-x-auto shadow-[inset_0_-1px_var(--rule)]' : 'bg-paper-2 py-2', className)}
   >
     {items.map((item) => (
-      <button
+      <ButtonBase
         key={item}
-        type="button"
         aria-current={item === value || undefined}
         onClick={() => { onChange(item); }}
         className={cn(
@@ -31,7 +31,7 @@ export const Sections = <T extends string>({ label, items, value, onChange, acro
         )}
       >
         {item}
-      </button>
+      </ButtonBase>
     ))}
   </nav>
 );

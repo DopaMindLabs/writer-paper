@@ -10,11 +10,13 @@ export interface ModalProps {
   dock?: boolean;
   /** Keep a side panel open while drawing on the resized page. */
   pinned?: boolean;
+  /** Fills the screen instead of floating over the drawing. */
+  page?: boolean;
   children: ReactNode;
 }
 
 /** Native windows trap focus. Docked panels let the same contact close the panel and start a stroke. */
-export const Modal = ({ label, onClose, sheet, dock, pinned, style, children }: ModalProps) => {
+export const Modal = ({ label, onClose, sheet, dock, pinned, page, style, children }: ModalProps) => {
   const backdrop = useRef(false);
   const pressed = useRef(false);
   const node = useRef<HTMLDialogElement>(null);
@@ -38,13 +40,10 @@ export const Modal = ({ label, onClose, sheet, dock, pinned, style, children }: 
     };
     if (dock) {
       dialog?.show();
-      dialog?.focus({preventScroll:true});
       window.addEventListener('keydown', escape);
       window.addEventListener('pointerdown', outside, true);
-    } else {
-      dialog?.showModal();
-      dialog?.focus({preventScroll:true});
-    }
+    } else dialog?.showModal();
+    dialog?.focus({preventScroll:true});
     return () => {
       window.removeEventListener('keydown', escape);
       window.removeEventListener('pointerdown', outside, true);
@@ -58,6 +57,7 @@ export const Modal = ({ label, onClose, sheet, dock, pinned, style, children }: 
       aria-label={label}
       data-sheet={sheet || undefined}
       data-dock={dock || undefined}
+      data-page={page || undefined}
       data-pinned={pinned || undefined}
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onPointerDownCapture={(event) => {

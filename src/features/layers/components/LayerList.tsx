@@ -1,7 +1,7 @@
 import { Fragment, useState } from 'react';
 import { Eye, EyeOff, FolderOpen } from '@dopamindlabs/writer-ui/icons';
 import { updateGroup } from '@dopamindlabs/writer-paper/drawing';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { LayerRow } from './LayerRow';
 import type { LayersPanelProps } from './LayersPanel';
 

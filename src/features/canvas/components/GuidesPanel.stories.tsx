@@ -31,8 +31,8 @@ export const Dots: Story = {
     await expect(args.onGuide).toHaveBeenCalledWith('Symmetry');
   },
 };
-export const Preferences:Story={args:{compact:false,onGuide:undefined}};
+export const Settings:Story={args:{compact:false,onGuide:undefined}};
 export const PaperOnly: Story = {
   args: { onGuide: undefined, dpi: undefined },
-  parameters: { surface: { touch: true, className: 'w-[390px]' } },
+  parameters: { surface: { phone: true, className: 'w-[390px]' } },
 };

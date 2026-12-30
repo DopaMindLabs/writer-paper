@@ -1,2 +1,1 @@
-export { LayoutsWindow } from './components/LayoutsWindow';
-export { PreferencesWindow } from './components/PreferencesWindow';
+export { SettingsPage } from './components/SettingsPage';

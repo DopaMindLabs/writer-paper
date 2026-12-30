@@ -8,7 +8,7 @@ export function webPlugins() {
       id: '/',
       name: 'Writer Paper',
       short_name: 'Paper',
-      description: 'Sketch, write and organise handwritten pages offline.',
+      description: 'Draw, paint and organise canvases offline.',
       start_url: '/',
       scope: '/',
       display: 'standalone',

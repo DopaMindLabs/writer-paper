@@ -5,7 +5,7 @@ import { cn } from '@dopamindlabs/writer-ui/cn';
 export const Action = ({ kind = 'secondary', className, ...props }: ButtonProps) => (
   <Button
     kind={kind}
-    className={cn('h-[var(--control)] tracking-normal', kind === 'secondary' && 'border-rule', className)}
+    className={cn('h-[var(--control)] tracking-normal', className)}
     {...props}
   />
 );

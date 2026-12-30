@@ -1,11 +1,12 @@
-import { LayoutTemplate, Minimize } from '@dopamindlabs/writer-ui/icons';
+import { LayoutTemplate, Minimize2 } from '@dopamindlabs/writer-ui/icons';
 import { brush, palettes } from '@dopamindlabs/writer-paper/drawing';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { ColourStrip } from '@/features/colour';
 import { Toolbar } from './Toolbar';
 import { ZoomBar } from './ZoomBar';
 import { allTools, type ToolId } from '@/editor/tools';
-import { fit, type Workspace } from '@/editor/useWorkspace';
+import { fit } from '@/editor/view';
+import type { Workspace } from '@/editor/useWorkspace';
 
 const tools = (w:Workspace):readonly ToolId[] => {
   if (w.focus) return (['brush','eraser','select'] as const).filter(key => w.focus?.tools.includes(allTools[key].label));
@@ -59,7 +60,7 @@ const strip = (w:Workspace) => {
 const showStarters = (w:Workspace) => w.device==='tablet' && w.starting && !w.flipbook;
 
 export const CanvasBars = ({w}:{readonly w:Workspace}) => {
-  if (w.full) return <IconButton variant="tool" icon={Minimize} label="Exit full screen" onClick={()=>w.expand(false)} className="exit-screen"/>;
+  if (w.full) return <IconButton variant="tool" icon={Minimize2} label="Exit full screen" onClick={()=>w.expand(false)} className="exit-screen"/>;
   if (w.props.item.welcome && !w.focus) return null;
   const extra=!w.focus && !w.minimal;
   return <>

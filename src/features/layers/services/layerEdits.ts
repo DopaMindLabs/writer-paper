@@ -1,5 +1,6 @@
 import {
-  ArrowDownToLine, ArrowDown, ArrowUp, CornerLeftDown, Copy, Eraser, FlipHorizontal2, FlipVertical2, Trash2,
+  ArrowDown, ArrowDownToLine, ArrowUp, CaretsToAxisDashedHorizontal, CaretsToAxisDashedVertical, Copy,
+  CornerLeftDown, Eraser, Trash,
 } from '@dopamindlabs/writer-ui/icons';
 import {
   deleteLayer, duplicateLayer, moveLayer, transform, type DrawingDocument,
@@ -17,8 +18,8 @@ export const layerMenu = [
     { icon: ArrowDownToLine, label: 'Merge down', shortcut: '⌘E' },
     { icon: ArrowDownToLine, label: 'Join marks to layer below' },
   ],
-  [{ icon: FlipVertical2, label: 'Flip across' }, { icon: FlipHorizontal2, label: 'Flip down' }],
-  [{ icon: Eraser, label: 'Clear' }, { icon: Trash2, label: 'Delete' }],
+  [{ icon: CaretsToAxisDashedVertical, label: 'Flip across' }, { icon: CaretsToAxisDashedHorizontal, label: 'Flip down' }],
+  [{ icon: Eraser, label: 'Clear' }, { icon: Trash, label: 'Delete' }],
 ] as const satisfies readonly (readonly MenuEntry[])[];
 
 export type LayerAction = (typeof layerMenu)[number][number]['label'];

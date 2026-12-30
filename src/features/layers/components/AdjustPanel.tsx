@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { Adjustments } from '@dopamindlabs/writer-paper/drawing';
 import { Action } from '@/shared/components/controls/Action';
 import { Chips } from '@/shared/components/controls/Chips';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { Slider } from '@/shared/components/controls/Slider';
 import { Window } from '@/shared/components/controls/Window';
 import { optionNames } from '@/shared/utils/options';

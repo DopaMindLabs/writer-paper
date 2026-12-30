@@ -9,6 +9,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const GalleryHeader: Story = {
+  name: 'Gallery heading', args: { screen: 'b-gallery', part: 'main > div:first-child' },
+  parameters: { docs: { description: { story: 'Sort, import and choosing several.' } } },
+};
+export const SelectionHeader: Story = {
+  name: 'Several canvases chosen', args: { screen: 'u2-tag-several-at-once', part: 'main > div:first-child' },
+  parameters: { docs: { description: { story: 'Takes the place of the heading while canvases are chosen.' } } },
+};
 export const TagPicker: Story = {
   name: 'Tag picker', args: { screen: 'u2-tag-several-at-once', part: '[role=dialog]' },
   parameters: { docs: { description: { story: 'A dash shows a tag that only some of the chosen canvases have.' } } },
@@ -50,6 +58,6 @@ export const SearchPhone: Story = {
   parameters: { docs: { description: { story: 'One row for each result.' } } },
 };
 export const FindTool: Story = {
-  name: 'Find a tool', args: { screen: 'w4-find-a-tool-inside-the-more-menu', part: 'main > section' },
+  name: 'Find a tool', args: { screen: 'w4-find-a-tool-inside-the-more-menu', part: 'section[role=dialog]' },
   parameters: { docs: { description: { story: 'Says where a tool lives, and can add it to a bar.' } } },
 };

@@ -1,7 +1,6 @@
-import { expect, it, vi } from 'vitest';
-import { makeLayer, newCanvas, validateDrawing } from '@dopamindlabs/writer-paper/drawing';
+import { expect, it } from 'vitest';
+import { newCanvas, validateDrawing } from '@dopamindlabs/writer-paper/drawing';
 import { box, changeOption, defaults, draw, revise, selection } from './gestures';
-import { addStarter, openCanvas, preferences, rememberStarter, storePreferences } from '@/features/settings/services';
 
 const points = [{x:40,y:40,pressure:0.6},{x:70,y:60,pressure:0.8},{x:90,y:90,pressure:0.6}];
 function setup() {
@@ -47,7 +46,7 @@ it('creates flat and gradient fills and both typed and freehand annotations', ()
     settings.mode=changeOption(settings,'fill',name);
     mark('fill');
   }
-  for (const name of ['Box','Arrow','Scale bar','Draw around','Number','Highlight','Label']) {
+  for (const name of ['Box','Arrow','Scale bar','Freehand','Number','Highlight','Label']) {
     settings.mode=changeOption(settings,'annotate',name);
     mark('annotate');
   }
@@ -90,27 +89,4 @@ it('selects by shape, lasso and colour, supports subtraction, and applies transf
   expect(doc.width).toBeLessThan(150);
   for (const action of ['Duplicate','Cut','Delete']) revise(doc,layer,{ids:[0],action});
   expect(layer.marks).toHaveLength(0);
-});
-
-it('remembers paper, custom controls and the last starter, even when changing canvases', () => {
-  localStorage.clear();
-  const prefs = preferences();
-  prefs.hand = 'Left';
-  prefs.paper.style = 'dots';
-  expect(storePreferences(prefs)).toBe(true);
-  expect(preferences()).toEqual(prefs);
-  rememberStarter('Squiggle');
-  const doc = openCanvas(newCanvas(),prefs);
-  expect(doc.frames[0].layers[1]).toEqual(makeLayer('Ink'));
-  addStarter(doc,'Blank');
-  expect(doc.frames[0].layers).toHaveLength(2);
-  prefs.opensWith='Nothing';
-  expect(openCanvas(newCanvas(),prefs).frames[0].layers).toHaveLength(1);
-  localStorage.setItem('paper.preferences','bad');
-  expect(preferences().hand).toBe('Right');
-  localStorage.clear();
-  vi.spyOn(Storage.prototype,'setItem').mockImplementation(() => { throw new Error('full'); });
-  expect(storePreferences(prefs)).toBe(false);
-  rememberStarter('Blank');
-  vi.restoreAllMocks();
 });

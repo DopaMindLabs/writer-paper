@@ -2,7 +2,7 @@ import { Star } from '@dopamindlabs/writer-ui/icons';
 import type { Palette } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { ColourStrip } from './ColourStrip';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 
 export interface PaletteRowProps {
   palette: Palette;

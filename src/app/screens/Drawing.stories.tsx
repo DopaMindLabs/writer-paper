@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fireEvent, waitFor, within } from 'storybook/test';
-import { makeLayer, newCanvas, transform } from '@dopamindlabs/writer-paper/drawing';
+import { brush, drawStroke, makeFill, makeLayer, newCanvas, transform } from '@dopamindlabs/writer-paper/drawing';
 import { DeviceContext } from '@/editor/useWorkspace';
 import { firstCanvas, paintedWings } from '@/features/templates/data';
 import { bird, cell, hills } from '@/app/storybook/samples.fixture';
@@ -106,12 +106,25 @@ export const ColourWheel: Story = {
   },
 };
 
-export const Preferences: Story = {
+export const SketchingColour: Story = {
+  render: Canvas.render,
+  play: async ({ canvas, userEvent }) => {
+    const click = (name: string) => userEvent.click(canvas.getByRole('button', { name }));
+    await click('More');
+    await userEvent.click(canvas.getByRole('menuitem', { name: 'Layouts' }));
+    await click('Sketching');
+    await click('Use Sketching');
+    await click('Colour');
+    await expect(canvas.getByRole('slider', { name: 'Hue' })).toBeVisible();
+  },
+};
+
+export const Settings: Story = {
   render:Canvas.render,
   play:async ({canvas,userEvent})=>{
     await userEvent.click(canvas.getByRole('button',{name:'More'}));
-    await userEvent.click(await canvas.findByRole('menuitem',{name:'Preferences'}));
-    await expect(await canvas.findByRole('heading',{name:'Preferences'})).toBeVisible();
+    await userEvent.click(await canvas.findByRole('menuitem',{name:'Settings'}));
+    await waitFor(()=>expect(canvas.getByRole('heading',{name:'Settings'})).toBeVisible());
   },
 };
 
@@ -141,9 +154,9 @@ export const TabletZoomed:Story={
     const surface=canvas.getByLabelText('Drawing surface');
     const paper=surface.parentElement;
     if (!paper) throw new Error('Missing drawing page');
-    const width=paper.getBoundingClientRect().width;
+    const {left,top,width,height}=paper.getBoundingClientRect();
     for (let i=0;i<10;i++) {
-      await fireEvent.wheel(surface,{ctrlKey:true,deltaY:-1});
+      await fireEvent.wheel(surface,{ctrlKey:true,deltaY:-1,clientX:left+width/2,clientY:top+height/2});
       await new Promise(resolve=>requestAnimationFrame(resolve));
     }
     await waitFor(()=>expect(paper.getBoundingClientRect().width).toBeCloseTo(width*8,0));
@@ -227,6 +240,7 @@ export const PhoneEraser:Story={
   play:async ({canvas,userEvent}) => {
     await userEvent.click(canvas.getByRole('button',{name:'Eraser'}));
     await expect(canvas.getByRole('button',{name:'Whole strokes'})).toBeVisible();
+    await expect(canvas.getByRole('group',{name:'Drawing tools'})).toBeVisible();
   },
 };
 
@@ -236,7 +250,7 @@ export const More:Story={
     await studyColour(context);
     const {canvas,userEvent}=context;
     await userEvent.click(canvas.getByRole('button',{name:'More'}));
-    await waitFor(()=>expect(canvas.getByRole('menuitem',{name:'Preferences'})).toBeVisible());
+    await waitFor(()=>expect(canvas.getByRole('menuitem',{name:'Settings'})).toBeVisible());
   },
 };
 export const TabletMore:Story={...Tablet,play:More.play};
@@ -248,6 +262,47 @@ export const Zoomed:Story={
     const zoom=canvas.getByRole('button',{name:'Zoom in'});
     for (let i=0;i<6;i++) await userEvent.click(zoom);
     await expect(canvas.getByRole('button',{name:'381%, back to 100%'})).toBeVisible();
+  },
+};
+
+export const SolidFill: Story = {
+  render: () => {
+    const paper = newCanvas({ width: 720, height: 480, paper: { style: 'dots' } });
+    paper.frames[0].layers[0].marks.push(makeFill({ x: 360, y: 240 }, '#000000', { allLayers: true }));
+    return <StoryPages initial={[{ ...notes, title: 'Solid fill', paper }]}/>;
+  },
+  play: async ({ canvas, userEvent }) => {
+    const click = (name: string) => userEvent.click(canvas.getByRole('button', { name }));
+    await click('Layers');
+    await click('Hide Ink');
+    await click('Show Ink');
+    await click('Close');
+    await expect(canvas.getByLabelText('Drawing surface')).toBeVisible();
+  },
+};
+
+export const FilledInk: Story = {
+  render: () => {
+    const paper = newCanvas({ width: 720, height: 480 });
+    const loop = Array.from({ length: 81 }, (_, i) => {
+      const t = i * Math.PI / 40;
+      return { x: 360 + 194 * Math.cos(t), y: 240 + 140 * Math.sin(t) + 32 * Math.sin(3*t) };
+    });
+    paper.frames[0].layers[0].marks.push(
+      drawStroke(loop, brush('pen', { width: 14, colour: '#000000' })),
+      makeFill({ x: 360, y: 240 }, '#2288dd'),
+    );
+    return <StoryPages initial={[{ ...notes, title: 'Filled ink', paper }]}/>;
+  },
+  play: async ({ canvas }) => {
+    const surface = canvas.getByLabelText('Drawing surface');
+    const { left, top, width, height } = surface.getBoundingClientRect();
+    const pointer = { clientX: left + width / 4, clientY: top + height / 2 };
+    await fireEvent.wheel(surface, { ...pointer, deltaY: -100 });
+    const size = () => surface.getBoundingClientRect().width;
+    await waitFor(() => expect(size()).toBeCloseTo(width * 1.25, 0));
+    await fireEvent.wheel(surface, { ...pointer, deltaY: 100 });
+    await waitFor(() => expect(size()).toBeCloseTo(width, 0));
   },
 };
 

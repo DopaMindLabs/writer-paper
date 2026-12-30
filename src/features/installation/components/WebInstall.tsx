@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Install } from './Install';
-import { watchOffline, type OfflineState } from '@/core/pwa/offline';
+import { watchOffline, type OfflineState } from '@/core/pwa/watchOffline';
 
 interface InstallRequest extends Event {
   prompt(): Promise<unknown>;

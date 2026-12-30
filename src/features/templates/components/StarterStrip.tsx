@@ -1,6 +1,8 @@
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import { Image, LayoutTemplate, Shuffle } from '@dopamindlabs/writer-ui/icons';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
+import { NativeSelect } from '@dopamindlabs/writer-ui/NativeSelect';
 import { DrawingImage } from '@/shared/components/DrawingImage';
 import { starterPreviews, type StarterName } from '@/features/templates/data/starters';
 
@@ -19,9 +21,8 @@ export const StarterStrip = ({ value, onChange, onShuffle, onPicture, templates,
   <div className={cn('bar max-w-full gap-3 p-3', className)}>
     <div role="group" aria-label="Start with" className="flex min-w-0 gap-3 overflow-x-auto p-0.5">
       {starterPreviews.map(({ name, drawing }) => (
-        <button
+        <ButtonBase
           key={name}
-          type="button"
           aria-pressed={name === value}
           onClick={() => { onChange(name); }}
           className={cn('caption w-[88px] flex-none text-left', name === value && 'font-medium text-ink')}
@@ -30,14 +31,13 @@ export const StarterStrip = ({ value, onChange, onShuffle, onPicture, templates,
             <DrawingImage drawing={drawing} width={88} />
           </span>
           {name}
-        </button>
+        </ButtonBase>
       ))}
-      <button type="button" className="starter-extra" onClick={onPicture}><Image aria-hidden="true"/>Picture</button>
+      <ButtonBase className="starter-extra" onClick={onPicture}><Image aria-hidden="true"/>Picture</ButtonBase>
       <label className="starter-extra"><LayoutTemplate aria-hidden="true"/>Template
-        <select aria-label="Template" value="" onChange={event => onTemplate(event.currentTarget.selectedIndex - 1)}>
-          <option value="" disabled>Template</option>
-          {templates.map(name => <option key={name}>{name}</option>)}
-        </select>
+        <NativeSelect aria-label="Template" placeholder="Template" value=""
+          options={templates.map(name => ({ label: name, value: name }))}
+          onChange={event => onTemplate(event.currentTarget.selectedIndex - 1)} />
       </label>
     </div>
     <IconButton variant="tool" icon={Shuffle} label="Another one" onClick={onShuffle} />

@@ -8,7 +8,7 @@ const meta = {
   component: FocusWindow,
   decorators: [onSurface],
   parameters: { ...about('Choose one thing to draw or start without a goal. There is no time limit by default.'), surface: { className: 'float' } },
-  args: { goal: 'Left dendrites, lines only', onStart: fn(), onClose: fn() },
+  args: { goal: 'Left dendrites, lines only', colour: '#a85c44', onStart: fn(), onClose: fn() },
 } satisfies Meta<typeof FocusWindow>;
 export default meta;
 type Story = StoryObj<typeof meta>;

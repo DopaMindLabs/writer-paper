@@ -6,9 +6,10 @@ import { Action } from '@/shared/components/controls/Action';
 import { Chips } from '@/shared/components/controls/Chips';
 import { Choice } from '@/shared/components/controls/Choice';
 import { Field } from '@/shared/components/controls/Field';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { PaperPicker } from '@/shared/components/controls/PaperPicker';
-import { Swatch } from '@dopamindlabs/writer-ui/Swatch';
+import { Swatch } from '@/shared/components/controls/Swatch';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import { Window } from '@/shared/components/controls/Window';
 import { paperPattern } from '@/shared/utils/paperPattern';
 import { canvasPresets, longestSide, toPixels, type CanvasPreset } from '@/features/canvas/data/canvasPresets';
@@ -17,6 +18,7 @@ import { CanvasSizes } from './CanvasSizes';
 export interface NewCanvasWindowProps {
   paper?: Paper;
   onCreate: (drawing: DrawingDocument, kind: 'Drawing' | 'Flipbook') => void;
+  page?: boolean;
   onClose: () => void;
 }
 
@@ -37,7 +39,7 @@ function preview(size: CanvasPreset, background: string, paper: Paper) {
   </div>;
 }
 
-export const NewCanvasWindow = ({ onCreate, onClose, paper }: NewCanvasWindowProps) => {
+export const NewCanvasWindow = ({ onCreate, onClose, paper, page }: NewCanvasWindowProps) => {
   const [size, resize] = useState<CanvasPreset>(paper ? {name:'',width:1200,height:900,unit:'px'} : canvasPresets[2]);
   const [dpi, setDpi] = useState(300);
   const [kind, choose] = useState<(typeof kinds)[number]>('Drawing');
@@ -51,13 +53,13 @@ export const NewCanvasWindow = ({ onCreate, onClose, paper }: NewCanvasWindowPro
   const edit = (fields: Partial<CanvasPreset>) => { resize({ ...size, name: '', ...fields }); };
   const turn = () => { resize({ ...size, width: size.height, height: size.width }); };
   return (
-    <Window title="New canvas" onClose={onClose} className="w-[820px] max-w-full"
+    <Window title="New canvas" page={page} onClose={onClose} className="w-[820px] max-w-full"
       footer={<Action kind="primary" disabled={!valid} onClick={() => {
           onCreate(newCanvas({ width, height, dpi, background, paper: settings }), kind);
         }}>Create</Action>}>
       <div className="flex min-h-0 flex-1 overflow-auto max-md:flex-col">
         <CanvasSizes value={size.name} onChange={resize} />
-        <div className="flex min-w-0 flex-1 flex-col gap-5 px-4 py-4 sm:px-7 sm:py-6">
+        <div className={cn('flex min-w-0 flex-1 flex-col gap-5 px-4 py-4 sm:px-7 sm:py-6', page && 'mx-auto max-w-[696px]')}>
           <Chips label="Kind" options={kinds} value={kind} onChange={choose} />
           {preview(size,background,settings)}
           <div className="flex flex-wrap items-end gap-3">

@@ -1,5 +1,5 @@
 import { makeLayer, transform, type DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
-import { renderDrawing, renderOverlay } from '@dopamindlabs/writer-paper/drawing/export';
+import type { DrawingStage, StageOverlay } from '@dopamindlabs/writer-paper/drawing/stage';
 import { box, draw, type Stroke } from '@/editor/gestures';
 import { previewRegion } from './previewRegion';
 import type { Workspace } from '@/editor/useWorkspace';
@@ -29,7 +29,7 @@ function scene(w:Workspace, stroke?:Stroke) {
 
 // Source-over ink on the front layer can be previewed over the finished frame.
 // Effects, erasing and clipping need the original layer pixels and compositing order.
-function overlay(w:Workspace, stroke:Stroke) {
+function overlayInk(w:Workspace, stroke:Stroke) {
   const {layer,settings,doc} = w;
   if (w.active !== doc.frames[w.frame].layers.length-1 || layer.blend !== 'source-over' ||
     layer.opacity !== 1 || layer.alphaLock || layer.clip || layer.mask || layer.adjust ||
@@ -39,19 +39,8 @@ function overlay(w:Workspace, stroke:Stroke) {
   return ink.marks;
 }
 
-function show(canvas:HTMLCanvasElement,image:HTMLCanvasElement) {
-  if (canvas.width !== image.width) canvas.width = image.width;
-  if (canvas.height !== image.height) canvas.height = image.height;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Canvas unavailable');
-  ctx.resetTransform();
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.drawImage(image,0,0);
-  return ctx;
-}
-
-export function paperBounds(canvas:HTMLCanvasElement) {
-  return (canvas.parentElement ?? canvas).getBoundingClientRect();
+export function paperBounds(surface:HTMLElement) {
+  return (surface.parentElement ?? surface).getBoundingClientRect();
 }
 
 // Browser magnification can change independently of Paper's own pinch zoom.
@@ -67,51 +56,39 @@ function screenBounds(desk:DOMRect) {
   return {desk:new DOMRect(left,top,Math.max(0,right-left),Math.max(0,bottom-top)),density:density*viewport.scale};
 }
 
-export function previewFrame(w:Workspace, surface:HTMLCanvasElement) {
+export function previewFrame(w:Workspace, {surface,stage}:{surface:HTMLDivElement;stage:DrawingStage}) {
   const page = paperBounds(surface);
   const desk = surface.closest('.artboard')?.getBoundingClientRect() ?? page;
   const {view,scale} = previewRegion(w.doc,{
     page,flipped:w.view.flipped,...screenBounds(desk),
   },w.frame);
-  const options = {preview:true,scale,view,frame:w.frame,
+  const options = {scale,view,frame:w.frame,
     onion:w.onion && w.flipbook ? {before:1,after:1,opacity:0.25} : undefined};
-  const base = renderDrawing(scene(w),options);
   Object.assign(surface.style,{
     left:view.x/w.doc.width*100+'%', top:view.y/w.doc.height*100+'%',
     width:view.width/w.doc.width*100+'%', height:view.height/w.doc.height*100+'%',
   });
-  const display = (image:HTMLCanvasElement) => {
-    const ctx = show(surface,image);
-    ctx.translate(-view.x*scale,-view.y*scale);
-    return ctx;
-  };
+  let saved = false;
   return (current:Workspace, stroke?:Stroke) => {
-    const ink = stroke && overlay(current,stroke);
-    if (ink) {
-      renderOverlay(display(base),ink,{scale});
-      return;
+    const marks = stroke && overlayInk(current,stroke);
+    if (marks) {
+      if (!saved) stage.show(scene(current),options);
+      saved = true;
+      return stage.showOverlay({marks});
     }
-    const doc = stroke ? scene(current,stroke) : current.doc;
-    const ctx = display(stroke ? renderDrawing(doc,options) : base);
-    if (current.settings.tool === 'select') selectionOutline(ctx,current,{doc,stroke,scale});
+    const doc = scene(current,stroke);
+    stage.show(doc,{...options,inProgress:stroke !== undefined});
+    saved = stroke === undefined;
+    if (current.settings.tool === 'select') stage.showOverlay(selectionOverlay(current,doc,stroke));
   };
 }
 
-function selectionOutline(ctx:CanvasRenderingContext2D,w:Workspace,
-  {doc,stroke,scale}:{doc:DrawingDocument;stroke?:Stroke;scale:number}) {
-  ctx.save();
-  ctx.scale(scale,scale);
-  ctx.strokeStyle = '#4677ad';
-  ctx.lineWidth = 2/scale;
-  ctx.setLineDash([6/scale,4/scale]);
+function selectionOverlay(w:Workspace, doc:DrawingDocument, stroke?:Stroke):StageOverlay {
+  const overlay:StageOverlay = {};
   if (w.ids.length) {
     const {x,y,w:width,h:height} = box(w.ids.map(i => doc.frames[w.frame].layers[w.active].marks[i]));
-    ctx.strokeRect(x-4,y-4,width+8,height+8);
+    overlay.selection = {x:x-4,y:y-4,width:width+8,height:height+8};
   }
-  if (stroke && (!w.ids.length || w.settings.mode.select.length > 1)) {
-    ctx.beginPath();
-    for (const p of stroke.points) ctx.lineTo(p.x,p.y);
-    ctx.stroke();
-  }
-  ctx.restore();
+  if (stroke && (!w.ids.length || w.settings.mode.select.length > 1)) overlay.lasso = stroke.points;
+  return overlay;
 }

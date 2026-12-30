@@ -1,4 +1,4 @@
-import { check } from '../core/document.js';
+import { check } from './PaperError.js';
 import { makeLayer } from './document.js';
 import type { Bitmap, Coord, Frame, Picture, DrawingDocument } from './model.js';
 import { unit } from './colour.js';

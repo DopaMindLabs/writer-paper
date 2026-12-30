@@ -1,5 +1,5 @@
 import { X } from '@dopamindlabs/writer-ui/icons';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 
 export interface FocusBarProps {
   goal: string;

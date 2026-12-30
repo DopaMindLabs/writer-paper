@@ -8,10 +8,12 @@ export interface SurfaceProps {
   theme?: 'light' | 'dark' | 'system';
   /** 44 px targets for tablets and phones. */
   touch?: boolean;
+  /** Larger text in menus and lists. */
+  phone?: boolean;
 }
 
-export const Surface = ({ children, className, theme = 'light', touch = false }: SurfaceProps) => (
-  <div className={cn('paper-ui', className)} data-theme={theme} data-touch={touch || undefined}>
+export const Surface = ({ children, className, theme = 'light', touch = false, phone = false }: SurfaceProps) => (
+  <div className={cn('paper-ui', className)} data-theme={theme} data-touch={touch || phone || undefined} data-phone={phone || undefined}>
     {children}
   </div>
 );

@@ -16,11 +16,14 @@
   --ink-4: var(--ink-3);
   --edge: var(--ink-3);
   --chosen: light-dark(#{map.get(ui.$light, rule-s)}, #{map.get(ui.$dark, rule-s)});
+  --warn: #{map.get(ui.$light, warning-base)};
   --desk: light-dark(#f4f4f4, #0a0a0a);
   --thumb: 10px;
   --hit: 28px;
   --glyph: 16px;
   --control: 32px;
+  --writer-text-field: 13px;
+  --writer-menu-highlight: var(--chosen);
   --header: 44px;
   --font-sans: Geist, system-ui, sans-serif;
   --serif: 'Source Serif 4', Georgia, serif;
@@ -43,10 +46,19 @@
 .paper-ui svg.lucide { flex-shrink:0; }
 .paper-ui svg.lucide:not(.lucide-stroke-sample) { stroke-width:1.5; }
 .paper-ui :is(button, select, a, summary):not(:disabled) { cursor: pointer; }
-.paper-ui :is(button, select, a, input:not([type='range'])):focus-visible {
+.paper-ui .writer-tool-button:disabled { pointer-events: auto; }
+.paper-ui :where(button, select, a, input:not([type='range'])):focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
   box-shadow: none;
+}
+/* Keep the standard focus outline in forced colours, where shadows disappear. */
+@media (forced-colors: none) {
+  .paper-ui .writer-field-line:focus-within {
+    border-color: var(--ink);
+    box-shadow: 0 1px var(--ink);
+  }
+  .paper-ui :is(.writer-field-line, .writer-field-line > .writer-field):focus-visible { outline: none; }
 }
 .paper-ui .title { font-family: var(--serif); font-weight: 400; letter-spacing: -0.2px; }
 .paper-ui :where(.caption) { font-size: 12px; line-height: 16px; color: var(--ink-3); }
@@ -70,6 +82,12 @@
 .paper-ui .bar[data-upright] { flex-direction: column; }
 .paper-ui .divider { flex: none; width: 1px; height: 16px; margin: 0 6px; background: var(--rule); }
 .paper-ui [data-upright] > .divider { width: 12px; height: 1px; margin: 6px 0; }
+
+/* Writer UI's switch has no touch size. */
+.paper-ui[data-touch] [role='switch'] > span { width: 44px; height: 24px; padding-inline: 1px; }
+.paper-ui[data-touch] [role='switch'] > span > span { width: 20px; height: 20px; }
+
+.paper-ui[data-phone] :is(.list-row, [role='menuitem'], .paper-search input) { font-size: 16px; line-height: 22px; }
 
 /* Range inputs keep native keyboard and touch behaviour. Tracks are drawn behind them. */
 .paper-ui input[type='range'] {
@@ -118,8 +136,6 @@
 }
 .paper-ui[data-touch] header:has(.layer-tab) { padding-block:4px; }
 .paper-ui[data-touch] .layer-tab[aria-current]::after { bottom:-5px; }
-.paper-ui .paper-search:focus-within { outline:2px solid var(--ink); outline-offset:-2px; }
-.paper-ui .paper-search input:focus-visible { outline:none; }
 .paper-ui .paper-search input::-webkit-search-cancel-button { display:none; }
 .paper-ui .notice { font:13px/18px Geist,system-ui,sans-serif; }
 .paper-ui[data-touch] .notice { font-size:14px; }
@@ -177,6 +193,27 @@
   max-height: calc(100dvh - 104px);
   border-radius: 16px 16px 0 0;
 }
+.paper-ui dialog[data-sheet]::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 8px auto 0;
+  border-radius: 2px;
+  background: light-dark(#d4d4d4, var(--ink-3));
+}
+.paper-ui dialog[data-page] {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.paper-ui .page-header { flex: none; gap: 10px; }
+.paper-ui[data-touch] .page-header { padding-inline: 8px 16px; gap: 8px; }
+.paper-ui .page-header .title { max-width: none; }
+.paper-ui .page-list button { min-height: 48px; }
 
 .paper-ui .welcome { text-align:center; }
 .paper-ui .welcome header { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:20px; }

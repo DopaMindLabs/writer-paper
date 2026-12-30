@@ -27,7 +27,7 @@ export const Desktop: Story = {
   },
 };
 export const Tablet: Story = {parameters:{surface:{touch:true,className:'float w-[328px]'}}};
-export const Phone: Story = {parameters:{surface:{touch:true,className:'w-[390px] max-w-full border-y border-rule'}}};
+export const Phone: Story = {parameters:{surface:{phone:true,className:'w-[390px] max-w-full border-y border-rule'}}};
 export const MinimalPen: Story = {
   ...Tablet, args:{minimal:true,preset:brush('pen')},
   play:async ({canvas,userEvent}) => {

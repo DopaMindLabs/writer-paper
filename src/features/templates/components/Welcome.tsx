@@ -1,5 +1,5 @@
 import { ChevronRight, Shuffle } from '@dopamindlabs/writer-ui/icons';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { Action } from '@/shared/components/controls/Action';
 
 export interface WelcomeProps {

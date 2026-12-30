@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react';
-import { ArrowUpDown, CircleCheck, Copy, Ellipsis, Folder, PanelLeft, Share, Tag, Trash2, X } from '@dopamindlabs/writer-ui/icons';
+import { ArrowUpDown, CircleCheck, Copy, Ellipsis, Folder, PanelLeft, Share, Tags, Trash, X } from '@dopamindlabs/writer-ui/icons';
 import { ImportButton } from '@/shared/components/controls/ImportButton';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 
-const commands = { Tags:Tag,'Move to album':Folder, Duplicate:Copy, Export:Share, Delete:Trash2 };
+const commands = { Tags,'Move to album':Folder, Duplicate:Copy, Export:Share, Delete:Trash };
 export type GalleryCommand=keyof typeof commands;
 
 export interface GalleryHeaderProps {

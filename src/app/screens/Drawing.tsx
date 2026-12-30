@@ -17,9 +17,9 @@ export function Drawing(props:DrawingProps) {
   const w = useWorkspace(props);
   // The prompt disappears on contact. Its removal must not change the stroke coordinates.
   const [openedOnExample] = useState(Boolean(props.item.welcome));
-  return <Surface theme="system" touch={w.device!=='desktop'}>
+  return <Surface theme="system" touch={w.device!=='desktop'} phone={w.device==='phone'}>
     <main className="drawing" data-welcome={props.item.welcome} data-example={openedOnExample}
-      data-layout={w.layout} data-upright={w.upright}
+      data-layout={w.layout} data-rail={w.rail}
       aria-busy={props.status==='Saving…'} data-device={w.device} data-hand={w.prefs.hand} data-full={w.full}>
       <EditorHeader w={w}/>
       {w.focus && <FocusSession plan={w.focus} busy={w.painting} end={()=>w.concentrate(null)}/>}

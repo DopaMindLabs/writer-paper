@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, type PointerEvent } from 'react';
 import { distance, type Coord } from '@dopamindlabs/writer-paper/drawing';
-import { clampZoom, fit, type Workspace } from './useWorkspace';
+import { fit, zoomAt, zoomIn, zoomOut } from './view';
+import type { Workspace } from './useWorkspace';
 import { useGestures } from './useGestures';
 import { editLayer, type LayerAction } from '@/features/layers/services';
 import type { ToolId } from './tools';
@@ -24,9 +25,11 @@ const modifier = (w:Workspace,key:string,shift:boolean) => {
     default: return false;
   }
 };
-const command = (w: Workspace, e:KeyboardEvent) => {
-  const key = e.key.toLowerCase();
-  if (e.ctrlKey || e.metaKey) return modifier(w,key,e.shiftKey);
+const command = (w: Workspace, key:string) => {
+  if (['+', '=', '-'].includes(key)) {
+    const step = key === '-' ? zoomOut : zoomIn;
+    return w.move(view => zoomAt(view, step(view.zoom)));
+  }
   if (key === '[') return w.resize({width:Math.max(1,w.tip.width-1)});
   if (key === ']') return w.resize({width:Math.min(100,w.tip.width+1)});
   if (/^[0-9]$/.test(key)) return w.resize({opacity:Number(key)/10 || 1});
@@ -48,7 +51,9 @@ const useKeys = (w:Workspace) => {
     if (w.panel || w.painting) return;
     if (e.target instanceof HTMLElement && e.target.closest('input,textarea,select,[contenteditable=true]')) return;
     if (e.key === ' ') space.current = true;
-    if (command(w,e) !== false) e.preventDefault();
+    const key = e.key.toLowerCase();
+    const result = e.ctrlKey || e.metaKey ? modifier(w,key,e.shiftKey) : command(w,key);
+    if (result !== false) e.preventDefault();
   });
   useEffect(() => {
     const press = (e:KeyboardEvent) => handle(e);
@@ -65,6 +70,12 @@ const useKeys = (w:Workspace) => {
   return space;
 };
 
+function deskCentre(artboard: Element, view: typeof fit) {
+  const rect = artboard.querySelector('.drawing-page')?.getBoundingClientRect();
+  if (!rect) return { x: 0, y: 0 };
+  return { x: rect.left + rect.width / 2 - view.x, y: rect.top + rect.height / 2 - view.y };
+}
+
 const usePan = (w:Workspace) => {
   const centre = useRef<Coord>({x:0,y:0});
   // Pointer events can arrive after a frame is submitted but before React
@@ -74,8 +85,7 @@ const usePan = (w:Workspace) => {
   useEffect(() => () => cancelAnimationFrame(frame.current),[]);
   const start = (artboard:Element) => {
     if (!frame.current) latest.current = w.view;
-    const rect = artboard.querySelector('.drawing-page')?.getBoundingClientRect();
-    if (rect) centre.current = {x:rect.left+rect.width/2-w.view.x,y:rect.top+rect.height/2-w.view.y};
+    centre.current = deskCentre(artboard, w.view);
   };
   const flush = () => {
     if (!frame.current) return;
@@ -85,15 +95,15 @@ const usePan = (w:Workspace) => {
   };
   const move = (previous:Coord,next:Coord,other?:Coord) => {
     const old = latest.current;
-    const ratio = other ? distance(next,other)/Math.max(1,distance(previous,other)) : 1;
-    const zoom = clampZoom(old.zoom*ratio);
-    // Scale around the old midpoint, then translate to the new midpoint.
-    const delta = (k:'x'|'y') => {
-      if (!other) return old[k]+next[k]-previous[k];
-      const anchor = (other[k]+previous[k])/2-centre.current[k]-old[k];
-      return old[k]+(next[k]-previous[k])/2+anchor*(1-zoom/old.zoom);
-    };
-    latest.current = {...old,zoom,x:delta('x'),y:delta('y')};
+    const dx = next.x - previous.x, dy = next.y - previous.y;
+    if (other) {
+      const ratio = distance(next, other) / Math.max(1, distance(previous, other));
+      const scaled = zoomAt(old, old.zoom * ratio, {
+        x: (previous.x + other.x) / 2 - centre.current.x,
+        y: (previous.y + other.y) / 2 - centre.current.y,
+      });
+      latest.current = { ...scaled, x: scaled.x + dx / 2, y: scaled.y + dy / 2 };
+    } else latest.current = { ...old, x: old.x + dx, y: old.y + dy };
     if (!frame.current) frame.current=requestAnimationFrame(flush);
   };
   return {start,move,flush};
@@ -111,10 +121,16 @@ const useBlur = (reset:()=>void) => {
 function useWheelZoom(w:Workspace) {
   const ref = useRef<HTMLDivElement>(null);
   const zoom = useEffectEvent((event:WheelEvent) => {
-    if (!event.ctrlKey && !event.metaKey) return;
+    const desk = ref.current;
+    if (!desk || !event.deltaY) return;
+    const onPage = event.target instanceof Element && event.target.closest('.drawing-page');
+    if (!onPage && !event.ctrlKey && !event.metaKey) return;
     event.preventDefault();
-    const factor = event.deltaY > 0 ? 0.8 : 1.25;
-    w.move(old => ({...old,zoom:clampZoom(old.zoom*factor)}));
+    if (w.painting) return;
+    const centre = deskCentre(desk, w.view);
+    const anchor = onPage ? { x: event.clientX - centre.x, y: event.clientY - centre.y } : undefined;
+    const step = event.deltaY > 0 ? zoomOut : zoomIn;
+    w.move(view => zoomAt(view, step(view.zoom), anchor));
   });
   useLayoutEffect(() => {
     const node=ref.current;

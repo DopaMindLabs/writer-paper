@@ -2,7 +2,7 @@ import { Plus } from '@dopamindlabs/writer-ui/icons';
 import { useState } from 'react';
 import type { Palette } from '@dopamindlabs/writer-paper/drawing';
 import { Chips } from '@/shared/components/controls/Chips';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { PaletteRow } from './PaletteRow';
 
 export interface PaletteListProps {
@@ -26,7 +26,7 @@ export const PaletteList = ({ palettes, onPalettes, colour, onColour, recent }: 
         <Chips label="Show" options={['Favourites', 'All'] as const} value={show} onChange={filter} />
         <IconButton variant="tool" icon={Plus} label="New palette" disabled={palettes.length>=256} onClick={add} />
       </div>
-      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-0.5">
+      <div className="-m-1 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-1">
         {shown.map((palette) => (
           <PaletteRow key={palette.name} {...{ palette, colour, onColour }} onFavourite={() => {
             onPalettes(palettes.map((item) => (item === palette ? { ...item, favourite: !item.favourite } : item)));

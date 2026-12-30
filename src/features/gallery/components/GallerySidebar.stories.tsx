@@ -27,9 +27,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   play: async ({ canvas, userEvent, args }) => {
-    await userEvent.click(canvas.getByRole('button', { name: /^anatomy/ }));
+    await userEvent.click(canvas.getByRole('button', { name: 'anatomy 2' }));
     await expect(args.onOpen).toHaveBeenCalledWith('anatomy');
-    for (const name of ['New canvas', 'New album', 'New tag', 'Preferences']) {
+    for (const name of ['New canvas', 'New album', 'New tag', 'Settings']) {
       await userEvent.click(canvas.getByRole('button', { name }));
       await expect(args.onAction).toHaveBeenLastCalledWith(name);
     }

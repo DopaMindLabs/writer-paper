@@ -21,7 +21,7 @@ test.describe('High density tablet',()=>{
   test.use({deviceScaleFactor:2,isMobile:true});
   for (const welcome of [true,false]) {
     test('lays out the canvas at pinch size for '+(welcome?'the butterfly':'a new stroke'),async ({page})=>{
-      const {canvas,draw,saved}=await workspace(page,welcome);
+      const {canvas,pixels,draw,saved}=await workspace(page,welcome);
       if (!welcome) {
         await draw(0.35,0.65);
         await saved();
@@ -39,7 +39,7 @@ test.describe('High density tablet',()=>{
       await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points(55)});
       await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:points(440)});
       await expect.poll(width).toBeCloseTo(start.width*8,0);
-      const geometry=()=>canvas.evaluate((el:HTMLCanvasElement)=>{
+      const geometry=()=>pixels.evaluate((el:HTMLCanvasElement)=>{
         const displayed=el.getBoundingClientRect().width;
         return {stretch:Math.abs(el.clientWidth-displayed),density:el.width/displayed,pixels:el.width*el.height};
       });
@@ -56,10 +56,10 @@ test.describe('High density tablet',()=>{
     });
   }
   test('redraws visible ink at the magnified browser density',async ({page})=>{
-    const {canvas,draw}=await workspace(page);
+    const {pixels,draw}=await workspace(page);
     await draw();
     const client=await page.context().newCDPSession(page);
-    const density=()=>canvas.evaluate((el:HTMLCanvasElement)=>el.width/el.getBoundingClientRect().width);
+    const density=()=>pixels.evaluate((el:HTMLCanvasElement)=>el.width/el.getBoundingClientRect().width);
     await client.send('Emulation.setPageScaleFactor',{pageScaleFactor:2});
     await expect.poll(density).toBeCloseTo(4,1);
     await client.send('Emulation.setPageScaleFactor',{pageScaleFactor:1});
@@ -88,8 +88,8 @@ test('fits the whole page beside icon tools and leaves it clear for drawing', as
   await expect(rail).toBeHidden();
   await expect.poll(async () => (await canvas.boundingBox())?.width).toBeGreaterThan(before.width);
   await click('Exit full screen');
-  await menu('Preferences');
-  await click('Buttons and menus','Left','Close');
+  await menu('Settings');
+  await click('Buttons','Left','Back');
   for (const [width,height] of [[820,1100],[1366,1024],[640,870]]) {
     await page.setViewportSize({width,height});
     await expect(button('More')).toBeInViewport({ratio:1});
@@ -124,7 +124,7 @@ test('switches tablet panels directly and draws on the first contact outside a p
 });
 
 test('previews ink without decoding the underlying picture for every point', async ({page}) => {
-  const {canvas,button,saved,click} = await workspace(page);
+  const {canvas,pixels,overlay,button,saved,click} = await workspace(page);
   const doc = newCanvas({width:1160,height:780});
   const data = new Uint8ClampedArray(128*128*4).fill(225);
   addPicture(doc.frames[0],{width:128,height:128,data},{width:1160,height:780});
@@ -133,7 +133,7 @@ test('previews ink without decoding the underlying picture for every point', asy
   await page.getByLabel('Import JSON').setInputFiles({
     name:'Picture.json',mimeType:'application/json',buffer:Buffer.from(serializeDrawing(doc)),
   });
-  await expect(canvas).toHaveAttribute('width','1160');
+  await expect(pixels).toHaveAttribute('width','1160');
   await page.evaluate(() => {
     const decode = window.atob;
     window.atob = value => {
@@ -144,17 +144,19 @@ test('previews ink without decoding the underlying picture for every point', asy
   const box = await canvas.boundingBox();
   if (!box) throw new Error('Missing canvas');
   const x = box.x+box.width*0.8, y = box.y+box.height*0.5;
-  const pixel = () => canvas.evaluate((el:HTMLCanvasElement) =>
+  const pixel = () => pixels.evaluate((el:HTMLCanvasElement) =>
     el.getContext('2d')?.getImageData(el.width*0.8,el.height*0.5,1,1).data[0]);
   const before = await pixel();
   expect(before).toBeLessThan(255);
   await page.mouse.move(x,y);
   await page.mouse.down();
   await page.mouse.move(x+50,y,{steps:6});
-  await expect.poll(pixel).not.toBe(before);
+  await expect.poll(() => overlay.evaluate((el:HTMLCanvasElement) =>
+    el.getContext('2d')?.getImageData(el.width*0.8,el.height*0.5,1,1).data[3])).toBeGreaterThan(0);
   await expect(page.locator('body')).not.toHaveAttribute('data-decoded','yes');
   await page.mouse.up();
   await saved();
+  await expect.poll(pixel).not.toBe(before);
   await button('Undo').click();
   await expect.poll(pixel).toBe(before);
 });

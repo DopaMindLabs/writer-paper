@@ -1,5 +1,54 @@
+import type { Locator } from '@playwright/test';
 import { expect, reload, test } from './test';
 import { workspace } from './workspace';
+
+async function bounds(locator: Locator) {
+  const box=await locator.boundingBox();
+  if (!box) throw new Error('Missing bounds for '+locator.toString());
+  return box;
+}
+
+test('keeps pickers and options beside the toolbar when the layout or drawing hand changes',async ({page})=>{
+  await page.setViewportSize({width:650,height:500});
+  const {menu,click,button}=await workspace(page);
+  const tools=page.getByRole('group',{name:'Drawing tools'});
+  const panel=page.getByRole('dialog');
+  const options=page.getByRole('group',{name:'Tool options'});
+  const header=await bounds(page.locator('.paper-header'));
+  for (const [layout,hand,side] of [
+    ['Sketching','Right','left'], ['Painting','Right','right'], ['Sketching','Left','right'],
+    ['Diagrams','Right','top'], ['Standard','Right','bottom'],
+  ] as const) {
+    await menu('Layouts');
+    await click(hand,layout,'Use '+layout);
+    const pickers=layout==='Painting'?['Brush','Size and opacity']:['Brush','Size and opacity','Colour'];
+    for (const name of [...pickers,'Fill']) {
+      await click(name);
+      const popup=name==='Fill'?options:panel;
+      await expect(popup).toBeInViewport({ratio:1});
+      const bar=await bounds(tools);
+      const trigger=await bounds(button(name));
+      const box=await bounds(popup);
+      expect(box.y).toBeGreaterThanOrEqual(header.y+header.height);
+      if (side==='top') {
+        const zoom=await bounds(page.getByRole('group',{name:'Zoom',exact:true}));
+        expect(zoom.y).toBeGreaterThan(bar.y+bar.height);
+      }
+      const gaps={
+        left:box.x-bar.x-bar.width, right:bar.x-box.x-box.width,
+        top:box.y-bar.y-bar.height, bottom:bar.y-box.y-box.height,
+      };
+      expect(gaps[side],layout+' '+name).toBeGreaterThan(0);
+      expect(gaps[side],layout+' '+name).toBeLessThanOrEqual(16);
+      const vertical=side==='left'||side==='right';
+      const centre=vertical?trigger.y+trigger.height/2:trigger.x+trigger.width/2;
+      const start=vertical?box.y:box.x;
+      expect(centre).toBeGreaterThanOrEqual(start);
+      expect(centre).toBeLessThanOrEqual(start+(vertical?box.height:box.width));
+      if (name!=='Fill') await page.keyboard.press('Escape');
+    }
+  }
+});
 
 test('remembers Minimal and restores the standard controls from More',async ({page})=>{
   const {menu,click,button,draw,saved,slide}=await workspace(page);
@@ -22,9 +71,9 @@ test('remembers Minimal and restores the standard controls from More',async ({pa
   await click('Pick colour');
   await page.getByLabel('Drawing surface').click();
   await menu('Layouts');
-  await click('Change buttons','Close');
+  await click('Change buttons','Back');
   await menu('Arrange buttons');
-  await click('Close');
+  await click('Back');
   await menu('Layouts');
   await click('Standard','Use Standard');
   await expect(button('Size and opacity')).toBeVisible();

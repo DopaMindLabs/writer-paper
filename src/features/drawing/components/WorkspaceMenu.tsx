@@ -1,9 +1,10 @@
-import { FilePlus2, Film, Images, Redo2, Scan } from '@dopamindlabs/writer-ui/icons';
+import { FilePlusCorner, Film, LayoutGrid, Redo2, Scan } from '@dopamindlabs/writer-ui/icons';
 import { actions, topActions } from '@/editor/topActions';
 import { MoreMenu, moreGroups } from './MoreMenu';
 import { allTools, standardTools } from '@/editor/tools';
 import { copyTitle, page } from '@/core/storage/pages';
-import { fit, type Workspace } from '@/editor/useWorkspace';
+import { fit } from '@/editor/view';
+import type { Workspace } from '@/editor/useWorkspace';
 
 function shortcuts(w:Workspace) {
   const tools = standardTools.filter(id => w.minimal ? id!=='brush' && id!=='eraser' :
@@ -29,7 +30,7 @@ function commands(w:Workspace) {
     Focus:()=>w.open('focus'),
     Layouts:()=>w.open('layouts'),
     'Arrange buttons':()=>w.open('arrange'),
-    Preferences:()=>w.open('preferences'),
+    Settings:()=>w.open('settings'),
   };
   return moreGroups.flat().map(entry=>({...entry,run:run[entry.label]}));
 }
@@ -43,8 +44,8 @@ export const WorkspaceMenu = ({w}:{readonly w:Workspace}) => {
       w.move(fit);
       w.start(false);
     }},
-    {icon:FilePlus2,label:'New canvas',run:()=>w.open('new')},
-    {icon:Images,label:'Gallery',run:()=>w.open('gallery')},
+    {icon:FilePlusCorner,label:'New canvas',run:()=>w.open('new')},
+    {icon:LayoutGrid,label:'Gallery',run:()=>w.open('gallery')},
     {...allTools.hand,run:()=>w.tool('hand')},
     {...allTools.annotate,run:()=>w.tool('annotate')},
     {icon:Scan,label:'Fit canvas',run:()=>w.move(fit)},

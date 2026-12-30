@@ -23,5 +23,17 @@ export const Underlined: Story = {
     await expect(choice).toHaveValue('Screen');
   },
 };
-export const Plain: Story = { args: { plain: true } };
+export const Plain: Story = {
+  args: { plain: true },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole('combobox', { name: 'Blend' })).toHaveFocus();
+  },
+};
+export const Disabled: Story = {
+  args: { disabled: true },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('combobox', { name: 'Blend' })).toBeDisabled();
+  },
+};
 export const Dark: Story = { parameters: dark };

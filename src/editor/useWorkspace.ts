@@ -5,6 +5,7 @@ import { readElements } from '@/features/layers/services';
 import { topActions, type TopAction } from './topActions';
 import type { Page, Batch } from '@/core/storage/pages';
 import { defaults, type Settings } from './gestures';
+import { fit, zoomAt } from './view';
 import type { ToolId } from './tools';
 import type { FocusPlan } from '@/features/focus';
 import type { StarterName } from '@/features/templates/data';
@@ -26,7 +27,7 @@ export interface DrawingProps {
   children?: ReactNode;
 }
 
-type Panel = 'quick' | 'recording' | 'elements' | 'size' | 'layouts' | 'arrange' | 'rename' | 'dimensions' | 'guides' | 'adjust' | 'more' | 'layers' | 'export' | 'fullScreen' | 'starters' | 'brushes' | 'colour' | 'editor' | 'tools' | 'preferences' | 'gallery' |
+type Panel = 'quick' | 'recording' | 'elements' | 'size' | 'layouts' | 'arrange' | 'rename' | 'dimensions' | 'guides' | 'adjust' | 'more' | 'layers' | 'export' | 'fullScreen' | 'starters' | 'brushes' | 'colour' | 'editor' | 'tools' | 'settings' | 'gallery' |
   'new' | 'focus' | 'picture' | 'scan' | 'tags' | null;
 const viewport = (): 'phone' | 'tablet' | 'desktop' => window.innerWidth < 640 ? 'phone' :
   window.innerWidth <= 1440 && navigator.maxTouchPoints > 0 ? 'tablet' : 'desktop';
@@ -37,8 +38,6 @@ function listen(fn: () => void) {
   window.addEventListener('resize',fn);
   return () => window.removeEventListener('resize',fn);
 }
-export const fit = {zoom:1,x:0,y:0,flipped:false};
-export const clampZoom = (value:number) => Math.min(8,Math.max(0.1,value));
 
 function useDrawing(props:DrawingProps) {
   const {initial, save, frame:current = 0, item} = props;
@@ -102,14 +101,16 @@ function useInstruments(minimal:boolean) {
   return {settings,set,tip,resize,change,colour,previous,recent,used,picking,dropper};
 }
 
-function layoutFor(device:ReturnType<typeof viewport>,layout:NonNullable<PaperPreferences['layout']>,prefs:PaperPreferences) {
+function layoutFor(device:ReturnType<typeof viewport>,layout:PaperPreferences['layout'],prefs:PaperPreferences) {
   const minimal=layout==='Minimal';
-  const upright=device==='tablet' || (device==='desktop' && ['Painting','Sketching'].includes(layout));
+  const painting=device==='desktop' && layout==='Painting';
+  const upright=device==='tablet' || painting || (device==='desktop' && layout==='Sketching');
+  const onRight = painting ? prefs.hand === 'Right' : prefs.hand === 'Left';
+  const rail = upright ? (onRight ? 'right' : 'left') : undefined;
   const top:readonly TopAction[]=minimal ? ['more'] :
-    device==='desktop' && layout==='Painting' ? ['adjust','layers','export','more'] : topActions[device];
-  const barTools:PaperPreferences['tools']=layout==='Painting' && device==='desktop'
-    ? ['brush','eraser','fill','select'] : prefs.tools;
-  return {layout,minimal,upright,top,barTools};
+    painting ? ['adjust','layers','export','more'] : topActions[device];
+  const barTools:PaperPreferences['tools']=painting ? ['brush','eraser','fill','select'] : prefs.tools;
+  return {layout,minimal,upright,rail,top,barTools};
 }
 
 export function useWorkspace(props:DrawingProps) {
@@ -136,7 +137,7 @@ export function useWorkspace(props:DrawingProps) {
     if (drawing.playing !== null) drawing.seek(drawing.frame);
     setFocus(plan);
   }
-  const layout = focus || props.item.welcome ? 'Standard' : prefs.layout ?? 'Standard';
+  const layout = focus || props.item.welcome ? 'Standard' : prefs.layout;
   const bars=layoutFor(device,layout,prefs);
   const [starter, chooseStarter] = useState<StarterName>('Blank');
   const [starting, start] = useState(!props.item.welcome && props.initial.frames.length === 1 &&
@@ -161,11 +162,11 @@ export function useWorkspace(props:DrawingProps) {
     if (id === 'brush' && tools.settings.tool === 'brush') open(bars.minimal ? 'size' : 'brushes');
     else { tools.set({tool:id}); close(); }
   }
-  const zoom = (amount:number) => move(old => ({...old,zoom:clampZoom(amount)}));
+  const zoom = (amount:number) => move(old => zoomAt(old,amount));
   function settings(changes:Partial<PaperPreferences>) {
     const next = {...prefs,...changes};
     setPrefs(next);
-    if (!storePreferences(next,storage)) drawing.report('Preferences could not be saved on this device.');
+    if (!storePreferences(next,storage)) drawing.report('Settings could not be saved on this device.');
   }
   return {...drawing,...tools,anchor,pointAt,props,device,...bars,panel,open,close,tool,full,expand,view,move,zoom,focus,concentrate,
     storage,elements,setElements,prefs,preferences:settings,starting,start,starter,chooseStarter,painting,mark};

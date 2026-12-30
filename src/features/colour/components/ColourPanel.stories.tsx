@@ -72,7 +72,11 @@ export const Harmony: Story = {
   args: { view: 'Harmony' },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Opposite' }));
-    await expect(within(canvas.getByRole('group', { name: 'Related colours' })).getAllByRole('button')).toHaveLength(2);
+    const swatches = within(canvas.getByRole('group', { name: 'Related colours' })).getAllByRole('button');
+    await expect(swatches).toHaveLength(2);
+    swatches[1].focus();
+    await userEvent.tab({ shift: true });
+    await expect(swatches[0]).toHaveFocus();
   },
 };
 export const Palettes: Story = {

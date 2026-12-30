@@ -4,7 +4,7 @@ What the standalone Paper app does, screen by screen. Use it next to the [design
 
 - **Covers:** Paper as its own app on computers, tablets and phones.
 - **Leaves out:** the version inside Writer. Screen [Q](../screens/html/q-inside-writer.html) shows the idea, and it needs its own spec.
-- **State:** 23 December 2026. The design was approved on 22 December. On 23 December the size and opacity button and the Minimal layout were redrawn, then every screen was reviewed for consistency twice. Both are waiting for review. New screens: A2, A3, N2, O10, R19 to R23, S20 to S22 and U4. Section 3 tracks the running app. Section 6 describes the target behaviour.
+- **State:** 26 December 2026. The design was approved on 22 December. The changes made since then are waiting for review: the size and opacity button, the Minimal layout, full pages on tablets and phones, Settings in place of Preferences, and the icons shared with Writer. New screens: A2, A3, N2, O10, R19 to R34, S20 to S25 and U4. Section 3 tracks the running app. Section 6 describes the target behaviour.
 - **Screen letters** such as B or S1 are links. In Storybook they open the screen. On GitHub they open its HTML.
 - **Proposed** marks a choice to confirm before building. Smaller details that a still picture can't show, such as what a key does or what happens after an error, were written for this spec and can change too.
 
@@ -27,15 +27,14 @@ These change what gets built. Each has a proposal, so work can start.
 | # | Question | Proposal |
 | --- | --- | --- |
 | 1 | The mobile app: the plan is Tauri, but this repository builds Android and iPhone with Capacitor | Settle this before any phone work. It changes files, sharing and the camera |
-| 2 | Shortcuts, Appearance, Storage and Backup are named in Preferences but not drawn | Contents in 6.20. Draw them before building |
+| 2 | Shortcuts, Appearance, Backups and Storage are named in Settings but not drawn | Contents in 6.20. Draw them before building |
 | 3 | The phone has a Layers button but no layers screen | The tablet panel in a sheet. Draw it first |
 | 4 | Distort needs one corner to move alone. The engine can only move, turn, resize and slant | Add it to the engine, or ship without the button |
 | 5 | Time-lapse and flipbook videos come out as WebM, which iPhone Photos doesn't save | Make MP4 files on iPhone and iPad |
 | 6 | The website's security settings block the camera, which Scan a sketch and Camera need | Allow it for Paper's own address only |
 | 7 | A way back after deleting a canvas | A notice with Undo for ten seconds: [U4](../screens/html/u4-canvas-deleted-with-a-way-back.html). A Recently deleted list, kept for 30 days, is not drawn |
-| 8 | Pages people already made in the Sketchbook | Turn each into a canvas when the new app first opens, and keep the original until that works |
-| 9 | Mute notifications in Focus. An app can't silence other apps | The switch is off the screen since 23 December |
-| 10 | Slideshow and Sort had a button but no screen | Sort: a small menu (last changed, name, date made). Slideshow: its button is off the screen since 23 December |
+| 8 | Mute notifications in Focus. An app can't silence other apps | The switch is off the screen since 23 December |
+| 9 | Slideshow and Sort had a button but no screen | Sort: a small menu (last changed, name, date made). Slideshow: its button is off the screen since 23 December |
 
 ## 3. What exists today
 
@@ -43,11 +42,11 @@ These change what gets built. Each has a proposal, so work can start.
 | --- | --- |
 | Drawing engine, `src/core/engine/drawing` | Works, with tests. Section 6 names what each feature can use and what is missing |
 | Features, `src/features` | Each feature owns its components and logic. The editor and the Drawing app stories use the same bars, panels, windows and gallery tiles |
-| Shared controls, `src/shared/components` | Paper controls use Writer UI for buttons, inputs, chips, switch rows, swatches and icons |
-| Editor, `src/editor` | Connects the controls to pen and touch input, the active layer and the current frame. Preferences and the last starter stay on the device |
+| Shared controls, `src/shared/components` | Paper uses Writer UI for buttons, fields, choices, file pickers, menu rows, chips, switches, swatches and icons. Paper owns the tool layouts, drawing previews and colour and size sliders |
+| Editor, `src/editor` | Connects the controls to pen and touch input, the active layer and the current frame. Settings stay on the device |
 | Parts to build, `src/app/storybook/screens/parts` | HTML references for parts still to build |
-| Screens, `src/app/storybook/screens/html` | All 114 screens as HTML |
-| Standalone app, `src/app` | First open starts with an editable butterfly. Drawing and handwriting documents share one local library. Existing handwriting stays editable in its original format |
+| Screens, `src/app/storybook/screens/html` | All 128 screens as HTML |
+| Standalone app, `src/app` | First open starts with an editable butterfly. Canvases are kept in one library on the device |
 
 ### Running workflows
 
@@ -63,13 +62,23 @@ These change what gets built. Each has a proposal, so work can start.
 | Saving | A failed write shows [Try again](../screens/html/a3-a-change-could-not-be-saved.html). Successful writes stay silent. |
 | Drawing | [Size and opacity](../screens/html/r19-tablet-size-and-opacity.html) beside Colour opens a live stroke sample and two sliders. [Phone tools](../screens/html/s2-phone-drawing.html) use the pencil and ruler icon. |
 | Tablet | [Icon tools](../screens/html/r1-tablet-drawing.html) sit opposite the drawing hand. [Layers](../screens/html/r3-tablet-layers.html) opens on the right. [Guides](../screens/html/r17-tablet-paper.html) and [More](../screens/html/r18-tablet-more-menu.html) open below the top bar. |
-| Gallery | [Search](../screens/html/r12-tablet-search.html) has one focus outline. [Select several](../screens/html/r2-tablet-gallery.html) enables tags, albums, duplicate, export and delete. Undo lasts ten seconds in the gallery. |
+| Gallery | [Search](../screens/html/r12-tablet-search.html) shows focus with a single underline. [Select several](../screens/html/r2-tablet-gallery.html) enables tags, albums, duplicate, export and delete. Undo lasts ten seconds in the gallery. |
 | [More](../screens/html/o6-more-menu.html) | Change canvas dimensions, save the active layer as an element, export a time-lapse, choose a layout or arrange buttons. Minimal moves additional tools to More. |
 | Export | Select several layers and preview them together. Share appears on browsers that provide the system share sheet. |
 
+### Pages and icons
+
+- **Settings** is a page on every device: [X8](../screens/html/x8-settings-canvas.html), [R24](../screens/html/r24-tablet-settings-canvas.html), [S23](../screens/html/s23-phone-settings.html). It has Canvas, Buttons, and Pen and touch. Layouts sits inside Buttons: [O7](../screens/html/o7-settings-layouts.html), [R8](../screens/html/r8-tablet-settings-layouts.html). Sections with nothing behind them yet stay out of the list.
+- New canvas, Export and the brush editor are windows on a computer and pages on a tablet and phone: [R30](../screens/html/r30-tablet-new-canvas-size.html), [R31](../screens/html/r31-tablet-brush-editor.html), [R32](../screens/html/r32-tablet-export.html).
+- Buttons, switches, phone rows, phone sheets and icons follow the [design guide](./design-guide.md). Near twins, such as `wand-sparkles` for `wand`, can stay as they are.
+
+### Welcome butterfly
+
+The app opens on a butterfly with a sunset garden in its wings, with moonlit and rose gardens as the other two. Make the first one the [pastel pink, white and blue butterfly](../screens/html/x1-first-open-draw-straight-away.html). Take its curves and colours from `src/app/storybook/screens/images/butterfly-half.svg`. The groups in it are named `fore-wing`, `hind-wing`, `body` and `guide`. Each wing is one shape filled with a straight gradient, with round gradients that fade to nothing on top, all kept inside the wing.
+
 ### Work still open
 
-- **Gallery and layouts.** Saved searches, imported and shared layouts, the full menu editor and additional appearance, storage and backup preferences.
+- **Gallery and layouts.** Saved searches, imported and shared layouts, the full menu editor and the Appearance, Storage and Backups pages in Settings.
 - **Layers and brushes.** Freehand masks, colour labels, selecting several layers in the layer list, brush imports and the palette library.
 - **Paper and guides.** Saved custom sizes, movable ruler handles and adjustable vanishing points. The editor uses preset ruler positions.
 - **Starting and pictures.** The timed Circles warm-up, camera capture and four-corner scan correction.
@@ -91,7 +100,7 @@ One store on the device. Nothing leaves it unless the person exports or shares.
 | Brush | Every setting in the brush editor | Ready-made brushes can be changed and put back with Reset |
 | Layout | Which bar sits where, and the buttons on it | Saved as data, so it can be exported and shared |
 | Recording | Steps for the time-lapse | Belongs to one canvas and is deleted with it |
-| Preferences | Everything in 6.20 | Apply at once, no Save button |
+| Settings | Everything in 6.20 | Apply at once, no Save button |
 
 **Limits:** 16,384 px on the longest side, 25,000 marks in a layer, 100 undo steps, 64 MB for one drawing. A picture can have about 9.4 million pixels, so shrink larger photos on the way in. Most phone photos are larger than that.
 
@@ -166,12 +175,12 @@ Engine: nothing here yet. Text marks hold their words, so the app can read them.
 
 ### 6.3 Starting
 
-Screens: [X1](../screens/html/x1-first-open-draw-straight-away.html), [X2](../screens/html/x2-new-canvas-opens-with-a-squiggle.html), [X3](../screens/html/x3-same-squiggle-five-minutes-later.html), [X4](../screens/html/x4-warm-up.html), [X5](../screens/html/x5-templates.html), [S16](../screens/html/s16-phone-first-open.html), [R16](../screens/html/r16-tablet-first-open.html), [S17](../screens/html/s17-phone-new-canvas.html)
+Screens: [X1](../screens/html/x1-first-open-draw-straight-away.html), [X2](../screens/html/x2-new-canvas-opens-with-a-squiggle.html), [X3](../screens/html/x3-same-squiggle-five-minutes-later.html), [X4](../screens/html/x4-warm-up.html), [X5](../screens/html/x5-templates.html), [S16](../screens/html/s16-phone-first-open.html), [R16](../screens/html/r16-tablet-first-open.html), [S17](../screens/html/s17-phone-new-canvas.html), [R34](../screens/html/r34-tablet-templates.html)
 
 - The first time, the app opens on an illustrated butterfly and invites people to draw the other half. The left wings and body are editable. A pale guide mirrors the main shapes on the right and stays out of saves and exports. **Another drawing** cycles through sunset, moonlit and rose gardens. The guide changes with the scene. Only the one you draw on enters the gallery. The first stroke goes onto a separate ink layer. The prompt disappears without shifting the canvas.
 - Import in the first header opens a Paper JSON file. The other ways in are Blank canvas, Trace a picture, Scan a sketch and See a sample.
 - On tablets, Starters opens the choices for a blank page. On other devices the starter strip offers Blank, Squiggle, Blot, Other half, Circles, Picture and Template. Another one makes a new drawing of the same kind.
-- Preferences says what a new canvas opens with. It starts as the last one used, and Nothing is a choice.
+- A new canvas has one empty Ink layer. Choosing a starter affects only the open canvas.
 - Circles opens a one-minute warm up. Another gives a new one. Only Keep it saves the canvas.
 - Templates are Figure four panels, Figure one wide, Graph axes, Timeline, Lecture notes, Concept map, Storyboard and Comic page, plus any saved by the person. The lines sit on their own locked layer and stay out of exports unless that switch is off.
 
@@ -179,10 +188,11 @@ Engine: `starter` makes the squiggle, blot, other half and circles. `makeTemplat
 
 ### 6.4 New canvas and paper
 
-Screens: [C](../screens/html/c-new-canvas.html), [R13](../screens/html/r13-tablet-new-canvas.html), [X6](../screens/html/x6-paper-switched-while-drawing.html), [X7](../screens/html/x7-zoomed-in-paper-scales-with-drawing.html), [X8](../screens/html/x8-preferences-paper.html), [R17](../screens/html/r17-tablet-paper.html), [S19](../screens/html/s19-phone-paper.html)
+Screens: [C](../screens/html/c-new-canvas.html), [R13](../screens/html/r13-tablet-new-canvas.html), [X6](../screens/html/x6-paper-switched-while-drawing.html), [X7](../screens/html/x7-zoomed-in-paper-scales-with-drawing.html), [X8](../screens/html/x8-settings-canvas.html), [R17](../screens/html/r17-tablet-paper.html), [S19](../screens/html/s19-phone-paper.html), [R30](../screens/html/r30-tablet-new-canvas-size.html), [S24](../screens/html/s24-phone-settings-canvas.html)
 
 - Sizes: Screen, Square, A4, A5, Postcard, 4K video, Journal figure, any width and height, and sizes the person saves.
 - Width and height take mm or px. Resolution is in **dpi** (dots per inch). The size in pixels updates while typing. A size past the limit says so and can't be created.
+- On a tablet the sizes and settings share one page, with Create in the top row.
 - Kind is Drawing or Flipbook. It can't change later. **Proposed:** adding a second frame turns a drawing into a flipbook.
 - Paper is Blank, Dots, Grid or Ruled, and starts as Blank. It is a setting and can change at any time while drawing.
 - Spacing is in mm, from 2 to 20. Strength sets how dark the lines are. Both are off while the paper is Blank.
@@ -195,10 +205,10 @@ Engine: ready. `newCanvas`, `paperSize` and `snapToPaper`.
 
 Screens: [A](../screens/html/a-drawing.html), [A3](../screens/html/a3-a-change-could-not-be-saved.html), [R23](../screens/html/r23-tablet-a-change-could-not-be-saved.html), [S22](../screens/html/s22-phone-a-change-could-not-be-saved.html), [P](../screens/html/p-full-screen-dark.html), [R1](../screens/html/r1-tablet-drawing.html), [R10](../screens/html/r10-tablet-upright.html), [S2](../screens/html/s2-phone-drawing.html)
 
-- Two fingers move, zoom and turn the canvas. On a computer, Space and drag moves it, and Ctrl or ⌘ with the wheel zooms.
+- Two fingers move, zoom and turn the canvas. On a computer, Space and drag moves it. Scroll over the paper to zoom around the pointer. Ctrl or ⌘ with the wheel also works on the surrounding desk.
 - During a pinch, the page and tracing guide resize together. Paper redraws the visible marks at the new size before displaying each frame. The same behaviour applies to the welcome illustration and new drawings.
 - The preview accounts for screen density and browser magnification within a six megapixel budget. Flood fills retain the full page so a fill that starts offscreen still reaches the viewport. Imported pictures keep their original detail.
-- Zoom goes from 10% to 800%. Tapping the number goes back to 100%. Fit canvas shows all of it.
+- Zoom goes from 10% to 800%. The **+** and **−** keys zoom around the centre of the desk. Tapping the number goes back to 100%. Fit canvas shows all of it.
 - Full screen hides the bars and frame strip. Its own button or Escape brings it back.
 - Flip view mirrors the screen to check a drawing. It never changes the drawing.
 - Opening a canvas goes back to the last view.
@@ -206,7 +216,7 @@ Screens: [A](../screens/html/a-drawing.html), [A3](../screens/html/a3-a-change-c
 
 While a pen is down, ignore resting fingers. Finger drawing can be switched off to pan with one finger. A pinch keeps the point under a stationary finger fixed. Pressing the exposed page beside a tablet panel starts drawing immediately. Escape dismisses the panel.
 
-Handwriting uses `src/core/engine/browser`. The layered editor uses the same gesture conventions and previews ordinary ink over a cached frame. Both editors save a completed stroke as one undoable edit.
+The editor shows drawings with `DrawingStage`, which paints with Konva. It keeps the pixels of each layer, so new ink is painted alone. A completed stroke is saved as one undoable edit.
 
 ### 6.6 Tools and their options
 
@@ -223,6 +233,8 @@ Screens: [M](../screens/html/m-options-for-each-tool.html), [A](../screens/html/
 | Annotate | See 6.14 |
 
 - Tapping the tool in use opens its panel: Brush opens Brushes, Colour opens Colour.
+- Fill covers empty paper evenly and follows the connected area up to the smooth edge of the ink. Look at all layers samples visible ink on the current and lower layers of the same frame. Paper guides and neighbouring frames do not stop the fill.
+- When ink and a fill share a colour, filling that area again recolours both, including the edges of the strokes. Enclosed gaps keep their original transparency.
 - Each tool remembers its last size, opacity and options.
 - Size and opacity is one button beside Colour. It shows a short stroke as thick as the tool in use.
 - Its panel shows a real stroke, then Size and Opacity as flat sliders. The stroke changes while a slider moves. The next stroke on the canvas uses the new values.
@@ -235,7 +247,7 @@ Engine: ready. `strokePaths`, `makeShape`, `shapeMarks`, `makeFill`, `makeText`,
 
 ### 6.7 Brushes
 
-Screens: [D](../screens/html/d-brushes.html), [E1](../screens/html/e1-brush-editor-shape.html), [E2](../screens/html/e2-brush-editor-texture.html), [E3](../screens/html/e3-brush-editor-pen.html), [E4](../screens/html/e4-brush-editor-variation.html), [R4](../screens/html/r4-tablet-brushes.html), [S3](../screens/html/s3-phone-brushes.html)
+Screens: [D](../screens/html/d-brushes.html), [E1](../screens/html/e1-brush-editor-shape.html), [E2](../screens/html/e2-brush-editor-texture.html), [E3](../screens/html/e3-brush-editor-pen.html), [E4](../screens/html/e4-brush-editor-variation.html), [R4](../screens/html/r4-tablet-brushes.html), [S3](../screens/html/s3-phone-brushes.html), [R31](../screens/html/r31-tablet-brush-editor.html)
 
 - Sets: Recent, Pencils, Pens, Markers, Paint, Airbrush, Texture, Splatter, Glow, Smudge and blend, Erasers, My brushes.
 - Each brush shows a real stroke. Choosing one makes it the current brush and adds it to Recent.
@@ -249,7 +261,7 @@ Engine: ready, with 14 drawing brushes and two erasers. Airbrush, Texture, Splat
 
 ### 6.8 Colour and palettes
 
-Screens: [F1](../screens/html/f1-colour-wheel.html), [F2](../screens/html/f2-colour-sliders.html), [F3](../screens/html/f3-colour-harmony.html), [F4](../screens/html/f4-colour-palettes.html), [F5](../screens/html/f5-palette-library.html), [F6](../screens/html/f6-new-palette.html), [R5](../screens/html/r5-tablet-colour-palettes.html), [S8](../screens/html/s8-phone-colour-palettes.html)
+Screens: [F1](../screens/html/f1-colour-wheel.html), [F2](../screens/html/f2-colour-sliders.html), [F3](../screens/html/f3-colour-harmony.html), [F4](../screens/html/f4-colour-palettes.html), [F5](../screens/html/f5-palette-library.html), [F6](../screens/html/f6-new-palette.html), [R5](../screens/html/r5-tablet-colour-palettes.html), [S8](../screens/html/s8-phone-colour-palettes.html), [R33](../screens/html/r33-tablet-palette-library.html)
 
 - Four views, as tabs on every device: Wheel, Sliders (RGB, HSL, HSV), Harmony (Opposite, Split, Near, Three, Four) and Palettes. All share the hex box, new and previous colour, Random colour and Pick colour.
 - Recent colours fill up as colours are used on the canvas, not while sliding through them.
@@ -368,7 +380,7 @@ Engine: `recordTimeLapse` and `exportVideo` work, with up to 600 steps held in m
 
 ### 6.17 Export
 
-Screens: [N](../screens/html/n-export.html), [N2](../screens/html/n2-export-not-enough-space.html), [Y4](../screens/html/y4-export-chosen-layers.html)
+Screens: [N](../screens/html/n-export.html), [N2](../screens/html/n2-export-not-enough-space.html), [Y4](../screens/html/y4-export-chosen-layers.html), [R32](../screens/html/r32-tablet-export.html)
 
 | Type | Good for |
 | --- | --- |
@@ -403,17 +415,19 @@ Engine: not needed. Layer fading is a view setting, so it never reaches the file
 
 ### 6.19 Buttons, menus and layouts
 
-Screens: [O2](../screens/html/o2-preferences-buttons.html), [O3](../screens/html/o3-preferences-quick-menu.html), [O4](../screens/html/o4-preferences-layer-menu.html), [O5](../screens/html/o5-arrange-buttons.html), [O6](../screens/html/o6-more-menu.html), [O7](../screens/html/o7-layouts.html), [O8](../screens/html/o8-painting-layout-in-use.html), [O9](../screens/html/o9-left-hand-sides-swapped.html), [O10](../screens/html/o10-minimal-layout-in-use.html), [R20](../screens/html/r20-tablet-minimal-layout.html), [R21](../screens/html/r21-tablet-minimal-pen-pressed-again.html), [R22](../screens/html/r22-tablet-minimal-more-menu.html), [S21](../screens/html/s21-phone-minimal-layout.html), [S6](../screens/html/s6-phone-arrange-buttons.html), [S7](../screens/html/s7-phone-layouts.html), [R8](../screens/html/r8-tablet-layouts.html)
+Screens: [O2](../screens/html/o2-settings-buttons.html), [O3](../screens/html/o3-settings-quick-menu.html), [O4](../screens/html/o4-settings-layer-menu.html), [O5](../screens/html/o5-arrange-buttons.html), [O6](../screens/html/o6-more-menu.html), [O7](../screens/html/o7-settings-layouts.html), [O8](../screens/html/o8-painting-layout-in-use.html), [O9](../screens/html/o9-left-hand-sides-swapped.html), [O10](../screens/html/o10-minimal-layout-in-use.html), [R20](../screens/html/r20-tablet-minimal-layout.html), [R21](../screens/html/r21-tablet-minimal-pen-pressed-again.html), [R22](../screens/html/r22-tablet-minimal-more-menu.html), [S21](../screens/html/s21-phone-minimal-layout.html), [S6](../screens/html/s6-phone-arrange-buttons.html), [S7](../screens/html/s7-phone-layouts.html), [R8](../screens/html/r8-tablet-settings-layouts.html), [R25](../screens/html/r25-tablet-settings-buttons.html), [R26](../screens/html/r26-tablet-settings-quick-menu.html), [R27](../screens/html/r27-tablet-settings-layer-menu.html)
 
 - Four bars can move or hide: Drawing tools, Top bar, Zoom, Colour strip. Size and opacity is a button on Drawing tools. Three menus can change: Quick menu, Layer menu, More menu.
 - Reset sits beside the name of the bar or menu it resets.
 - For a bar: position, button size (Small, Medium, Large), names under buttons, hide while drawing, and which buttons it has, in what order.
 - The quick menu has 4, 6 or 8 spots around the current colour. It opens with the pen button or touch and hold.
 - The layer menu can show or hide icons and shortcuts, and drop items.
+- Layouts is a page under Buttons in Settings. The More menu goes straight to it.
 - Arrange buttons does the same by dragging on the drawing screen. Phones use a list.
-- Preferences can always be reached from the More menu. It can't be removed.
+- Settings can always be reached from the More menu. It can't be removed.
 - **Proposed:** a button that the layout leaves out shows as an icon at the top of the More menu, so nothing is lost.
 - Drawing hand mirrors any layout: the tools, zoom and side panels swap sides. The top row stays.
+- On a computer, the pickers for **Brushes**, **Colour** and **Size and opacity** follow the toolbar. They open towards the canvas, beside a column, below a top row or above a bottom row. Tool options follow the same rule.
 - Ready-made layouts can't be overwritten. Changing one makes a copy when it is saved.
 
 | Layout | Where things sit |
@@ -435,19 +449,21 @@ Screens: [O2](../screens/html/o2-preferences-buttons.html), [O3](../screens/html
 
 Engine: not needed. Check an imported layout like any other file, and ignore buttons this version doesn't know.
 
-### 6.20 Preferences
+### 6.20 Settings
 
-Screens: [O](../screens/html/o-preferences.html), [X8](../screens/html/x8-preferences-paper.html), [O2](../screens/html/o2-preferences-buttons.html)
+Screens: [O](../screens/html/o-settings-pen-and-touch.html), [X8](../screens/html/x8-settings-canvas.html), [O2](../screens/html/o2-settings-buttons.html), [R24](../screens/html/r24-tablet-settings-canvas.html), [R28](../screens/html/r28-tablet-settings-pen-and-touch.html), [R29](../screens/html/r29-tablet-settings-upright.html), [S23](../screens/html/s23-phone-settings.html), [S24](../screens/html/s24-phone-settings-canvas.html), [S25](../screens/html/s25-phone-settings-pen-and-touch.html)
+
+A page of its own on every device, with the sections in groups: Drawing (Canvas, Buttons, Pen and touch), App (Appearance, Shortcuts), Your work (Backups, Storage). The gear and the More menu open Canvas first. Phones have no Shortcuts, and Arrange buttons takes the place of Buttons.
 
 | Page | Holds |
 | --- | --- |
-| Canvas | Paper for new canvases, what a new canvas opens with |
-| Buttons and menus | 6.19 |
+| Canvas | Paper for new canvases |
+| Buttons | The bars, Quick menu, Layer menu and Layouts: 6.19 |
 | Pen and touch | Draw with the pen only, Show brush outline, and what each gesture does: two-finger tap, three-finger tap, touch and hold, pen double tap, pen button |
-| Shortcuts | **Proposed, not drawn:** the table below, each one changeable. A clash names the action that already uses it |
 | Appearance | **Proposed, not drawn:** Light, Dark or Match the device. Less movement |
+| Shortcuts | **Proposed, not drawn:** the table below, each one changeable. A clash names the action that already uses it |
+| Backups | **Proposed, not drawn:** Save everything to one file, Bring back from a file, date of the last backup. Bringing back adds and never overwrites |
 | Storage | **Proposed, not drawn:** space used, the largest canvases, recordings that can be deleted |
-| Backup | **Proposed, not drawn:** Save everything to one file, Bring back from a file, date of the last backup. Bringing back adds and never overwrites |
 
 **Proposed shortcuts.** On Windows and Linux, use Ctrl for ⌘. Drawn on screens already: ⌘K, ⌘J, ⌘E.
 
@@ -483,7 +499,7 @@ Under 640 px wide use the phone layout. Use tablet controls on touch screens fro
 3. **Find and start.** Search, tags, first open, templates, paper (6.2 to 6.4).
 4. **Pictures.** Trace, annotate, scan (6.14).
 5. **Reuse.** Elements, palette library (6.8, 6.10).
-6. **Make it yours.** Layouts, menus, the rest of Preferences (6.19, 6.20).
+6. **Make it yours.** Layouts, menus, the rest of Settings (6.19, 6.20).
 7. **Time.** Flipbook, time-lapse, focus, guides (6.12, 6.15, 6.16, 6.18).
 
 ## 9. When a feature is done

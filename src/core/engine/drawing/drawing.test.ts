@@ -20,7 +20,6 @@ import {
   scanSketch,
   type DrawingDocument,
 } from '@dopamindlabs/writer-paper/drawing';
-import { parseDocument } from '@dopamindlabs/writer-paper/core';
 
 const points = [
   { x: 2, y: 2 },
@@ -29,7 +28,7 @@ const points = [
 const path = drawStroke(points, brush('graphite'));
 const sample = (): DrawingDocument => newCanvas({ width: 64, height: 64 });
 describe('Paper drawing API', () => {
-  it('edits a layered drawing as one gesture and reopens it independently of the notebook format', () => {
+  it('edits a layered drawing as one gesture and reopens it from its file', () => {
     const editor = createDrawing(sample());
     const events: string[] = [];
     const off = editor.subscribe((e) => events.push(e.origin));
@@ -40,7 +39,6 @@ describe('Paper drawing API', () => {
     const result = editor.getDocument();
     expect(Object.isFrozen(result.frames[0].layers)).toBe(true);
     expect(parseDrawing(serializeDrawing(result))).toEqual(result);
-    expect(() => parseDocument(serializeDrawing(result))).toThrow();
     expect(editor.undo()).toBe(true);
     expect(editor.getDocument().paper.style).toBe('blank');
     expect(editor.redo()).toBe(true);

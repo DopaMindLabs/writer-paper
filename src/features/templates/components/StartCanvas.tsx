@@ -1,7 +1,6 @@
 import { makeLayer, makeTemplate, newCanvas } from '@dopamindlabs/writer-paper/drawing';
 import {page} from '@/core/storage/pages';
-import {landscape, type StarterName} from '@/features/templates/data';
-import {addStarter, rememberStarter} from '@/features/settings/services';
+import {landscape, starterLayer, type StarterName} from '@/features/templates/data';
 import {StarterStrip} from './StarterStrip';
 import {Welcome} from './Welcome';
 import type {Workspace} from '@/editor/useWorkspace';
@@ -17,10 +16,9 @@ export function StartCanvas({w}:{w:Workspace}) {
     onSample={()=>select(page('Alpine study',landscape()))}/>;
   const choose = (name:StarterName) => {
     w.chooseStarter(name);
-    rememberStarter(name,w.storage);
     w.edit(doc => {
-      doc.frames[0].layers=[makeLayer('Ink')];
-      addStarter(doc,name);
+      const ink = makeLayer('Ink');
+      doc.frames[0].layers = name === 'Blank' ? [ink] : [starterLayer(name, doc, Date.now() % 1000), ink];
     });
     w.pickLayer(name==='Blank'?0:1);
     w.close();

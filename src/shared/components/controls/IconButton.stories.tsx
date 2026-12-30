@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { Brush } from '@dopamindlabs/writer-ui/icons';
 import { about, dark, onSurface, touch } from '@/app/storybook/story.fixture';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 
 const meta = {
   title: 'Drawing app/Controls/Icon button',
@@ -19,6 +19,7 @@ export const Off: Story = {
   args: { active: false },
   play: async ({ canvas, userEvent, args }) => {
     const tool = canvas.getByRole('button', { name: 'Brush', pressed: false });
+    await userEvent.hover(tool);
     await expect(tool).toHaveAttribute('title', 'Brush');
     tool.focus();
     await userEvent.keyboard('{Enter}');

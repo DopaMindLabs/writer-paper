@@ -19,8 +19,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Desktop: Story = {
   play: async ({ canvas, userEvent, args }) => {
-    await expect(canvas.getByRole('button', { name: 'Size and opacity' }).querySelector('svg'))
-      .toHaveAttribute('aria-hidden', 'true');
+    const size = canvas.getByRole('button', { name: 'Size and opacity', expanded: false });
+    await expect(size).toHaveAttribute('title', 'Size and opacity');
+    await expect(size.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
     await userEvent.click(canvas.getByRole('button', { name: 'Eraser' }));
     await expect(canvas.getByRole('button', { name: 'Eraser' })).toHaveAttribute('aria-pressed', 'true');
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }));
@@ -45,7 +46,14 @@ export const Phone: Story = { args: { tools: phoneTools, onMore:fn(), className:
 export const ColourOpen: Story = { args: { colourOpen: true,activePanel:true } };
 export const Dark: Story = { parameters: dark };
 export const Focus: Story = {args:{tools:['brush','eraser'],hideColour:true,hideHistory:true,size:undefined}};
-export const SizeOpen: Story = {args:{size:{width:12,open:true,onClick:fn()},activePanel:true}};
+export const SizeOpen: Story = {
+  args: { size: { width: 12, open: true, onClick: fn() }, activePanel: true },
+  play: async ({ canvas, userEvent, args }) => {
+    const size = canvas.getByRole('button', { name: 'Size and opacity', expanded: true });
+    await userEvent.click(size);
+    await expect(args.size?.onClick).toHaveBeenCalledOnce();
+  },
+};
 export const Painting:Story={
   args:{upright:true,tools:['brush','eraser','fill','select'],hideColour:true,
     painting:{picking:false,smudging:true,onPick:fn(),onSmudge:fn()}},

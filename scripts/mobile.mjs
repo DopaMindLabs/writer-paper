@@ -4,8 +4,8 @@ import { argv, execPath } from 'node:process';
 import { fileURLToPath } from 'node:url';
 
 const androidIcons = fileURLToPath(import.meta.resolve('@dopamindlabs/writer-ui/icons/android'));
-const iosIcon = fileURLToPath(import.meta.resolve('@dopamindlabs/writer-ui/icons/ios/brush-1024.png'));
-const splashIcon = fileURLToPath(import.meta.resolve('@dopamindlabs/writer-ui/icons/desktop/brush.png'));
+const iosIcon = fileURLToPath(import.meta.resolve('@dopamindlabs/writer-ui/icons/ios/pencil-1024.png'));
+const splashIcon = fileURLToPath(import.meta.resolve('@dopamindlabs/writer-ui/icons/desktop/pencil.png'));
 
 const platform = argv[2];
 if (platform !== 'android' && platform !== 'ios') throw new Error('Expected android or ios');

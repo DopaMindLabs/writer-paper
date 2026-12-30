@@ -4,5 +4,5 @@
     "rootDir": "src/core/engine", "outDir": "dist", "declaration": true, "noEmit": false, "allowImportingTsExtensions": false,
     "noEmitOnError": true, "types": []
   },
-  "include": ["src/core/engine/index.ts", "src/core/engine/drawing/export.ts", "src/core/engine/react/index.ts", "src/core/engine/drawing/index.ts", "src/core/engine/core/index.ts", "src/core/engine/brushes/index.ts", "src/core/engine/export/index.ts"]
+  "include": ["src/core/engine/drawing/index.ts", "src/core/engine/drawing/export.ts", "src/core/engine/drawing/DrawingStage.ts"]
 }

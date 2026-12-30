@@ -14,7 +14,7 @@ test('opens directly on the butterfly and keeps the first mark through reload', 
   await expect(page.getByRole('button',{name:'Butterfly',exact:true})).toBeVisible();
 });
 
-test('organises, searches, copies and removes canvases alongside handwriting', async ({page}) => {
+test('organises, searches, copies and removes canvases', async ({page}) => {
   test.slow();
   const {click,menu,button,draw,saved} = await workspace(page);
   await click('Another one','Blot','Blank','Circles','Another one','Picture','Close');
@@ -52,32 +52,30 @@ test('organises, searches, copies and removes canvases alongside handwriting', a
   await click('Select several',/^Panels copy /,'Duplicate');
   await click(/^Panels copy copy /);
   await saved();
-  await click('Gallery','New tag','Close','Gallery','New album','Close','Gallery','Preferences','Close');
+  await click('Gallery','New tag','Close','Gallery','New album','Close','Gallery','Settings','Back');
   await menu('Tags');
   await click('Close');
   await saved();
-  await click('Gallery','Gallery options','See a sample','Pages','New drawing');
+  await click('Gallery','Gallery options','See a sample');
   await saved();
-  await click('Gallery','Alpine study','Pages','Drawing');
-  await saved();
-  await click('Gallery','Gallery options','New handwriting page');
-  await expect(page.getByLabel('Page title')).toBeVisible();
+  await expect(page.getByLabel('Canvas title')).toHaveValue('Alpine study');
 });
 
-test('applies preferences to new canvases and remembers them on a tablet', async ({browser}) => {
+test('applies settings to new canvases and remembers them on a tablet', async ({browser}) => {
   const page = await browser.newPage({viewport:{width:1024,height:820},hasTouch:true});
   await track(page);
   const {click,toggle,slide,menu,button,saved} = await workspace(page);
-  await menu('Preferences');
-  await click('Ruled','Green lines','Blot');
+  await menu('Settings');
+  await expect(page.getByText('New canvas opens with')).toHaveCount(0);
+  await click('Ruled','Green lines');
   await slide('Spacing','Strength');
   await toggle('Scale with the canvas','Snap to the lines','Show in exports');
-  await click('Buttons and menus','Left','Move Text earlier','Remove Fill','Add Fill');
+  await click('Buttons','Left','Move Text earlier','Remove Fill','Add Fill');
   await toggle('Hide while drawing');
   await click('Pen and touch');
   await toggle('Draw with the pen only','Show brush outline');
   await page.getByLabel('Pen button').selectOption('Pick colour');
-  await click('Close');
+  await click('Back');
   await menu('New canvas');
   await expect(button('Ruled')).toHaveAttribute('aria-pressed','true');
   await click(/^Screen /,'Portrait','Landscape');
@@ -91,7 +89,7 @@ test('applies preferences to new canvases and remembers them on a tablet', async
   await reload(page);
   await expect(page.getByRole('main')).toHaveAttribute('data-hand','Left');
   await click('Layers');
-  await expect(page.getByRole('listitem').filter({has:page.getByRole('button',{name:/ options$/})})).toHaveCount(2);
+  await expect(page.getByRole('listitem').filter({has:page.getByRole('button',{name:/ options$/})})).toHaveCount(1);
   await flush(page);
   await page.close();
 });
@@ -180,8 +178,11 @@ test('offers compact options and imports pictures on the phone', async ({page}) 
   await page.setViewportSize({width:390,height:844});
   const {click,menu,saved,canvas,button} = await workspace(page,true);
   await click('Scan a sketch');
+  const choose = page.waitForEvent('filechooser');
+  await click('Choose picture');
+  const picker = await choose;
+  await picker.setFiles({name:'bad.png',mimeType:'image/png',buffer:Buffer.from('bad')});
   const input = page.getByLabel('Choose picture');
-  await input.setInputFiles({name:'bad.png',mimeType:'image/png',buffer:Buffer.from('bad')});
   await expect(page.getByRole('alert')).toBeVisible();
   const file = {name:'tiny.png',mimeType:'image/png',buffer:await canvas.screenshot()};
   await input.setInputFiles(file);
@@ -198,7 +199,7 @@ test('offers compact options and imports pictures on the phone', async ({page}) 
   await saved();
   await click('Gallery','New canvas');
   await expect(button(/^Screen/)).toBeVisible();
-  await click('Close');
+  await click('Back');
 });
 
 test('can export or retry after a failed save without losing the open canvas', async ({page}) => {
@@ -228,9 +229,9 @@ test('keeps unsaved settings in memory and lets a failed export be retried', asy
       throw new DOMException('Full','QuotaExceededError');
     };
   });
-  await menu('Preferences');
-  await click('Grid','Close');
-  await expect(page.getByRole('alert')).toContainText('Preferences could not be saved');
+  await menu('Settings');
+  await click('Grid','Back');
+  await expect(page.getByRole('alert')).toContainText('Settings could not be saved');
   await menu('New canvas');
   await expect(button('Grid')).toHaveAttribute('aria-pressed','true');
   await click('Clear','Create');

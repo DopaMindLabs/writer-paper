@@ -1,31 +1,38 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { showPart } from './screen.fixture';
+import { showPart, type ScreenProps } from './screen.fixture';
 
-const screen = () => new DOMParser().parseFromString(
-  '<main class="tk"><button>Brush</button><button>Ink</button><a href="/help">Help</a></main>',
-  'text/html',
-);
+interface StoryFile { [name: string]: { name?: string; args?: ScreenProps } }
+const files = import.meta.glob<StoryFile>('./**/*.stories.tsx', { eager: true });
+const stories = Object.values(files).flatMap((file) => (
+  Object.values(file).flatMap(({ args }) => (args ? [args] : []))
+));
+const folder = join(import.meta.dirname, 'html');
+const screens = readdirSync(folder).filter((name) => name.endsWith('.html')).map((name) => name.replace('.html', ''));
+const read = (screen: string) => new DOMParser().parseFromString(readFileSync(join(folder, `${screen}.html`), 'utf8'), 'text/html');
 
-describe('Storybook screen previews', () => {
-  it('shows only the requested controls, in the order they appear on the screen', () => {
-    const page = screen();
-    showPart(page, 'button');
-    expect(page.body.textContent).toBe('BrushInk');
-    expect(page.links).toHaveLength(0);
+describe('screens in Storybook', () => {
+  it('shows every screen once in full', () => {
+    const shown = Object.entries(files).filter(([path]) => !path.includes('/parts/'))
+      .flatMap(([, file]) => Object.values(file).flatMap(({ args }) => args?.screen ?? []));
+    expect(shown.toSorted()).toEqual(screens.toSorted());
   });
 
-  it('keeps links in an isolated preview from navigating away', () => {
-    const page = screen();
-    showPart(page, 'a');
-    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
-    page.links[0].dispatchEvent(click);
-    expect(click.defaultPrevented).toBe(true);
+  it.each(screens)('%s has every picture, link and icon it names', (screen) => {
+    const page = read(screen);
+    const icons = [...page.querySelectorAll('use')].map((use) => use.getAttribute('href') ?? '');
+    const targets = [...page.querySelectorAll('[src], link[href], a[href]')]
+      .map((node) => node.getAttribute('src') ?? node.getAttribute('href') ?? '');
+    expect(icons.filter((id) => !page.querySelector(id))).toEqual([]);
+    expect(targets.filter((path) => !path.startsWith('#') && !existsSync(join(folder, path)))).toEqual([]);
+    expect(page.querySelector('script')).toBeNull();
   });
 
-  it('keeps the full screen visible when the requested control is missing', () => {
-    const page = screen();
-    showPart(page, 'input');
-    expect(page.body.textContent).toBe('BrushInkHelp');
-    expect(page.links).toHaveLength(1);
+  it.each(stories.flatMap(({ screen, part }) => (part ? [[screen, part]] : [])))('finds %s %s', (screen, part) => {
+    const page = read(screen);
+    showPart(page, part);
+    const shown = [...page.querySelectorAll<HTMLElement>('.tk > *')];
+    expect(shown.map(({ style }) => style.position)).toEqual(['relative']);
   });
 });

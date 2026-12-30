@@ -1,13 +1,11 @@
-import {
-  Ellipsis, Expand, Layers, Ruler, Share, SlidersHorizontal,
-} from '@dopamindlabs/writer-ui/icons';
+import { Ellipsis, Layers, Maximize2, Ruler, Share, SlidersHorizontal } from '@dopamindlabs/writer-ui/icons';
 
 export type TopAction = 'guides' | 'adjust' | 'layers' | 'fullScreen' | 'export' | 'more';
 export const actions = {
   guides: { icon: Ruler, label: 'Guides' },
   adjust: { icon: SlidersHorizontal, label: 'Adjust' },
   layers: { icon: Layers, label: 'Layers' },
-  fullScreen: { icon: Expand, label: 'Full screen' },
+  fullScreen: { icon: Maximize2, label: 'Full screen' },
   export: { icon: Share, label: 'Export' },
   more: { icon: Ellipsis, label: 'More' },
 } as const;

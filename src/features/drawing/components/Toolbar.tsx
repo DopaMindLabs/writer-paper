@@ -2,7 +2,8 @@ import { Fragment, type KeyboardEvent } from 'react';
 import { Blend, Pipette, PencilRuler, Pen, Layers, Redo2, Undo2 } from '@dopamindlabs/writer-ui/icons';
 import { SizeButton, type SizeButtonProps } from '@/features/brushes';
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { allTools, standardTools, type ToolId } from '@/editor/tools';
 
 export interface ToolbarProps {
@@ -34,16 +35,6 @@ export interface ToolbarProps {
   className?: string;
 }
 
-function swatch({ colour, colourOpen, onColour }: Pick<ToolbarProps,'colour'|'colourOpen'|'onColour'>) {
-  return (
-      <button type="button" aria-label="Colour" title={`Colour, ${colour}`} aria-expanded={colourOpen} onClick={onColour}
-        className={cn('flex size-[var(--hit)] flex-none flex-col items-center justify-center gap-0.5 text-xs',
-          colourOpen && 'bg-ink text-paper')}>
-        <span className="size-[var(--glyph)] border border-current/20" style={{ background: colour }} />
-      </button>
-  );
-}
-
 function move(event: KeyboardEvent<HTMLDivElement>) {
   const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('button:enabled')];
   const i = items.findIndex(item => item === event.target);
@@ -56,11 +47,21 @@ function move(event: KeyboardEvent<HTMLDivElement>) {
   items[(keys[event.key]+items.length)%items.length].focus();
 }
 
-function inkControls({hideColour,size,minimal,colour,colourOpen,onColour}:ToolbarProps) {
+function inkControls({ hideColour, size, minimal, colour, colourOpen, onColour }: ToolbarProps) {
   return <>
     {(!hideColour || size) && !minimal && <span className="divider" />}
-    {!hideColour && swatch({colour,colourOpen,onColour})}
-    {size && <SizeButton {...size}/>}
+    {!hideColour && (
+      <ButtonBase
+        aria-label="Colour"
+        title={`Colour, ${colour}`}
+        aria-expanded={colourOpen}
+        onClick={onColour}
+        className="grid size-[var(--hit)] flex-none place-items-center aria-expanded:bg-ink aria-expanded:text-paper"
+      >
+        <span className="size-[var(--glyph)] border border-current/20" style={{ background: colour }} />
+      </ButtonBase>
+    )}
+    {size && <SizeButton {...size} />}
   </>;
 }
 

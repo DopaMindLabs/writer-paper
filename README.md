@@ -1,9 +1,8 @@
 # Writer Paper
 
-Standalone handwriting controller, React surface and drawing library extracted
-from [Writer PR #307](https://github.com/DopaMindLabs/writer/tree/7e5b804e770c4dae721a028558f40e17b3a00552/packages/writer-paper).
-The standalone app and Writer use the same public drawing and handwriting APIs.
-Each installation saves canvases and pages in IndexedDB. Clearing app data removes
+Drawing app and drawing library. [Konva](https://konvajs.org) paints every stroke, shape and layer.
+The standalone app uses the public API of the library.
+Each installation saves canvases in IndexedDB. Clearing app data removes
 these local copies. Export a Paper file (JSON) for an editable backup before
 clearing data or moving to another device.
 
@@ -14,23 +13,24 @@ On first open, finish the illustrated butterfly or choose **Blank canvas**.
 **Another drawing** cycles through the sunset, moonlit and rose gardens.
 The butterfly and your ink are separate editable layers. The first stroke saves the drawing
 without moving the paper. Open **Gallery** to switch canvases, search typed text
-and tags or import JSON. **Gallery options** includes handwritten pages and installation. Existing pages open in
-the handwriting editor. Use **Pages → New drawing** to return to drawing.
+and tags or import JSON. **Gallery options** includes a sample drawing and installation.
 
 - Tap the active **Brush** to choose a preset. Open **Size and opacity** beside
   **Colour** to see a sample stroke as you adjust it. On tablets the icon-only toolbar
-  sits opposite your drawing hand. Change finger input in **Preferences**.
-  Pinch around a detail to enlarge it. **Fit canvas** brings the page back.
+  sits opposite your drawing hand. Change finger input in **Settings**.
+  Pinch or scroll over a detail to zoom in or out. The **+** and **−** keys zoom
+  around the centre. **Fit canvas** brings the page back.
   Touch and hold or press the pen button for the quick menu. Choose **Move canvas**
   there or in **More** to pan with one pointer.
-  **Starters** offers templates and pictures on a blank page.
+  **New canvas** starts with one empty Ink layer. A starter, template or picture
+  you choose applies only to the current canvas.
 - Use the drawing tools for brush strokes, shapes, fills, selection and text.
-  Open **More** for pictures, annotations, focus, preferences and flipbooks.
+  Open **More** for pictures, annotations, focus, settings and flipbooks.
   Phones put additional drawing tools in **More tools**.
 - **Layers** and **Adjust** affect the current frame. The guide panel controls
   paper, rulers and symmetry. **More → Canvas size → Paper settings** sets
   line colour, snapping and export visibility on the open canvas.
-  **Preferences** sets the paper defaults for new canvases.
+  **Settings** sets the paper defaults for new canvases.
 - In **Gallery**, use **Select several** to tag, move, duplicate, export or delete
   canvases. Undo a deletion in the gallery within ten seconds.
 - Choose **More → Layouts → Minimal** for Pen, Eraser, Colour and Undo.
@@ -38,7 +38,7 @@ the handwriting editor. Use **Pages → New drawing** to return to drawing.
   Other tools remain available in **More**.
 - **Export** offers Paper, PNG, JPEG, SVG, PSD, TIFF, PDF and BMP. A drawing
   SVG embeds an image. PDF can include all frames. JSON imports are limited
-  to 64 MB. Handwriting keeps its own JSON, PNG and vector SVG exports.
+  to 64 MB.
 
 Section 3 of the [functional spec](src/app/storybook/guides/functional-spec.md) records
 what is connected and which approved designs still need implementation.
@@ -122,13 +122,13 @@ For local testing run `npm run build` then `npm run preview` on localhost.
 Serve `sw.js` as JavaScript, and let browsers revalidate it and index.html.
 The development server and Storybook do not register a service worker.
 
-1. Open Pages while online and wait for **Ready to use offline**.
+1. Open **Gallery → Gallery options** while online and wait for **Ready to use offline**.
 2. Select **Install Writer Paper** when offered. On Android and desktop the
    browser menu can also offer installation. In Safari on iOS, tap Share and
    Add to Home Screen. On macOS choose File → Add to Dock.
 3. Launch the installed copy online once and verify offline readiness there.
    Browser profiles and home screen apps can have separate storage. Use a
-   JSON export to move editable pages between them.
+   JSON export to move editable drawings between them.
 
 The service worker caches only the built app files. The browser stores drawings
 separately in IndexedDB. An update waits until all open Paper windows close.
@@ -149,9 +149,9 @@ and undo logic in `src/features/gallery/hooks`.
 | Folder | Responsibility |
 | --- | --- |
 | `src/app` | App composition, screens, global styles and Storybook guides and references |
-| `src/features` | Brushes, canvas, colour, drawing, export, flipbook, focus, gallery, handwriting, installation, layers, settings and templates |
+| `src/features` | Brushes, canvas, colour, drawing, export, flipbook, focus, gallery, installation, layers, settings and templates |
 | `src/editor` | Workspace state, canvas rendering, tools and gestures used across features |
-| `src/core` | The embeddable drawing and handwriting engine in `src/core/engine`, device storage and offline support |
+| `src/core` | The embeddable drawing engine in `src/core/engine`, device storage and offline support |
 | `src/shared` | Paper controls, hooks and utilities used by multiple features |
 
 Import another feature from its `index.ts` with a path such as `@/features/gallery`.
@@ -160,16 +160,17 @@ let storage and editor code use the same logic without loading the screens.
 ESLint checks these boundaries in `scripts/featureImports.mjs`.
 
 The standalone app and Storybook use [Writer UI](https://github.com/DopaMindLabs/writer-ui)
-for design tokens, buttons, inputs, chips, swatches, switch rows and icons. Import Lucide
-icons from `@dopamindlabs/writer-ui/icons` and `IconButton` from
-`@dopamindlabs/writer-ui/icon`. Add missing icons in Writer UI first. Pin its full
-Git commit in `devDependencies` and commit the updated lockfile. The embeddable
-package keeps its existing public entry points and has no Writer UI dependency.
+for design tokens, buttons, fields, menus, file pickers, swatches and icons. Import
+drawings from `@dopamindlabs/writer-ui/icons` and type icon props with `IconSource`
+from `@dopamindlabs/writer-ui/Icon`. Use `IconButton` for tools and `ButtonBase`
+for controls with custom content such as canvas thumbnails. Add missing icons
+in Writer UI first. Pin its full Git commit in `devDependencies` and commit the
+updated lockfile. The embeddable package has no Writer UI dependency.
 
 Writer UI groups launcher artwork by platform under `@dopamindlabs/writer-ui/icons`.
-Vite and Storybook serve the `brush-` files from `web` without the prefix to keep
-installed icon URLs stable. Tauri uses the brush artwork in `desktop`. Capacitor
-copies the resources from `android` and `ios` and uses `desktop/brush.png` for
+Vite and Storybook serve the `pencil-` files from `web` without the prefix to keep
+installed icon URLs stable. Tauri uses the pencil artwork in `desktop`. Capacitor
+copies the resources from `android` and `ios` and uses `desktop/pencil.png` for
 the splash screen. Update the artwork in Writer UI and refresh the Git pin here.
 
 ## Coverage checks
@@ -212,15 +213,13 @@ Web and native builds exclude Storybook, fixtures and the HTML references.
 Run `npm ci` with Node.js 24, then `npm run storybook` and open
 [Start here](http://localhost:6006/?path=/docs/guides-start-here--docs).
 
-- **Guides** covers typography, ink colours, responsive layouts and accessibility.
-  It also holds the [functional spec](src/app/storybook/guides/functional-spec.md) and
+- **Guides** covers interactions and accessibility. It also holds the [functional spec](src/app/storybook/guides/functional-spec.md) and
   [design guide](src/app/storybook/guides/design-guide.md) of the new standalone drawing app.
 - **Screens** shows its 114 approved screens as HTML, from `src/app/storybook/screens/html`.
 - **Parts to build** shows the parts of those screens that have no React version yet.
 - **Drawing app** shows the shared React components in `src/features`.
 - **Primitives** shows button and input variants, sizes and disabled states.
-- **Paper** documents the reusable handwriting surface and embedded toolbar.
-- **Sketchbook** demonstrates the app, drawing tools, library and export dialog.
+- **Sketchbook** demonstrates the app, drawing tools and gallery.
   Each story starts with temporary pages. It never writes to the app database.
 
 Run `npm run check` to build the library and both sites, lint, type-check and
@@ -231,7 +230,7 @@ See [NOTICE.md](NOTICE.md) for the library’s licensing status.
 
 ## Use in another project
 
-Writer installs this package directly from GitHub with npm. Pin the full
+Install this package directly from GitHub with npm. Pin the full
 commit SHA of a tested revision and commit the resulting lockfile.
 
 ```sh
@@ -241,24 +240,13 @@ npm install "git+https://github.com/DopaMindLabs/writer-paper.git#<commit-sha>"
 Use Node.js 24 and allow the npm prepare script to compile the library.
 Run `bash scripts/check-git-install.sh` here to test the current commit in
 a temporary project. For offline distribution, `npm pack` produces an archive
-with JavaScript, declarations and the toolbar stylesheet.
-React and React DOM 19 are optional peers for the React entry point.
+with JavaScript and declarations.
 
-```tsx
-import { Paper, PaperToolbar } from '@dopamindlabs/writer-paper/react';
-import '@dopamindlabs/writer-paper/styles.css';
-
-export function Sketchbook() {
-  return (
-    <div style={{ height: 480 }}>
-      <Paper label="Sketchbook" fingerDrawing><PaperToolbar /></Paper>
-    </div>
-  );
-}
-```
-
-The root entry point exposes createPaper for browser hosts. Use /core for
-documents, /brushes for presets and /export for PNG and SVG output.
+| Import | Contents |
+| --- | --- |
+| `/drawing` | Documents, editing, brushes, colour, rulers and selections |
+| `/drawing/export` | Rendering, picture import, playback and file export |
+| `/drawing/stage` | `DrawingStage`, which shows a drawing in a page |
 
 ## Contributions and delivery
 
@@ -276,11 +264,8 @@ and publishes the tested archives and SHA-256 checksums to GitHub Releases.
 
 The drawing imports below expose the tools to a host.
 The host supplies controls, input samples, fonts, camera or file access and storage.
-The new model uses `DrawingDocument` version 2. Keep these files separate from
-notebook JSON. Neither parser converts the other format.
-For already decoded JSON, use `validateDocument` from `/core` for handwriting
-(version 1) and `validateDrawing` from `/drawing` for layered drawings
-(version 2). The gallery rejects missing and unknown versions.
+`parseDrawing` reads a saved file and `validateDrawing` checks decoded JSON.
+Both accept `DrawingDocument` version 2 and reject anything else.
 
 ```ts
 import {
@@ -329,11 +314,11 @@ Layers and marks paint in array order from back to front.
 | C, X2–X8 | Spread `paperSize('A4', 300, true)` into `newCanvas` for a rotated print size. Choose blank, dots, grid or ruled paper, change spacing, snap and strength, or set a transparent background. Use `makeTemplate` for a locked guide layer and `starter` for editable warm-ups. A render `view` selects a rectangle, including negative coordinates on an infinite canvas. |
 | D, E1–E4 | `brushNames` lists presets. Override the tip, texture, pressure curves, tilt, twist, spacing, steadiness and variation in `brush`. Use `bitmap` for custom tips and textures. Pass a different unsigned 32-bit `seed` per gesture for repeatable variation. Store presets in `draft.brushes` or exchange them with `brushFile` and `importBrush`. |
 | J, K | `paint` and `strokePaths` accept a ruler, angle step, paper and symmetry. Rulers use line endpoints, two to four Bézier controls, ellipse centre and radius point, or vanishing points. `perspectiveGrid` returns guide segments. `symmetries` supports horizontal, vertical, both, angled and radial copies. |
-| F1–F6 | Use `hex`, `rgb`, `cylindrical`, `fromCylindrical` and `harmony`. The cylindrical models use degrees and two unit values. Build palettes with `paletteFromPixels`, copy a preset from `palettes` or use `importPalette` and store it in `draft.palettes`. The export module includes `pickColour` for canvas pixels. |
+| F1–F6 | Use `hex`, `rgb`, `cylindrical`, `fromCylindrical` and `harmony`. The cylindrical models use degrees and two unit values. Build palettes with `paletteFromPixels`, copy a preset from `palettes` or use `importPalette` and store it in `draft.palettes`. |
 | G, Y1–Y3 | Use `makeLayer`, `duplicateLayer`, `moveLayer`, `deleteLayer` and `updateGroup`. Layers carry names, labels, visibility, lock, opacity, blend, clipping and adjustment settings. `maskSelection` takes a polygon. `paint` and `addMarks` respect locks and capture alpha lock on new marks. `saveElement` copies chosen layers. Store the copy in the host library and use `placeElement` to insert a transformed copy. |
 | I, M | `select` returns mark indices for a lasso or similar colour, with add, subtract and invert modes. Pass the indices to `transform`, `editSelection` or `cropToSelection`. Use negative scale to flip, or a six-value canvas matrix to skew. Recompute indices after reordering or deleting objects. `eraseStrokes` removes whole strokes. Hard and soft eraser brushes remove pixels. |
-| M | `makeShape`, `shapeMarks`, `makeText` and `makeFill` produce marks for `addMarks`. Fill a connected area with a colour or linear or radial gradient. The all-layers option samples the current and underlying layers. `tidy: true` explicitly enables shape recognition for a gesture. Freehand input stays as drawn by default. |
-| T1–T4, S4 | Decode a browser image Blob with `readPicture` from the export module, or supply `{width, height, data}` with RGBA bytes. `scanSketch` rectifies four source corners in order from top left clockwise, with optional cleaning and monochrome. `addPicture` creates an image, annotation or tracing layer. Put `annotate` marks and handwriting on a layer above it. |
+| M | `makeShape`, `shapeMarks`, `makeText` and `makeFill` produce marks for `addMarks`. Fill a connected area with a colour or linear or radial gradient. The all-layers option samples ink on the current and underlying layers in the same frame. Paper guides do not stop a fill. `tidy: true` explicitly enables shape recognition for a gesture. Freehand input stays as drawn by default. |
+| T1–T4, S4 | Decode a browser image Blob with `readPicture` from the export module, or supply `{width, height, data}` with RGBA bytes. `scanSketch` rectifies four source corners in order from top left clockwise, with optional cleaning and monochrome. `addPicture` creates an image, annotation or tracing layer. Put `annotate` marks and ink on a layer above it. |
 | H | Set `layer.adjust` for colour balance, HSL, brightness, contrast, blur, sharpen, greyscale and inversion. Apply to multiple layers in one edit. The export module provides `adjustSelection` and `rasteriseSelection` to replace chosen marks with a bitmap, plus `flatten` and `mergeDown`. These operations can be undone through the editor. |
 
 ## Playback and export
@@ -358,7 +343,7 @@ override these choices. Use `layers: [0, 2]` or
 
 | Format | Contents |
 | --- | --- |
-| `paper` | Editable version 2 JSON with excluded marks removed. A frame or selection restricts the file to one frame. Use `serializeDrawing` for complete local saves, including references. |
+| `paper` | Editable JSON with excluded marks removed. A frame or selection restricts the file to one frame. Use `serializeDrawing` for complete local saves, including references. |
 | `png`, `jpeg`, `bmp`, `svg` | One rendered image. PNG supports transparency. SVG embeds a PNG to retain brush textures. JPEG and BMP flatten to RGB. |
 | `psd`, `tiff` | PSD preserves rendered layers with blend, clipping and opacity. TIFF contains the composite followed by individual raster pages. Masks and adjustments are baked into the layer pixels. |
 | `pdf` | One raster page at the document DPI, or one per frame with `allFrames: true`. |
@@ -367,12 +352,17 @@ Use `exportLayers` for separate PNG, PSD or TIFF files. It returns an array
 of `{index, name, blob}` in layer order. With `transparent: true`, `trim: true`
 crops empty edges. PDF and PSD encoders load on demand.
 
-For live previews, `renderOverlay(ctx, marks, {scale})` paints new marks on
-an existing 2D context. Restore the last committed frame before each preview.
-Use the full renderer for effects that rely on layer order or underlying pixels.
+## Show a drawing in a page
 
-The renderer defaults to a browser canvas. Tests can pass a compatible
-`canvas(width, height)` factory. Render at most 24 million pixels per canvas
+`new DrawingStage(container)` fills an element with Konva canvases. `show(drawing, {scale, view})`
+paints the drawing and keeps the pixels of each layer, so a new mark is painted alone.
+Pass `inProgress: true` while a gesture changes the drawing.
+`showOverlay({marks, selection, lasso})` draws above the drawing until the next `show`.
+Use it for new ink on the front layer. Erasing, blending and clipping need `show`.
+Call `clearCache()` after a font loads and `destroy()` when the element goes away.
+`pickColour` reads the colour at a point.
+
+Render at most 24 million pixels per canvas
 and 16,384 pixels per side. Use `view` or reduce `scale` for larger drawings.
 Embedded RGBA pictures are limited to 36 MiB each. JSON import and save accept
 up to 64 × 1024 × 1024 characters. The host should report file and rendering

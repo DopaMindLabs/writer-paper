@@ -3,7 +3,7 @@ import { Ellipsis } from '@dopamindlabs/writer-ui/icons';
 import { fromFile, maxImportMB } from '@/core/storage/files';
 import { page, type Page } from '@/core/storage/pages';
 import { landscape } from '@/features/templates/data';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { Action } from '@/shared/components/controls/Action';
 import { GalleryHeader } from './GalleryHeader';
 import { Notice } from '@/shared/components/controls/Notice';
@@ -15,11 +15,9 @@ import type { Workspace } from '@/editor/useWorkspace';
 
 const includes = (item: Page, query:string) => {
   const values = [item.title,item.album,...item.tags ?? []];
-  if (item.paper.version === 2) {
-    for (const frame of item.paper.frames) for (const layer of frame.layers) {
-      values.push(layer.name);
-      for (const mark of layer.marks) if (mark.kind === 'text') values.push(mark.body);
-    }
+  for (const frame of item.paper.frames) for (const layer of frame.layers) {
+    values.push(layer.name);
+    for (const mark of layer.marks) if (mark.kind === 'text') values.push(mark.body);
   }
   return values.some(value => value?.toLowerCase().includes(query.trim().toLowerCase()));
 };
@@ -43,16 +41,9 @@ function modified(timestamp:number) {
 }
 
 const tile = (item:Page, query:string, {open,selected,phone}:{open:()=>void;selected?:boolean;phone:boolean}) => {
-  const title = item.title || 'Untitled';
-  if (item.paper.version === 1) return <button className="w-full text-left aria-pressed:outline-2" aria-pressed={selected} onClick={open}>
-    <span className="mb-2 grid aspect-4/3 place-items-center border border-rule bg-paper-2">
-      <span aria-hidden="true" className="caption">Handwriting</span>
-    </span>
-    <span className="title block truncate text-base">{title}</span>
-  </button>;
   const {width,height} = item.paper;
   const description=item.paper.frames.length>1?item.paper.frames.length+' frames':width+' × '+height;
-  return <CanvasTile drawing={item.paper} frame={item.frame} title={title} selected={selected} match={query.trim()}
+  return <CanvasTile drawing={item.paper} frame={item.frame} title={item.title || 'Untitled'} selected={selected} match={query.trim()}
     detail={modified(item.modified)+(phone?'':' · '+description)} onOpen={open}/>;
 };
 
@@ -99,7 +90,7 @@ export const Gallery = ({w}:{readonly w:Workspace}) => {
     <GallerySidebar albums={counts(pages.flatMap(p=>p.album??[]))} tags={counts(pages.flatMap(p=>p.tags??[]))}
       canvases={pages.filter(p=>!p.welcome).length} canOrganise={attached} elements={attached?w.elements.length:undefined} query={query} onQuery={search} current={filter}
       onOpen={name=>{ if (name==='Elements') w.open('elements'); else choose(name); expand(false); }}
-      onAction={name=>w.open(name==='New canvas'?'new':name==='Preferences'?'preferences':'tags')}
+      onAction={name=>w.open(name==='New canvas'?'new':name==='Settings'?'settings':'tags')}
       extra={<IconButton variant="tool" icon={Ellipsis} label="Gallery options" active={extras} onClick={()=>toggle(!extras)}/>}/>
     <div className="gallery-main flex min-h-0 min-w-0 flex-1 flex-col">
       <GalleryHeader title={filter} count={ids?.length??0} selecting={!!ids} expanded={expanded} sorted={sorted}
@@ -118,7 +109,6 @@ export const Gallery = ({w}:{readonly w:Workspace}) => {
       </div>
     </div>
     {extras && <div className="gallery-options float absolute bottom-16 left-3 z-1 flex flex-col gap-2 p-3">
-      <Action kind="bare" onClick={()=>open(page())}>New handwriting page</Action>
       <Action kind="bare" onClick={()=>open(page('Alpine study',landscape()))}>See a sample</Action>
       {children}
     </div>}
