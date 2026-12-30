@@ -254,8 +254,8 @@ a:hover {
   width: 28px;
   height: 16px;
   border-radius: 99px;
-  border: 1px solid var(--ink-3);
-  background: var(--paper);
+  border: 1px solid var(--rule);
+  background: var(--rule);
   flex-shrink: 0;
 }
 .sw span {
@@ -266,7 +266,6 @@ a:hover {
   height: 12px;
   border-radius: 99px;
   background: var(--paper);
-  box-shadow: 0 0 0 1px var(--ink-3);
 }
 .sw.on {
   border-color: var(--ink);
@@ -274,7 +273,6 @@ a:hover {
 }
 .sw.on span {
   left: 13px;
-  box-shadow: none;
 }
 .touch .sw {
   width: 44px;

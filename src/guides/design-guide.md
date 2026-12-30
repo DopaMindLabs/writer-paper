@@ -180,6 +180,8 @@ One button, not two sliders on the canvas. See [A2](../screens/html/a2-size-and-
 | Chosen picture tile | 1 px black outline, and its name in weight 500 |
 | Chosen row in a list | A 1 px black bar on the left edge, weight 500, and a fill: `--rule-s` on white, `--paper` on a grey side list |
 | Chosen tab | Main text, weight 500, and a 1 px black line that sits on the line of the panel. Tabs look the same in Layers, Colour and Brushes |
+| Switch on | `--ink` fill, `--paper` knob at the right |
+| Switch off | `--rule` fill, `--paper` knob at the left, no outline |
 | Keyboard focus | 2 px outline in `--ink`, 2 px away from the edge |
 | Can't be used | Lighter, and its name still reads out |
 | Busy | The button keeps its size. Its words change, such as Saving… |
