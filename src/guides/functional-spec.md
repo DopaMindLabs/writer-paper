@@ -45,7 +45,7 @@ These change what gets built. Each has a proposal, so work can start.
 | Shared React UI, `src/workspace` | The editor and the Drawing app stories use the same controls, bars, panels, windows and gallery tiles |
 | Editor, `src/editor` | Connects the controls to pen and touch input, the active layer and the current frame. Preferences and the last starter stay on the device |
 | Parts to build, `src/screens/parts` | HTML references for parts still to build |
-| Screens, `src/screens/html` | All 173 screens as HTML |
+| Screens, `src/screens/html` | All 176 screens as HTML |
 | Standalone app, `src/app` | First open starts with an editable butterfly. Drawing and handwriting documents share one local library. Existing handwriting stays editable in its original format |
 
 ### Running workflows
@@ -262,19 +262,22 @@ Handwriting uses `src/browser`. The layered editor uses the same gesture convent
 
 ### 6.6 Tools and their options
 
-Screens: [M](../screens/html/m-options-for-each-tool.html), [A](../screens/html/a-drawing.html), [A2](../screens/html/a2-size-and-opacity.html), [R19](../screens/html/r19-tablet-size-and-opacity.html), [S20](../screens/html/s20-phone-size-and-opacity.html)
+Screens: [M](../screens/html/m-menu-of-each-tool.html), [A](../screens/html/a-drawing.html), [A2](../screens/html/a2-size-and-opacity.html), [R19](../screens/html/r19-tablet-size-and-opacity.html), [S20](../screens/html/s20-phone-size-and-opacity.html), [O17](../screens/html/o17-diagrams-shapes-open.html), [O18](../screens/html/o18-sketching-brush-open.html), [O20](../screens/html/o20-painting-brush-open.html), [O21](../screens/html/o21-minimal-pen-open.html), [R37](../screens/html/r37-tablet-diagrams-shapes-open.html), [S42](../screens/html/s42-phone-diagrams-shapes-open.html)
 
-| Tool | Options |
+| Tool | In its menu |
 | --- | --- |
-| Brush | Size and opacity in their own panel. Everything else in Brushes |
-| Eraser | Hard edge, Soft edge, Whole strokes, strength |
+| Brush | Ink pen, Pencil, Watercolour, All brushes, size, opacity |
+| Pen, in Minimal | Size, opacity |
+| Eraser | Hard edge, Soft edge, Whole strokes, strength, size |
 | Select | See 6.11 |
-| Shapes | Line, Rectangle, Ellipse, Line by points, Keep square, Draw with current brush, Fill inside |
+| Shapes | Line, Rectangle, Ellipse, Line by points, Outline, Fill, Keep square, size, opacity |
 | Fill | Flat colour, Straight gradient, Round gradient, Fill a drawn area, Look at all layers |
 | Text | Font, size, Bold, Italic, Underline, Turn into drawing |
 | Annotate | See 6.14 |
 
-- Tapping the tool in use opens its panel: Brush opens Brushes, Colour opens Colour.
+- Pressing a tool chooses it and opens its menu. Pressing it again closes the menu, and so does starting to draw.
+- All brushes opens Brushes (6.7). Colour opens Colour.
+- Outline draws the edge of a shape with the current brush. Fill paints the inside. At least one stays on. **Proposed**
 - Each tool remembers its last size, opacity and options.
 - Size and opacity is one button beside Colour. It shows a short stroke as thick as the tool in use.
 - Its panel shows a real stroke, then Size and Opacity as flat sliders. The stroke changes while a slider moves. The next stroke on the canvas uses the new values.
@@ -347,7 +350,7 @@ Engine: `saveElement` and `placeElement` are ready. Recolouring and the list of 
 
 ### 6.11 Selecting
 
-Screens: [I](../screens/html/i-select-and-transform.html), [M](../screens/html/m-options-for-each-tool.html)
+Screens: [I](../screens/html/i-select-and-transform.html), [M](../screens/html/m-menu-of-each-tool.html)
 
 - Select with Rectangle, Ellipse, Draw around, Point by point or Similar colour. Add to selection, Take from selection and Invert selection change it.
 - A selection shows a dashed edge with handles. Drag inside to move, a corner to resize, the round handle to turn. Shift keeps the shape or 15° steps.
@@ -458,7 +461,7 @@ Engine: not needed. Layer fading is a view setting, so it never reaches the file
 
 ### 6.19 Buttons, menus and layouts
 
-Screens: [O2](../screens/html/o2-settings-buttons.html), [O3](../screens/html/o3-settings-quick-menu.html), [O4](../screens/html/o4-settings-layer-menu.html), [O5](../screens/html/o5-arrange-buttons.html), [O6](../screens/html/o6-more-menu.html), [O7](../screens/html/o7-settings-layouts.html), [O8](../screens/html/o8-painting-layout-in-use.html), [O9](../screens/html/o9-left-hand-sides-swapped.html), [O10](../screens/html/o10-minimal-layout-in-use.html), [R20](../screens/html/r20-tablet-minimal-layout.html), [R21](../screens/html/r21-tablet-minimal-pen-pressed-again.html), [R22](../screens/html/r22-tablet-minimal-more-menu.html), [S21](../screens/html/s21-phone-minimal-layout.html), [S6](../screens/html/s6-phone-arrange-buttons.html), [S7](../screens/html/s7-phone-layouts.html), [R8](../screens/html/r8-tablet-settings-layouts.html), [R25](../screens/html/r25-tablet-settings-buttons.html), [R26](../screens/html/r26-tablet-settings-quick-menu.html), [R27](../screens/html/r27-tablet-settings-layer-menu.html)
+Screens: [O2](../screens/html/o2-settings-buttons.html), [O3](../screens/html/o3-settings-quick-menu.html), [O4](../screens/html/o4-settings-layer-menu.html), [O5](../screens/html/o5-arrange-buttons.html), [O6](../screens/html/o6-more-menu.html), [O7](../screens/html/o7-settings-layouts.html), [O8](../screens/html/o8-painting-layout-in-use.html), [O9](../screens/html/o9-left-hand-sides-swapped.html), [O10](../screens/html/o10-minimal-layout-in-use.html), [R20](../screens/html/r20-tablet-minimal-layout.html), [R21](../screens/html/r21-tablet-minimal-pen-open.html), [R22](../screens/html/r22-tablet-minimal-more-menu.html), [S21](../screens/html/s21-phone-minimal-layout.html), [S6](../screens/html/s6-phone-arrange-buttons.html), [S7](../screens/html/s7-phone-layouts.html), [R8](../screens/html/r8-tablet-settings-layouts.html), [R25](../screens/html/r25-tablet-settings-buttons.html), [R26](../screens/html/r26-tablet-settings-quick-menu.html), [R27](../screens/html/r27-tablet-settings-layer-menu.html)
 
 - Four bars can move or hide: Drawing tools, Top bar, Zoom, Colour strip. Size and opacity is a button on Drawing tools. Three menus can change: Quick menu, Layer menu, More menu.
 - Reset sits beside the name of the bar or menu it resets.
@@ -485,22 +488,22 @@ On a tablet the tools always sit in the left column.
 **Menu levels.** **Proposed.** [O11](../screens/html/o11-menu-levels-computer-and-tablet.html) lists every button for computers and tablets, [O12](../screens/html/o12-menu-levels-phone.html) for phones.
 
 1. **On screen.** The layout chooses these buttons, such as [O14](../screens/html/o14-sketching-layout-in-use.html).
-2. **Press a button.** It opens the same panel or options in every layout, beside wherever that button sits: [O18](../screens/html/o18-sketching-size-and-opacity-open.html), [O17](../screens/html/o17-diagrams-layout-in-use.html).
-3. **More.** Buttons the layout leaves out come first, as icons in their usual order. The rows below them never change: [O13](../screens/html/o13-minimal-more-menu.html), [O15](../screens/html/o15-sketching-more-menu.html), [O16](../screens/html/o16-painting-more-menu.html), [R35](../screens/html/r35-tablet-sketching-more-menu.html), [R36](../screens/html/r36-tablet-painting-more-menu.html), [S26](../screens/html/s26-phone-minimal-more-menu.html), [S28](../screens/html/s28-phone-sketching-more-menu.html), [S30](../screens/html/s30-phone-painting-more-menu.html).
+2. **Press a button.** Its menu opens from the tools towards the drawing, so the layout decides where. The menu is the same in every layout but Minimal, which shows fewer settings: [O18](../screens/html/o18-sketching-brush-open.html), [O17](../screens/html/o17-diagrams-shapes-open.html), [O20](../screens/html/o20-painting-brush-open.html), [O21](../screens/html/o21-minimal-pen-open.html).
+3. **More.** Buttons the layout leaves out come first, as icons with their names, in their usual order. The rows below them never change: [O13](../screens/html/o13-minimal-more-menu.html), [O15](../screens/html/o15-sketching-more-menu.html), [O16](../screens/html/o16-painting-more-menu.html), [R35](../screens/html/r35-tablet-sketching-more-menu.html), [R36](../screens/html/r36-tablet-painting-more-menu.html), [S26](../screens/html/s26-phone-minimal-more-menu.html), [S28](../screens/html/s28-phone-sketching-more-menu.html), [S30](../screens/html/s30-phone-painting-more-menu.html).
 
 - A layout that leaves nothing out has no icons in More: Standard, Tracing and Diagrams on computers and tablets.
 - A tool picked from More joins the bar until another tool is chosen: [O19](../screens/html/o19-minimal-shapes-picked-from-more.html).
 - Without the zoom bar, More has Fit canvas on computers. Tablets and phones zoom with two fingers.
 - Smudge is also in Brushes and Pick colour in Colour, so they are never repeated as icons in More. Annotate appears once the canvas has a picture.
 - With a colour strip there is no Colour button. The last button on the strip opens Colour.
-- Phones have one step more. In Standard, Tracing and Diagrams, More tools on the bar holds the other drawing tools: [S32](../screens/html/s32-phone-diagrams-more-tools-open.html). Sketching and Painting put them in More: [S27](../screens/html/s27-phone-sketching-layout.html), [S29](../screens/html/s29-phone-painting-layout.html), [S31](../screens/html/s31-phone-diagrams-layout.html). Tablet Diagrams is [R37](../screens/html/r37-tablet-diagrams-layout-in-use.html).
+- Phones have one step more. In Standard, Tracing and Diagrams, More tools on the bar holds the other drawing tools: [S32](../screens/html/s32-phone-diagrams-more-tools-open.html). Sketching and Painting put them in More: [S27](../screens/html/s27-phone-sketching-layout.html), [S29](../screens/html/s29-phone-painting-layout.html), [S31](../screens/html/s31-phone-diagrams-layout.html). Tablet Diagrams is [R37](../screens/html/r37-tablet-diagrams-shapes-open.html).
 - Inside Writer, Minimal has the same four buttons: [Q2](../screens/html/q2-inside-writer-minimal.html). The page menu starts with Select, Redo, Fit writing, Choose photos, Take photo and Blank page as icons. Layouts and Open in Paper are rows below: [Q3](../screens/html/q3-inside-writer-minimal-more-menu.html).
 
 **Minimal**
 
 - It has no title bar, no zoom bar and no frame around the page. The title can be changed from the More menu.
-- Pressing the pen again opens a small panel: Pen, Pencil or Marker, then Size and Opacity. **Proposed**
-- Everything else is in the More menu: hidden tools as icons first, then the usual rows.
+- The pen menu has only Size and Opacity: [O21](../screens/html/o21-minimal-pen-open.html), [R21](../screens/html/r21-tablet-minimal-pen-open.html). Other brushes are under Brush in the More menu. **Proposed**
+- Everything else is in the More menu: hidden tools first, as icons with names, then the usual rows.
 - Fingers still move and zoom. Undo and redo also work with two and three fingers.
 - Another layout can be chosen from the More menu at any time.
 

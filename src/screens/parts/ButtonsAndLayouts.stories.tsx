@@ -54,7 +54,7 @@ export const MinimalTools: Story = {
   parameters: { docs: { description: { story: 'Pen, Eraser, Colour and Undo. Nothing else sits on the canvas.' } } },
 };
 export const MinimalPen: Story = {
-  name: 'Minimal, pen panel', args: { screen: 'r21-tablet-minimal-pen-pressed-again', part: '[role=dialog]' },
+  name: 'Minimal, pen panel', args: { screen: 'r21-tablet-minimal-pen-open', part: '[role=dialog]' },
   parameters: { docs: { description: { story: 'Pressing the pen again opens this. It adds three pens to the size and opacity panel.' } } },
 };
 export const MinimalMore: Story = {

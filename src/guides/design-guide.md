@@ -2,7 +2,7 @@
 
 How the standalone Paper app looks and behaves, in numbers you can build from. What each feature does is in the [functional spec](./functional-spec.md).
 
-The 173 screens in `src/screens/html` are the visual reference.
+The 176 screens in `src/screens/html` are the visual reference.
 Compare them with **Drawing app** in Storybook to check individual React
 controls in `src/workspace`. **Sketchbook → Drawing** uses the same controls
 with the editor and an in-memory gallery. Make changes to the shared React
@@ -110,7 +110,20 @@ The first drawing people see is a butterfly in pastel pink, white and blue, like
 - A white button has a 1 px outline in `--ink`. A black button is filled with it.
 - Corners are square. Only switches, slider knobs and colour dots are round, and the top of a phone sheet has a 16 px corner.
 - Sliders lie flat, with their name on the left and their value on the right. On touch screens the slider is 44 px tall with a 14 × 30 handle.
-- Lines are 1 px in `--rule`. Bars have a line and no shadow. Floating tool pickers and windows have the same line and a soft shadow: `0 8px 28px rgb(17 17 17 / 9%), 0 1px 3px rgb(17 17 17 / 5%)`.
+- Lines are 1 px in `--rule`. Bars, tool menus and other floating panels have no line round them. Bars and tool menus have a soft shadow: `0 2px 14px rgb(17 17 17 / 13%)`. Other floating panels have `0 8px 28px rgb(17 17 17 / 9%), 0 1px 3px rgb(17 17 17 / 5%)`. **Proposed:** in high contrast they keep a 1 px line, because a shadow is too faint there.
+
+### Tool menus
+
+Pressing a tool opens its menu. All six are on [M](../screens/html/m-menu-of-each-tool.html).
+
+- The menu and the tools are one box with their outer edges in line. There is no gap and no line between them.
+- It opens from the tools towards the drawing: below ([O17](../screens/html/o17-diagrams-shapes-open.html)), to the right ([O18](../screens/html/o18-sketching-brush-open.html)), to the left ([O20](../screens/html/o20-painting-brush-open.html)) or above ([O21](../screens/html/o21-minimal-pen-open.html)). On a tablet it opens to the right ([R37](../screens/html/r37-tablet-diagrams-shapes-open.html)), on a phone above ([S42](../screens/html/s42-phone-diagrams-shapes-open.html)).
+- The tools never move when it opens.
+- Its name is at the top. Choices come first, each an icon with its name, then switches, then sliders. 14 px of space separates the groups, not a line.
+- Black marks only the tool in use. A chosen row has a 1 px black line on its left edge, weight 500 and a `#f3f3f3` fill.
+- Beside the tools it is 240 px wide with a mouse and 288 px on a tablet. Above or below them it is as wide as the tools, and at least 240 px. Rows are 32 px high with a mouse and 44 px on touch.
+- Opacity fades from see-through, shown as small checks, to the colour in use.
+- Actions on something already selected, and the controls of a traced picture, stay a row of icons, because they are needed while drawing.
 
 ### Size and opacity
 
@@ -118,8 +131,8 @@ One button, not two sliders on the canvas. See [A2](../screens/html/a2-size-and-
 
 - The button sits next to Colour and shows a short stroke as thick as the brush. It is drawn in `--ink`, or in white when its panel is open.
 - The panel has three things: a real stroke in the current brush, colour, size and opacity, then Size, then Opacity.
-- Size goes from thin to thick along the slider. Opacity is a plain line. Both show their value, in px and %.
-- The panel is 288 px wide with a mouse, 328 px on a tablet and full width on a phone. It has no title and no close button.
+- Size goes from thin to thick along the slider. Opacity fades into the colour in use. Both show their value, in px and %.
+- It is a tool menu, with the same place, width and look. It has no close button.
 
 ## 5. Icons
 
@@ -216,8 +229,8 @@ An empty list says what it will hold and gives one button to start. An empty can
 - On tablets, the most used controls sit under one hand and never move from screen to screen.
 - The tool column starts at the same height on every tablet screen, Minimal and Focus included.
 - When a layout or mode hides the top row, the buttons that stay keep the exact place they have in it. Back is always top left, More or X always top right.
-- The top row reads Guides, Adjust, Layers, Full screen, Export, More. A narrow screen drops buttons but never changes the order. On a phone it is Guides, Layers, More, and the rest are icons at the top of the More menu.
-- A phone has two kinds of panel. Guides and Size and opacity sit right above the tools with no title, no X and no dimming, because the drawing has to stay in view: [S19](../screens/html/s19-phone-paper.html), [S20](../screens/html/s20-phone-size-and-opacity.html). Everything else that opens over the drawing is a sheet with a title, an X and the drawing dimmed behind it. Pages (section 6) replace the drawing.
+- The top row reads Guides, Adjust, Layers, Full screen, Export, More. A narrow screen drops buttons but never changes the order. On a phone it is Guides, Layers, More, and the rest are at the top of the More menu, each an icon with its name under it.
+- A phone has two kinds of panel. Guides and tool menus sit right above the tools with no X and no dimming, because the drawing has to stay in view: [S19](../screens/html/s19-phone-paper.html), [S20](../screens/html/s20-phone-size-and-opacity.html). Everything else that opens over the drawing is a sheet with a title, an X and the drawing dimmed behind it. Pages (section 6) replace the drawing.
 - Left hand swaps the sides. The top row stays. See [O9](../screens/html/o9-left-hand-sides-swapped.html).
 - Keep phone controls clear of the notch and the home bar.
 - Dark has the same layout. See [P](../screens/html/p-full-screen-dark.html).

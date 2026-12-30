@@ -216,35 +216,38 @@
           <div
             role="group"
             aria-label="More tools"
-            class=""
-            style="
-              display: grid;
-              grid-template-columns: repeat(6, 28px);
-              justify-content: start;
-              gap: 4px 18px;
-              padding: 2px 9px;
-            "
+            style="display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 6px"
           >
-            <button class="g" style="color: var(--ink)" aria-label="Shapes" title="Shapes">
-              <svg aria-hidden="true"><use href="#i-shapes"></use></svg></button
-            ><button class="g" style="color: var(--ink)" aria-label="Text" title="Text">
-              <svg aria-hidden="true"><use href="#i-type"></use></svg></button
+            <button
+              class="c"
+              style="height: 52px; align-items: center; justify-content: center; gap: 5px; color: var(--ink)"
+            >
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-shapes"></use></svg
+              ><span style="font-size: 12px; line-height: 16px; color: var(--ink-2)">Shapes</span></button
+            ><button
+              class="c"
+              style="height: 52px; align-items: center; justify-content: center; gap: 5px; color: var(--ink)"
+            >
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-type"></use></svg
+              ><span style="font-size: 12px; line-height: 16px; color: var(--ink-2)">Text</span></button
             ><a
-              class="g"
-              style="color: var(--ink)"
               href="./x6-paper-switched-while-drawing.html"
-              aria-label="Guides"
-              title="Guides"
-              ><svg aria-hidden="true"><use href="#i-ruler"></use></svg></a
+              class="c"
+              style="height: 52px; align-items: center; justify-content: center; gap: 5px; color: var(--ink)"
+              ><svg width="16" height="16" aria-hidden="true"><use href="#i-ruler"></use></svg
+              ><span style="font-size: 12px; line-height: 16px; color: var(--ink-2)">Guides</span></a
             ><a
-              class="g"
-              style="color: var(--ink)"
               href="./p-full-screen-dark.html"
-              aria-label="Full screen"
-              title="Full screen"
-              ><svg aria-hidden="true"><use href="#i-maximize-2"></use></svg></a
-            ><button class="g" style="color: var(--ink)" aria-label="Fit canvas" title="Fit canvas">
-              <svg aria-hidden="true"><use href="#i-scan"></use></svg>
+              class="c"
+              style="height: 52px; align-items: center; justify-content: center; gap: 5px; color: var(--ink)"
+              ><svg width="16" height="16" aria-hidden="true"><use href="#i-maximize-2"></use></svg
+              ><span style="font-size: 12px; line-height: 16px; color: var(--ink-2)">Full screen</span></a
+            ><button
+              class="c"
+              style="height: 52px; align-items: center; justify-content: center; gap: 5px; color: var(--ink)"
+            >
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-scan"></use></svg
+              ><span style="font-size: 12px; line-height: 16px; color: var(--ink-2)">Fit canvas</span>
             </button>
           </div>
           <div role="separator" style="height: 1px; background: var(--rule); margin: 6px 0"></div>
@@ -316,7 +319,6 @@
         </section>
       </div>
     </div>
-    <!-- Lucide icons used above -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
         <symbol
