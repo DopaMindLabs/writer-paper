@@ -373,7 +373,7 @@ a:hover {
   margin-bottom: 6px;
 }
 .pk.on .th {
-  outline: 2px solid var(--ink);
+  outline: 1px solid var(--ink);
 }
 .pk.on .cap {
   color: var(--ink);
@@ -393,7 +393,7 @@ a:hover {
   margin-bottom: 6px;
 }
 .st.on .th {
-  outline: 2px solid var(--ink);
+  outline: 1px solid var(--ink);
 }
 .st.on .cap {
   color: var(--ink);
@@ -493,7 +493,7 @@ a:hover {
   position: relative;
 }
 .tl.on .p {
-  outline: 2px solid var(--ink);
+  outline: 1px solid var(--ink);
 }
 .tl.on .nm {
   font-weight: 500;

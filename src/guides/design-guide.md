@@ -174,7 +174,7 @@ One button, not two sliders on the canvas. See [A2](../screens/html/a2-size-and-
 | Normal | Grey icon, no box |
 | Pointer over | Icon turns black |
 | Chosen tool or choice | Black fill, white icon or text |
-| Chosen picture tile | 2 px black outline |
+| Chosen picture tile | 1 px black outline, and its name in weight 500 |
 | Chosen row in a list | A 1 px black bar on the left edge, weight 500, and a fill: `--rule-s` on white, `--paper` on a grey side list |
 | Chosen tab | Main text, weight 500, and a 1 px black line that sits on the line of the panel. Tabs look the same in Layers, Colour and Brushes |
 | Keyboard focus | 2 px outline in `--ink`, 2 px away from the edge |
@@ -254,7 +254,6 @@ Different on purpose:
 - **Delete** keeps `trash-2` in menus. Writer shows an X there. In Paper an X beside it closes the panel.
 - **Saving** is silent. Writer's own header still says Saved in [Q](../screens/html/q-inside-writer.html).
 - **Windows** have an X and no Cancel button.
-- **Chosen picture tiles** have a 2 px outline, so a white tile stands out on white paper.
 - **Notices** sit in the top row, so nothing covers the drawing.
 
 ## 8. Movement
