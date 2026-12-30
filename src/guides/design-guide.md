@@ -196,7 +196,7 @@ There is one kind of notice, the Toast from the Lorem ipsum design system. It lo
 
 - **When:** something failed, or something was deleted and can come back. Never for good news such as saved, copied or exported.
 - **Where:** top right, 16 px from the right and 16 px under the top row, left of an open side panel. On a phone, 12 px from each side, above the bottom bar or an open sheet.
-- **Look:** 320 px wide, 1 px `--rule` border, 3 px left edge in the status colour, no shadow. Title 13 px weight 500, words 13.5 px serif, action 12 px. On touch, 14 px text and 44 px targets.
+- **Look:** 320 px wide, tinted, 3 px left edge in the status colour, no other border and no shadow. Title 13 px weight 500, words 13.5 px serif, action 12 px. On touch, 14 px text and 44 px targets.
 
 | Notice | Icon | Background | Edge and icon | Text |
 |---|---|---|---|---|
