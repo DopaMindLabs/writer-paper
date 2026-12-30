@@ -224,6 +224,26 @@ a:hover {
 .sec {
   background: var(--paper);
 }
+/* A word button that stands alone: underlined, no box. */
+.lnk {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 4px;
+}
+.lg .lnk,
+.lnk.big {
+  height: 44px;
+  font-size: 14px;
+}
 /* Switch. Bigger on touch screens. */
 .sw {
   position: relative;
@@ -519,7 +539,6 @@ a:hover {
   right: 8px;
   bottom: 8px;
   background: var(--paper);
-  border: 1px solid var(--rule);
   display: flex;
 }
 .eyeb .g {

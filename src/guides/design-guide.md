@@ -107,7 +107,8 @@ The first drawing people see is a butterfly in pastel pink, white and blue, like
 - The last icon in a heading lines up with the right edge of what is below it.
 - A search box is a line with a `search` icon and the words, not a box.
 - A phone sheet starts with a grab handle, 36 × 4 in `#d4d4d4`.
-- A white button has a 1 px outline in `--ink`. A black button is filled with it.
+- Buttons come in three looks. One black button, filled with `--ink`, for the main action. A white one with a 1 px outline in `--ink`, only beside a black one. A word button that stands alone is underlined, with no box: Empty bin, Undo, Arrange buttons.
+- An icon never has a box or an outline. An icon that sits on a picture gets a plain `--paper` ground so it stays readable.
 - Corners are square. Only switches, slider knobs and colour dots are round, and the top of a phone sheet has a 16 px corner.
 - Sliders lie flat, with their name on the left and their value on the right. On touch screens the slider is 44 px tall with a 14 × 30 handle.
 - Lines are 1 px in `--rule`. Bars, tool menus and other floating panels have no line round them. Bars and tool menus have a soft shadow: `0 2px 14px rgb(17 17 17 / 13%)`. Other floating panels have `0 8px 28px rgb(17 17 17 / 9%), 0 1px 3px rgb(17 17 17 / 5%)`. **Proposed:** in high contrast they keep a 1 px line, because a shadow is too faint there.
@@ -183,7 +184,7 @@ One button, not two sliders on the canvas. See [A2](../screens/html/a2-size-and-
 
 ### Notices
 
-There is one kind of notice: what happened in a few words, then one white button. It is drawn five times, in [A3](../screens/html/a3-a-change-could-not-be-saved.html), [R23](../screens/html/r23-tablet-a-change-could-not-be-saved.html), [S22](../screens/html/s22-phone-a-change-could-not-be-saved.html), [U4](../screens/html/u4-canvas-deleted-with-a-way-back.html) and [N2](../screens/html/n2-export-not-enough-space.html).
+There is one kind of notice: what happened in a few words, then one action in underlined words. It is drawn five times, in [A3](../screens/html/a3-a-change-could-not-be-saved.html), [R23](../screens/html/r23-tablet-a-change-could-not-be-saved.html), [S22](../screens/html/s22-phone-a-change-could-not-be-saved.html), [U4](../screens/html/u4-canvas-deleted-with-a-way-back.html) and [N2](../screens/html/n2-export-not-enough-space.html). In N2 the action is the black button of the window.
 
 - **When:** something failed, or something moved to the bin and can come back. Never for good news such as saved, copied or exported.
 - **Where:** the middle of the top row. On a phone, a row of its own below the top row. In a window, the left of the foot.
@@ -245,7 +246,7 @@ Paper and Writer are one family, so a person who knows one knows the other.
 | Fonts, greys, lines, square corners | Sections 2 to 4 |
 | Back, Full screen, options for one row, failure icon | `arrow-left`, `maximize-2`, `ellipsis-vertical`, `triangle-alert` in orange |
 | Settings | The same name, a full page, sections in groups at the left |
-| Buttons, switches, search | White button with a black outline, 28 × 16 switch, search as a line |
+| Buttons, switches, search | Black button, white one with a black outline beside it, underlined words when alone, 28 × 16 switch, search as a line |
 | Phone sheets and rows | Grab handle, 16 px rows |
 
 Different on purpose:
@@ -304,7 +305,7 @@ Each file in `src/screens/html` is one screen. They share `screens.css`. The Rea
 | --- | --- |
 | `.tk`, `.dark`, `.lg` | `Surface`, with `theme` and `touch` |
 | `.g`, chosen `.g.on` | `IconButton` |
-| `.pri`, `.sec` | `Action` |
+| `.pri`, `.sec`, `.lnk` | `Action`. The underlined look, `.lnk`, is still to build |
 | `.chip` in a group | `Chips` |
 | `.bar` | `.bar`, or `Toolbar`, `OptionBar`, `ZoomBar`, `ColourStrip` |
 | `.pop` as a menu | `Menu` |
