@@ -154,7 +154,7 @@ an accessible `label`. Set `active` for toggle buttons.
 - `palette` means choosing a colour for a thing: a colour label, the paper or its lines. The colour in use is always a swatch, never an icon.
 - `layout-grid` shows all of something: all elements, all palettes, all canvases.
 - `plus` makes something new. Keeping what is there, such as Save this layout, is `bookmark-plus`.
-- Common tools are icons only, each with a name for screen readers and a tooltip.
+- Give each tool icon a name for screen readers. Show its label after two seconds of hover or immediately on keyboard focus.
 - Actions that end something keep their words: Create, Export, Apply, Use four panels.
 - Reset is always the icon `rotate-ccw` beside the title of what it resets, never a word at the bottom.
 - Mix icons and words in a row only when each row has both, as in a menu.
