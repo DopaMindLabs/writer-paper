@@ -2,7 +2,7 @@
 
 How the standalone Paper app looks and behaves, in numbers you can build from. What each feature does is in the [functional spec](./functional-spec.md).
 
-The 149 screens in `src/screens/html` are the visual reference.
+The 173 screens in `src/screens/html` are the visual reference.
 Compare them with **Drawing app** in Storybook to check individual React
 controls in `src/workspace`. **Sketchbook → Drawing** uses the same controls
 with the editor and an in-memory gallery. Make changes to the shared React
@@ -136,7 +136,7 @@ One button, not two sliders on the canvas. See [A2](../screens/html/a2-size-and-
 | Brushes | Steady `spline`, Tidy shapes `shapes`, Edit brush `square-pen` |
 | Guides | Symmetry `asterisk`, One-point perspective `square-square`, French curve `line-squiggle` |
 | Annotate | Freehand `signature`, Label `tag`, Arrow `move-up-right`, Box `square`, Highlight `highlighter`, Scale bar `ruler-dimension-line` |
-| Gallery | Search `search`, one tag `tag`, choosing tags `tags`, Album `folder`, Favourite `star`, Select several `circle-check`, Sort `arrow-up-down`, Import `import`, Albums and tags on a phone `panel-left` |
+| Gallery | Search `search`, one tag `tag`, choosing tags `tags`, Album `folder`, Favourite `star`, Select several `circle-check`, Sort `arrow-up-down`, Import `import`, list `list`, pictures `layout-grid`, Quick view `eye`, Bin and Move to bin `trash-2`, Albums and tags on a phone `panel-left` |
 | More menu | Tags `tags`, Settings `settings`, Arrange buttons `move`, Focus `focus`, Time-lapse `clapperboard`, Flip view `flip-vertical-2` |
 | Minimal | Pen `pen-tool`, Pencil `pencil`, Marker `highlighter` |
 | Notices | Failed `triangle-alert` |
@@ -172,7 +172,7 @@ One button, not two sliders on the canvas. See [A2](../screens/html/a2-size-and-
 
 There is one kind of notice: what happened in a few words, then one white button. It is drawn five times, in [A3](../screens/html/a3-a-change-could-not-be-saved.html), [R23](../screens/html/r23-tablet-a-change-could-not-be-saved.html), [S22](../screens/html/s22-phone-a-change-could-not-be-saved.html), [U4](../screens/html/u4-canvas-deleted-with-a-way-back.html) and [N2](../screens/html/n2-export-not-enough-space.html).
 
-- **When:** something failed, or something was deleted and can come back. Never for good news such as saved, copied or exported.
+- **When:** something failed, or something moved to the bin and can come back. Never for good news such as saved, copied or exported.
 - **Where:** the middle of the top row. On a phone, a row of its own below the top row. In a window, the left of the foot.
 - **Look:** text in `--ink` on the bar it sits in. No box, no shadow, nothing floating over the drawing. A failure starts with `triangle-alert` in `--warn`. The words say what failed, so the colour is never the only sign.
 - **How long:** a failure stays until it is put right. Undo stays for ten seconds. **Proposed**

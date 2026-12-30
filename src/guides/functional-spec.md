@@ -27,12 +27,12 @@ These change what gets built. Each has a proposal, so work can start.
 | # | Question | Proposal |
 | --- | --- | --- |
 | 1 | The mobile app: the plan is Tauri, but this repository builds Android and iPhone with Capacitor | Settle this before any phone work. It changes files, sharing and the camera |
-| 2 | Shortcuts, Appearance, Backups and Storage are named in Settings but not drawn | Contents in 6.20. Draw them before building |
+| 2 | Shortcuts, Appearance and Backups are named in Settings but not drawn. Storage is drawn for the bin only | Contents in 6.20. Draw them before building |
 | 3 | The phone has a Layers button but no layers screen | The tablet panel in a sheet. Draw it first |
 | 4 | Distort needs one corner to move alone. The engine can only move, turn, resize and slant | Add it to the engine, or ship without the button |
 | 5 | Time-lapse and flipbook videos come out as WebM, which iPhone Photos doesn't save | Make MP4 files on iPhone and iPad |
 | 6 | The website's security settings block the camera, which Scan a sketch and Camera need | Allow it for Paper's own address only |
-| 7 | A way back after deleting a canvas | A notice with Undo for ten seconds: [U4](../screens/html/u4-canvas-deleted-with-a-way-back.html). A Recently deleted list, kept for 30 days, is not drawn |
+| 7 | A way back after deleting a canvas | Settled on 30 December: deleting moves it to the [bin](../screens/html/aa6-bin.html), which clears after 30 days. The number of days is a setting: 6.1 |
 | 8 | Pages people already made in the Sketchbook | Turn each into a canvas when the new app first opens, and keep the original until that works |
 | 9 | Mute notifications in Focus. An app can't silence other apps | The switch is off the screen since 23 December |
 | 10 | Slideshow and Sort had a button but no screen | Sort: a small menu (last changed, name, date made). Slideshow: its button is off the screen since 23 December |
@@ -45,7 +45,7 @@ These change what gets built. Each has a proposal, so work can start.
 | Shared React UI, `src/workspace` | The editor and the Drawing app stories use the same controls, bars, panels, windows and gallery tiles |
 | Editor, `src/editor` | Connects the controls to pen and touch input, the active layer and the current frame. Preferences and the last starter stay on the device |
 | Parts to build, `src/screens/parts` | HTML references for parts still to build |
-| Screens, `src/screens/html` | All 149 screens as HTML |
+| Screens, `src/screens/html` | All 173 screens as HTML |
 | Standalone app, `src/app` | First open starts with an editable butterfly. Drawing and handwriting documents share one local library. Existing handwriting stays editable in its original format |
 
 ### Running workflows
@@ -160,8 +160,8 @@ One store on the device. Nothing leaves it unless the person exports or shares.
 **When something can't be done**
 
 - Show the one notice the app has: what happened in a few words, and one button. The [design guide](./design-guide.md) says where it goes.
-- Deleting canvases happens at once and shows Undo. **Proposed**
-- Deleting elements, palettes or layouts asks first, and names what goes.
+- Canvases and elements move to the bin at once, with Undo. Delete for good and Empty bin ask first.
+- Deleting palettes or layouts asks first, and names what goes.
 
 **Access**
 
@@ -176,12 +176,25 @@ Each part lists the screens, what it does, and what the engine already offers.
 
 Screens: [B](../screens/html/b-gallery.html), [U2](../screens/html/u2-tag-several-at-once.html), [U4](../screens/html/u4-canvas-deleted-with-a-way-back.html), [R2](../screens/html/r2-tablet-gallery.html), [S1](../screens/html/s1-phone-gallery.html)
 
+Details and quick view: [AA1](../screens/html/aa1-gallery-as-a-list-details-open.html), [AA2](../screens/html/aa2-quick-view-of-a-canvas.html), [AA5](../screens/html/aa5-gallery-as-pictures-details-open.html), [R40](../screens/html/r40-tablet-gallery-as-a-list-details-open.html), [R41](../screens/html/r41-tablet-quick-view-of-a-canvas.html), [R44](../screens/html/r44-tablet-upright-details-under-the-list.html), [S33](../screens/html/s33-phone-gallery-as-a-list.html), [S34](../screens/html/s34-phone-canvas-details.html), [S35](../screens/html/s35-phone-quick-view-of-a-canvas.html)
+
+Bin: [AA6](../screens/html/aa6-bin.html), [AA7](../screens/html/aa7-empty-the-bin-asks-first.html), [AA8](../screens/html/aa8-settings-storage-days-in-the-bin.html), [R45](../screens/html/r45-tablet-bin.html), [R46](../screens/html/r46-tablet-settings-days-in-the-bin.html), [S39](../screens/html/s39-phone-bin.html), [S40](../screens/html/s40-phone-settings-days-in-the-bin.html), [S41](../screens/html/s41-phone-albums-tags-and-bin.html)
+
 - Shows every canvas as a picture with its title, date and size. Flipbooks show their number of frames and a film mark.
-- The side list has All canvases, Elements, Albums and Tags, each with a count. On phones it opens from the button at the top left.
+- The side list has All canvases, Elements, Bin, Albums and Tags, each with a count. On phones it opens from the button at the top left.
 - New canvas opens a blank canvas at once with the last size used. **Proposed:** the arrow or a long press opens the New canvas window (6.4).
 - Import takes Paper files and pictures. A file that can't be read is named, and the rest still come in.
-- Select several turns taps into choices. The heading becomes "3 selected" with Tags, Move to album, Duplicate, Export and Delete.
-- After deleting, the heading row says what went, such as “Mug, scanned” deleted, with Undo.
+- Select several turns taps into choices. The heading becomes "3 selected" with Tags, Move to album, Duplicate, Export and Move to bin. Details stay closed while choosing several.
+- One button in the heading switches between a list and pictures. The app remembers the choice. **Proposed**
+- A click or tap chooses a canvas and opens its details: picture, size, dates, layers, album and tags, with Move to bin and Open at the foot. Details sit on the right on computers and tablets, under the list on an upright tablet, and in a sheet on phones.
+- Opening details never moves a row or picture to another place in the list. A click on another canvas changes the details. X or Escape closes them.
+- Quick view shows the picture large over the list. Open it with Space, the eye on a row or picture under the pointer, or the picture in the details. Touch screens have the eye in the details only.
+- Arrow keys go to the previous and next canvas, in the list and in quick view. Swipe on touch screens. Space or Escape closes quick view and leaves the same canvas chosen.
+- Double-click, Enter or Open opens the canvas.
+- Move to bin takes a canvas out of the gallery, its album and its tags. The heading row says so, such as “Mug, scanned” moved to bin, with Undo for ten seconds. Delete or Backspace does the same.
+- The bin holds canvases and elements. It shows when each went in and how many days are left. Restore puts one back in its album or collection, with its tags. Delete for good asks first.
+- Things leave the bin after 30 days. Settings, Storage takes any whole number of days from 1. **Proposed:** if a lower number would clear something at once, ask first and say how many.
+- Empty bin asks first and says how many canvases and elements go for good. Afterwards the page says “Nothing in the bin”.
 - An empty gallery shows the first open screen (6.3).
 
 Engine: import and export are ready. Albums, tags, sorting and small pictures belong to the app.
@@ -326,6 +339,9 @@ Screens: [Y1](../screens/html/y1-save-layers-as-an-element.html), [Y2](../screen
 - The Elements tab beside Layers has search, collections and pictures. Tap one to put it in the middle of the view, or drag it to a place.
 - A placed element can be flipped, turned, recoloured, duplicated or deleted. Split into layers puts its layers back in the list.
 - The library in the gallery shows where each element is used, and can edit, export or place it. Collections can be shared as one file.
+- The library has the same list, details, quick view and bin as the gallery (6.1): [AA3](../screens/html/aa3-elements-as-a-list-details-open.html), [AA4](../screens/html/aa4-quick-view-of-an-element.html), [R42](../screens/html/r42-tablet-elements-as-a-list-details-open.html), [R43](../screens/html/r43-tablet-quick-view-of-an-element.html), [S36](../screens/html/s36-phone-elements-as-a-list.html), [S37](../screens/html/s37-phone-element-details.html), [S38](../screens/html/s38-phone-quick-view-of-an-element.html). Double-click or Enter edits the element.
+- In the Elements tab beside a canvas, a click or tap still places the element.
+- Moving an element to the bin leaves copies already placed on canvases as they are.
 
 Engine: `saveElement` and `placeElement` are ready. Recolouring and the list of where an element is used belong to the app. That means keeping the element's id on each placed copy.
 
@@ -468,7 +484,7 @@ On a tablet the tools always sit in the left column.
 
 **Menu levels.** **Proposed.** [O11](../screens/html/o11-menu-levels-computer-and-tablet.html) lists every button for computers and tablets, [O12](../screens/html/o12-menu-levels-phone.html) for phones.
 
-1. **On screen.** The layout chooses these buttons.
+1. **On screen.** The layout chooses these buttons, such as [O14](../screens/html/o14-sketching-layout-in-use.html).
 2. **Press a button.** It opens the same panel or options in every layout, beside wherever that button sits: [O18](../screens/html/o18-sketching-size-and-opacity-open.html), [O17](../screens/html/o17-diagrams-layout-in-use.html).
 3. **More.** Buttons the layout leaves out come first, as icons in their usual order. The rows below them never change: [O13](../screens/html/o13-minimal-more-menu.html), [O15](../screens/html/o15-sketching-more-menu.html), [O16](../screens/html/o16-painting-more-menu.html), [R35](../screens/html/r35-tablet-sketching-more-menu.html), [R36](../screens/html/r36-tablet-painting-more-menu.html), [S26](../screens/html/s26-phone-minimal-more-menu.html), [S28](../screens/html/s28-phone-sketching-more-menu.html), [S30](../screens/html/s30-phone-painting-more-menu.html).
 
@@ -504,7 +520,7 @@ A page of its own on every device, with the sections in groups: Drawing (Canvas,
 | Appearance | **Proposed, not drawn:** Light, Dark or Match the device. Less movement |
 | Shortcuts | **Proposed, not drawn:** the table below, each one changeable. A clash names the action that already uses it |
 | Backups | **Proposed, not drawn:** Save everything to one file, Bring back from a file, date of the last backup. Bringing back adds and never overwrites |
-| Storage | **Proposed, not drawn:** space used, the largest canvases, recordings that can be deleted |
+| Storage | Days before the bin clears, 30 to start with, and Empty bin. **Proposed, not drawn:** space used, the largest canvases, recordings that can be deleted |
 
 **Proposed shortcuts.** On Windows and Linux, use Ctrl for ⌘. Drawn on screens already: ⌘K, ⌘J, ⌘E.
 
@@ -516,6 +532,8 @@ A page of its own on every device, with the sections in groups: Drawing (Canvas,
 | 1 to 9, 0 | Opacity 10% to 90%, 100% | ⌘K | Search |
 | Space and drag | Move canvas | ⌘0, ⌘1 | Fit canvas, 100% |
 | F | Full screen | Escape | Close panel, let go of selection |
+| Space, in the gallery | Quick view | Enter, in the gallery | Open |
+| Arrow keys, in the gallery | Previous, next | Delete, in the gallery | Move to bin |
 
 Single letters do nothing while someone is typing.
 
