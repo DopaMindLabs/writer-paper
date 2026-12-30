@@ -215,7 +215,7 @@ Run `npm ci` with Node.js 24, then `npm run storybook` and open
 
 - **Guides** covers interactions and accessibility. It also holds the [functional spec](src/app/storybook/guides/functional-spec.md) and
   [design guide](src/app/storybook/guides/design-guide.md) of the new standalone drawing app.
-- **Screens** shows its 114 approved screens as HTML, from `src/app/storybook/screens/html`.
+- **Screens** shows its 182 screens as HTML, from `src/app/storybook/screens/html`.
 - **Parts to build** shows the parts of those screens that have no React version yet.
 - **Drawing app** shows the shared React components in `src/features`.
 - **Primitives** shows button and input variants, sizes and disabled states.
