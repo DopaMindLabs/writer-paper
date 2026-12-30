@@ -22,7 +22,7 @@ export const preferences = (store:SettingsStore = browser):PaperPreferences => {
       return preferenceSchema.parse(value);
     }
   } catch { /* Corrupt or unavailable settings must not prevent drawing. */ }
-  return {paper:newCanvas().paper,layout:'Standard',hand:'Right',penOnly:false,brushOutline:false,
+  return {paper:newCanvas().paper,opensWith:'Last one used',layout:'Standard',hand:'Right',penOnly:false,brushOutline:false,
     tools:standardTools,hideWhileDrawing:false,gestures:{
       'Two-finger tap':'Undo','Three-finger tap':'Redo','Touch and hold':'Quick menu',
       'Pen double tap':'Eraser','Pen button':'Quick menu',
@@ -40,9 +40,11 @@ const kinds = { Squiggle:'squiggle',Blot:'blot','Other half':'half',Circles:'cir
 export const addStarter = (doc:DrawingDocument,name:StarterName) => {
   if (name !== 'Blank') doc.frames[0].layers.unshift(starter(kinds[name],{x:doc.width,y:doc.height},Date.now()%1000));
 };
-export const openCanvas = (doc:DrawingDocument,store:SettingsStore = browser) => {
-  let name:string | null;
-  try { name = store.getItem(previous); } catch { return doc; }
+export const openCanvas = (doc:DrawingDocument,prefs:PaperPreferences,store:SettingsStore = browser) => {
+  let name:string = prefs.opensWith;
+  if (name === 'Last one used') {
+    try { name = store.getItem(previous) ?? 'Blank'; } catch { return doc; }
+  }
   const choice = starterNames.find(item => item === name);
   if (choice) addStarter(doc,choice);
   return doc;
