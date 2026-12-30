@@ -178,7 +178,8 @@ One button, not two sliders on the canvas. See [A2](../screens/html/a2-size-and-
 | --- | --- |
 | Normal | Grey icon, no box |
 | Pointer over | Icon turns black |
-| Chosen tool or choice | Black fill, white icon or text |
+| Chosen tool, or an icon button that is on | Black icon, no fill |
+| Chosen chip, tick box | Black fill, white text or tick |
 | Chosen picture tile | 1 px black outline, and its name in weight 500 |
 | Chosen row in a list | A 1 px black bar on the left edge, weight 500, and a fill: `--rule-s` on white, `--paper` on a grey side list |
 | Chosen tab | Main text, weight 500, and a 1 px black line that sits on the line of the panel. Tabs look the same in Layers, Colour and Brushes |
