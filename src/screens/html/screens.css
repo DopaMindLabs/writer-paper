@@ -550,3 +550,152 @@ a:hover {
 .phone .sc .t {
   font-size: 16px !important;
 }
+.lw {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding-left: var(--pl);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  color: var(--ink-2);
+  background: var(--paper);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lw.gone,
+.lw .cp,
+.lw .lkd,
+.lw .dt,
+.lw .gp,
+.lw .e2,
+.lw .f2,
+.lw input,
+.lw.edit .nb {
+  display: none;
+}
+.lw.clip .cp,
+.lw.lock .lkd,
+.lw.one .dt,
+.lw.one .gp,
+.lw.hid .e2,
+.lw.fold .f2,
+.lw.edit input {
+  display: flex;
+}
+.lw.hid .e1,
+.lw.fold .f1 {
+  display: none;
+}
+.lw.on {
+  background: var(--rule-s);
+  box-shadow: inset 1px 0 var(--ink);
+}
+.lw.on .nb {
+  font-weight: 500;
+  color: var(--ink);
+}
+.lw.dim .nb,
+.lw.dim .thb {
+  color: var(--ink-3);
+}
+.lw.dim .thb {
+  opacity: 0.5;
+}
+.lw .nb {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lw input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  font-size: inherit;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.lw input:focus {
+  outline: none;
+}
+.lw.in {
+  padding-left: calc(var(--pl) + 20px);
+}
+.lw .cb {
+  position: absolute;
+  left: 1px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+}
+.lw.lift {
+  z-index: 5;
+  left: -10px;
+  right: 10px;
+  border: 1px solid var(--rule);
+  box-shadow:
+    0 8px 28px rgb(17 17 17/0.09),
+    0 1px 3px rgb(17 17 17/0.05);
+  cursor: grabbing;
+}
+.lw.ghost {
+  opacity: 0.35;
+}
+.lw button:focus-visible,
+.lm button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.lm .mr {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  text-align: left;
+  box-sizing: border-box;
+}
+.lm .mr:hover {
+  background: var(--rule-s);
+}
+.lm .no {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.lm .out {
+  display: none;
+}
+.touch .lm .mr {
+  height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.phone .lm .mr {
+  font-size: 16px;
+  gap: 14px;
+  padding: 0 16px;
+}
+.lsw {
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgb(0 0 0/0.12);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.touch .lsw {
+  width: 32px;
+  height: 32px;
+}
+.touch .lw .nb,
+.touch .lw input {
+  font-size: 14px;
+}
+.phone .lw .nb,
+.phone .lw input {
+  font-size: 16px;
+}

@@ -2,7 +2,7 @@
 
 How the standalone Paper app looks and behaves, in numbers you can build from. What each feature does is in the [functional spec](./functional-spec.md).
 
-The 177 screens in `src/screens/html` are the visual reference.
+The 182 screens in `src/screens/html` are the visual reference.
 Compare them with **Drawing app** in Storybook to check individual React
 controls in `src/workspace`. **Sketchbook → Drawing** uses the same controls
 with the editor and an in-memory gallery. Make changes to the shared React
@@ -94,7 +94,7 @@ The first drawing people see is a butterfly in pastel pink, white and blue, like
 | Switch | 28 × 16 | 44 × 24 | 44 × 24 |
 | Top bar | 44 high | 52 high | 52 high |
 | Drawing tools | 38 high | 54 wide, as a column | 72 high, full width |
-| Layers, Elements | 288 wide | 328 wide | Elements in a sheet. Layers not drawn |
+| Layers, Elements | 288 wide | 328 wide | Layers above the tools, drawing in view. Elements in a sheet |
 | Colour | 328 × 480 | 400 × 522 | Sheet |
 | Brushes | 720 × 458 | 760 × 546 | Sheet |
 | Guides | 288 wide | 328 wide | Above the tools |
@@ -148,7 +148,7 @@ One button, not two sliders on the canvas. See [A2](../screens/html/a2-size-and-
 | Top bar, in this order | Back `arrow-left`, Guides `ruler`, Adjust `sliders-horizontal`, Layers `layers`, Full screen `maximize-2`, Export `share`, More `ellipsis` |
 | Full screen | Leave `minimize-2` |
 | Zoom | Out `minus`, In `plus`, Fit canvas `scan` |
-| Layers | Show `eye`, Hidden `eye-off`, Lock `lock`, Mask `eclipse`, Clip to layer below `corner-left-down`, New group `folder-plus`, Picture as layer `image-plus`, Colour label `palette`, Save as element `blocks`, options for one layer `ellipsis-vertical` |
+| Layers | Show `eye`, Hidden `eye-off`, Lock `lock`, Mask `eclipse`, Clip to layer below `corner-left-down`, New group `folder-plus`, Picture as layer `image-plus`, Colour label `palette`, Save as element `blocks`, Move `arrow-up-down`, Drag to move on touch `grip-vertical`, options for one layer `ellipsis-vertical` |
 | Tool options | Soft edge `circle-dashed`, Whole strokes `pen-line`, Ellipse `ellipse`, Keep square `proportions`, Look at all layers `layers`, Draw around an area `lasso`, Similar colour `wand` |
 | Brushes | Steady `spline`, Tidy shapes `shapes`, Edit brush `square-pen` |
 | Guides | Symmetry `asterisk`, One-point perspective `square-square`, French curve `line-squiggle` |

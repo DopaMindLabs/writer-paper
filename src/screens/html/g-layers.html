@@ -8,530 +8,703 @@
   </head>
   <body>
     <div class="tk" style="width: 1440px; height: 880px">
-      <header
-        class="r"
-        style="
-          height: 44px;
-          border-bottom: 1px solid var(--rule);
-          padding: 0 12px;
-          gap: 2px;
-          background: var(--paper);
-          position: relative;
-          box-sizing: border-box;
-        "
-      >
-        <a class="g" href="./b-gallery.html" aria-label="Gallery" title="Gallery"
-          ><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg
-        ></a>
-        <h1 class="ttl" style="font-size: 15px; margin-left: 6px">Pyramidal cell</h1>
-        <span style="flex: 1"></span
-        ><a class="g" href="./x6-paper-switched-while-drawing.html" aria-label="Guides" title="Guides"
-          ><svg aria-hidden="true"><use href="#i-ruler"></use></svg></a
-        ><a class="g" href="./h-adjust-colour.html" aria-label="Adjust" title="Adjust"
-          ><svg aria-hidden="true">
-            <use href="#i-sliders-horizontal"></use></svg></a
-        ><a class="g on" href="./g-layers.html" aria-label="Layers" title="Layers"
-          ><svg aria-hidden="true"><use href="#i-layers"></use></svg></a
-        ><span aria-hidden="true" class="vr"></span
-        ><a class="g" href="./p-full-screen-dark.html" aria-label="Full screen" title="Full screen"
-          ><svg aria-hidden="true"><use href="#i-maximize-2"></use></svg></a
-        ><a class="g" href="./n-export.html" aria-label="Export" title="Export"
-          ><svg aria-hidden="true"><use href="#i-share"></use></svg></a
-        ><a class="g" href="./o6-more-menu.html" aria-label="More" title="More"
-          ><svg aria-hidden="true"><use href="#i-ellipsis"></use></svg
-        ></a>
-      </header>
-      <div style="display: flex; height: 836px">
-        <main style="position: relative; flex: 1; background: var(--desk); overflow: hidden">
-          <div
-            style="
-              position: absolute;
-              left: 96px;
-              top: 40px;
-              width: 960px;
-              height: 646px;
-              background: #fff;
-              outline: 1px solid var(--rule);
-            "
-          >
-            <img
-              src="../images/neuron.svg"
-              alt="Ink and watercolour drawing of a nerve cell"
-              style="display: block; width: 100%; height: 100%"
-            /><span class="hand" style="left: 591px; top: 89px; font-size: 31px; color: #2b2b2b">apical tuft</span
-            ><span class="hand" style="left: 678px; top: 517px; font-size: 31px; color: #2b2b2b">basal dendrites</span
-            ><span class="hand" style="left: 503px; top: 591px; font-size: 31px; color: #2b2b2b">axon</span
-            ><span class="hand" style="left: 602px; top: 345px; font-size: 30px; color: #2b2b2b">soma</span>
-          </div>
-          <div
-            role="toolbar"
-            aria-label="Drawing tools"
-            class="bar"
-            style="left: 50%; transform: translateX(-50%); bottom: 16px"
-          >
-            <a class="g on" href="./d-brushes.html" aria-label="Brush" title="Brush"
-              ><svg aria-hidden="true"><use href="#i-brush"></use></svg></a
-            ><button class="g" aria-label="Eraser" title="Eraser">
-              <svg aria-hidden="true"><use href="#i-eraser"></use></svg></button
-            ><a class="g" href="./i-select-and-transform.html" aria-label="Select" title="Select"
-              ><svg aria-hidden="true"><use href="#i-lasso"></use></svg></a
-            ><a class="g" href="./m-menu-of-each-tool.html" aria-label="Shapes" title="Shapes"
-              ><svg aria-hidden="true"><use href="#i-shapes"></use></svg></a
-            ><a class="g" href="./m-menu-of-each-tool.html" aria-label="Fill" title="Fill"
-              ><svg aria-hidden="true">
-                <use href="#i-paint-bucket"></use></svg></a
-            ><a class="g" href="./m-menu-of-each-tool.html" aria-label="Text" title="Text"
-              ><svg aria-hidden="true"><use href="#i-type"></use></svg></a
-            ><span aria-hidden="true" class="vr"></span
-            ><a class="g" href="./f1-colour-wheel.html" aria-label="Colour" title="Colour"
-              ><span
-                style="
-                  width: 16px;
-                  height: 16px;
-                  background: #a85c44;
-                  border: 1px solid rgb(0 0 0/0.15);
-                  box-sizing: border-box;
-                "
-              ></span></a
-            ><a
-              class="g"
-              href="./a2-size-and-opacity.html"
-              aria-label="Size and opacity"
-              title="Size and opacity"
-              aria-expanded="false"
-              style="color: var(--ink)"
-              ><svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-width="4.7"
-              >
-                <path d="M4 16C6 6 10 6 12 12S18 18 20 8"></path></svg></a
-            ><span aria-hidden="true" class="vr"></span
-            ><button class="g" aria-label="Undo" title="Undo">
-              <svg aria-hidden="true"><use href="#i-undo-2"></use></svg></button
-            ><button class="g" aria-label="Redo" title="Redo">
-              <svg aria-hidden="true"><use href="#i-redo-2"></use></svg>
-            </button>
-          </div>
-          <div role="group" aria-label="Zoom" class="bar" style="right: 16px; bottom: 16px">
-            <button class="g" aria-label="Zoom out" title="Zoom out">
-              <svg aria-hidden="true"><use href="#i-minus"></use></svg></button
-            ><button class="cap" aria-label="92%, back to 100%" style="width: 38px; height: 28px; text-align: center">
-              92%</button
-            ><button class="g" aria-label="Zoom in" title="Zoom in">
-              <svg aria-hidden="true"><use href="#i-plus"></use></svg></button
-            ><span aria-hidden="true" class="vr"></span
-            ><button class="g" aria-label="Fit canvas" title="Fit canvas">
-              <svg aria-hidden="true"><use href="#i-scan"></use></svg>
-            </button>
-          </div>
-        </main>
-        <aside
-          aria-label="Layers"
+      <div style="height: 100%">
+        <header
+          class="r"
           style="
-            width: 288px;
-            border-left: 1px solid var(--rule);
+            height: 44px;
+            border-bottom: 1px solid var(--rule);
+            padding: 0 12px;
+            gap: 2px;
             background: var(--paper);
-            display: flex;
-            flex-direction: column;
+            position: relative;
             box-sizing: border-box;
           "
         >
-          <div style="padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--rule)">
-            <div class="r" style="height: 28px">
-              <nav aria-label="Panel" style="display: flex; margin-right: auto">
-                <a
-                  class="t"
-                  href="./g-layers.html"
-                  aria-current="page"
-                  style="
-                    display: flex;
-                    align-items: center;
-                    height: 44px;
-                    margin: -8px 16px -8px 0;
-                    color: var(--ink);
-                    font-weight: 500;
-                    box-shadow: 0 1px var(--ink);
-                  "
-                  >Layers</a
-                ><a
-                  class="t"
-                  href="./y2-elements-beside-the-canvas.html"
-                  style="
-                    display: flex;
-                    align-items: center;
-                    height: 44px;
-                    margin: -8px 16px -8px 0;
-                    color: var(--ink-3);
-                  "
-                  >Elements</a
-                >
-              </nav>
-              <span class="r"
-                ><button class="g" aria-label="New layer" title="New layer">
-                  <svg aria-hidden="true">
-                    <use href="#i-plus"></use>
-                  </svg></button
-                ><button class="g" aria-label="New group" title="New group">
-                  <svg aria-hidden="true">
-                    <use href="#i-folder-plus"></use>
-                  </svg></button
-                ><a class="g" href="./t1-add-picture.html" aria-label="Picture as layer" title="Picture as layer"
-                  ><svg aria-hidden="true">
-                    <use href="#i-image-plus"></use></svg></a
-                ><a class="g" href="./a-drawing.html" aria-label="Close" title="Close"
-                  ><svg aria-hidden="true"><use href="#i-x"></use></svg></a
-              ></span>
-            </div>
-          </div>
-          <div
-            style="
-              padding: 14px 12px 14px 16px;
-              border-bottom: 1px solid var(--rule);
-              display: flex;
-              flex-direction: column;
-              gap: 14px;
-            "
-          >
-            <div class="r" style="gap: 8px">
-              <div style="flex: 1">
-                <button
-                  aria-haspopup="listbox"
-                  aria-label="Blend mode: Multiply"
-                  class="r"
-                  style="
-                    width: 100%;
-                    height: 28px;
-                    border-bottom: 1px solid var(--rule);
-                    justify-content: space-between;
-                    font-size: 13px;
-                  "
-                >
-                  Multiply<svg width="14" height="14" aria-hidden="true">
-                    <use href="#i-chevron-down"></use>
-                  </svg>
-                </button>
-              </div>
-              <button class="g on" aria-label="Lock transparency" title="Lock transparency" aria-pressed="true">
-                <svg aria-hidden="true">
-                  <use href="#i-grid-2x2-check"></use>
-                </svg></button
-              ><button class="g" aria-label="Mask" title="Mask">
-                <svg aria-hidden="true">
-                  <use href="#i-eclipse"></use>
-                </svg></button
-              ><button class="g" aria-label="Lock layer" title="Lock layer">
-                <svg aria-hidden="true"><use href="#i-lock"></use></svg>
-              </button>
-            </div>
-            <div style="width: 256px">
-              <div class="r" style="justify-content: space-between; margin-bottom: 4px">
-                <span class="cap" style="color: var(--ink-2)">Opacity</span
-                ><span class="cap" style="color: var(--ink)">80%</span>
-              </div>
-              <div
-                role="slider"
-                tabindex="0"
-                aria-label="Opacity"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="80"
-                aria-valuetext="80%"
-              >
-                <svg width="256" height="24" aria-hidden="true" style="display: block">
-                  <rect x="0" y="11.5" width="256" height="1" fill="var(--ink-3)"></rect>
-                  <rect x="0" y="10.5" width="205" height="3" fill="var(--ink)"></rect>
-                  <rect x="200.5" y="2.5" width="9" height="19" fill="var(--paper)" stroke="var(--ink)"></rect>
-                </svg>
-              </div>
-            </div>
-          </div>
-          <div style="padding: 6px 0">
-            <div class="r" style="gap: 10px; height: 50px; padding: 0 8px 0 12px">
-              <span
-                style="
-                  width: 48px;
-                  height: 34px;
-                  border: 1px solid var(--rule);
-                  flex-shrink: 0;
-                  overflow: hidden;
-                  color: #111;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  background: #fff;
-                "
-                ><svg width="16" height="16" aria-hidden="true">
-                  <use href="#i-type"></use></svg></span
-              ><button aria-pressed="false" class="t" style="flex: 1; text-align: left">Labels</button
-              ><button class="g" aria-label="Hide Labels" title="Hide Labels">
-                <svg aria-hidden="true"><use href="#i-eye"></use></svg>
-              </button>
-            </div>
-            <div class="r" style="gap: 10px; height: 50px; padding: 0 8px 0 12px">
-              <span
-                style="
-                  width: 48px;
-                  height: 34px;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  flex-shrink: 0;
-                "
-                ><svg width="16" height="16" aria-hidden="true">
-                  <use href="#i-folder-open"></use></svg></span
-              ><button aria-pressed="false" class="t" style="flex: 1; text-align: left">Cell</button
-              ><button class="g" aria-label="Hide Cell" title="Hide Cell">
-                <svg aria-hidden="true"><use href="#i-eye"></use></svg>
-              </button>
-            </div>
-            <div class="r" style="gap: 10px; height: 50px; padding: 0 8px 0 32px">
-              <span
-                style="
-                  width: 48px;
-                  height: 34px;
-                  border: 1px solid var(--rule);
-                  flex-shrink: 0;
-                  overflow: hidden;
-                  color: #111;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  background: conic-gradient(#ececec 25%, #fff 0 50%, #ececec 0 75%, #fff 0) 0 0/8px 8px;
-                "
-                ><img
-                  src="../images/n-ink.svg"
-                  alt=""
-                  style="display: block; width: 100%; height: 100%; object-fit: cover" /></span
-              ><button aria-pressed="false" class="t" style="flex: 1; text-align: left">Ink</button
-              ><button class="g" aria-label="Hide Ink" title="Hide Ink">
-                <svg aria-hidden="true"><use href="#i-eye"></use></svg>
-              </button>
-            </div>
-            <div class="r" style="gap: 10px; height: 50px; padding: 0 8px 0 32px">
-              <span style="color: var(--ink-3); display: flex"
-                ><svg width="14" height="14" aria-hidden="true">
-                  <use href="#i-corner-left-down"></use></svg></span
-              ><span
-                style="
-                  width: 48px;
-                  height: 34px;
-                  border: 1px solid var(--rule);
-                  flex-shrink: 0;
-                  overflow: hidden;
-                  color: #111;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  background: conic-gradient(#ececec 25%, #fff 0 50%, #ececec 0 75%, #fff 0) 0 0/8px 8px;
-                "
-                ><img
-                  src="../images/n-wash.svg"
-                  alt=""
-                  style="display: block; width: 100%; height: 100%; object-fit: cover" /></span
-              ><button aria-pressed="false" class="t" style="flex: 1; text-align: left">Tint</button
-              ><button class="g" aria-label="Hide Tint" title="Hide Tint">
-                <svg aria-hidden="true"><use href="#i-eye"></use></svg>
-              </button>
-            </div>
+          <a class="g" href="./b-gallery.html" aria-label="Gallery" title="Gallery"
+            ><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg
+          ></a>
+          <h1 class="ttl" style="font-size: 15px; margin-left: 6px">Pyramidal cell</h1>
+          <span style="flex: 1"></span
+          ><a class="g" href="./x6-paper-switched-while-drawing.html" aria-label="Guides" title="Guides"
+            ><svg aria-hidden="true"><use href="#i-ruler"></use></svg></a
+          ><a class="g" href="./h-adjust-colour.html" aria-label="Adjust" title="Adjust"
+            ><svg aria-hidden="true"><use href="#i-sliders-horizontal"></use></svg></a
+          ><a class="g on" href="./g-layers.html" aria-label="Layers" title="Layers"
+            ><svg aria-hidden="true"><use href="#i-layers"></use></svg></a
+          ><span aria-hidden="true" class="vr"></span
+          ><a class="g" href="./p-full-screen-dark.html" aria-label="Full screen" title="Full screen"
+            ><svg aria-hidden="true"><use href="#i-maximize-2"></use></svg></a
+          ><a class="g" href="./n-export.html" aria-label="Export" title="Export"
+            ><svg aria-hidden="true"><use href="#i-share"></use></svg></a
+          ><a class="g" href="./o6-more-menu.html" aria-label="More" title="More"
+            ><svg aria-hidden="true"><use href="#i-ellipsis"></use></svg
+          ></a>
+        </header>
+        <div style="display: flex; height: 836px">
+          <main style="position: relative; flex: 1; background: var(--desk); overflow: hidden">
             <div
-              class="r"
               style="
-                gap: 10px;
-                height: 50px;
-                padding: 0 8px 0 32px;
-                background: var(--rule-s);
-                color: var(--ink);
-                font-weight: 500;
-                box-shadow: inset 1px 0 var(--ink);
+                position: absolute;
+                left: 96px;
+                top: 40px;
+                width: 960px;
+                height: 646px;
+                outline: 1px solid var(--rule);
               "
             >
-              <span
+              <div
                 style="
-                  width: 48px;
-                  height: 34px;
-                  border: 1px solid var(--rule);
-                  flex-shrink: 0;
-                  overflow: hidden;
-                  color: #111;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  background: conic-gradient(#ececec 25%, #fff 0 50%, #ececec 0 75%, #fff 0) 0 0/8px 8px;
+                  position: absolute;
+                  inset: 0;
+                  background: conic-gradient(#ececec 25%, #fff 0 50%, #ececec 0 75%, #fff 0) 0 0/14px 14px;
                 "
-                ><img
-                  src="../images/n-wash.svg"
-                  alt=""
-                  style="display: block; width: 100%; height: 100%; object-fit: cover" /></span
-              ><button aria-pressed="true" class="t b" style="flex: 1; text-align: left">Wash</button
-              ><button class="g on" aria-label="Wash options" title="Wash options" aria-pressed="true">
-                <svg aria-hidden="true">
-                  <use href="#i-ellipsis-vertical"></use>
-                </svg></button
-              ><button class="g" aria-label="Hide Wash" title="Hide Wash">
-                <svg aria-hidden="true"><use href="#i-eye"></use></svg>
+              ></div>
+              <div style="position: absolute; inset: 0; background: #fff; opacity: 1"></div>
+              <div
+                style="position: absolute; inset: 0; isolation: isolate; overflow: hidden"
+                role="img"
+                aria-label="Ink and watercolour drawing of a nerve cell"
+              >
+                <div
+                  style="
+                    position: absolute;
+                    inset: 0;
+                    display: block;
+                    z-index: 14;
+                    opacity: 1;
+                    mix-blend-mode: normal;
+                    transform: scale(1, 1);
+                    clip-path: none;
+                  "
+                >
+                  <span class="hand" style="left: 591px; top: 89px; font-size: 31px; color: #2b2b2b">apical tuft</span
+                  ><span class="hand" style="left: 678px; top: 517px; font-size: 31px; color: #2b2b2b"
+                    >basal dendrites</span
+                  ><span class="hand" style="left: 503px; top: 591px; font-size: 31px; color: #2b2b2b">axon</span
+                  ><span class="hand" style="left: 602px; top: 345px; font-size: 30px; color: #2b2b2b">soma</span>
+                </div>
+                <div
+                  style="
+                    position: absolute;
+                    inset: 0;
+                    display: block;
+                    z-index: 10;
+                    opacity: 1;
+                    mix-blend-mode: normal;
+                    transform: scale(1, 1);
+                    clip-path: none;
+                  "
+                >
+                  <img src="../images/n-ink.svg" alt="" style="display: block; width: 100%; height: 100%" />
+                </div>
+                <div
+                  style="
+                    position: absolute;
+                    inset: 0;
+                    display: block;
+                    z-index: 8;
+                    opacity: 0.3;
+                    mix-blend-mode: multiply;
+                    transform: scale(1, 1);
+                    clip-path: none;
+                  "
+                >
+                  <img src="../images/n-wash.svg" alt="" style="display: block; width: 100%; height: 100%" />
+                </div>
+                <div
+                  style="
+                    position: absolute;
+                    inset: 0;
+                    display: block;
+                    z-index: 6;
+                    opacity: 0.8;
+                    mix-blend-mode: multiply;
+                    transform: scale(1, 1);
+                    clip-path: none;
+                  "
+                >
+                  <img src="../images/n-wash.svg" alt="" style="display: block; width: 100%; height: 100%" />
+                </div>
+                <div
+                  style="
+                    position: absolute;
+                    inset: 0;
+                    display: block;
+                    z-index: 4;
+                    opacity: 1;
+                    mix-blend-mode: normal;
+                    transform: scale(1, 1);
+                    clip-path: none;
+                  "
+                >
+                  <img src="../images/n-pencil.svg" alt="" style="display: block; width: 100%; height: 100%" />
+                </div>
+              </div>
+            </div>
+            <div style="position: absolute; inset: 0"></div>
+            <div
+              role="toolbar"
+              aria-label="Drawing tools"
+              class="bar"
+              style="left: 50%; transform: translateX(-50%); bottom: 16px"
+            >
+              <a class="g on" href="./d-brushes.html" aria-label="Brush" title="Brush"
+                ><svg aria-hidden="true"><use href="#i-brush"></use></svg></a
+              ><button class="g" aria-label="Eraser" title="Eraser">
+                <svg aria-hidden="true"><use href="#i-eraser"></use></svg></button
+              ><a class="g" href="./i-select-and-transform.html" aria-label="Select" title="Select"
+                ><svg aria-hidden="true"><use href="#i-lasso"></use></svg></a
+              ><a class="g" href="./m-menu-of-each-tool.html" aria-label="Shapes" title="Shapes"
+                ><svg aria-hidden="true"><use href="#i-shapes"></use></svg></a
+              ><a class="g" href="./m-menu-of-each-tool.html" aria-label="Fill" title="Fill"
+                ><svg aria-hidden="true"><use href="#i-paint-bucket"></use></svg></a
+              ><a class="g" href="./m-menu-of-each-tool.html" aria-label="Text" title="Text"
+                ><svg aria-hidden="true"><use href="#i-type"></use></svg></a
+              ><span aria-hidden="true" class="vr"></span
+              ><a class="g" href="./f1-colour-wheel.html" aria-label="Colour" title="Colour"
+                ><span
+                  style="
+                    width: 16px;
+                    height: 16px;
+                    background: #a85c44;
+                    border: 1px solid rgb(0 0 0/0.15);
+                    box-sizing: border-box;
+                  "
+                ></span></a
+              ><a
+                class="g"
+                href="./a2-size-and-opacity.html"
+                aria-label="Size and opacity"
+                title="Size and opacity"
+                aria-expanded="false"
+                style="color: var(--ink)"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="4.7"
+                >
+                  <path d="M4 16C6 6 10 6 12 12S18 18 20 8"></path></svg></a
+              ><span aria-hidden="true" class="vr"></span
+              ><button class="g" aria-label="Undo" title="Undo" style="opacity: 0.35">
+                <svg aria-hidden="true"><use href="#i-undo-2"></use></svg></button
+              ><button class="g" aria-label="Redo" title="Redo" style="opacity: 0.35">
+                <svg aria-hidden="true"><use href="#i-redo-2"></use></svg>
               </button>
             </div>
-            <div class="r" style="gap: 10px; height: 50px; padding: 0 8px 0 12px">
-              <span
-                style="
-                  width: 48px;
-                  height: 34px;
-                  border: 1px solid var(--rule);
-                  flex-shrink: 0;
-                  overflow: hidden;
-                  color: #111;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  background: conic-gradient(#ececec 25%, #fff 0 50%, #ececec 0 75%, #fff 0) 0 0/8px 8px;
-                "
-                ><svg width="48" height="34" viewBox="0 0 48 34" aria-hidden="true" fill="none" stroke="#6f6f6f">
-                  <ellipse cx="24" cy="11" rx="12" ry="6"></ellipse>
-                  <ellipse cx="24" cy="23" rx="13" ry="6"></ellipse>
-                  <path d="M24 2V32"></path></svg></span
-              ><button aria-pressed="false" class="t" style="flex: 1; text-align: left">Pencil guides</button
-              ><span role="img" aria-label="Locked" style="color: var(--ink-3); display: flex"
-                ><svg width="14" height="14" aria-hidden="true">
-                  <use href="#i-lock"></use></svg></span
-              ><button class="g" aria-label="Hide Pencil guides" title="Hide Pencil guides">
-                <svg aria-hidden="true"><use href="#i-eye"></use></svg>
+            <div role="group" aria-label="Zoom" class="bar" style="right: 16px; bottom: 16px">
+              <button class="g" aria-label="Zoom out" title="Zoom out">
+                <svg aria-hidden="true"><use href="#i-minus"></use></svg></button
+              ><button class="cap" aria-label="92%, back to 100%" style="width: 38px; height: 28px; text-align: center">
+                92%</button
+              ><button class="g" aria-label="Zoom in" title="Zoom in">
+                <svg aria-hidden="true"><use href="#i-plus"></use></svg></button
+              ><span aria-hidden="true" class="vr"></span
+              ><button class="g" aria-label="Fit canvas" title="Fit canvas">
+                <svg aria-hidden="true"><use href="#i-scan"></use></svg>
               </button>
             </div>
-            <div class="r" style="gap: 10px; height: 50px; padding: 0 8px 0 12px">
-              <span
+          </main>
+          <aside
+            aria-label="Layers"
+            style="
+              width: 288px;
+              flex-shrink: 0;
+              border-left: 1px solid var(--rule);
+              background: var(--paper);
+              box-sizing: border-box;
+              height: 836px;
+            "
+          >
+            <div class="c" style="display: flex; height: 100%">
+              <div style="padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--rule)">
+                <div class="r" style="height: 28px">
+                  <nav aria-label="Panel" style="display: flex; margin-right: auto">
+                    <a
+                      class="t"
+                      href="./g-layers.html"
+                      aria-current="page"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        height: 44px;
+                        margin: -8px 16px -8px 0;
+                        color: var(--ink);
+                        font-weight: 500;
+                        box-shadow: 0 1px var(--ink);
+                      "
+                      >Layers</a
+                    ><a
+                      class="t"
+                      href="./y2-elements-beside-the-canvas.html"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        height: 44px;
+                        margin: -8px 16px -8px 0;
+                        color: var(--ink-3);
+                      "
+                      >Elements</a
+                    >
+                  </nav>
+                  <span class="r"
+                    ><button class="g" aria-label="New layer" title="New layer">
+                      <svg aria-hidden="true"><use href="#i-plus"></use></svg></button
+                    ><button class="g" aria-label="New group" title="New group" style="opacity: 1">
+                      <svg aria-hidden="true"><use href="#i-folder-plus"></use></svg></button
+                    ><a class="g" href="./t1-add-picture.html" aria-label="Picture as layer" title="Picture as layer"
+                      ><svg aria-hidden="true"><use href="#i-image-plus"></use></svg></a
+                    ><a class="g" href="./a-drawing.html" aria-label="Close" title="Close"
+                      ><svg aria-hidden="true"><use href="#i-x"></use></svg></a
+                  ></span>
+                </div>
+              </div>
+              <div
                 style="
-                  width: 48px;
-                  height: 34px;
-                  border: 1px solid var(--rule);
-                  flex-shrink: 0;
-                  overflow: hidden;
-                  color: #111;
+                  padding: 14px 12px 14px 16px;
+                  border-bottom: 1px solid var(--rule);
                   display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  background: conic-gradient(#ececec 25%, #fff 0 50%, #ececec 0 75%, #fff 0) 0 0/8px 8px;
+                  flex-direction: column;
+                  gap: 14px;
+                  opacity: 1;
+                  pointer-events: auto;
                 "
-                ><img
-                  src="../images/hills.svg"
-                  alt=""
-                  style="display: block; width: 100%; height: 100%; object-fit: cover" /></span
-              ><button aria-pressed="false" class="t" style="flex: 1; text-align: left; color: var(--ink-3)">
-                Photo reference</button
-              ><button class="g" aria-label="Show Photo reference" title="Show Photo reference">
-                <svg aria-hidden="true"><use href="#i-eye-off"></use></svg>
-              </button>
+              >
+                <div class="r" style="gap: 8px; position: relative; z-index: 5">
+                  <div style="flex: 1; position: relative">
+                    <button
+                      aria-haspopup="listbox"
+                      aria-label="Blend mode"
+                      class="r"
+                      style="
+                        width: 100%;
+                        height: 28px;
+                        border-bottom: 1px solid var(--rule);
+                        justify-content: space-between;
+                        font-size: 13px;
+                      "
+                    >
+                      Multiply<svg width="14" height="14" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                    </button>
+                  </div>
+                  <button class="g on" aria-label="Lock transparency" title="Lock transparency" aria-pressed="true">
+                    <svg aria-hidden="true"><use href="#i-grid-2x2-check"></use></svg></button
+                  ><button class="g" aria-label="Mask" title="Mask" aria-pressed="false">
+                    <svg aria-hidden="true"><use href="#i-eclipse"></use></svg></button
+                  ><button class="g" aria-label="Lock layer" title="Lock layer" aria-pressed="false">
+                    <svg aria-hidden="true"><use href="#i-lock"></use></svg>
+                  </button>
+                </div>
+                <div style="width: 256px">
+                  <div class="r" style="justify-content: space-between; margin-bottom: 4px">
+                    <span class="cap" style="color: var(--ink-2)">Opacity</span
+                    ><span class="cap" style="color: var(--ink)">80%</span>
+                  </div>
+                  <div
+                    role="slider"
+                    tabindex="0"
+                    aria-label="Opacity"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="80"
+                    style="touch-action: none; cursor: pointer"
+                  >
+                    <div aria-hidden="true" style="position: relative; height: 24px">
+                      <span
+                        style="position: absolute; left: 0; right: 0; top: 12px; height: 1px; background: var(--ink-3)"
+                      ></span
+                      ><span
+                        style="
+                          position: absolute;
+                          left: 0;
+                          top: 11px;
+                          height: 3px;
+                          width: 204.8px;
+                          background: var(--ink);
+                        "
+                      ></span
+                      ><span
+                        style="
+                          position: absolute;
+                          left: 199.8px;
+                          top: 2px;
+                          width: 10px;
+                          height: 20px;
+                          box-sizing: border-box;
+                          background: var(--paper);
+                          border: 1px solid var(--ink);
+                        "
+                      ></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="sc" style="flex: 1; min-height: 0; padding: 6px 0">
+                <div role="group" aria-label="Layers, front to back" style="position: relative; height: 400px">
+                  <div class="lw" style="--pl: 12px; top: 0px; height: 50px; padding-right: 8px">
+                    <span class="cb" style="background: transparent"></span
+                    ><span
+                      class="thb"
+                      style="
+                        width: 48px;
+                        height: 34px;
+                        border: 1px solid var(--rule);
+                        flex-shrink: 0;
+                        overflow: hidden;
+                        color: #111;
+                        box-sizing: border-box;
+                        background: #fff;
+                      "
+                      ><span
+                        style="
+                          width: 100%;
+                          height: 100%;
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          opacity: 1;
+                        "
+                        ><svg width="16" height="16" aria-hidden="true"><use href="#i-type"></use></svg></span></span
+                    ><button class="t nb" aria-pressed="false">Labels</button
+                    ><button class="g" aria-label="Hide Labels" title="Hide Labels">
+                      <span class="e1" style="line-height: 0"
+                        ><svg aria-hidden="true"><use href="#i-eye"></use></svg
+                      ></span>
+                    </button>
+                  </div>
+                  <div class="lw in" style="--pl: 12px; top: 100px; height: 50px; padding-right: 8px">
+                    <span class="cb" style="background: transparent"></span
+                    ><span
+                      class="thb"
+                      style="
+                        width: 48px;
+                        height: 34px;
+                        border: 1px solid var(--rule);
+                        flex-shrink: 0;
+                        overflow: hidden;
+                        color: #111;
+                        box-sizing: border-box;
+                        background: conic-gradient(#ececec 25%, #fff 0 50%, #ececec 0 75%, #fff 0) 0 0/8px 8px;
+                      "
+                      ><span
+                        style="
+                          width: 100%;
+                          height: 100%;
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          opacity: 1;
+                        "
+                        ><img
+                          src="../images/n-ink.svg"
+                          alt=""
+                          style="display: block; width: 100%; height: 100%; object-fit: cover" /></span></span
+                    ><button class="t nb" aria-pressed="false">Ink</button
+                    ><button class="g" aria-label="Hide Ink" title="Hide Ink">
+                      <span class="e1" style="line-height: 0"
+                        ><svg aria-hidden="true"><use href="#i-eye"></use></svg
+                      ></span>
+                    </button>
+                  </div>
+                  <div class="lw in clip" style="--pl: 12px; top: 150px; height: 50px; padding-right: 8px">
+                    <span class="cb" style="background: transparent"></span
+                    ><span class="cp" style="color: var(--ink-3)"
+                      ><svg width="14" height="14" aria-hidden="true"><use href="#i-corner-left-down"></use></svg></span
+                    ><span
+                      class="thb"
+                      style="
+                        width: 48px;
+                        height: 34px;
+                        border: 1px solid var(--rule);
+                        flex-shrink: 0;
+                        overflow: hidden;
+                        color: #111;
+                        box-sizing: border-box;
+                        background: conic-gradient(#ececec 25%, #fff 0 50%, #ececec 0 75%, #fff 0) 0 0/8px 8px;
+                      "
+                      ><span
+                        style="
+                          width: 100%;
+                          height: 100%;
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          opacity: 1;
+                        "
+                        ><img
+                          src="../images/n-wash.svg"
+                          alt=""
+                          style="display: block; width: 100%; height: 100%; object-fit: cover" /></span></span
+                    ><button class="t nb" aria-pressed="false">Tint</button
+                    ><button class="g" aria-label="Hide Tint" title="Hide Tint">
+                      <span class="e1" style="line-height: 0"
+                        ><svg aria-hidden="true"><use href="#i-eye"></use></svg
+                      ></span>
+                    </button>
+                  </div>
+                  <div class="lw on one in" style="--pl: 12px; top: 200px; height: 50px; padding-right: 8px">
+                    <span class="cb" style="background: transparent"></span
+                    ><span
+                      class="thb"
+                      style="
+                        width: 48px;
+                        height: 34px;
+                        border: 1px solid var(--rule);
+                        flex-shrink: 0;
+                        overflow: hidden;
+                        color: #111;
+                        box-sizing: border-box;
+                        background: conic-gradient(#ececec 25%, #fff 0 50%, #ececec 0 75%, #fff 0) 0 0/8px 8px;
+                      "
+                      ><span
+                        style="
+                          width: 100%;
+                          height: 100%;
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          opacity: 1;
+                        "
+                        ><img
+                          src="../images/n-wash.svg"
+                          alt=""
+                          style="display: block; width: 100%; height: 100%; object-fit: cover" /></span></span
+                    ><button class="t nb" aria-pressed="true">Wash</button
+                    ><span class="dt" style="margin-right: -10px"
+                      ><button
+                        class="g"
+                        style="color: var(--ink)"
+                        aria-haspopup="menu"
+                        aria-label="Wash options"
+                        title="Options"
+                      >
+                        <svg aria-hidden="true"><use href="#i-ellipsis-vertical"></use></svg></button></span
+                    ><button class="g" aria-label="Hide Wash" title="Hide Wash">
+                      <span class="e1" style="line-height: 0"
+                        ><svg aria-hidden="true"><use href="#i-eye"></use></svg
+                      ></span>
+                    </button>
+                  </div>
+                  <div class="lw lock" style="--pl: 12px; top: 250px; height: 50px; padding-right: 8px">
+                    <span class="cb" style="background: transparent"></span
+                    ><span
+                      class="thb"
+                      style="
+                        width: 48px;
+                        height: 34px;
+                        border: 1px solid var(--rule);
+                        flex-shrink: 0;
+                        overflow: hidden;
+                        color: #111;
+                        box-sizing: border-box;
+                        background: conic-gradient(#ececec 25%, #fff 0 50%, #ececec 0 75%, #fff 0) 0 0/8px 8px;
+                      "
+                      ><span
+                        style="
+                          width: 100%;
+                          height: 100%;
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          opacity: 1;
+                        "
+                        ><svg
+                          width="48"
+                          height="34"
+                          viewBox="0 0 48 34"
+                          aria-hidden="true"
+                          fill="none"
+                          stroke="#6f6f6f"
+                        >
+                          <ellipse cx="24" cy="11" rx="12" ry="6"></ellipse>
+                          <ellipse cx="24" cy="23" rx="13" ry="6"></ellipse>
+                          <path d="M24 2V32"></path></svg></span></span
+                    ><button class="t nb" aria-pressed="false">Pencil guides</button
+                    ><span class="lkd" role="img" aria-label="Locked" style="color: var(--ink-3)"
+                      ><svg width="14" height="14" aria-hidden="true"><use href="#i-lock"></use></svg></span
+                    ><button class="g" aria-label="Hide Pencil guides" title="Hide Pencil guides">
+                      <span class="e1" style="line-height: 0"
+                        ><svg aria-hidden="true"><use href="#i-eye"></use></svg
+                      ></span>
+                    </button>
+                  </div>
+                  <div class="lw hid dim" style="--pl: 12px; top: 300px; height: 50px; padding-right: 8px">
+                    <span class="cb" style="background: transparent"></span
+                    ><span
+                      class="thb"
+                      style="
+                        width: 48px;
+                        height: 34px;
+                        border: 1px solid var(--rule);
+                        flex-shrink: 0;
+                        overflow: hidden;
+                        color: #111;
+                        box-sizing: border-box;
+                        background: conic-gradient(#ececec 25%, #fff 0 50%, #ececec 0 75%, #fff 0) 0 0/8px 8px;
+                      "
+                      ><span
+                        style="
+                          width: 100%;
+                          height: 100%;
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          opacity: 1;
+                        "
+                        ><img
+                          src="../images/hills.svg"
+                          alt=""
+                          style="display: block; width: 100%; height: 100%; object-fit: cover" /></span></span
+                    ><button class="t nb" aria-pressed="false">Photo reference</button
+                    ><button class="g" aria-label="Show Photo reference" title="Show Photo reference">
+                      <span class="e2"
+                        ><svg aria-hidden="true"><use href="#i-eye-off"></use></svg
+                      ></span>
+                    </button>
+                  </div>
+                  <div class="lw" style="--pl: 12px; top: 50px; height: 50px; padding-right: 8px">
+                    <span class="cb" style="background: transparent"></span
+                    ><button
+                      class="thb"
+                      aria-label="Fold or open the group"
+                      title="Fold or open"
+                      style="
+                        width: 48px;
+                        height: 34px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        flex-shrink: 0;
+                      "
+                    >
+                      <span class="f1" style="line-height: 0"
+                        ><svg width="16" height="16" aria-hidden="true"><use href="#i-folder-open"></use></svg
+                      ></span></button
+                    ><button class="t nb" aria-pressed="false">Cell</button
+                    ><button class="g" aria-label="Hide Cell" title="Hide Cell">
+                      <span class="e1" style="line-height: 0"
+                        ><svg aria-hidden="true"><use href="#i-eye"></use></svg
+                      ></span>
+                    </button>
+                  </div>
+                  <div class="lw" style="top: 350px; height: 50px; padding: 0 8px 0 12px">
+                    <span
+                      class="thb"
+                      style="
+                        width: 48px;
+                        height: 34px;
+                        border: 1px solid var(--rule);
+                        background: #fff;
+                        box-sizing: border-box;
+                      "
+                    ></span
+                    ><span class="t" style="flex: 1">Background</span
+                    ><button
+                      aria-label="Background colour"
+                      aria-pressed="false"
+                      style="
+                        width: 18px;
+                        height: 18px;
+                        background: #ffffff;
+                        border: 1px solid rgb(0 0 0/0.12);
+                        flex-shrink: 0;
+                        box-sizing: border-box;
+                      "
+                    ></button
+                    ><button class="g" aria-label="Hide Background" title="Hide Background">
+                      <span class="e1" style="line-height: 0"
+                        ><svg aria-hidden="true"><use href="#i-eye"></use></svg
+                      ></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="r" style="gap: 10px; height: 50px; padding: 0 8px 0 12px">
-              <span
-                style="
-                  width: 48px;
-                  height: 34px;
-                  border: 1px solid var(--rule);
-                  flex-shrink: 0;
-                  overflow: hidden;
-                  color: #111;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  background: #fff;
-                "
-              ></span
-              ><button aria-pressed="false" class="t" style="flex: 1; text-align: left">Background</button
-              ><button
-                aria-label="Background colour"
-                aria-pressed="false"
-                style="
-                  width: 18px;
-                  height: 18px;
-                  background: #ffffff;
-                  border: 1px solid rgb(0 0 0/0.12);
-                  flex-shrink: 0;
-                  box-sizing: border-box;
-                "
-              ></button
-              ><button class="g" aria-label="Hide Background" title="Hide Background">
-                <svg aria-hidden="true"><use href="#i-eye"></use></svg>
-              </button>
-            </div>
+          </aside>
+        </div>
+        <div
+          role="menu"
+          aria-label="Layer options"
+          class="pop lm t"
+          style="display: block; position: absolute; right: 292px; top: 370px; width: 212px; padding: 6px 0; z-index: 6"
+        >
+          <button role="menuitem" class="mr">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-pencil"></use></svg
+            ><span style="flex: 1">Rename</span></button
+          ><button role="menuitem" class="mr">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-copy"></use></svg
+            ><span style="flex: 1">Duplicate</span><span class="cap">⌘J</span></button
+          ><button role="menuitem" class="mr" aria-expanded="false">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-palette"></use></svg
+            ><span style="flex: 1">Colour label</span>
+          </button>
+          <div class="mr" role="group" aria-label="Move" style="padding-top: 0; padding-bottom: 0; background: none">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow-up-down"></use></svg
+            ><span style="flex: 1">Move</span
+            ><span class="r" style="margin-right: -6px"
+              ><button class="g" aria-label="Move up" title="Move up">
+                <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg></button
+              ><button class="g" aria-label="Move down" title="Move down">
+                <svg aria-hidden="true"><use href="#i-arrow-down"></use></svg></button
+            ></span>
           </div>
-        </aside>
-      </div>
-      <div
-        role="menu"
-        aria-label="Wash options"
-        class="pop"
-        style="position: absolute; right: 300px; top: 340px; width: 212px; padding: 6px 0; z-index: 2"
-      >
-        <button role="menuitem" class="r t" style="width: 100%; gap: 10px; padding: 7px 14px; text-align: left">
-          <svg width="14" height="14" aria-hidden="true">
-            <use href="#i-pencil"></use></svg
-          ><span style="flex: 1">Rename</span><span class="cap"></span></button
-        ><button role="menuitem" class="r t" style="width: 100%; gap: 10px; padding: 7px 14px; text-align: left">
-          <svg width="14" height="14" aria-hidden="true">
-            <use href="#i-copy"></use></svg
-          ><span style="flex: 1">Duplicate</span><span class="cap">⌘J</span></button
-        ><button role="menuitem" class="r t" style="width: 100%; gap: 10px; padding: 7px 14px; text-align: left">
-          <svg width="14" height="14" aria-hidden="true">
-            <use href="#i-palette"></use></svg
-          ><span style="flex: 1">Colour label</span><span class="cap"></span>
-        </button>
-        <div role="separator" style="height: 1px; background: var(--rule); margin: 6px 0"></div>
-        <button role="menuitem" class="r t" style="width: 100%; gap: 10px; padding: 7px 14px; text-align: left">
-          <svg width="14" height="14" aria-hidden="true">
-            <use href="#i-blocks"></use></svg
-          ><span style="flex: 1">Save as element</span><span class="cap"></span></button
-        ><button role="menuitem" class="r t" style="width: 100%; gap: 10px; padding: 7px 14px; text-align: left">
-          <svg width="14" height="14" aria-hidden="true">
-            <use href="#i-share"></use></svg
-          ><span style="flex: 1">Export layer</span><span class="cap"></span>
-        </button>
-        <div role="separator" style="height: 1px; background: var(--rule); margin: 6px 0"></div>
-        <button role="menuitem" class="r t" style="width: 100%; gap: 10px; padding: 7px 14px; text-align: left">
-          <svg width="14" height="14" aria-hidden="true">
-            <use href="#i-corner-left-down"></use></svg
-          ><span style="flex: 1">Clip to layer below</span><span class="cap"></span></button
-        ><button role="menuitem" class="r t" style="width: 100%; gap: 10px; padding: 7px 14px; text-align: left">
-          <svg width="14" height="14" aria-hidden="true">
-            <use href="#i-eclipse"></use></svg
-          ><span style="flex: 1">Mask selection</span><span class="cap"></span></button
-        ><button role="menuitem" class="r t" style="width: 100%; gap: 10px; padding: 7px 14px; text-align: left">
-          <svg width="14" height="14" aria-hidden="true">
-            <use href="#i-arrow-down-to-line"></use></svg
-          ><span style="flex: 1">Merge down</span><span class="cap">⌘E</span>
-        </button>
-        <div role="separator" style="height: 1px; background: var(--rule); margin: 6px 0"></div>
-        <button role="menuitem" class="r t" style="width: 100%; gap: 10px; padding: 7px 14px; text-align: left">
-          <svg width="14" height="14" aria-hidden="true">
-            <use href="#i-flip-vertical-2"></use></svg
-          ><span style="flex: 1">Flip across</span><span class="cap"></span></button
-        ><button role="menuitem" class="r t" style="width: 100%; gap: 10px; padding: 7px 14px; text-align: left">
-          <svg width="14" height="14" aria-hidden="true">
-            <use href="#i-flip-horizontal-2"></use></svg
-          ><span style="flex: 1">Flip down</span><span class="cap"></span>
-        </button>
-        <div role="separator" style="height: 1px; background: var(--rule); margin: 6px 0"></div>
-        <button role="menuitem" class="r t" style="width: 100%; gap: 10px; padding: 7px 14px; text-align: left">
-          <svg width="14" height="14" aria-hidden="true">
-            <use href="#i-eraser"></use></svg
-          ><span style="flex: 1">Clear</span><span class="cap"></span>
-        </button>
-        <div role="separator" style="height: 1px; background: var(--rule); margin: 6px 0"></div>
-        <button role="menuitem" class="r t" style="width: 100%; gap: 10px; padding: 7px 14px; text-align: left">
-          <svg width="14" height="14" aria-hidden="true">
-            <use href="#i-trash-2"></use></svg
-          ><span style="flex: 1">Delete</span><span class="cap"></span>
-        </button>
+          <div role="separator" style="height: 1px; background: var(--rule); margin: 6px 0"></div>
+          <button role="menuitem" class="mr">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-blocks"></use></svg
+            ><span style="flex: 1">Save as element</span></button
+          ><a role="menuitem" class="mr" href="./y4-export-chosen-layers.html"
+            ><svg width="14" height="14" aria-hidden="true"><use href="#i-share"></use></svg
+            ><span style="flex: 1">Export</span></a
+          >
+          <div role="separator" style="height: 1px; background: var(--rule); margin: 6px 0"></div>
+          <button role="menuitem" class="mr">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-corner-left-down"></use></svg
+            ><span style="flex: 1">Clip to layer below</span></button
+          ><button role="menuitem" class="mr">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-eclipse"></use></svg
+            ><span style="flex: 1">Mask selection</span></button
+          ><button role="menuitem" class="mr no">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-arrow-down-to-line"></use></svg
+            ><span style="flex: 1">Merge down</span><span class="cap">⌘E</span>
+          </button>
+          <div role="separator" style="height: 1px; background: var(--rule); margin: 6px 0"></div>
+          <button role="menuitem" class="mr">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-flip-vertical-2"></use></svg
+            ><span style="flex: 1">Flip across</span></button
+          ><button role="menuitem" class="mr">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-flip-horizontal-2"></use></svg
+            ><span style="flex: 1">Flip down</span>
+          </button>
+          <div class="" role="separator" style="height: 1px; background: var(--rule); margin: 6px 0"></div>
+          <button role="menuitem" class="mr">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-eraser"></use></svg
+            ><span style="flex: 1">Clear</span></button
+          ><button role="menuitem" class="mr">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-trash-2"></use></svg
+            ><span style="flex: 1">Delete</span>
+          </button>
+        </div>
       </div>
     </div>
-    <!-- Lucide icons used above -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
+        <symbol
+          id="i-arrow-down"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 5v14"></path>
+          <path d="m19 12-7 7-7-7"></path>
+        </symbol>
         <symbol
           id="i-arrow-down-to-line"
           viewBox="0 0 24 24"
@@ -556,6 +729,32 @@
         >
           <path d="m12 19-7-7 7-7"></path>
           <path d="M19 12H5"></path>
+        </symbol>
+        <symbol
+          id="i-arrow-up"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m5 12 7-7 7 7"></path>
+          <path d="M12 19V5"></path>
+        </symbol>
+        <symbol
+          id="i-arrow-up-down"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m21 16-4 4-4-4"></path>
+          <path d="M17 20V4"></path>
+          <path d="m3 8 4-4 4 4"></path>
+          <path d="M7 4v16"></path>
         </symbol>
         <symbol
           id="i-blocks"

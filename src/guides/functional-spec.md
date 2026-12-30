@@ -4,7 +4,7 @@ What the standalone Paper app does, screen by screen. Use it next to the [design
 
 - **Covers:** Paper as its own app on computers, tablets and phones.
 - **Leaves out:** the version inside Writer. Screen [Q](../screens/html/q-inside-writer.html) shows the idea, and it needs its own spec.
-- **State:** 23 December 2026. The design was approved on 22 December. On 23 December the size and opacity button and the Minimal layout were redrawn, then every screen was reviewed for consistency twice. Later that day tablets and phones got full pages in place of large windows, and every screen was compared with Writer: Preferences became Settings, a page on every device, icons with words or letters went, and Guides, Tags and More moved into the side column that Layers uses. All of this is waiting for review. New screens: A2, A3, N2, O10, R19 to R34, S20 to S25 and U4. Section 3 tracks the running app. Section 6 describes the target behaviour.
+- **State:** 23 December 2026. The design was approved on 22 December. On 23 December the size and opacity button and the Minimal layout were redrawn, then every screen was reviewed for consistency twice. Later that day tablets and phones got full pages in place of large windows, and every screen was compared with Writer: Preferences became Settings, a page on every device, icons with words or letters went, and Guides, Tags and More moved into the side column that Layers uses. All of this is waiting for review. New screens: A2, A3, G2, G3, S43 to S45 (30 December), N2, O10, R19 to R34, S20 to S25 and U4. Section 3 tracks the running app. Section 6 describes the target behaviour.
 - **Screen letters** such as B or S1 are links. In Storybook they open the screen. On GitHub they open its HTML.
 - **Proposed** marks a choice to confirm before building. Smaller details that a still picture can't show, such as what a key does or what happens after an error, were written for this spec and can change too.
 
@@ -28,7 +28,7 @@ These change what gets built. Each has a proposal, so work can start.
 | --- | --- | --- |
 | 1 | The mobile app: the plan is Tauri, but this repository builds Android and iPhone with Capacitor | Settle this before any phone work. It changes files, sharing and the camera |
 | 2 | Shortcuts, Appearance and Backups are named in Settings but not drawn. Storage is drawn for the bin only | Contents in 6.20. Draw them before building |
-| 3 | The phone has a Layers button but no layers screen | The tablet panel in a sheet. Draw it first |
+| 3 | The phone has a Layers button but no layers screen | Settled on 30 December: [drawn above the tools](../screens/html/s43-phone-layers.html), without dimming, so the drawing stays in view |
 | 4 | Distort needs one corner to move alone. The engine can only move, turn, resize and slant | Add it to the engine, or ship without the button |
 | 5 | Time-lapse and flipbook videos come out as WebM, which iPhone Photos doesn't save | Make MP4 files on iPhone and iPad |
 | 6 | The website's security settings block the camera, which Scan a sketch and Camera need | Allow it for Paper's own address only |
@@ -45,7 +45,7 @@ These change what gets built. Each has a proposal, so work can start.
 | Shared React UI, `src/workspace` | The editor and the Drawing app stories use the same controls, bars, panels, windows and gallery tiles |
 | Editor, `src/editor` | Connects the controls to pen and touch input, the active layer and the current frame. Preferences and the last starter stay on the device |
 | Parts to build, `src/screens/parts` | HTML references for parts still to build |
-| Screens, `src/screens/html` | All 177 screens as HTML |
+| Screens, `src/screens/html` | All 182 screens as HTML |
 | Standalone app, `src/app` | First open starts with an editable butterfly. Drawing and handwriting documents share one local library. Existing handwriting stays editable in its original format |
 
 ### Running workflows
@@ -335,28 +335,28 @@ Engine: colour maths, `harmony`, `paletteFromPixels` and `importPalette` are rea
 
 ### 6.9 Layers
 
-Screens: [G](../screens/html/g-layers.html), [R3](../screens/html/r3-tablet-layers.html), [H](../screens/html/h-adjust-colour.html)
+Screens: [G](../screens/html/g-layers.html), [G2](../screens/html/g2-layers-dragging-one-into-a-group.html), [G3](../screens/html/g3-layers-several-chosen.html), [S43](../screens/html/s43-phone-layers.html), [S44](../screens/html/s44-phone-menu-of-a-layer.html), [R3](../screens/html/r3-tablet-layers.html), [H](../screens/html/h-adjust-colour.html)
 
 - The front layer is at the top of the list. Each row has a small picture, a name and an eye. A padlock, a bent arrow and a coloured edge show locked, clipped and labelled layers.
 - New strokes go on the chosen layer. A new layer goes above it.
-- Drag rows to reorder them, or use Move up and Move down.
+- Drag a row to move it. The other rows open a gap where it will land. A gap inside a group is set in, so it is clear the layer joins the group. On touch, drag by the grip on the chosen row. Move in the layer menu does the same with two arrows, one place at a time.
 - Groups fold. The group's eye hides everything in it without changing each layer's own eye.
-- The folder button assigns the current layer to a named group. The group eye changes visibility for its members. Mask selection uses the bounds of selected marks. Press again to remove the mask.
+- The folder button puts the chosen layers in a new group and asks for its name. The group eye changes visibility for its members. Mask selection uses the bounds of selected marks. Press again to remove the mask.
 - The last row is Background. It holds the paper colour. With its eye closed the background is see-through.
 - For the chosen layer: blend mode, opacity, Lock transparency (paint only where there is paint), Mask and Lock layer.
 - Mask hides everything outside the current selection. Pressing it again removes the mask, and nothing is lost.
-- The layer menu has Rename, Duplicate, Colour label, Save as element, Export layer, Clip to layer below, Mask selection, Merge down, Flip across, Flip down, Clear and Delete.
-- Choosing several layers shows Export and Save as element at the foot. **Proposed:** Shift or ⌘ and click on a computer, touch and hold on a tablet or phone.
+- The dots on the chosen row open its menu beside the panel, level with the row. On a phone it takes the place of the list, with a back arrow. It has Rename, Duplicate, Colour label, Move, Save as element, Export, Clip to layer below, Mask selection, Merge down, Flip across, Flip down, Clear and Delete.
+- Choosing several layers shows Group, Export and Save as element at the foot, and dims the controls for one layer. **Proposed:** Shift or ⌘ and click on a computer, touch and hold on a tablet or phone.
 - The only layer left can't be deleted. A locked layer refuses changes and says so.
 
 Engine: ready. `makeLayer`, `moveLayer`, `updateGroup`, `maskSelection`, `mergeDown`. It has 16 blend modes. A group is a name on each layer, so the app must remember a hidden group apart from its layers.
 
 ### 6.10 Elements
 
-Screens: [Y1](../screens/html/y1-save-layers-as-an-element.html), [Y2](../screens/html/y2-elements-beside-the-canvas.html), [Y3](../screens/html/y3-elements-library.html), [R14](../screens/html/r14-tablet-elements.html), [S18](../screens/html/s18-phone-elements.html)
+Screens: [Y1](../screens/html/y1-save-layers-as-an-element.html), [S45](../screens/html/s45-phone-save-as-element.html), [Y2](../screens/html/y2-elements-beside-the-canvas.html), [Y3](../screens/html/y3-elements-library.html), [R14](../screens/html/r14-tablet-elements.html), [S18](../screens/html/s18-phone-elements.html)
 
 - An element is a drawing kept for use again, such as a cell, an arrow or a scale bar.
-- Save one from chosen layers or from a selection. Give it a name and a collection. Keep its layers starts on.
+- Save one from chosen layers or from a selection. It opens inside the Layers panel, not in a window: the back arrow returns to the list and saves nothing. Give it a name and a collection. Keep its layers starts on. Save element opens the Elements tab.
 - The Elements tab beside Layers has search, collections and pictures. Tap one to put it in the middle of the view, or drag it to a place.
 - A placed element can be flipped, turned, recoloured, duplicated or deleted. Split into layers puts its layers back in the list.
 - The library in the gallery shows where each element is used, and can edit, export or place it. Collections can be shared as one file.
