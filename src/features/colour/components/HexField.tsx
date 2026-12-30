@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
 
 export interface HexFieldProps {
   colour: string;
@@ -11,16 +12,16 @@ export const HexField = ({ colour, onChange }: HexFieldProps) => {
   const valid = /^#[0-9a-f]{6}$/i.test(text);
   const apply = () => { if (valid) onChange(text.toLowerCase()); };
   return (
-    <input
+    <TextField
       aria-label="Hex"
       aria-invalid={!valid}
       spellCheck={false}
       maxLength={7}
       value={text}
-      onChange={(event) => { type(event.currentTarget.value); }}
+      onValueChange={type}
       onBlur={apply}
       onKeyDown={(event) => { if (event.key === 'Enter') apply(); }}
-      className="h-[var(--hit)] w-[76px] border-b border-rule aria-invalid:border-ink"
+      className="h-[var(--hit)] w-[76px] py-0 aria-invalid:border-ink"
     />
   );
 };

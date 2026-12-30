@@ -1,3 +1,4 @@
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import { Eclipse, FolderPlus, Grid2x2Check, ImagePlus, Lock, Plus } from '@dopamindlabs/writer-ui/icons';
 import { useState, type ReactNode } from 'react';
 import { makeLayer, type Coord, type DrawingDocument, type Layer } from '@dopamindlabs/writer-paper/drawing';
@@ -31,9 +32,9 @@ export interface LayersPanelProps {
 function tabs({panel='Layers',onPanel}:LayersPanelProps) {
   if (!onPanel) return 'Layers';
   return <span className="flex gap-3 font-sans text-[13px]">
-    {(['Layers','Elements'] as const).map(name=><button key={name} aria-current={name===panel || undefined}
+    {(['Layers','Elements'] as const).map(name=><ButtonBase key={name} aria-current={name===panel || undefined}
       className="layer-tab min-h-[var(--hit)] text-ink-2 aria-current:font-medium aria-current:text-ink"
-      onClick={()=>{if (name!==panel) onPanel(name);}}>{name}</button>)}
+      onClick={()=>{if (name!==panel) onPanel(name);}}>{name}</ButtonBase>)}
   </span>;
 }
 

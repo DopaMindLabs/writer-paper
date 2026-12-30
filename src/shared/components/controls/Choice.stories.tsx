@@ -24,4 +24,10 @@ export const Underlined: Story = {
   },
 };
 export const Plain: Story = { args: { plain: true } };
+export const Disabled: Story = {
+  args: { disabled: true },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('combobox', { name: 'Blend' })).toBeDisabled();
+  },
+};
 export const Dark: Story = { parameters: dark };

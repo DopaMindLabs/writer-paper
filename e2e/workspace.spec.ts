@@ -178,8 +178,11 @@ test('offers compact options and imports pictures on the phone', async ({page}) 
   await page.setViewportSize({width:390,height:844});
   const {click,menu,saved,canvas,button} = await workspace(page,true);
   await click('Scan a sketch');
+  const choose = page.waitForEvent('filechooser');
+  await click('Choose picture');
+  const picker = await choose;
+  await picker.setFiles({name:'bad.png',mimeType:'image/png',buffer:Buffer.from('bad')});
   const input = page.getByLabel('Choose picture');
-  await input.setInputFiles({name:'bad.png',mimeType:'image/png',buffer:Buffer.from('bad')});
   await expect(page.getByRole('alert')).toBeVisible();
   const file = {name:'tiny.png',mimeType:'image/png',buffer:await canvas.screenshot()};
   await input.setInputFiles(file);

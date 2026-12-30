@@ -5,6 +5,7 @@ import { useEffect, useEffectEvent, useState } from 'react';
 import {
   deleteFrame, duplicateFrame, frameAt, newFrame, type DrawingDocument,
 } from '@dopamindlabs/writer-paper/drawing';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { DrawingImage } from '@/shared/components/DrawingImage';
@@ -56,13 +57,13 @@ export const FlipbookStrip = ({ drawing, frame, onFrame, onPreview, onEdit, onio
       <ol aria-label="Frames" className="flex gap-1.5 overflow-x-auto p-3">
         {drawing.frames.map((_, index) => (
           <li key={index} className="w-[72px] flex-none">
-            <button type="button" aria-label={`Frame ${index + 1}`} aria-current={index === frame || undefined}
+            <ButtonBase aria-label={`Frame ${index + 1}`} aria-current={index === frame || undefined}
               onClick={() => { play(null); onFrame(index); }} className="caption block w-full text-center">
               <span className={index === frame ? 'font-medium text-ink' : ''}>{index + 1}</span>
               <span className={cn('mt-1 block outline', index === frame ? 'outline-2 outline-ink' : 'outline-rule')}>
                 <DrawingImage drawing={drawing} width={72} frame={index} className="h-12 object-contain" />
               </span>
-            </button>
+            </ButtonBase>
           </li>
         ))}
       </ol>

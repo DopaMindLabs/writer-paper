@@ -16,7 +16,11 @@ type Story=StoryObj<typeof meta>;
 export const Gallery:Story={
   play:async ({canvas,userEvent,args})=>{
     const file=new File(['{}'],'Drawing.json',{type:'application/json'});
-    await userEvent.upload(canvas.getByLabelText('Import JSON'),file);
+    await expect(canvas.getByRole('button', { name: 'Open Paper file' })).toHaveAttribute('title', 'Import JSON');
+    const input = canvas.getByLabelText('Import JSON');
+    await userEvent.upload(input,file);
+    await userEvent.upload(input,file);
+    await expect(args.onImport).toHaveBeenCalledTimes(2);
     await expect(args.onImport).toHaveBeenCalledWith(file);
     await userEvent.click(canvas.getByRole('button',{name:'Select several'}));
     await userEvent.click(canvas.getByRole('button',{name:'Duplicate'}));

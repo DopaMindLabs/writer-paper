@@ -1,3 +1,4 @@
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import { SquarePen } from '@dopamindlabs/writer-ui/icons';
 import type { BrushPreset } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@dopamindlabs/writer-ui/cn';
@@ -20,8 +21,7 @@ export const BrushTile = ({ preset, selected, onSelect, onEdit, row }: BrushTile
     row ? 'items-center border-b border-rule' : 'items-end',
     selected && (row ? 'chosen-row' : 'outline-2 outline-ink'),
   )}>
-    <button
-      type="button"
+    <ButtonBase
       aria-pressed={selected}
       onClick={onSelect}
       className={cn('min-w-0 flex-1 text-left', row ? 'list-row grid min-h-14 grid-cols-[136px_1fr] items-center gap-5 px-4' : 'px-3 py-2.5')}
@@ -30,7 +30,7 @@ export const BrushTile = ({ preset, selected, onSelect, onEdit, row }: BrushTile
       <span className={cn('block', !row && 'mt-1 pr-6', selected ? 'font-medium text-ink' : 'text-ink-2')}>
         {brushLabel(preset.name)}
       </span>
-    </button>
+    </ButtonBase>
     {selected && (
       <IconButton variant="tool"
         icon={SquarePen}

@@ -1,4 +1,4 @@
-import { createElement } from 'react';
+import { MenuItem } from '@dopamindlabs/writer-ui/MenuItem';
 import { brush } from '@dopamindlabs/writer-paper/drawing';
 import { BrushPicker, BrushSettings, SizePanel } from '@/features/brushes';
 import { CanvasDetails, Guides, NewCanvas, Picture } from '@/features/canvas';
@@ -42,9 +42,7 @@ const contents = (w:Workspace, name:PanelName) => {
     case 'settings':case 'arrange':case 'layouts':return settingsPage(w,name);
     case 'picture':case 'scan': return <Picture w={w} initial={name==='scan'?'Scan a sketch':'Trace'}/>;
     case 'tools':return (['select','shapes','fill','text','annotate','hand'] as const).map(id=>
-      <button key={id} className="flex min-h-11 items-center gap-3" onClick={()=>w.tool(id)}>
-        {createElement(allTools[id].icon,{size:20,'aria-hidden':true})}{allTools[id].label}
-      </button>);
+      <MenuItem key={id} {...allTools[id]} className="min-h-11 gap-3 px-0 [&_svg]:size-5" onClick={() => w.tool(id)} />);
     default:{
       const Component=panels[name];
       return <Component w={w}/>;

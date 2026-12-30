@@ -138,10 +138,14 @@ test('opens a Paper file directly from the first header on a phone',async ({page
   const {button}=await workspace(page,true);
   await expect(button('Another drawing')).toBeInViewport({ratio:1});
   await expect(button('See a sample')).toBeInViewport({ratio:1});
-  const input=page.getByLabel('Import',{exact:true});
-  await input.setInputFiles({name:'Broken.json',mimeType:'application/json',buffer:Buffer.from('{}')});
+  const open = button('Open Paper file');
+  await expect(open).toHaveAttribute('title', 'Import');
+  const choose = page.waitForEvent('filechooser');
+  await open.press('Enter');
+  const picker = await choose;
+  await picker.setFiles({name:'Broken.json',mimeType:'application/json',buffer:Buffer.from('{}')});
   await expect(page.getByRole('alert')).toContainText('Could not open Broken.json');
-  await input.setInputFiles({name:'Notes.json',mimeType:'application/json',buffer:Buffer.from(serializeDrawing(newCanvas()))});
+  await page.getByLabel('Import',{exact:true}).setInputFiles({name:'Notes.json',mimeType:'application/json',buffer:Buffer.from(serializeDrawing(newCanvas()))});
   await expect(page.getByLabel('Canvas title')).toHaveValue('Notes');
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });

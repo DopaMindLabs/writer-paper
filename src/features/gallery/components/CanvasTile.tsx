@@ -1,3 +1,5 @@
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
+import { Icon } from '@dopamindlabs/writer-ui/Icon';
 import { Film } from '@dopamindlabs/writer-ui/icons';
 import type { DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@dopamindlabs/writer-ui/cn';
@@ -18,13 +20,13 @@ export interface CanvasTileProps {
 export const CanvasTile = ({ title, detail, drawing, frame, match = '', selected, onOpen }: CanvasTileProps) => {
   const at = match ? title.toLowerCase().indexOf(match.toLowerCase()) : -1;
   return (
-    <button type="button" onClick={onOpen} aria-pressed={selected} className="block w-full text-left">
+    <ButtonBase onClick={onOpen} aria-pressed={selected} className="block w-full text-left">
       <span className={cn('relative grid aspect-[7/5] place-items-center overflow-hidden bg-white outline',
         selected ? 'outline-2 outline-ink' : 'outline-rule')}>
         <DrawingImage drawing={drawing} frame={frame} width={260} className="absolute inset-0 h-full object-cover" />
         {drawing.frames.length > 1 && (
           <span className="absolute right-2 bottom-2 grid size-6 place-items-center bg-white text-[#111]">
-            <Film role="img" aria-label="Flipbook" strokeWidth={1.5} className="size-3.5" />
+            <Icon icon={Film} role="img" aria-label="Flipbook" />
           </span>
         )}
       </span>
@@ -34,6 +36,6 @@ export const CanvasTile = ({ title, detail, drawing, frame, match = '', selected
         </>}
       </span>{' '}
       <span className="caption block">{detail}</span>
-    </button>
+    </ButtonBase>
   );
 };

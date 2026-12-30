@@ -160,16 +160,17 @@ let storage and editor code use the same logic without loading the screens.
 ESLint checks these boundaries in `scripts/featureImports.mjs`.
 
 The standalone app and Storybook use [Writer UI](https://github.com/DopaMindLabs/writer-ui)
-for design tokens, buttons, inputs, chips, swatches, switch rows and icons. Import Lucide
-icons from `@dopamindlabs/writer-ui/icons` and `IconButton` from
-`@dopamindlabs/writer-ui/IconButton`. Add missing icons in Writer UI first. Pin its full
-Git commit in `devDependencies` and commit the updated lockfile. The embeddable
-package has no Writer UI dependency.
+for design tokens, buttons, fields, menus, file pickers, swatches and icons. Import
+drawings from `@dopamindlabs/writer-ui/icons` and type icon props with `IconSource`
+from `@dopamindlabs/writer-ui/Icon`. Use `IconButton` for tools and `ButtonBase`
+for controls with custom content such as canvas thumbnails. Add missing icons
+in Writer UI first. Pin its full Git commit in `devDependencies` and commit the
+updated lockfile. The embeddable package has no Writer UI dependency.
 
 Writer UI groups launcher artwork by platform under `@dopamindlabs/writer-ui/icons`.
-Vite and Storybook serve the `brush-` files from `web` without the prefix to keep
+Vite and Storybook serve the `pencil-` files from `web` without the prefix to keep
 installed icon URLs stable. Tauri uses the pencil artwork in `desktop`. Capacitor
-copies the resources from `android` and `ios` and uses `desktop/brush.png` for
+copies the resources from `android` and `ios` and uses `desktop/pencil.png` for
 the splash screen. Update the artwork in Writer UI and refresh the Git pin here.
 
 ## Coverage checks

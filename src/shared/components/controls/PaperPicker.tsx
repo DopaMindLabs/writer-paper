@@ -1,4 +1,5 @@
 import type { Paper } from '@dopamindlabs/writer-paper/drawing';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { paperPattern, paperStyles } from '@/shared/utils/paperPattern';
 
@@ -12,9 +13,8 @@ export interface PaperPickerProps {
 export const PaperPicker = ({ value, onChange, className }: PaperPickerProps) => (
   <div role="group" aria-label="Paper" className={cn('grid grid-cols-4 gap-2', className)}>
     {paperStyles.map(([style, label]) => (
-      <button
+      <ButtonBase
         key={style}
-        type="button"
         aria-pressed={style === value}
         onClick={() => { onChange(style); }}
         className={cn('caption text-left', style === value && 'font-medium text-ink')}
@@ -28,7 +28,7 @@ export const PaperPicker = ({ value, onChange, className }: PaperPickerProps) =>
           )}
         />
         {label}
-      </button>
+      </ButtonBase>
     ))}
   </div>
 );

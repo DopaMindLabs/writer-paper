@@ -42,7 +42,7 @@ These change what gets built. Each has a proposal, so work can start.
 | --- | --- |
 | Drawing engine, `src/core/engine/drawing` | Works, with tests. Section 6 names what each feature can use and what is missing |
 | Features, `src/features` | Each feature owns its components and logic. The editor and the Drawing app stories use the same bars, panels, windows and gallery tiles |
-| Shared controls, `src/shared/components` | Paper controls use Writer UI for buttons, inputs, chips, switch rows, swatches and icons |
+| Shared controls, `src/shared/components` | Paper uses Writer UI for buttons, fields, choices, file pickers, menu rows, chips, switches, swatches and icons. Paper owns the tool layouts, drawing previews and colour and size sliders |
 | Editor, `src/editor` | Connects the controls to pen and touch input, the active layer and the current frame. Settings stay on the device |
 | Parts to build, `src/app/storybook/screens/parts` | HTML references for parts still to build |
 | Screens, `src/app/storybook/screens/html` | All 128 screens as HTML |

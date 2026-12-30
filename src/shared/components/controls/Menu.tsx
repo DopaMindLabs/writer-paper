@@ -1,9 +1,10 @@
 import type { KeyboardEvent } from 'react';
-import type { LucideIcon } from '@dopamindlabs/writer-ui/icons';
+import type { IconSource } from '@dopamindlabs/writer-ui/Icon';
+import { MenuItem } from '@dopamindlabs/writer-ui/MenuItem';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 
 export interface MenuEntry<Label extends string = string> {
-  readonly icon: LucideIcon;
+  readonly icon: IconSource;
   readonly label: Label;
   readonly shortcut?: string;
 }
@@ -36,18 +37,17 @@ export const Menu = <Label extends string>({ label, groups, onSelect, current, c
   <div role="menu" tabIndex={-1} aria-label={label} onKeyDown={move} className={cn('py-1.5', className)}>
     {groups.filter((group) => group.length).map((group, index) => (
       <div role="group" key={group[0].label} className={index ? 'mt-1.5 border-t border-rule pt-1.5' : ''}>
-        {group.map(({ icon: Icon, label: name, shortcut }) => (
-          <button
+        {group.map(({ icon, label: name, shortcut }) => (
+          <MenuItem
             key={name}
-            type="button"
-            role="menuitem" aria-current={name===current || undefined}
-            onClick={() => { onSelect(name); }}
-            className={cn('list-row flex min-h-[max(30px,var(--hit))] w-full items-center gap-2.5 px-3.5 text-left text-ink-2 hover:bg-[var(--chosen)] hover:text-ink', name===current && 'chosen-row')}
-          >
-            <Icon aria-hidden="true" strokeWidth={1.5} className="size-[var(--glyph)]" />
-            <span className="flex-1">{name}</span>
-            {shortcut && <span aria-hidden="true" className="text-xs">{shortcut}</span>}
-          </button>
+            role="menuitem"
+            icon={icon}
+            label={name}
+            shortcut={shortcut && <span aria-hidden="true">{shortcut}</span>}
+            aria-current={name === current || undefined}
+            onClick={() => onSelect(name)}
+            className={cn('min-h-[max(30px,var(--hit))] py-0 [&_svg]:size-[var(--glyph)]', name === current && 'chosen-row')}
+          />
         ))}
       </div>
     ))}

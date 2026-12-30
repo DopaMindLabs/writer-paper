@@ -1,5 +1,7 @@
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import { ChevronRight, ChevronUp, Minus, Plus } from '@dopamindlabs/writer-ui/icons';
 import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
+import { Icon } from '@dopamindlabs/writer-ui/Icon';
 import { SwitchRow } from '@dopamindlabs/writer-ui/SwitchRow';
 import { allTools, configurableTools } from '@/editor/tools';
 import type { PreferenceSectionProps } from '@/features/settings/data/preferences';
@@ -16,11 +18,11 @@ export const ButtonSettings = ({ value, onChange, onLayouts }: ButtonSettingsPro
   const { tools } = value;
   const spare = configurableTools.filter((id) => !tools.includes(id));
   const row = (id: (typeof configurableTools)[number], action: 'add' | 'remove') => {
-    const { icon: Icon, label } = allTools[id];
+    const { icon, label } = allTools[id];
     const index = tools.indexOf(id);
     return (
       <li key={id} className="flex min-h-[max(34px,var(--hit))] items-center gap-2 text-ink">
-        <Icon aria-hidden="true" strokeWidth={1.5} className="size-4" />
+        <Icon icon={icon} size="md" />
         <span className="flex-1">{label}</span>
         {action === 'remove' && index > 0 && (
           <IconButton variant="tool" icon={ChevronUp} label={`Move ${label} earlier`} onClick={() => {
@@ -37,10 +39,10 @@ export const ButtonSettings = ({ value, onChange, onLayouts }: ButtonSettingsPro
   return <>
     <div className="setting-group pt-2">
       <SettingRow label="Layout">
-        <button type="button" onClick={onLayouts} aria-label={`Layout, ${value.layout}`}
+        <ButtonBase onClick={onLayouts} aria-label={`Layout, ${value.layout}`}
           className="flex min-h-[var(--hit)] items-center gap-1.5">
-          {value.layout}<ChevronRight aria-hidden="true" strokeWidth={1.5} className="size-3.5 text-ink-3" />
-        </button>
+          {value.layout}<Icon icon={ChevronRight} className="text-ink-3" />
+        </ButtonBase>
       </SettingRow>
       <HandSetting value={value} onChange={onChange} />
       <SwitchRow label="Hide while drawing" checked={value.hideWhileDrawing} onChange={(hideWhileDrawing) => { onChange({ hideWhileDrawing }); }} />

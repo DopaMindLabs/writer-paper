@@ -129,7 +129,9 @@ Writer and Paper use [Lucide](https://lucide.dev/icons) line icons. Import them
 from `@dopamindlabs/writer-ui/icons`. The table uses Lucide’s catalogue names,
 so `arrow-left` is the React export `ArrowLeft`. For icon-only tools, use
 `IconButton` from `@dopamindlabs/writer-ui/IconButton` with `variant="tool"` and
-an accessible `label`. Set `active` for toggle buttons.
+an accessible `label`. This also supplies the native hover title. Set `active`
+for toggle buttons and `aria-expanded` for buttons that open panels. Use
+`IconSource` from `@dopamindlabs/writer-ui/Icon` for props that accept a drawing.
 
 | Where | Icons |
 | --- | --- |
@@ -296,11 +298,15 @@ Each file in `src/app/storybook/screens/html` is one screen. They share `screens
 | In the HTML | React part |
 | --- | --- |
 | `.tk`, `.dark`, `.lg` | `Surface`, with `theme` and `touch` |
-| `.g`, chosen `.g.on` | `IconButton` |
-| `.pri`, `.sec` | `Action` |
+| `.g`, chosen `.g.on` | Writer UI’s `IconButton` with the tool variant |
+| `.pri`, `.sec` | `Action`, built with Writer UI’s `Button` |
+| Canvas and brush previews | Writer UI’s `ButtonBase` with a Paper preview |
+| Colour strip and quick menu colour | Writer UI’s `Swatch` |
+| Text fields and choices | Writer UI’s `TextField`, `Select` and `NativeSelect` |
+| Import and Choose picture | Writer UI’s `FileInputTrigger` |
 | `.chip` in a group | `Chips`, built with Writer UI’s `Chip` |
 | `.bar` | `.bar`, or `Toolbar`, `OptionBar`, `ZoomBar`, `ColourStrip` |
-| `.pop` as a menu | `Menu` |
+| `.pop` as a menu | `Menu` groups Writer UI’s `MenuItem` rows and handles arrow keys |
 | `.pop` as a window | `Modal`, `Window` |
 | `role="alert"`, `role="status"` | `Notice` with Try again, Dismiss or Undo |
 | `.pk` | `PaperPicker` |

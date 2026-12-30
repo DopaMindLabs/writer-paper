@@ -1,4 +1,6 @@
-import { Blocks, Folder, FolderPlus, Image, Plus, Settings, Tag, type LucideIcon } from '@dopamindlabs/writer-ui/icons';
+import { Blocks, Folder, FolderPlus, Image, Plus, Settings, Tag } from '@dopamindlabs/writer-ui/icons';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
+import { Icon, type IconSource } from '@dopamindlabs/writer-ui/Icon';
 import type { ReactNode } from 'react';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { SearchBox } from '@/shared/components/controls/SearchBox';
@@ -26,17 +28,19 @@ export interface GallerySidebarProps {
 /** The search box works right here. Results replace the canvases beside it, never a pop-up. */
 export const GallerySidebar = (props: GallerySidebarProps) => {
   const { albums, tags, canvases, elements, current, onOpen, query, onQuery, onAction, filters } = props;
-  const list = (icon: LucideIcon, items: readonly SidebarItem[]) => items.map(({ name, count }) => {
-    const Icon = icon;
-    return (
-      <button key={name} type="button" aria-current={name === current || undefined} onClick={() => { onOpen(name); }}
-        className={cn('list-row flex min-h-[max(32px,var(--hit))] w-full items-center gap-2.5 px-5 text-left text-ink-2',
-          name === current && 'chosen-row')}>
-        <Icon aria-hidden="true" strokeWidth={1.5} className="size-3.5" />
-        <span className="min-w-0 flex-1 truncate">{name}</span>{' '}<span className="caption">{count}</span>
-      </button>
-    );
-  });
+  const list = (icon: IconSource, items: readonly SidebarItem[]) => items.map(({ name, count }) => (
+    <ButtonBase
+      key={name}
+      aria-current={name === current || undefined}
+      onClick={() => onOpen(name)}
+      className={cn('list-row flex min-h-[max(32px,var(--hit))] w-full items-center gap-2.5 px-5 text-left text-ink-2',
+        name === current && 'chosen-row')}
+    >
+      <Icon icon={icon} />
+      <span className="min-w-0 flex-1 truncate">{name}</span>{' '}
+      <span className="caption">{count}</span>
+    </ButtonBase>
+  ));
   return (
     <nav aria-label="Gallery" className="flex h-full w-56 flex-col border-r border-rule bg-paper-2">
       <p className="title px-5 pt-5 pb-4 text-2xl leading-8">Paper</p>

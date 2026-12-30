@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { brush, type BrushPreset } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { Sections } from '@/shared/components/controls/Sections';
 import { Slider } from '@/shared/components/controls/Slider';
 import { brushesIn, brushLabel, brushSets, type BrushSet } from '@/features/brushes/data/brushCatalogue';
@@ -60,9 +61,9 @@ export const BrushesPanel = ({ value, onChange, onEdit, stroke, onStroke, narrow
         <div className="flex items-center px-4 pt-2">
           {query === null
             ? <h3 className="title flex-1 text-[17px]">{set}</h3>
-            : <input
+            : <TextField variant="bare"
                 type="search" autoFocus aria-label="Search brushes" placeholder="Search brushes" value={query}
-                onChange={(event) => { search(event.currentTarget.value); }}
+                onValueChange={search}
                 className="h-[var(--hit)] min-w-0 flex-1"
               />}
           <IconButton variant="tool" icon={Search} label="Find a brush" active={query !== null}
