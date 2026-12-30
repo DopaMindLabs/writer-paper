@@ -80,8 +80,8 @@ Checked on 23 December 2026 against `feat/complete-paper` at `4a608b7`. The main
 
 **To match Writer.**
 
-- White buttons get a black outline and only sit beside a black one. In the app the outline is grey.
-- A word button that stands alone is underlined, with no box: Try again and Undo in a notice, Arrange buttons, New palette, Empty bin and the choices on the first screen.
+- Buttons with an icon and words get a black outline: Arrange buttons, New palette, Another. In the app the outline is grey.
+- Buttons with words only are underlined, with no box, also beside a black one: Share, Cancel, Show on canvas, Change buttons, Delete for good, Try again, Undo, Empty bin and the choices on the first screen.
 - Switches are 44 × 24 on touch screens. In the app they are 28 × 16 everywhere.
 - Rows in phone menus, lists and Settings are 16 px.
 - Phone sheets start with a grab handle.

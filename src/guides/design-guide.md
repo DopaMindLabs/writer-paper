@@ -107,7 +107,8 @@ The first drawing people see is a butterfly in pastel pink, white and blue, like
 - The last icon in a heading lines up with the right edge of what is below it.
 - A search box is a line with a `search` icon and the words, not a box.
 - A phone sheet starts with a grab handle, 36 × 4 in `#d4d4d4`.
-- Buttons come in three looks. One black button, filled with `--ink`, for the main action. A white one with a 1 px outline in `--ink`, only beside a black one. A word button that stands alone is underlined, with no box: Empty bin, Undo, Arrange buttons.
+- Buttons follow four rules. The main action is one black button, filled with `--ink`. Any other button with an icon and words has a 1 px outline in `--ink`: Arrange buttons, New palette. A button with words only is underlined, with no box, also beside a black one: Show on canvas, Empty bin, Undo. Underlined words never have an icon.
+- Leave 20 px between underlined words and a black button, and 10 px between an outlined one and a black one. The black one is always last.
 - An icon never has a box or an outline. An icon that sits on a picture gets a plain `--paper` ground so it stays readable.
 - Corners are square. Only switches, slider knobs and colour dots are round, and the top of a phone sheet has a 16 px corner.
 - Sliders lie flat, with their name on the left and their value on the right. On touch screens the slider is 44 px tall with a 14 × 30 handle.
@@ -197,7 +198,7 @@ There is one kind of notice: what happened in a few words, then one action in un
 A window opens over the drawing on a computer. On a tablet only quick questions do: Add picture, Focus, Tags, Save as element, Rename and Canvas size. On a phone those are sheets. Anything bigger is a page, below.
 
 - The X at the top right leaves without changing anything. There is no Cancel button and no Done button. Done is only for a mode on the canvas: a selection and Arrange buttons.
-- The foot has at most two buttons at the right: one black, one white.
+- The foot has at most two buttons at the right: one black, and one outlined or underlined before it.
 
 ### Pages
 
@@ -205,7 +206,7 @@ A window opens over the drawing on a computer. On a tablet only quick questions 
 
 - **Settings** has a column at the left with Back, the word Settings and the sections in three groups: Drawing, App and Your work. It is 240 px wide on a computer and 216 px on a tablet, on `--paper-2`. The section title sits at the top of the content, on a line.
 - Each setting is a row: its name at the left in weight 500, its control at the right, a thin line below. The last row of a group has no line. On a phone the name is 16 px, weight 400.
-- **Other pages:** the top row has a back arrow, then the title, then the actions at the right: at most one black and one white. There is no X, no foot and no drawing behind.
+- **Other pages:** the top row has a back arrow, then the title, then the actions at the right: at most one black, and one outlined or underlined before it. There is no X, no foot and no drawing behind.
 - Sections are a list at the left, 208 px wide, with rows 48 px high. The content sits in the middle, up to 720 px wide.
 - Text is 14 px. A box to type in is 16 px, because an iPad zooms the whole page in on anything smaller.
 - Held upright, the list stays and the content gets narrower: [R29](../screens/html/r29-tablet-settings-upright.html). A third column opens as its own page.
@@ -246,7 +247,7 @@ Paper and Writer are one family, so a person who knows one knows the other.
 | Fonts, greys, lines, square corners | Sections 2 to 4 |
 | Back, Full screen, options for one row, failure icon | `arrow-left`, `maximize-2`, `ellipsis-vertical`, `triangle-alert` in orange |
 | Settings | The same name, a full page, sections in groups at the left |
-| Buttons, switches, search | Black button, white one with a black outline beside it, underlined words when alone, 28 × 16 switch, search as a line |
+| Buttons, switches, search | Black button, a black outline for an icon with words, underlined for words only, 28 × 16 switch, search as a line |
 | Phone sheets and rows | Grab handle, 16 px rows |
 
 Different on purpose:
