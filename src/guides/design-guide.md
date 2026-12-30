@@ -111,7 +111,7 @@ The first drawing people see is a butterfly in pastel pink, white and blue, like
 - An icon never has a box or an outline. An icon that sits on a picture gets a plain `--paper` ground so it stays readable.
 - Corners are square. Only switches, slider knobs and colour dots are round, and the top of a phone sheet has a 16 px corner.
 - Sliders lie flat, with their name on the left and their value on the right. On touch screens the slider is 44 px tall with a 14 × 30 handle.
-- Lines are 1 px in `--rule`. Bars, tool menus and other floating panels have no line round them. Bars and tool menus have a soft shadow: `0 2px 14px rgb(17 17 17 / 13%)`. Other floating panels have `0 8px 28px rgb(17 17 17 / 9%), 0 1px 3px rgb(17 17 17 / 5%)`. **Proposed:** in high contrast they keep a 1 px line, because a shadow is too faint there.
+- Lines are 1 px in `--rule`. Bars, menus and windows that float have one round them. The exception is what a tool opens (its menu, the brush library and the colour panel): no line, and a soft shadow, `0 2px 14px rgb(17 17 17 / 13%)`. Other floating panels keep the line and have `0 8px 28px rgb(17 17 17 / 9%), 0 1px 3px rgb(17 17 17 / 5%)`. **Proposed:** in high contrast the tool menus get a 1 px line too, because a shadow is too faint there.
 
 ### Tool menus
 

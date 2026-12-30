@@ -141,8 +141,7 @@ a:hover {
   gap: 2px;
   padding: 4px;
   background: var(--paper);
-  border: 1px solid transparent;
-  box-shadow: 0 2px 14px rgb(17 17 17/0.13);
+  border: 1px solid var(--rule);
 }
 /* The tools and the menu of the chosen tool, joined as one box. */
 .tm {
@@ -154,17 +153,22 @@ a:hover {
 .tm .bar {
   position: static;
   transform: none;
-  box-shadow: none;
+  border-color: transparent;
   justify-content: flex-start;
 }
 /* Panel or menu that floats over the canvas. */
 .pop {
   background: var(--paper);
-  border: 1px solid transparent;
+  border: 1px solid var(--rule);
   box-shadow:
     0 8px 28px rgb(17 17 17/0.09),
     0 1px 3px rgb(17 17 17/0.05);
   box-sizing: border-box;
+}
+/* A panel opened from a tool. */
+.pop.tp {
+  border-color: transparent;
+  box-shadow: 0 2px 14px rgb(17 17 17/0.13);
 }
 /* Small caption. */
 .cap {
