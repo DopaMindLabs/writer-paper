@@ -27,7 +27,7 @@ export const StarterStrip = ({ value, onChange, onShuffle, onPicture, templates,
           onClick={() => { onChange(name); }}
           className={cn('caption w-[88px] flex-none text-left', name === value && 'font-medium text-ink')}
         >
-          <span className={cn('mb-1.5 block outline', name === value ? 'outline-2 outline-ink' : 'outline-rule')}>
+          <span className={cn('mb-1.5 block outline', name === value ? 'outline-ink' : 'outline-rule')}>
             <DrawingImage drawing={drawing} width={88} />
           </span>
           {name}

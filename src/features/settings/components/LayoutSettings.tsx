@@ -37,7 +37,7 @@ export const LayoutSettings = ({ value, onChange, chosenLayout, onChoose }: Layo
         const inUse = name === value.layout;
         return (
           <ButtonBase key={name} aria-pressed={chosenLayout === name} aria-current={inUse || undefined}
-            className="text-left text-ink-2 aria-pressed:font-medium aria-pressed:text-ink aria-pressed:[&>svg]:outline-2 aria-pressed:[&>svg]:outline-ink"
+            className="text-left text-ink-2 aria-pressed:font-medium aria-pressed:text-ink aria-pressed:[&>svg]:outline aria-pressed:[&>svg]:outline-ink"
             onClick={() => { onChoose(name); }}>
             {picture(name)}
             <span className="flex items-center justify-between">{name}

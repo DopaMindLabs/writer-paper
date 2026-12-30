@@ -49,7 +49,7 @@ export const AdjustPanel = ({ value, onChange, onApply, onCancel, className }: A
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="flex flex-col gap-2 p-4">
           {levels.map(([key, label, range]) => (
-            <Slider key={key} label={label} kind="middle" min={-100} max={100} format={signed}
+            <Slider key={key} label={label} track="centre" min={-100} max={100} format={signed}
               value={Math.round(((value[key] ?? 0) / range) * 100)}
               onChange={(next) => { onChange({ ...value, [key]: (next / 100) * range }); }} />
           ))}
@@ -58,7 +58,7 @@ export const AdjustPanel = ({ value, onChange, onApply, onCancel, className }: A
           <h3 className="caption">Colour balance</h3>
           <Chips label="Tones" options={toneNames} value={tone} onChange={choose} />
           {balance.map((label, index) => (
-            <Slider key={label} label={label} kind="middle" min={-100} max={100} format={signed}
+            <Slider key={label} label={label} track="centre" min={-100} max={100} format={signed}
               value={Math.round(mix[index] * 100)}
               onChange={(next) => {
                 onChange({ ...value, [tones[tone]]: mix.map((old, i) => (i === index ? next / 100 : old)) });

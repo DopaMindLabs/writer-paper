@@ -5,17 +5,17 @@ test('marks the selected canvas and palette colours with one outline', async ({p
   const {button,click,menu}=await workspace(page);
   await menu('New canvas');
   const white=button('White');
-  await expect(white).toHaveCSS('border-top-width','0px');
-  await expect(white).toHaveCSS('outline','rgb(17, 17, 17) solid 2px');
+  await expect(white).toHaveCSS('outline-width','1px');
+  await expect(white).toHaveCSS('outline-color','rgb(17, 17, 17)');
   await expect(white).toHaveCSS('outline-offset','0px');
   await page.emulateMedia({colorScheme:'dark'});
   await button('Black').click();
-  await expect(button('Black')).toHaveCSS('outline','rgb(245, 245, 245) solid 2px');
+  await expect(button('Black')).toHaveCSS('outline-width','1px');
+  await expect(button('Black')).toHaveCSS('outline-color','rgb(245, 245, 245)');
   await expect(white).toHaveCSS('outline-style','none');
   await page.keyboard.press('Escape');
   await click('Colour','Palettes','#e69f00');
-  await expect(button('#e69f00')).toHaveCSS('outline-width','2px');
-  await expect(button('#e69f00')).toHaveCSS('border-width','0px');
+  await expect(button('#e69f00')).toHaveCSS('outline-width','1px');
 });
 
 test('focuses text options with one underline', async ({page}) => {

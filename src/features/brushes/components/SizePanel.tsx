@@ -32,12 +32,13 @@ export const SizePanel = ({ preset, onChange, minimal }: SizePanelProps) => {
   const chosen = choices.find(name => pens[name] === preset.name);
   return (
     <div className="flex flex-col gap-1 p-4">
+      <h2 className="mb-1 font-medium">{minimal ? 'Pen' : 'Size and opacity'}</h2>
       {minimal && <Chips label="Pen" options={choices} value={chosen ?? []} className="mb-2 [&>button]:flex-1"
         onChange={name => onChange(brush(pens[name], {colour:preset.colour}))}/>}
       <DrawingImage drawing={drawing} width={328} label="Stroke at this size and opacity" />
-      <Slider label="Size" kind="taper" min={1} max={100} step={0.5}
+      <Slider label="Size" track="wedge" min={1} max={100} step={0.5}
         value={preset.width} format={n => n+' px'} onChange={width => onChange({...preset,width})}/>
-      <Slider label="Opacity" min={1} value={Math.round(preset.opacity*100)}
+      <Slider label="Opacity" track="opacity" colour={preset.colour} min={1} value={Math.round(preset.opacity*100)}
         format={n => n+'%'} onChange={n => onChange({...preset,opacity:n/100})}/>
     </div>
   );

@@ -11,7 +11,7 @@ const percent = (value: number) => `${value}%`;
 export const BrushShape = ({ preset, onChange }: BrushSectionProps) => <>
   <Chips label="Tip" options={tipNames} value={tipNames.filter((name) => tips[name] === preset.tip)}
     onChange={(name) => { onChange({ tip: tips[name] }); }} />
-  <Slider label="Size" kind="taper" min={1} step={0.5} value={preset.width} format={(n) => `${n} px`} onChange={(width) => { onChange({ width }); }} />
+  <Slider label="Size" track="wedge" min={1} step={0.5} value={preset.width} format={(n) => `${n} px`} onChange={(width) => { onChange({ width }); }} />
   {([['hardness', 'Hardness'], ['flow', 'Flow'], ['opacity', 'Opacity'], ['spacing', 'Spacing'], ['roundness', 'Roundness']] as const).map(([key, label]) => (
     <Slider key={key} label={label} min={key==='spacing'||key==='roundness'?1:0} max={key==='spacing'?400:100} value={Math.round(preset[key] * 100)} format={percent}
       onChange={(value) => { onChange({ [key]: value / 100 }); }} />

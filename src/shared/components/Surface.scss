@@ -3,8 +3,8 @@
 
 @import '@fontsource/geist/400.css';
 @import '@fontsource/geist/500.css';
-@import '@fontsource/geist/600.css';
 @import '@fontsource/source-serif-4/400.css';
+@import '@fontsource/source-serif-4/500.css';
 @import '@fontsource/caveat/400.css';
 
 /* The shared Tailwind colours are scoped here, so Button and Input follow the theme. */
@@ -14,11 +14,10 @@
   }
   --ink-3: light-dark(#{map.get(ui.$light, ink-3)}, #9a9a9a);
   --ink-4: var(--ink-3);
-  --edge: var(--ink-3);
   --chosen: light-dark(#{map.get(ui.$light, rule-s)}, #{map.get(ui.$dark, rule-s)});
   --warn: #{map.get(ui.$light, warning-base)};
   --desk: light-dark(#f4f4f4, #0a0a0a);
-  --thumb: 10px;
+  --tool-shadow: 0 2px 14px rgb(17 17 17 / 13%);
   --hit: 28px;
   --glyph: 16px;
   --control: 32px;
@@ -41,7 +40,7 @@
 @media(prefers-color-scheme:dark) {
   .paper-ui[data-theme='system'] .brush-preview { filter:invert(1); }
 }
-.paper-ui[data-touch] { --thumb: 14px; --hit: 44px; --glyph: 20px; --control: 44px; --header: 52px; }
+.paper-ui[data-touch] { --hit: 44px; --glyph: 20px; --control: 44px; --header: 52px; }
 
 .paper-ui svg.lucide { flex-shrink:0; }
 .paper-ui svg.lucide:not(.lucide-stroke-sample) { stroke-width:1.5; }
@@ -61,12 +60,12 @@
   .paper-ui :is(.writer-field-line, .writer-field-line > .writer-field):focus-visible { outline: none; }
 }
 .paper-ui .title { font-family: var(--serif); font-weight: 400; letter-spacing: -0.2px; }
+.paper-ui [aria-pressed='true'] .title { font-weight: 500; }
 .paper-ui :where(.caption) { font-size: 12px; line-height: 16px; color: var(--ink-3); }
 .paper-ui.float,
 .paper-ui .float {
   background: var(--paper);
   border: 1px solid var(--rule);
-  box-shadow: 0 8px 28px rgb(17 17 17 / 0.09), 0 1px 3px rgb(17 17 17 / 0.05);
 }
 @layer components {
 .paper-ui .bar {
@@ -89,39 +88,9 @@
 
 .paper-ui[data-phone] :is(.list-row, [role='menuitem'], .paper-search input) { font-size: 16px; line-height: 22px; }
 
-/* Range inputs keep native keyboard and touch behaviour. Tracks are drawn behind them. */
-.paper-ui input[type='range'] {
-  appearance: none;
-  display: block;
-  width: 100%;
-  height: 24px;
-  margin: 0;
-  background: transparent;
-  cursor: pointer;
-}
-.paper-ui[data-touch] input[type='range'] { height: 44px; }
-.paper-ui input[type='range']:disabled { cursor: default; }
-.paper-ui input[type='range']::-webkit-slider-thumb {
-  appearance: none;
-  width: 10px;
-  height: 20px;
-  background: var(--paper);
-  border: 1px solid var(--ink);
-  border-radius: 0;
-}
-.paper-ui input[type='range']::-moz-range-thumb {
-  box-sizing: border-box;
-  width: 10px;
-  height: 20px;
-  background: var(--paper);
-  border: 1px solid var(--ink);
-  border-radius: 0;
-}
-.paper-ui input[type='range']:focus-visible { outline: none; }
-.paper-ui input[type='range']:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ink); outline-offset: 2px; }
-.paper-ui input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--ink); outline-offset: 2px; }
-.paper-ui[data-touch] input[type='range']::-webkit-slider-thumb { width:14px; height:30px; }
-.paper-ui[data-touch] input[type='range']::-moz-range-thumb { width:14px; height:30px; }
+/* Writer UI's slider has no touch size. */
+.paper-ui[data-touch] .writer-slider-track { --writer-slider-thumb: 14px; height: 44px; }
+.paper-ui[data-touch] .writer-slider-thumb { height: 30px; }
 .paper-ui .chosen-row {
   background:var(--chosen); font-weight:500; color:var(--ink);
   box-shadow:inset 1px 0 var(--ink);
@@ -137,9 +106,18 @@
 .paper-ui[data-touch] header:has(.layer-tab) { padding-block:4px; }
 .paper-ui[data-touch] .layer-tab[aria-current]::after { bottom:-5px; }
 .paper-ui .paper-search input::-webkit-search-cancel-button { display:none; }
-.paper-ui .notice { font:13px/18px Geist,system-ui,sans-serif; }
-.paper-ui[data-touch] .notice { font-size:14px; }
-.paper-ui footer .notice { margin-right:auto; }
+/* Notices sit under the right end of the row that raised them. */
+.paper-ui .notice { width: auto; }
+.paper-ui[data-touch] .notice { font-size: 14px; }
+.paper-ui[data-touch] .notice button { min-height: 44px; }
+.paper-ui :is(header, .drawing) > .notice {
+  position: absolute; z-index: 3; top: calc(100% + 16px); right: 16px; width: 320px;
+}
+.paper-ui .drawing > .notice { top: 52px; }
+.paper-ui[data-phone] :is(header, .drawing) > .notice {
+  position: fixed; inset: auto 12px calc(var(--notice-bottom, 72px) + 12px + env(safe-area-inset-bottom)); width: auto;
+}
+.paper-ui footer .window-notice { margin-right: auto; }
 .paper-ui .paper-header {
   display:flex; height:var(--header); flex:none; align-items:center; gap:2px;
   padding:0 12px; border-bottom:1px solid var(--rule); background:var(--paper);
@@ -150,28 +128,15 @@
 .paper-ui[data-touch] .paper-header .title { margin-left:4px; }
 .paper-ui[data-touch] .paper-header .divider { margin-inline:6px; }
 .paper-ui[data-touch] .paper-header .title { font-size:17px; }
-.paper-ui .paper-header .notice {
-  position:absolute; left:50%; transform:translateX(-50%); max-width:calc(100% - 440px);
-}
-.paper-ui .paper-header:has(.notice) .title { max-width:150px; }
-.paper-ui[data-touch] .paper-header .notice { max-width:calc(100% - 600px); }
 .paper-ui .paper-header[data-minimal] {
   position:absolute; inset:env(safe-area-inset-top) env(safe-area-inset-right) auto env(safe-area-inset-left);
   z-index:1; border:0; background:none; pointer-events:none;
 }
-.paper-ui .paper-header[data-minimal] :is(button,.notice) { pointer-events:auto; background:var(--paper); }
-.paper-ui .paper-header[data-minimal] button[aria-pressed=true] { background:var(--ink); }
+.paper-ui .paper-header[data-minimal] :is(button,.notice) { pointer-events:auto; }
+.paper-ui .paper-header[data-minimal] > button { background:var(--paper); }
 .paper-ui:has(.paper-header) { container-type:inline-size; }
-@container (max-width:940px) {
-  .paper-ui[data-touch] .paper-header .notice, .paper-ui .paper-header .notice {
-    top:100%; transform:none; left:0; width:100%; max-width:none; justify-content:center;
-    background:var(--paper); padding:4px 8px; border-bottom:1px solid var(--rule); z-index:1;
-  }
-}
 @container (max-width:639px) {
   .paper-ui[data-touch] .paper-header .title { font-size:18px; }
-  .paper-ui[data-touch] .paper-header .notice { padding-inline:16px; }
-  .paper-ui .paper-header .notice button { margin-left:auto; }
 }
 /* The three main groups in More sit above extra commands from the editor. */
 .paper-ui .more-commands { max-height:calc(12 * max(30px, var(--hit)) + 38px); }

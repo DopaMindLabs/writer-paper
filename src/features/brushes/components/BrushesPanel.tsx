@@ -84,7 +84,7 @@ export const BrushesPanel = ({ value, onChange, onEdit, stroke, onStroke, narrow
           ))}
           <span className="divider" />
           <span className="caption px-1.5" aria-hidden="true">Steadiness</span>
-          <Slider bare label="Steadiness" value={stroke.steadiness} format={(n) => `${n}%`}
+          <Slider hideLabel label="Steadiness" value={stroke.steadiness} format={(n) => `${n}%`}
             disabled={stroke.mode !== 'steady'} className="mr-auto w-36 min-w-0 shrink"
             onChange={(steadiness) => { onStroke({ ...stroke, steadiness }); }} />
           <IconButton variant="tool" icon={Magnet} label="Snap angles" active={stroke.snapAngles}

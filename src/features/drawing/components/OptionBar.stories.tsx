@@ -18,7 +18,7 @@ type Story = StoryObj<typeof meta>;
 export const Eraser: Story = {
   args: {
     set: 'eraser', label: 'Eraser options', pressed: ['Hard edge'],
-    children: <Slider bare label="Hardness" value={90} onChange={fn()} className="w-24 px-2" />,
+    children: <Slider hideLabel label="Hardness" value={90} onChange={fn()} className="w-24 px-2" />,
   },
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Soft edge' }));
