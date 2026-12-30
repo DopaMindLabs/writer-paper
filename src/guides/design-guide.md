@@ -78,7 +78,9 @@ The first drawing people see is a butterfly in pastel pink, white and blue, like
 | Menu, list and Settings rows | Geist | 13 / 18 | 13 / 18, or 14 / 20 on a page | 16 / 22 |
 | Captions, chips, numbers | Geist | 12 / 16 | 12 / 16 | 12 / 16 |
 
-- Titles have weight 400. Geist is 400, or 500 for the chosen or main item.
+- Two weights only, the same as every app. 400: all titles, text, captions, and any row, tab or tile that isn't chosen. 500: buttons, the chosen row, tab or tile, and names of settings (400 on a phone).
+- Don't use 300, 600 or 700 in the app itself. To make something stand out, make it larger, set it in the serif, or make the text around it greyer.
+- Not covered: handwriting and number marks on a canvas, which are part of the drawing.
 - Handwriting on a canvas uses Caveat, at the size the drawing sets.
 - App text is never smaller than 12 px. Number marks on a picture are part of the drawing and can be.
 - Sentence case everywhere: "New canvas", not "New Canvas" or "NEW CANVAS".
