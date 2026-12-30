@@ -57,7 +57,7 @@ export class DrawingStage {
     overlay.destroyChildren();
     showView(overlay, view);
     for (const mark of ink.data)
-      if (!mark.hidden) overlay.add(markNode(mark, page.getNativeCanvasElement()));
+      if (!mark.hidden) overlay.add(markNode(mark, { backdrop: page.getNativeCanvasElement() }));
     if (selection) overlay.add(new Konva.Rect({ ...selection, ...outline }));
     if (lasso)
       overlay.add(new Konva.Line({ points: lasso.flatMap(({ x, y }) => [x, y]), ...outline }));

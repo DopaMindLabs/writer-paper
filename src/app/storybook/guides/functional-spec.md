@@ -43,7 +43,7 @@ These change what gets built. Each has a proposal, so work can start.
 | Drawing engine, `src/core/engine/drawing` | Works, with tests. Section 6 names what each feature can use and what is missing |
 | Features, `src/features` | Each feature owns its components and logic. The editor and the Drawing app stories use the same bars, panels, windows and gallery tiles |
 | Shared controls, `src/shared/components` | Paper controls use Writer UI for buttons, inputs, chips, switch rows, swatches and icons |
-| Editor, `src/editor` | Connects the controls to pen and touch input, the active layer and the current frame. Settings and the last starter stay on the device |
+| Editor, `src/editor` | Connects the controls to pen and touch input, the active layer and the current frame. Settings stay on the device |
 | Parts to build, `src/app/storybook/screens/parts` | HTML references for parts still to build |
 | Screens, `src/app/storybook/screens/html` | All 128 screens as HTML |
 | Standalone app, `src/app` | First open starts with an editable butterfly. Canvases are kept in one library on the device |
@@ -180,7 +180,7 @@ Screens: [X1](../screens/html/x1-first-open-draw-straight-away.html), [X2](../sc
 - The first time, the app opens on an illustrated butterfly and invites people to draw the other half. The left wings and body are editable. A pale guide mirrors the main shapes on the right and stays out of saves and exports. **Another drawing** cycles through sunset, moonlit and rose gardens. The guide changes with the scene. Only the one you draw on enters the gallery. The first stroke goes onto a separate ink layer. The prompt disappears without shifting the canvas.
 - Import in the first header opens a Paper JSON file. The other ways in are Blank canvas, Trace a picture, Scan a sketch and See a sample.
 - On tablets, Starters opens the choices for a blank page. On other devices the starter strip offers Blank, Squiggle, Blot, Other half, Circles, Picture and Template. Another one makes a new drawing of the same kind.
-- Settings says what a new canvas opens with. It starts as the last one used, and Nothing is a choice.
+- A new canvas has one empty Ink layer. Choosing a starter affects only the open canvas.
 - Circles opens a one-minute warm up. Another gives a new one. Only Keep it saves the canvas.
 - Templates are Figure four panels, Figure one wide, Graph axes, Timeline, Lecture notes, Concept map, Storyboard and Comic page, plus any saved by the person. The lines sit on their own locked layer and stay out of exports unless that switch is off.
 
@@ -233,7 +233,7 @@ Screens: [M](../screens/html/m-options-for-each-tool.html), [A](../screens/html/
 | Annotate | See 6.14 |
 
 - Tapping the tool in use opens its panel: Brush opens Brushes, Colour opens Colour.
-- Fill follows the connected area up to the smooth edge of the ink. Look at all layers samples the layers underneath and paints on the active layer.
+- Fill covers empty paper evenly and follows the connected area up to the smooth edge of the ink. Look at all layers samples visible ink on the current and lower layers of the same frame. Paper guides and neighbouring frames do not stop the fill.
 - Each tool remembers its last size, opacity and options.
 - Size and opacity is one button beside Colour. It shows a short stroke as thick as the tool in use.
 - Its panel shows a real stroke, then Size and Opacity as flat sliders. The stroke changes while a slider moves. The next stroke on the canvas uses the new values.
@@ -455,7 +455,7 @@ A page of its own on every device, with the sections in groups: Drawing (Canvas,
 
 | Page | Holds |
 | --- | --- |
-| Canvas | Paper for new canvases, what a new canvas opens with |
+| Canvas | Paper for new canvases |
 | Buttons | The bars, Quick menu, Layer menu and Layouts: 6.19 |
 | Pen and touch | Draw with the pen only, Show brush outline, and what each gesture does: two-finger tap, three-finger tap, touch and hold, pen double tap, pen button |
 | Appearance | **Proposed, not drawn:** Light, Dark or Match the device. Less movement |

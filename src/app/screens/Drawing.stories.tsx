@@ -251,6 +251,22 @@ export const Zoomed:Story={
   },
 };
 
+export const SolidFill: Story = {
+  render: () => {
+    const paper = newCanvas({ width: 720, height: 480, paper: { style: 'dots' } });
+    paper.frames[0].layers[0].marks.push(makeFill({ x: 360, y: 240 }, '#000000', { allLayers: true }));
+    return <StoryPages initial={[{ ...notes, title: 'Solid fill', paper }]}/>;
+  },
+  play: async ({ canvas, userEvent }) => {
+    const click = (name: string) => userEvent.click(canvas.getByRole('button', { name }));
+    await click('Layers');
+    await click('Hide Ink');
+    await click('Show Ink');
+    await click('Close');
+    await expect(canvas.getByLabelText('Drawing surface')).toBeVisible();
+  },
+};
+
 export const FilledInk: Story = {
   render: () => {
     const paper = newCanvas({ width: 720, height: 480 });

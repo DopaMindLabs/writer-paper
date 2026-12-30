@@ -1,14 +1,21 @@
 import { type Context, paintStyle, inPixels } from './canvas.js';
-import type { Fill } from './model.js';
+import type { Coord, Fill } from './model.js';
 
 const inside = 1, border = 2;
+
+export interface FillSource {
+  empty?: boolean;
+  backdrop?: HTMLCanvasElement;
+}
 
 function flood({ width, height, data }: ImageData, seed: number, tolerance: number) {
   const seen = new Uint8Array(width * height);
   const queue = new Int32Array(width * height);
   const colours = new Uint32Array(data.buffer);
+  const transparent = data[seed * 4 + 3] === 0;
   const matches = (i: number) => {
-    if (!tolerance) return colours[i] === colours[seed];
+    if (colours[i] === colours[seed] || (transparent && !data[i * 4 + 3])) return true;
+    if (!tolerance) return false;
     for (let c = 0; c < 4; c++)
       if (Math.abs(data[seed * 4 + c] - data[i * 4 + c]) > tolerance * 255) return false;
     return true;
@@ -96,24 +103,37 @@ function sampleLayers(ctx: Context, backdrop: HTMLCanvasElement, layer: ImageDat
   return sample;
 }
 
-export const floodFill = (ctx: Context, fill: Fill, backdrop: HTMLCanvasElement) => {
+function pixelIndex(ctx: Context, at: Coord) {
   const { width, height } = ctx.canvas;
-  const { x, y } = inPixels(ctx, fill.at);
-  if (x < 0 || y < 0 || x >= width || y >= height) return;
-  const seed = Math.floor(y) * width + Math.floor(x);
-  const layer = ctx.getImageData(0, 0, width, height);
-  const sample = fill.allLayers ? sampleLayers(ctx, backdrop, layer) : layer;
-  const region = flood(sample, seed, fill.tolerance);
-  const coverage = edgeCoverage(sample, region, seed);
+  const { x, y } = inPixels(ctx, at);
+  if (x < 0 || y < 0 || x >= width || y >= height) return -1;
+  return Math.floor(y) * width + Math.floor(x);
+}
 
-  // Cover the raster, but keep the drawing transform when painting the gradient.
+function cover(ctx: Context, fill: Fill) {
+  // Extend the path one pixel past the raster so fractional zoom cannot soften
+  // its edge. Restore drawing coordinates before applying a gradient.
   ctx.beginPath();
   ctx.save();
   ctx.resetTransform();
-  ctx.rect(0, 0, width, height);
+  ctx.rect(-1, -1, ctx.canvas.width + 2, ctx.canvas.height + 2);
   ctx.restore();
   ctx.fillStyle = paintStyle(ctx, fill.paint);
   ctx.fill();
+}
+
+export const floodFill = (ctx: Context, fill: Fill, source: FillSource) => {
+  const seed = pixelIndex(ctx, fill.at);
+  if (seed < 0) return;
+  const backdrop = fill.allLayers ? source.backdrop : undefined;
+  // An empty layer has no boundaries and needs no pixel readback.
+  if (source.empty && !backdrop) return cover(ctx, fill);
+  const { width, height } = ctx.canvas;
+  const layer = ctx.getImageData(0, 0, width, height);
+  const sample = backdrop ? sampleLayers(ctx, backdrop, layer) : layer;
+  const region = flood(sample, seed, fill.tolerance);
+  const coverage = edgeCoverage(sample, region, seed);
+  cover(ctx, fill);
   const output = ctx.getImageData(0, 0, width, height);
   const original = new Uint32Array(layer.data.buffer);
   const pixels = new Uint32Array(output.data.buffer);

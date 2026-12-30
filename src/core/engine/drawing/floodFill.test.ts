@@ -10,6 +10,44 @@ const line = drawStroke(
   brush('pen', { width: 4.5, colour: '#000000' }),
 );
 
+it.each(['blank', 'dots', 'grid', 'ruled'] as const)('fills every pixel on empty paper with style %s', (style) => {
+  const doc = newCanvas({ width: 24, height: 24, paper: { style, spacing: 8 } });
+  doc.frames[0].layers[0].marks.push(makeFill(at, '#000000', { allLayers: true }));
+  for (const options of [{ preview: true }, { includeGuides: true }, { transparent: true }, { scale: 1.2 }]) {
+    const image = renderDrawing(doc, options);
+    const { data } = context(image).getImageData(0, 0, image.width, image.height);
+    expect(data.every((byte, i) => byte === (i % 4 === 3 ? 255 : 0))).toBe(true);
+  }
+});
+
+it('keeps a fill within the page when the view extends past it', () => {
+  const doc = newCanvas({ width: 24, height: 24 });
+  doc.frames[0].layers[0].marks.push(makeFill(at, '#000000'));
+  const view = { x: -1, y: -1, width: 26, height: 26 };
+  const ctx = context(renderDrawing(doc, { view }));
+  expect([...ctx.getImageData(0, 1, 2, 1).data]).toEqual([0, 0, 0, 0, 0, 0, 0, 255]);
+  expect([...ctx.getImageData(24, 24, 2, 1).data]).toEqual([0, 0, 0, 255, 0, 0, 0, 0]);
+});
+
+it('stops at ink on a lower layer but ignores the paper dots behind it', () => {
+  const doc = newCanvas({ width: 24, height: 24, paper: { style: 'dots', spacing: 8 } });
+  const { layers } = doc.frames[0];
+  layers[0].marks.push(line);
+  layers.push(makeLayer('Colour', [makeFill(at, '#000000', { allLayers: true })]));
+  const ctx = context(renderDrawing(doc, { preview: true }));
+  expect([...ctx.getImageData(8, 8, 1, 1).data]).toEqual([0, 0, 0, 255]);
+  expect([...ctx.getImageData(20, 12, 1, 1).data]).toEqual([255, 255, 255, 255]);
+  expect(ctx.getImageData(16, 8, 1, 1).data[0]).toBeLessThan(255);
+});
+
+it('leaves empty ink clear when alpha is locked or the fill starts outside the canvas', () => {
+  const doc = newCanvas({ width: 24, height: 24, background: 'transparent' });
+  for (const fill of [{ ...makeFill(at, '#000000'), preserveAlpha: true }, makeFill({ x: -1, y: 8 }, '#000000')]) {
+    doc.frames[0].layers[0].marks = [fill];
+    expect(context(renderDrawing(doc)).getImageData(8, 8, 1, 1).data[3]).toBe(0);
+  }
+});
+
 it.each(['same layer', 'layer below', 'previous fill'])(
   'fills up to the black pen edge without a pale seam or spill (%s)',
   (placement) => {

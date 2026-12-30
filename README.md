@@ -22,7 +22,8 @@ and tags or import JSON. **Gallery options** includes a sample drawing and insta
   around the centre. **Fit canvas** brings the page back.
   Touch and hold or press the pen button for the quick menu. Choose **Move canvas**
   there or in **More** to pan with one pointer.
-  **Starters** offers templates and pictures on a blank page.
+  **New canvas** starts with one empty Ink layer. A starter, template or picture
+  you choose applies only to the current canvas.
 - Use the drawing tools for brush strokes, shapes, fills, selection and text.
   Open **More** for pictures, annotations, focus, settings and flipbooks.
   Phones put additional drawing tools in **More tools**.
@@ -315,7 +316,7 @@ Layers and marks paint in array order from back to front.
 | F1–F6 | Use `hex`, `rgb`, `cylindrical`, `fromCylindrical` and `harmony`. The cylindrical models use degrees and two unit values. Build palettes with `paletteFromPixels`, copy a preset from `palettes` or use `importPalette` and store it in `draft.palettes`. |
 | G, Y1–Y3 | Use `makeLayer`, `duplicateLayer`, `moveLayer`, `deleteLayer` and `updateGroup`. Layers carry names, labels, visibility, lock, opacity, blend, clipping and adjustment settings. `maskSelection` takes a polygon. `paint` and `addMarks` respect locks and capture alpha lock on new marks. `saveElement` copies chosen layers. Store the copy in the host library and use `placeElement` to insert a transformed copy. |
 | I, M | `select` returns mark indices for a lasso or similar colour, with add, subtract and invert modes. Pass the indices to `transform`, `editSelection` or `cropToSelection`. Use negative scale to flip, or a six-value canvas matrix to skew. Recompute indices after reordering or deleting objects. `eraseStrokes` removes whole strokes. Hard and soft eraser brushes remove pixels. |
-| M | `makeShape`, `shapeMarks`, `makeText` and `makeFill` produce marks for `addMarks`. Fill a connected area with a colour or linear or radial gradient. The all-layers option samples the current and underlying layers. `tidy: true` explicitly enables shape recognition for a gesture. Freehand input stays as drawn by default. |
+| M | `makeShape`, `shapeMarks`, `makeText` and `makeFill` produce marks for `addMarks`. Fill a connected area with a colour or linear or radial gradient. The all-layers option samples ink on the current and underlying layers in the same frame. Paper guides do not stop a fill. `tidy: true` explicitly enables shape recognition for a gesture. Freehand input stays as drawn by default. |
 | T1–T4, S4 | Decode a browser image Blob with `readPicture` from the export module, or supply `{width, height, data}` with RGBA bytes. `scanSketch` rectifies four source corners in order from top left clockwise, with optional cleaning and monochrome. `addPicture` creates an image, annotation or tracing layer. Put `annotate` marks and ink on a layer above it. |
 | H | Set `layer.adjust` for colour balance, HSL, brightness, contrast, blur, sharpen, greyscale and inversion. Apply to multiple layers in one edit. The export module provides `adjustSelection` and `rasteriseSelection` to replace chosen marks with a bitmap, plus `flatten` and `mergeDown`. These operations can be undone through the editor. |
 

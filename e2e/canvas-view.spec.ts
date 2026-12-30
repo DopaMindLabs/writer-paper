@@ -187,6 +187,52 @@ test.describe('High density drawing',()=>{
   });
 });
 
+test.describe('Bucket fill at fractional scale', () => {
+  test.use({viewport:{width:1250,height:804}, deviceScaleFactor:2});
+  test('fills a fresh canvas solid black even when canvas reads contain noise', async ({page}) => {
+    const {click, canvas, pixels, saved} = await workspace(page);
+    await click('Blot');
+    await saved();
+    await click('Gallery', 'New canvas', 'Create');
+    await saved();
+    const solid = (colour: number) => pixels.evaluate((el: HTMLCanvasElement, value) => {
+      const data = el.getContext('2d')?.getImageData(0, 0, el.width, el.height).data;
+      return data?.every((byte, i) => byte === (i % 4 === 3 ? 255 : value));
+    }, colour);
+    await expect.poll(() => solid(255)).toBe(true);
+    await click('Colour');
+    await page.getByLabel('Hex').fill('#000000');
+    await page.getByLabel('Hex').press('Enter');
+    await click('Close', 'Fill');
+    // Simulate a browser changing a few colour bits when reading transparent pixels.
+    await page.evaluate(() => {
+      const read = CanvasRenderingContext2D.prototype.getImageData;
+      CanvasRenderingContext2D.prototype.getImageData = function (...args) {
+        const image = read.apply(this, args);
+        for (let i = 4000; i < image.data.length; i += 40000) {
+          if (!image.data[i + 3]) image.data[i] ^= 1;
+        }
+        return image;
+      };
+    });
+    await canvas.click();
+    await saved();
+    await expect.poll(() => solid(0)).toBe(true);
+    await click('Undo');
+    await expect.poll(() => solid(255)).toBe(true);
+    await click('Redo');
+    await expect.poll(() => solid(0)).toBe(true);
+
+    // Re-run the flood on a layer with a mark but no visible ink.
+    await click('Undo', 'Eraser');
+    await canvas.click();
+    await click('Fill');
+    await canvas.click();
+    await saved();
+    await expect.poll(() => solid(0)).toBe(true);
+  });
+});
+
 test('keeps a bucket fill against black ink when zooming at the pointer', async ({page}) => {
   const {click, button, canvas, pixels, saved} = await workspace(page);
   const doc = newCanvas({width:960,height:640});

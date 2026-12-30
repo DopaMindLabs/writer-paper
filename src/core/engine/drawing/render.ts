@@ -3,7 +3,7 @@ import { check } from './PaperError.js';
 import { context, createCanvas, type Context } from './canvas.js';
 import { adjustImage } from './effects.js';
 import { guidesNode } from './guidesNode.js';
-import { LayerCache } from './LayerCache.js';
+import { LayerCache, samplesBackdrop } from './LayerCache.js';
 import { validateDrawing, type DrawingDocument, type Layer, type Mark } from './model.js';
 import { createSurface, paintSurface, type View } from './surface.js';
 
@@ -57,10 +57,7 @@ const applyMask = (ctx: Context, mask: NonNullable<Layer['mask']>, { x, y, scale
   ctx.fill();
 };
 
-const layerImage = (layer: Layer, marks: Mark[], scene: Scene) => {
-  const { view, cache, keep, sheet } = scene;
-  const backdrop = sheet.getNativeCanvasElement();
-  const ink = cache.paint(marks, { view, backdrop, keep });
+const layerImage = (layer: Layer, ink: HTMLCanvasElement, view: View) => {
   if (!layer.adjust && !layer.mask) return ink;
   // The cache keeps the plain ink, so effects go on a copy.
   const ctx = context(createCanvas(view.width, view.height));
@@ -79,29 +76,35 @@ const clipTo = (image: HTMLCanvasElement, below: HTMLCanvasElement) => {
 };
 
 const paintLayers = (scene: Scene, layers: Layer[], opacity: number) => {
-  const { sheet, options, collect } = scene;
+  const { sheet, options, collect, cache, view, keep } = scene;
+  const stack = layers.map((source, i) => ({
+    source,
+    marks: source.visible ? marksFor(source, i, options) : [],
+    // Exporting a layer on its own keeps its unclipped pixels.
+    clip: source.clip && selectedLayer(i - 1, options),
+  }));
+  // Sample only this frame's ink. Paper guides and onion skins must not stop a fill.
+  const lastFill = stack.findLastIndex(({ marks }, i) => i > 0 && marks.some(samplesBackdrop));
+  let backdrop: Konva.Layer | undefined;
   let below: HTMLCanvasElement | undefined;
-  for (const [i, source] of layers.entries()) {
-    // A layer exported without the one below has nothing to clip to, so it keeps its own pixels.
-    const clip = source.clip && selectedLayer(i - 1, options);
-    const marks = marksFor(source, i, options);
-    if (!source.visible || !marks.length) {
+  for (const [i, { source, marks, clip }] of stack.entries()) {
+    if (!marks.length || (clip && !below)) {
       below = undefined;
       continue;
     }
-    if (clip && !below) continue;
-    let image = layerImage(source, marks, scene);
+    const ink = cache.paint(marks, { view, keep, backdrop: backdrop?.getNativeCanvasElement() });
+    let image = layerImage(source, ink, view);
     collect?.(context(image), { ...source, clip });
     if (clip && below) image = clipTo(image, below);
-    paintSurface(sheet, [
-      new Konva.Image({
-        image,
-        opacity: opacity * source.opacity,
-        globalCompositeOperation: source.blend,
-      }),
-    ]);
+    const attrs = { image, opacity: source.opacity, globalCompositeOperation: source.blend };
+    paintSurface(sheet, [new Konva.Image({ ...attrs, opacity: opacity * source.opacity })]);
+    if (i < lastFill) {
+      backdrop ??= createSurface(view);
+      paintSurface(backdrop, [new Konva.Image(attrs)]);
+    }
     below = image;
   }
+  backdrop?.destroy();
 };
 
 const paintOnions = (scene: Scene, { frames }: DrawingDocument, index: number) => {
@@ -139,7 +142,11 @@ const viewOf = (doc: DrawingDocument, options: RenderOptions): View => {
 
 const createSheet = (doc: DrawingDocument, { x, y, scale, ...size }: View) => {
   const sheet = createSurface(size);
-  if (!doc.infinite)
+  // The raster rounds up at fractional zoom. Clipping it again at a fractional
+  // page edge would leave the last row or column partially transparent.
+  const outside = x < 0 || y < 0 || size.width > Math.ceil((doc.width - x) * scale) ||
+    size.height > Math.ceil((doc.height - y) * scale);
+  if (!doc.infinite && outside)
     sheet.clip({
       x: -x * scale,
       y: -y * scale,

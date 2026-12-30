@@ -2,7 +2,7 @@ import Konva from 'konva';
 import { context, fromBitmap } from './canvas.js';
 import { atPressure } from './dabs.js';
 import { adjustImage } from './effects.js';
-import { floodFill } from './floodFill.js';
+import { floodFill, type FillSource } from './floodFill.js';
 import type { BrushPreset, Mark, Paint, Picture, Shape, StrokeMark, TextMark } from './model.js';
 import { distance } from './precision.js';
 import { smoothPath, tracePath } from './smoothPath.js';
@@ -150,7 +150,7 @@ const strokeNode = (stroke: StrokeMark) => {
   });
 };
 
-const shapeFor = (mark: Mark, backdrop: HTMLCanvasElement) => {
+const shapeFor = (mark: Mark, source: FillSource) => {
   switch (mark.kind) {
     case 'stroke':
       return strokeNode(mark);
@@ -160,7 +160,7 @@ const shapeFor = (mark: Mark, backdrop: HTMLCanvasElement) => {
       return pictureNode(mark);
     case 'fill':
       return new Konva.Shape({
-        sceneFunc: (ctx) => floodFill(ctx._context, mark, backdrop),
+        sceneFunc: (ctx) => floodFill(ctx._context, mark, source),
       });
     default:
       return shapeNode(mark);
@@ -168,8 +168,8 @@ const shapeFor = (mark: Mark, backdrop: HTMLCanvasElement) => {
 };
 
 /** Builds the Konva node for a mark. Fills can sample the layers below through the backdrop. */
-export const markNode = (mark: Mark, backdrop: HTMLCanvasElement) => {
-  const node = shapeFor(mark, backdrop);
+export const markNode = (mark: Mark, source: FillSource) => {
+  const node = shapeFor(mark, source);
   if (mark.preserveAlpha) {
     node.globalCompositeOperation('source-atop');
     if (mark.kind === 'stroke' && mark.brush.tip === 'erase') node.visible(false);

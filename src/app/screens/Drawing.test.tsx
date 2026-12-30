@@ -726,10 +726,20 @@ it('samples palettes, edits colour channels and adjusts a chosen layer', () => {
   });
 });
 
+it('starts with empty ink even after choosing a blot on the previous canvas', () => {
+  const {save} = mount();
+  click('Blot');
+  expect(save.mock.lastCall?.[0].frames[0].layers[0].name).toBe('blot');
+  menu('New canvas');
+  click('Create');
+  expect(host.select.mock.lastCall?.[0].paper.frames).toEqual(newCanvas().frames);
+});
+
 it('stores drawing settings and applies custom dimensions without altering existing pages', async () => {
   const {save}=mount();
   menu('Settings');
-  click('Grid','Green lines','Squiggle');
+  expect(screen.queryByText('New canvas opens with')).toBeNull();
+  click('Grid','Green lines');
   slide('Spacing',39);
   slide('Strength',32);
   for (const name of ['Scale with the canvas','Snap to the lines','Show in exports']) toggle(name);

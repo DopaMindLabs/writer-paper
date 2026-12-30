@@ -13,12 +13,12 @@ interface Raster {
 }
 interface PaintOptions {
   view: View;
-  backdrop: HTMLCanvasElement;
+  backdrop?: HTMLCanvasElement;
   /** False while a gesture is in progress, so its marks are never kept. */
   keep: boolean;
 }
 
-const samplesBackdrop = (mark: Mark) => mark.kind === 'fill' && mark.allLayers;
+export const samplesBackdrop = (mark: Mark) => mark.kind === 'fill' && mark.allLayers;
 
 /** Keeps the pixels of each layer, so that a new stroke only paints itself. */
 export class LayerCache {
@@ -52,7 +52,7 @@ export class LayerCache {
     const added = marks.slice(raster?.marks.length ?? 0);
     paintSurface(
       surface,
-      added.map((mark) => markNode(mark, backdrop)),
+      added.map((mark, i) => markNode(mark, { backdrop, empty: !raster && i === 0 })),
     );
     if (keep && !marks.some(samplesBackdrop)) this.store({ marks, surface });
     return surface.getNativeCanvasElement();
