@@ -9,11 +9,11 @@ export default {
     options: { storySort: { order: [
       'Guides', ['Start here', 'Functional spec', 'Design guide', 'Drawing app', 'Interactions'],
       'Screens', [
-        'Canvas and tools', 'Gallery and search', 'Starting and paper', 'Brushes and colour', 'Layers and elements',
+        'Canvas and tools', 'Menu levels', 'Gallery and search', 'Gallery details and bin', 'Starting and paper', 'Brushes and colour', 'Layers and elements',
         'Trace and annotate', 'Flipbook', 'Focus', 'Buttons and layouts', 'Tablet', 'Phone', 'Later version',
       ],
       'Parts to build',
-      'Drawing app', ['Controls', 'Bars', 'Panels', 'Windows', 'Gallery'], 'Primitives', 'Sketchbook',
+      'Drawing app', ['Controls', 'Bars', 'Panels', 'Windows', 'Pages', 'Gallery'], 'Primitives', 'Sketchbook',
     ] } },
   },
   tags: ['autodocs'],

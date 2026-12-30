@@ -159,9 +159,6 @@ a:hover {
 .pop {
   background: var(--paper);
   border: 1px solid var(--rule);
-  box-shadow:
-    0 8px 28px rgb(17 17 17/0.09),
-    0 1px 3px rgb(17 17 17/0.05);
   box-sizing: border-box;
 }
 /* A panel opened from a tool. */

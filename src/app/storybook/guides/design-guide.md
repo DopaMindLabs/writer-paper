@@ -117,7 +117,7 @@ The first drawing people see is a butterfly in pastel pink, white and blue, like
 - An icon never has a box or an outline. An icon that sits on a picture gets a plain `--paper` ground so it stays readable.
 - Corners are square. Only switches, slider knobs and colour dots are round, and the top of a phone sheet has a 16 px corner.
 - Sliders lie flat, with their name on the left and their value on the right. On touch screens the slider is 44 px tall with a 14 × 30 handle.
-- Lines are 1 px in `--rule`. Bars, menus and windows that float have one round them. The exception is what a tool opens (its menu, the brush library and the colour panel): no line, and a soft shadow, `0 2px 14px rgb(17 17 17 / 13%)`. Other floating panels keep the line and have `0 8px 28px rgb(17 17 17 / 9%), 0 1px 3px rgb(17 17 17 / 5%)`. **Proposed:** in high contrast the tool menus get a 1 px line too, because a shadow is too faint there.
+- Lines are 1 px in `--rule`. Bars, menus and windows that float have one round them. The exception is what a tool opens (its menu, the brush library and the colour panel): no line, and a soft shadow, `0 2px 14px rgb(17 17 17 / 13%)`. Nothing else has a shadow. When the device forces its own high-contrast colours, shadows disappear, so the tool menus get the 1 px line back.
 
 ### Tool menus
 
@@ -138,7 +138,7 @@ Pressing a tool opens its menu. All six are on [M](../screens/html/m-menu-of-eac
 
 One button, not two sliders on the canvas. See [A2](../screens/html/a2-size-and-opacity.html), [R19](../screens/html/r19-tablet-size-and-opacity.html) and [S20](../screens/html/s20-phone-size-and-opacity.html).
 
-- The button sits next to Colour and shows a short stroke as thick as the brush. It is drawn in `--ink`, or in white when its panel is open.
+- The button sits next to Colour and shows a short stroke as thick as the brush. It is grey, and black when its panel is open.
 - The panel has three things: a real stroke in the current brush, colour, size and opacity, then Size, then Opacity.
 - Size goes from thin to thick along the slider. Opacity fades into the colour in use. Both show their value, in px and %.
 - It is a tool menu, with the same place, width and look. It has no close button.
@@ -190,6 +190,7 @@ for toggle buttons and `aria-expanded` for buttons that open panels. Use
 | Chosen tool, or an icon button that is on | Black icon, no fill |
 | Chosen chip, tick box | Black fill, white text or tick |
 | Chosen picture tile | 1 px black outline, and its name in weight 500 |
+| Chosen colour | 1 px black outline, with a 2 px gap in `--paper` |
 | Chosen row in a list | A 1 px black bar on the left edge, weight 500, and a fill: `--rule-s` on white, `--paper` on a grey side list |
 | Chosen tab | Main text, weight 500, and a 1 px black line that sits on the line of the panel. Tabs look the same in Layers, Colour and Brushes |
 | Switch on | `--ink` fill, `--paper` knob at the right |
@@ -329,20 +330,20 @@ Each file in `src/app/storybook/screens/html` is one screen. They share `screens
 | `.g`, chosen `.g.on` | Writer UI’s `IconButton` with the tool variant |
 | `.pri`, `.sec`, `.lnk` | `Action`, built with Writer UI’s `Button`. The underlined look, `.lnk`, is still to build |
 | Canvas and brush previews | Writer UI’s `ButtonBase` with a Paper preview |
-| Colour choices | Paper’s `Swatch` gives Writer UI’s `Swatch` one selection outline. The quick menu shows the current colour directly with Writer UI’s `Swatch` |
+| Colour choices and the quick menu’s current colour | Writer UI’s `Swatch` |
 | Text fields and choices | Writer UI’s `TextField`, `Select` and `NativeSelect` |
 | Import and Choose picture | Writer UI’s `FileInputTrigger` |
 | `.chip` in a group | `Chips`, built with Writer UI’s `Chip` |
 | `.bar` | `.bar`, or `Toolbar`, `OptionBar`, `ZoomBar`, `ColourStrip` |
 | `.pop` as a menu | `Menu` groups Writer UI’s `MenuItem` rows and handles arrow keys |
 | `.pop` as a window | `Modal`, `Window` |
-| `role="alert"`, `role="status"` | `Notice` with Try again, Dismiss or Undo |
+| `role="alert"`, `role="status"` | `Notice`, built with Writer UI’s `Toast`. `WindowNotice` is the line in the foot of a window |
 | `.pk` | `PaperPicker` |
 | `.st` | `StarterStrip` |
 | `.ttl`, `.t`, `.cap` | Text styles in section 3 |
 | `.sw`, `role="switch"` | `SwitchRow` from Writer UI |
 | `.srow`, `.sgrp` in Settings | `SettingRow` and `SettingGroup` |
-| `role="slider"`, range inputs | `Slider`, including the two controls in `SizePanel` |
+| `role="slider"`, range inputs | `Slider`, built with Writer UI’s `Slider`. Use the `wedge` track for sizes and `opacity` for opacity |
 
 1. Open the screen in Storybook, under Screens. The code panel names its HTML file.
 2. Look for the part under Drawing app. If it is there, use it. The functional spec lists where it still differs.
