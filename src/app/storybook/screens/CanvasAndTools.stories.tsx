@@ -17,4 +17,4 @@ export const Perspective: Story = { name: 'K · Perspective and rulers', args: {
 export const Symmetry: Story = { name: 'J · Symmetry', args: { screen: 'j-symmetry' } };
 export const FullScreen: Story = { name: 'P · Full screen, dark', args: { screen: 'p-full-screen-dark' } };
 export const InWriter: Story = { name: 'Q · Inside Writer', args: { screen: 'q-inside-writer' } };
-export const ToolOptions: Story = { name: 'M · Options for each tool', args: { screen: 'm-options-for-each-tool' } };
+export const ToolOptions: Story = { name: 'M · Menu of each tool', args: { screen: 'm-menu-of-each-tool' } };

@@ -2,7 +2,7 @@
 
 How the standalone Paper app looks and behaves, in numbers you can build from. What each feature does is in the [functional spec](./functional-spec.md).
 
-The 128 screens in `src/app/storybook/screens/html` are the visual reference.
+The 182 screens in `src/app/storybook/screens/html` are the visual reference.
 Compare them with **Drawing app** in Storybook to check individual React
 controls in `src/features`. **Sketchbook → Drawing** uses the same controls
 with the editor and an in-memory gallery. Make changes to the shared React
@@ -37,13 +37,13 @@ Give the drawing the strongest colours. Use quiet neutral controls with a clear 
 | Icons, captions | `--ink-3` | `text-ink-3` | `#737373` | `#9a9a9a` |
 | Body text | `--ink-2` | `text-ink-2` | `#404040` | `#c8c8c8` |
 | Main text, chosen button | `--ink` | `text-ink` | `#111111` | `#f5f5f5` |
-| Icon of a failure notice | `--warn` | `Surface.scss` | `#e65c00` | `#e65c00` |
+| Icon of a failure in a window | `--warn` | `Surface.scss` | `#e65c00` | `#e65c00` |
 
 - `src/shared/components/Surface.scss` uses Writer UI’s Sass maps for light and dark colours. The same rules apply in the app and Storybook. Keep Tailwind directives in `src/app/styles/index.css`.
 - The canvas starts white in both themes. Dark changes the app, never the drawing.
 - `--ink-3` on `--desk` falls just short of the contrast text needs. Put captions on `--paper`, or use `--ink-2`.
 - No brown or beige backgrounds.
-- Pictures, the welcome butterfly and colour swatches carry their own colours. The one other colour is the orange icon of a failure notice, the same as in Writer. There is no green for done.
+- Pictures, the welcome butterfly and colour swatches carry their own colours. The other colours are the red and blue of a notice, from the design system, and the orange icon of a failure in a window. There is no green for done.
 
 ### The welcome butterfly
 
@@ -80,7 +80,9 @@ The first drawing people see is a butterfly in pastel pink, white and blue, like
 | Menu, list and Settings rows | Geist | 13 / 18 | 13 / 18, or 14 / 20 on a page | 16 / 22 |
 | Captions, chips, numbers | Geist | 12 / 16 | 12 / 16 | 12 / 16 |
 
-- Titles have weight 400. Geist is 400, or 500 for the chosen or main item.
+- Two weights only, the same as every app. 400: all titles, text, captions, and any row, tab or tile that isn't chosen. 500: buttons, the chosen row, tab or tile, and names of settings (400 on a phone).
+- Don't use 300, 600 or 700 in the app itself. To make something stand out, make it larger, set it in the serif, or make the text around it greyer.
+- Not covered: handwriting and number marks on a canvas, which are part of the drawing.
 - Handwriting on a canvas uses Caveat, at the size the drawing sets.
 - App text is never smaller than 12 px. Number marks on a picture are part of the drawing and can be.
 - Sentence case everywhere: "New canvas", not "New Canvas" or "NEW CANVAS".
@@ -96,7 +98,7 @@ The first drawing people see is a butterfly in pastel pink, white and blue, like
 | Switch | 28 × 16 | 44 × 24 | 44 × 24 |
 | Top bar | 44 high | 52 high | 52 high |
 | Drawing tools | 38 high | 54 wide, as a column | 72 high, full width |
-| Layers, Elements | 288 wide | 328 wide | Elements in a sheet. Layers not drawn |
+| Layers, Elements | 288 wide | 328 wide | Layers above the tools, drawing in view. Elements in a sheet |
 | Colour | 328 × 480 | 400 × 522 | Sheet |
 | Brushes | 720 × 458 | 760 × 546 | Sheet |
 | Guides | 288 wide | 328 wide | Above the tools |
@@ -110,10 +112,27 @@ The first drawing people see is a butterfly in pastel pink, white and blue, like
 - A search box is a line with a `search` icon and the words, not a box.
 - A phone sheet starts with a grab handle, 36 × 4 in `#d4d4d4`.
 - On phones the drawing toolbar and stroke controls each draw a single divider at the top. The row touching that divider leaves its bottom edge open.
-- A white button has a 1 px outline in `--ink`. A black button is filled with it.
+- Buttons follow four rules. The main action is one black button, filled with `--ink`. Any other button with an icon and words has a 1 px outline in `--ink`: Arrange buttons, New palette. A button with words only is underlined, with no box, also beside a black one: Show on canvas, Empty bin, Undo. Underlined words never have an icon.
+- Leave 20 px between underlined words and a black button, and 10 px between an outlined one and a black one. The black one is always last.
+- An icon never has a box or an outline. An icon that sits on a picture gets a plain `--paper` ground so it stays readable.
 - Corners are square. Only switches, slider knobs and colour dots are round, and the top of a phone sheet has a 16 px corner.
 - Sliders lie flat, with their name on the left and their value on the right. On touch screens the slider is 44 px tall with a 14 × 30 handle.
-- Lines are 1 px in `--rule`. Bars have a line and no shadow. Floating tool pickers and windows have the same line and a soft shadow: `0 8px 28px rgb(17 17 17 / 9%), 0 1px 3px rgb(17 17 17 / 5%)`.
+- Lines are 1 px in `--rule`. Bars, menus and windows that float have one round them. The exception is what a tool opens (its menu, the brush library and the colour panel): no line, and a soft shadow, `0 2px 14px rgb(17 17 17 / 13%)`. Other floating panels keep the line and have `0 8px 28px rgb(17 17 17 / 9%), 0 1px 3px rgb(17 17 17 / 5%)`. **Proposed:** in high contrast the tool menus get a 1 px line too, because a shadow is too faint there.
+
+### Tool menus
+
+Pressing a tool opens its menu. All six are on [M](../screens/html/m-menu-of-each-tool.html).
+
+- The menu and the tools are one box with their outer edges in line. There is no gap and no line between them.
+- It opens from the tools towards the drawing: below ([O17](../screens/html/o17-diagrams-shapes-open.html)), to the right ([O18](../screens/html/o18-sketching-brush-open.html)), to the left ([O20](../screens/html/o20-painting-brush-open.html)) or above ([O21](../screens/html/o21-minimal-pen-open.html)). On a tablet it opens to the right ([R37](../screens/html/r37-tablet-diagrams-shapes-open.html)), on a phone above ([S42](../screens/html/s42-phone-diagrams-shapes-open.html)).
+- The tools never move when it opens.
+- Its name is at the top. Choices come first, in one column, each an icon with its name. Then switches, then sliders. 14 px of space separates the groups, not a line.
+- Black marks only the tool in use. A chosen row has a 1 px black line on its left edge, weight 500 and a `#f3f3f3` fill.
+- **Third level.** Settings that belong to one choice open under its row and close when another is chosen. They line up with its name, sit on `--paper-2`, and the black line runs down beside them. Settings that several choices share stay below the list. [O22](../screens/html/o22-settings-of-each-shape.html) shows it for each shape. It follows the nested row in the Design System, one level deep and no deeper.
+- A choice with nothing of its own opens nothing. Minimal never shows this level.
+- Beside the tools it is 240 px wide with a mouse and 288 px on a tablet. Above or below them it is as wide as the tools, and at least 240 px. Rows are 32 px high with a mouse and 44 px on touch.
+- Opacity fades from see-through, shown as small checks, to the colour in use. Every opacity bar looks like this, also for a layer and for the strength of a picture being traced. Those two have no single colour, so they fade to black.
+- Actions on something already selected, and the controls of a traced picture, stay a row of icons, because they are needed while drawing.
 
 ### Size and opacity
 
@@ -121,8 +140,8 @@ One button, not two sliders on the canvas. See [A2](../screens/html/a2-size-and-
 
 - The button sits next to Colour and shows a short stroke as thick as the brush. It is drawn in `--ink`, or in white when its panel is open.
 - The panel has three things: a real stroke in the current brush, colour, size and opacity, then Size, then Opacity.
-- Size goes from thin to thick along the slider. Opacity is a plain line. Both show their value, in px and %.
-- The panel is 288 px wide with a mouse, 328 px on a tablet and full width on a phone. It has no title and no close button.
+- Size goes from thin to thick along the slider. Opacity fades into the colour in use. Both show their value, in px and %.
+- It is a tool menu, with the same place, width and look. It has no close button.
 
 ## 5. Icons
 
@@ -140,15 +159,15 @@ for toggle buttons and `aria-expanded` for buttons that open panels. Use
 | Top bar, in this order | Back `arrow-left`, Guides `ruler`, Adjust `sliders-horizontal`, Layers `layers`, Full screen `maximize-2`, Export `share`, More `ellipsis` |
 | Full screen | Leave `minimize-2` |
 | Zoom | Out `minus`, In `plus`, Fit canvas `scan` |
-| Layers | Show `eye`, Hidden `eye-off`, Lock `lock`, Mask `eclipse`, Clip to layer below `corner-left-down`, New group `folder-plus`, Picture as layer `image-plus`, Colour label `palette`, Save as element `blocks`, options for one layer `ellipsis-vertical` |
+| Layers | Show `eye`, Hidden `eye-off`, Lock `lock`, Mask `eclipse`, Clip to layer below `corner-left-down`, New group `folder-plus`, Picture as layer `image-plus`, Colour label `palette`, Save as element `blocks`, Move `arrow-up-down`, Drag to move on touch `grip-vertical`, options for one layer `ellipsis-vertical` |
 | Tool options | Soft edge `circle-dashed`, Whole strokes `pen-line`, Ellipse `ellipse`, Keep square `proportions`, Look at all layers `layers`, Draw around an area `lasso`, Similar colour `wand` |
 | Brushes | Steady `spline`, Tidy shapes `shapes`, Edit brush `square-pen` |
 | Guides | Symmetry `asterisk`, One-point perspective `square-square`, French curve `line-squiggle` |
 | Annotate | Freehand `signature`, Label `tag`, Arrow `move-up-right`, Box `square`, Highlight `highlighter`, Scale bar `ruler-dimension-line` |
-| Gallery | Search `search`, one tag `tag`, choosing tags `tags`, Album `folder`, Favourite `star`, Select several `circle-check`, Sort `arrow-up-down`, Import `import`, Albums and tags on a phone `panel-left` |
+| Gallery | Search `search`, one tag `tag`, choosing tags `tags`, Album `folder`, Favourite `star`, Select several `circle-check`, Sort `arrow-up-down`, Import `import`, list `list`, pictures `layout-grid`, Quick view `eye`, Bin and Move to bin `trash-2`, Albums and tags on a phone `panel-left` |
 | More menu | Tags `tags`, Settings `settings`, Arrange buttons `move`, Focus `focus`, Time-lapse `clapperboard`, Flip view `carets-to-axis-dashed-vertical` |
 | Minimal | Pen `pen-tool`, Pencil `pencil`, Marker `highlighter` |
-| Notices | Failed `triangle-exclamation-point` |
+| Notices | Failed `x`, Undo `info`, failed in a window `triangle-exclamation-point` |
 
 - Size and opacity uses `StrokeSample` from the same icons entry point. Exclude it from the fixed Lucide stroke width so the preview follows the brush size from 1.5 to 8.5 on a 24 unit grid.
 - No words or letters in icons. The only ones left are Text, Bold, Italic, Underline and the 1 of Number, because the letter is what they do. The 1 is `NumberMark` in Writer UI.
@@ -168,10 +187,13 @@ for toggle buttons and `aria-expanded` for buttons that open panels. Use
 | --- | --- |
 | Normal | Grey icon, no box |
 | Pointer over | Icon turns black |
-| Chosen tool or choice | Black fill, white icon or text |
-| Chosen picture tile or colour swatch | One 2 px outline in `--ink` replaces the thin edge |
+| Chosen tool, or an icon button that is on | Black icon, no fill |
+| Chosen chip, tick box | Black fill, white text or tick |
+| Chosen picture tile | 1 px black outline, and its name in weight 500 |
 | Chosen row in a list | A 1 px black bar on the left edge, weight 500, and a fill: `--rule-s` on white, `--paper` on a grey side list |
 | Chosen tab | Main text, weight 500, and a 1 px black line that sits on the line of the panel. Tabs look the same in Layers, Colour and Brushes |
+| Switch on | `--ink` fill, `--paper` knob at the right |
+| Switch off | `--rule` fill, `--paper` knob at the left, no outline |
 | Keyboard focus | 2 px outline in `--ink`, 2 px away from the edge. Underlined fields use a single 2 px line in `--ink` across the full field, including the unit. Forced colours keep the outline |
 | Can't be used | Lighter, and its name still reads out |
 | Busy | The button keeps its size. Its words change, such as Saving… |
@@ -179,11 +201,17 @@ for toggle buttons and `aria-expanded` for buttons that open panels. Use
 
 ### Notices
 
-There is one kind of notice: what happened in a few words, then one white button. It is drawn five times, in [A3](../screens/html/a3-a-change-could-not-be-saved.html), [R23](../screens/html/r23-tablet-a-change-could-not-be-saved.html), [S22](../screens/html/s22-phone-a-change-could-not-be-saved.html), [U4](../screens/html/u4-canvas-deleted-with-a-way-back.html) and [N2](../screens/html/n2-export-not-enough-space.html).
+There is one kind of notice, the Toast from the Lorem ipsum design system. It looks like that system's inline banner: what happened in a few words, one underlined action under them, and a close button at the top right. It is drawn in [A3](../screens/html/a3-a-change-could-not-be-saved.html), [R23](../screens/html/r23-tablet-a-change-could-not-be-saved.html), [S22](../screens/html/s22-phone-a-change-could-not-be-saved.html) and [U4](../screens/html/u4-canvas-deleted-with-a-way-back.html). In a window, [N2](../screens/html/n2-export-not-enough-space.html), the message is a line in the foot and the action is the black button.
 
 - **When:** something failed, or something was deleted and can come back. Never for good news such as saved, copied or exported.
-- **Where:** the middle of the top row. On a phone, a row of its own below the top row. In a window, the left of the foot.
-- **Look:** text in `--ink` on the bar it sits in. No box, no shadow, nothing floating over the drawing. A failure starts with `triangle-exclamation-point` in `--warn`. The words say what failed, so the colour is never the only sign.
+- **Where:** top right, 16 px from the right and 16 px under the top row, left of an open side panel. On a phone, 12 px from each side, above the bottom bar or an open sheet.
+- **Look:** 320 px wide, tinted, 3 px left edge in the status colour, no other border and no shadow. Title 13 px weight 500, words 13.5 px serif, action 12 px. On touch, 14 px text and 44 px targets.
+
+| Notice | Icon | Background | Edge and icon | Text |
+|---|---|---|---|---|
+| Failed | `x` | `#fbebe7` | `#e11d2e` | `#a60321` |
+| Undo | `info` | `#e7ecf4` | `#1f86d6` | `#14568f` |
+
 - **How long:** a failure stays until it is put right. Undo stays for ten seconds. **Proposed**
 - **Screen readers:** `role="alert"` for a failure, `role="status"` for Undo.
 
@@ -192,7 +220,7 @@ There is one kind of notice: what happened in a few words, then one white button
 A window opens over the drawing on a computer. On a tablet only quick questions do: Add picture, Focus, Tags, Save as element, Rename and Canvas size. On a phone those are sheets. Anything bigger is a page, below.
 
 - The X at the top right leaves without changing anything. There is no Cancel button and no Done button. Done is only for a mode on the canvas: a selection and Arrange buttons.
-- The foot has at most two buttons at the right: one black, one white.
+- The foot has at most two buttons at the right: one black, and one outlined or underlined before it.
 
 ### Pages
 
@@ -200,7 +228,7 @@ A window opens over the drawing on a computer. On a tablet only quick questions 
 
 - **Settings** has a column at the left with Back, the word Settings and the sections in three groups: Drawing, App and Your work. It is 240 px wide on a computer and 216 px on a tablet, on `--paper-2`. The section title sits at the top of the content, on a line.
 - Each setting is a row: its name at the left in weight 500, its control at the right, a thin line below. The last row of a group has no line. On a phone the name is 16 px, weight 400.
-- **Other pages:** the top row has a back arrow, then the title, then the actions at the right: at most one black and one white. There is no X, no foot and no drawing behind.
+- **Other pages:** the top row has a back arrow, then the title, then the actions at the right: at most one black, and one outlined or underlined before it. There is no X, no foot and no drawing behind.
 - Sections are a list at the left, 208 px wide, with rows 48 px high. The content sits in the middle, up to 720 px wide.
 - Text is 14 px. A box to type in is 16 px, because an iPad zooms the whole page in on anything smaller.
 - Held upright, the list stays and the content gets narrower: [R29](../screens/html/r29-tablet-settings-upright.html). A third column opens as its own page.
@@ -225,8 +253,8 @@ An empty list says what it will hold and gives one button to start. An empty can
 - On tablets, the most used controls sit under one hand and never move from screen to screen.
 - The tool column starts at the same height on every tablet screen, Minimal and Focus included.
 - When a layout or mode hides the top row, the buttons that stay keep the exact place they have in it. Back is always top left, More or X always top right.
-- The top row reads Guides, Adjust, Layers, Full screen, Export, More. A narrow screen drops buttons but never changes the order. On a phone it is Guides, Layers, More, and the rest are icons at the top of the More menu.
-- A phone has two kinds of panel. Guides and Size and opacity sit right above the tools with no title, no X and no dimming, because the drawing has to stay in view: [S19](../screens/html/s19-phone-paper.html), [S20](../screens/html/s20-phone-size-and-opacity.html). Everything else that opens over the drawing is a sheet with a title, an X and the drawing dimmed behind it. Pages (section 6) replace the drawing.
+- The top row reads Guides, Adjust, Layers, Full screen, Export, More. A narrow screen drops buttons but never changes the order. On a phone it is Guides, Layers, More, and the rest are at the top of the More menu, each an icon with its name under it.
+- A phone has two kinds of panel. Guides and tool menus sit right above the tools with no X and no dimming, because the drawing has to stay in view: [S19](../screens/html/s19-phone-paper.html), [S20](../screens/html/s20-phone-size-and-opacity.html). Everything else that opens over the drawing is a sheet with a title, an X and the drawing dimmed behind it. Pages (section 6) replace the drawing.
 - Left hand swaps the sides. The top row stays. See [O9](../screens/html/o9-left-hand-sides-swapped.html).
 - Keep phone controls clear of the notch and the home bar.
 - Dark has the same layout. See [P](../screens/html/p-full-screen-dark.html).
@@ -241,7 +269,7 @@ Paper and Writer are one family, so a person who knows one knows the other.
 | Fonts, greys, lines, square corners | Sections 2 to 4 |
 | Back, Full screen, options for one row, failure icon | `arrow-left`, `maximize-2`, `ellipsis-vertical`, `triangle-exclamation-point` in orange |
 | Settings | The same name, a full page, sections in groups at the left |
-| Buttons, switches, search | White button with a black outline, 28 × 16 switch, search as a line |
+| Buttons, switches, search | Black button, a black outline for an icon with words, underlined for words only, 28 × 16 switch, search as a line |
 | Phone sheets and rows | Grab handle, 16 px rows |
 
 Different on purpose:
@@ -249,8 +277,7 @@ Different on purpose:
 - **Delete** keeps `trash` in menus. Writer shows an X there. In Paper an X beside it closes the panel.
 - **Saving** is silent. Writer's own header still says Saved in [Q](../screens/html/q-inside-writer.html).
 - **Windows** have an X and no Cancel button.
-- **Chosen picture tiles** have a 2 px outline, so a white tile stands out on white paper.
-- **Notices** sit in the top row, so nothing covers the drawing.
+- **Notices** float at the top right of the drawing and can be closed.
 
 ## 8. Movement
 
@@ -300,7 +327,7 @@ Each file in `src/app/storybook/screens/html` is one screen. They share `screens
 | --- | --- |
 | `.tk`, `.dark`, `.lg` | `Surface`, with `theme` and `touch` |
 | `.g`, chosen `.g.on` | Writer UI’s `IconButton` with the tool variant |
-| `.pri`, `.sec` | `Action`, built with Writer UI’s `Button` |
+| `.pri`, `.sec`, `.lnk` | `Action`, built with Writer UI’s `Button`. The underlined look, `.lnk`, is still to build |
 | Canvas and brush previews | Writer UI’s `ButtonBase` with a Paper preview |
 | Colour choices | Paper’s `Swatch` gives Writer UI’s `Swatch` one selection outline. The quick menu shows the current colour directly with Writer UI’s `Swatch` |
 | Text fields and choices | Writer UI’s `TextField`, `Select` and `NativeSelect` |

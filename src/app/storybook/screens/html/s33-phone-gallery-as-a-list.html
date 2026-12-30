@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>S33 · Phone, gallery as a list</title>
+    <link rel="stylesheet" href="./screens.css" />
+  </head>
+  <body>
+    <div class="tk touch phone" style="width: 390px; height: 844px">
+      <div class="gdk" style="position: relative; height: 100%">
+        <header
+          class="r lg"
+          style="
+            height: 52px;
+            padding: 0 6px;
+            box-sizing: border-box;
+            border-bottom: 1px solid var(--rule);
+            background: var(--paper);
+          "
+        >
+          <h1 class="ttl" style="font-size: 18px; margin-left: 10px">Paper</h1>
+          <span style="flex: 1"></span
+          ><a class="g" href="./s41-phone-albums-tags-and-bin.html" aria-label="Albums and tags" title="Albums and tags"
+            ><svg aria-hidden="true"><use href="#i-panel-left"></use></svg></a
+          ><button class="g" aria-label="Show as pictures" title="Show as pictures" style="display: inline-flex">
+            <svg aria-hidden="true"><use href="#i-layout-grid"></use></svg></button
+          ><button class="g" aria-label="More" title="More">
+            <svg aria-hidden="true"><use href="#i-ellipsis"></use></svg>
+          </button>
+        </header>
+        <div class="sc" style="position: absolute; top: 52px; left: 0; right: 0; bottom: 77px">
+          <div style="padding: 12px 16px 0">
+            <a
+              href="./s15-phone-search.html"
+              class="r"
+              style="
+                height: 44px;
+                gap: 10px;
+                border-bottom: 1px solid var(--rule);
+                color: var(--ink-3);
+                font-size: 16px;
+              "
+              ><svg width="18" height="18" aria-hidden="true"><use href="#i-search"></use></svg>Search</a
+            >
+          </div>
+          <div style="display: block; padding: 4px 16px 0">
+            <div role="listbox" aria-label="Canvases">
+              <div
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+                class="lr"
+                style="height: 72px; grid-template-columns: 72px minmax(0, 1fr)"
+              >
+                <span
+                  style="
+                    display: block;
+                    width: 72px;
+                    height: 48px;
+                    box-sizing: border-box;
+                    border: 1px solid var(--rule);
+                    overflow: hidden;
+                  "
+                  ><img
+                    src="../images/neuron.svg"
+                    alt=""
+                    style="display: block; width: 70px; height: 46px; object-fit: cover; background: #fff" /></span
+                ><span style="min-width: 0"
+                  ><span class="n" style="display: block">Pyramidal cell</span
+                  ><span class="cap" style="display: block">Today</span></span
+                >
+              </div>
+              <div
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+                class="lr"
+                style="height: 72px; grid-template-columns: 72px minmax(0, 1fr)"
+              >
+                <span
+                  style="
+                    display: block;
+                    width: 72px;
+                    height: 48px;
+                    box-sizing: border-box;
+                    border: 1px solid var(--rule);
+                    overflow: hidden;
+                  "
+                  ><img
+                    src="../images/micro.jpg"
+                    alt=""
+                    style="display: block; width: 70px; height: 46px; object-fit: cover; background: #fff" /></span
+                ><span style="min-width: 0"
+                  ><span class="n" style="display: block">Cortex slide</span
+                  ><span class="cap" style="display: block">Yesterday</span></span
+                >
+              </div>
+              <div
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+                class="lr"
+                style="height: 72px; grid-template-columns: 72px minmax(0, 1fr)"
+              >
+                <span
+                  style="
+                    display: block;
+                    width: 72px;
+                    height: 48px;
+                    box-sizing: border-box;
+                    border: 1px solid var(--rule);
+                    overflow: hidden;
+                  "
+                  ><img
+                    src="../images/street.svg"
+                    alt=""
+                    style="display: block; width: 70px; height: 46px; object-fit: cover; background: #fff" /></span
+                ><span style="min-width: 0"
+                  ><span class="n" style="display: block">Corner building</span
+                  ><span class="cap" style="display: block">Yesterday</span></span
+                >
+              </div>
+              <div
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+                class="lr"
+                style="height: 72px; grid-template-columns: 72px minmax(0, 1fr)"
+              >
+                <span
+                  style="
+                    display: block;
+                    width: 72px;
+                    height: 48px;
+                    box-sizing: border-box;
+                    border: 1px solid var(--rule);
+                    overflow: hidden;
+                  "
+                  ><img
+                    src="../images/jelly.svg"
+                    alt=""
+                    style="display: block; width: 70px; height: 46px; object-fit: cover; background: #fff" /></span
+                ><span style="min-width: 0"
+                  ><span class="n" style="display: block">Jellyfish</span
+                  ><span class="cap" style="display: block">18 Dec</span></span
+                >
+              </div>
+              <div
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+                class="lr"
+                style="height: 72px; grid-template-columns: 72px minmax(0, 1fr)"
+              >
+                <span
+                  style="
+                    display: block;
+                    width: 72px;
+                    height: 48px;
+                    box-sizing: border-box;
+                    border: 1px solid var(--rule);
+                    overflow: hidden;
+                  "
+                  ><img
+                    src="../images/mandala.svg"
+                    alt=""
+                    style="display: block; width: 70px; height: 46px; object-fit: cover; background: #fff" /></span
+                ><span style="min-width: 0"
+                  ><span class="n" style="display: block">Twelve-fold study</span
+                  ><span class="cap" style="display: block">16 Dec</span></span
+                >
+              </div>
+              <div
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+                class="lr"
+                style="height: 72px; grid-template-columns: 72px minmax(0, 1fr)"
+              >
+                <span
+                  style="
+                    display: block;
+                    width: 72px;
+                    height: 48px;
+                    box-sizing: border-box;
+                    border: 1px solid var(--rule);
+                    overflow: hidden;
+                  "
+                  ><img
+                    src="../images/bird.svg"
+                    alt=""
+                    style="display: block; width: 70px; height: 46px; object-fit: cover; background: #fff" /></span
+                ><span style="min-width: 0"
+                  ><span class="n" style="display: block">Bird in flight</span
+                  ><span class="cap" style="display: block">14 Dec</span></span
+                >
+              </div>
+              <div
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+                class="lr"
+                style="height: 72px; grid-template-columns: 72px minmax(0, 1fr)"
+              >
+                <span
+                  style="
+                    display: block;
+                    width: 72px;
+                    height: 48px;
+                    box-sizing: border-box;
+                    border: 1px solid var(--rule);
+                    overflow: hidden;
+                  "
+                  ><img
+                    src="../images/stack-cut.svg"
+                    alt=""
+                    style="display: block; width: 70px; height: 46px; object-fit: cover; background: #fff" /></span
+                ><span style="min-width: 0"
+                  ><span class="n" style="display: block">Cell in slices</span
+                  ><span class="cap" style="display: block">12 Dec</span></span
+                >
+              </div>
+              <div
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+                class="lr"
+                style="height: 72px; grid-template-columns: 72px minmax(0, 1fr)"
+              >
+                <span
+                  style="
+                    display: block;
+                    width: 72px;
+                    height: 48px;
+                    box-sizing: border-box;
+                    border: 1px solid var(--rule);
+                    overflow: hidden;
+                  "
+                  ><img
+                    src="../images/hills.svg"
+                    alt=""
+                    style="display: block; width: 70px; height: 46px; object-fit: cover; background: #fff" /></span
+                ><span style="min-width: 0"
+                  ><span class="n" style="display: block">Hills at dusk</span
+                  ><span class="cap" style="display: block">11 Dec</span></span
+                >
+              </div>
+              <div
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+                class="lr"
+                style="height: 72px; grid-template-columns: 72px minmax(0, 1fr)"
+              >
+                <span
+                  style="
+                    display: block;
+                    width: 72px;
+                    height: 48px;
+                    box-sizing: border-box;
+                    border: 1px solid var(--rule);
+                    overflow: hidden;
+                  "
+                  ><img
+                    src="../images/fern.svg"
+                    alt=""
+                    style="display: block; width: 70px; height: 46px; object-fit: cover; background: #fff" /></span
+                ><span style="min-width: 0"
+                  ><span class="n" style="display: block">Fern, field sketch</span
+                  ><span class="cap" style="display: block">9 Dec</span></span
+                >
+              </div>
+              <div
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+                class="lr"
+                style="height: 72px; grid-template-columns: 72px minmax(0, 1fr)"
+              >
+                <span
+                  style="
+                    display: block;
+                    width: 72px;
+                    height: 48px;
+                    box-sizing: border-box;
+                    border: 1px solid var(--rule);
+                    overflow: hidden;
+                  "
+                  ><img
+                    src="../images/mug.svg"
+                    alt=""
+                    style="display: block; width: 70px; height: 46px; object-fit: cover; background: #fff" /></span
+                ><span style="min-width: 0"
+                  ><span class="n" style="display: block">Mug, scanned</span
+                  ><span class="cap" style="display: block">2 Dec</span></span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="r"
+          style="
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 12px 16px 20px;
+            gap: 10px;
+            background: var(--paper);
+            border-top: 1px solid var(--rule);
+          "
+        >
+          <a class="pri" href="./s2-phone-drawing.html" style="height: 44px; flex: 1"
+            ><svg width="16" height="16" aria-hidden="true"><use href="#i-plus"></use></svg>New canvas</a
+          ><span class="lg" style="display: flex; margin-right: -12px"
+            ><a class="g" href="./s4-phone-scan-a-sketch.html" aria-label="Scan a sketch" title="Scan a sketch"
+              ><svg aria-hidden="true"><use href="#i-scan-line"></use></svg></a
+          ></span>
+        </div>
+      </div>
+    </div>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol
+          id="i-ellipsis"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="1"></circle>
+          <circle cx="19" cy="12" r="1"></circle>
+          <circle cx="5" cy="12" r="1"></circle>
+        </symbol>
+        <symbol
+          id="i-layout-grid"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+          <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+          <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+          <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+        </symbol>
+        <symbol
+          id="i-panel-left"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M9 3v18"></path>
+        </symbol>
+        <symbol
+          id="i-plus"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 12h14"></path>
+          <path d="M12 5v14"></path>
+        </symbol>
+        <symbol
+          id="i-scan-line"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+          <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+          <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+          <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+          <path d="M7 12h10"></path>
+        </symbol>
+        <symbol
+          id="i-search"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m21 21-4.34-4.34"></path>
+          <circle cx="11" cy="11" r="8"></circle>
+        </symbol>
+      </defs>
+    </svg>
+  </body>
+</html>

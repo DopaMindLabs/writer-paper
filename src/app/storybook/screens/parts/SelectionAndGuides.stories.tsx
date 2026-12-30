@@ -10,7 +10,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const ToolOptions: Story = {
-  name: 'Options for each tool', args: { screen: 'm-options-for-each-tool' },
+  name: 'Menu of each tool', args: { screen: 'm-menu-of-each-tool' },
   parameters: { docs: { description: { story: 'The full set. Point by point, Line by points, Keep square, Distort, Fill a drawn area and Turn into drawing are not in the bars already built.' } } },
 };
 export const SelectionHandles: Story = {
