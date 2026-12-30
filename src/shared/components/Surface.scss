@@ -45,25 +45,6 @@
 .paper-ui svg.lucide:not(.lucide-stroke-sample) { stroke-width:1.5; }
 .paper-ui :is(button, select, a, summary):not(:disabled) { cursor: pointer; }
 .paper-ui .writer-tool-button:disabled { pointer-events: auto; }
-.paper-ui .tool-label {
-  position: fixed;
-  inset: auto;
-  z-index: 100;
-  margin: 0;
-  padding: 5px 8px;
-  width: max-content;
-  max-width: min(32ch, 100vw - 12px);
-  border: 0;
-  background: var(--ink);
-  color: var(--paper);
-  font: 500 12px/16px var(--font-sans);
-  overflow: visible;
-  overflow-wrap: anywhere;
-  text-align: left;
-  pointer-events: auto;
-}
-/* Bridge the gap so the pointer can move onto the label. */
-.paper-ui .tool-label::after { content: ''; position: absolute; inset: -6px; }
 .paper-ui :is(button, select, a, input:not([type='range'])):focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;

@@ -17,6 +17,7 @@ export const ZoomBar = ({ zoom, onZoom, onFit, className }: ZoomBarProps) => (
     <button
       type="button"
       className="caption h-[var(--hit)] w-[42px]"
+      title="Back to 100%"
       aria-label={`${Math.round(zoom * 100)}%, back to 100%`}
       onClick={() => onZoom(1)}
     >

@@ -1,39 +1,13 @@
 import { expect, test } from './test';
 import { workspace } from './workspace';
 
-test('labels tools after two seconds of hover and immediately on keyboard focus', async ({page}) => {
-  const {button,click}=await workspace(page);
-  const tip=page.getByRole('tooltip');
-  await page.clock.install({time:new Date('2026-01-01T10:00:00Z')});
-  await page.clock.pauseAt(new Date('2026-01-01T10:00:01Z'));
-  await button('Brush').hover();
-  await page.clock.fastForward(1999);
-  await expect(tip).toHaveCount(0);
-  await page.clock.fastForward(1);
-  await expect(tip).toHaveText('Brush');
-  await tip.hover();
-  await expect(tip).toBeVisible();
-  for (const name of ['Undo','Zoom in']) {
+test('keeps native tool titles on hover', async ({page}) => {
+  const {button}=await workspace(page);
+  for (const name of ['Brush','Undo','Zoom in']) {
     await button(name).hover();
-    await expect(tip).toHaveCount(0);
-    await page.clock.fastForward(2000);
-    await expect(tip).toHaveText(name);
-    await expect(tip).toBeInViewport({ratio:1});
+    await expect(button(name)).toHaveAttribute('title',name);
   }
-  await button('Brush').focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(tip).toHaveText('Eraser');
-  await page.keyboard.press('Escape');
-  await expect(tip).toHaveCount(0);
-  await expect(button('Eraser')).toBeFocused();
-  await click('Gallery');
-  await button('Sort').hover();
-  await page.clock.fastForward(2000);
-  await expect(tip).toHaveText('Sort');
-  await expect(tip).toBeInViewport({ratio:1});
-  await page.keyboard.press('Escape');
-  await expect(tip).toHaveCount(0);
-  await expect(button('Sort')).toBeVisible();
+  await expect(button('Undo')).toBeDisabled();
 });
 
 test('keeps desktop controls below the page and the drawing still during the first stroke', async ({page}) => {
