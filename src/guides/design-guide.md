@@ -37,12 +37,12 @@ Give the drawing the strongest colours. Use quiet neutral controls with a clear 
 | Icons, captions | `--ink-3` | `text-ink-3` | `#737373` | `#9a9a9a` |
 | Body text | `--ink-2` | `text-ink-2` | `#404040` | `#c8c8c8` |
 | Main text, chosen button | `--ink` | `text-ink` | `#111111` | `#f5f5f5` |
-| Icon of a failure notice | `--warn` | To add | `#e65c00` | `#e65c00` |
+| Icon of a failure in a window | `--warn` | To add | `#e65c00` | `#e65c00` |
 
 - The canvas starts white in both themes. Dark changes the app, never the drawing.
 - `--ink-3` on `--desk` falls just short of the contrast text needs. Put captions on `--paper`, or use `--ink-2`.
 - No brown or beige backgrounds.
-- Pictures, the welcome butterfly and colour swatches carry their own colours. The one other colour is the orange icon of a failure notice, the same as in Writer. There is no green for done.
+- Pictures, the welcome butterfly and colour swatches carry their own colours. The other colours are the red and blue of a notice, from the design system, and the orange icon of a failure in a window. There is no green for done.
 
 ### The welcome butterfly
 
@@ -158,7 +158,7 @@ One button, not two sliders on the canvas. See [A2](../screens/html/a2-size-and-
 | Gallery | Search `search`, one tag `tag`, choosing tags `tags`, Album `folder`, Favourite `star`, Select several `circle-check`, Sort `arrow-up-down`, Import `import`, list `list`, pictures `layout-grid`, Quick view `eye`, Bin and Move to bin `trash-2`, Albums and tags on a phone `panel-left` |
 | More menu | Tags `tags`, Settings `settings`, Arrange buttons `move`, Focus `focus`, Time-lapse `clapperboard`, Flip view `flip-vertical-2` |
 | Minimal | Pen `pen-tool`, Pencil `pencil`, Marker `highlighter` |
-| Notices | Failed `triangle-alert` |
+| Notices | Failed `x`, Undo `info`, failed in a window `triangle-alert` |
 
 - Size and opacity has no Lucide icon. Draw the stroke from the panel's button in the HTML, with a line 1.5 to 8.5 wide on a 24 grid.
 - No words or letters in icons. The only ones left are Text, Bold, Italic, Underline and the 1 of Number, because the letter is what they do.
@@ -191,11 +191,17 @@ One button, not two sliders on the canvas. See [A2](../screens/html/a2-size-and-
 
 ### Notices
 
-There is one kind of notice: what happened in a few words, then one action in underlined words. It is drawn five times, in [A3](../screens/html/a3-a-change-could-not-be-saved.html), [R23](../screens/html/r23-tablet-a-change-could-not-be-saved.html), [S22](../screens/html/s22-phone-a-change-could-not-be-saved.html), [U4](../screens/html/u4-canvas-deleted-with-a-way-back.html) and [N2](../screens/html/n2-export-not-enough-space.html). In N2 the action is the black button of the window.
+There is one kind of notice, the Toast from the Lorem ipsum design system. It looks like that system's inline banner: what happened in a few words, one underlined action under them, and a close button at the top right. It is drawn in [A3](../screens/html/a3-a-change-could-not-be-saved.html), [R23](../screens/html/r23-tablet-a-change-could-not-be-saved.html), [S22](../screens/html/s22-phone-a-change-could-not-be-saved.html) and [U4](../screens/html/u4-canvas-deleted-with-a-way-back.html). In a window, [N2](../screens/html/n2-export-not-enough-space.html), the message is a line in the foot and the action is the black button.
 
-- **When:** something failed, or something moved to the bin and can come back. Never for good news such as saved, copied or exported.
-- **Where:** the middle of the top row. On a phone, a row of its own below the top row. In a window, the left of the foot.
-- **Look:** text in `--ink` on the bar it sits in. No box, no shadow, nothing floating over the drawing. A failure starts with `triangle-alert` in `--warn`. The words say what failed, so the colour is never the only sign.
+- **When:** something failed, or something was deleted and can come back. Never for good news such as saved, copied or exported.
+- **Where:** top right, 16 px from the right and 16 px under the top row, left of an open side panel. On a phone, 12 px from each side, above the bottom bar or an open sheet.
+- **Look:** 320 px wide, 1 px `--rule` border, 3 px left edge in the status colour, no shadow. Title 13 px weight 500, words 13.5 px serif, action 12 px. On touch, 14 px text and 44 px targets.
+
+| Notice | Icon | Background | Edge and icon | Text |
+|---|---|---|---|---|
+| Failed | `x` | `#fbebe7` | `#e11d2e` | `#a60321` |
+| Undo | `info` | `#e7ecf4` | `#1f86d6` | `#14568f` |
+
 - **How long:** a failure stays until it is put right. Undo stays for ten seconds. **Proposed**
 - **Screen readers:** `role="alert"` for a failure, `role="status"` for Undo.
 
@@ -261,7 +267,7 @@ Different on purpose:
 - **Delete** keeps `trash-2` in menus. Writer shows an X there. In Paper an X beside it closes the panel.
 - **Saving** is silent. Writer's own header still says Saved in [Q](../screens/html/q-inside-writer.html).
 - **Windows** have an X and no Cancel button.
-- **Notices** sit in the top row, so nothing covers the drawing.
+- **Notices** float at the top right of the drawing and can be closed.
 
 ## 8. Movement
 

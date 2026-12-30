@@ -94,7 +94,7 @@ Checked on 23 December 2026 against `feat/complete-paper` at `4a608b7`. The main
 | Top bar | Full screen, and leaving it | `expand`, `minimize` | `maximize-2`, `minimize-2`, as in Writer |
 | Layers | Options for one layer | `ellipsis` | `ellipsis-vertical`, as in Writer |
 | Layers | Mask | `circle-dashed`, the same as Soft edge | `eclipse` |
-| Notices | Failed | `circle-alert` | `triangle-alert` in orange, as in Writer |
+| Notices | Failed | `circle-alert` | `x` in red, as in the design system |
 | Gallery, More menu | Tags | `tag` | `tags`. One tag in the side list keeps `tag` |
 | More menu | Gallery | `images` | `layout-grid` |
 | Gallery | Starters | `layout-template`, the same as Layouts | No icon. The pictures say it |
@@ -141,7 +141,7 @@ One store on the device. Nothing leaves it unless the person exports or shares.
 
 - Save by itself. **Proposed:** within one second of the last change, and again when the app goes to the background.
 - Saving is silent. No Saved, no Saving…, no tick, on any screen. Screen [Q](../screens/html/q-inside-writer.html) shows Saved because that header belongs to Writer.
-- If a save fails, keep the drawing on screen and show a notice with Try again: [A3](../screens/html/a3-a-change-could-not-be-saved.html), [R23](../screens/html/r23-tablet-a-change-could-not-be-saved.html), [S22](../screens/html/s22-phone-a-change-could-not-be-saved.html). It stays until a save works. Export still works meanwhile. Never close a canvas that isn't saved.
+- If a save fails, keep the drawing on screen and show a notice with Try again: [A3](../screens/html/a3-a-change-could-not-be-saved.html), [R23](../screens/html/r23-tablet-a-change-could-not-be-saved.html), [S22](../screens/html/s22-phone-a-change-could-not-be-saved.html). It stays until a save works or it is closed. Export still works meanwhile. Never close a canvas that isn't saved.
 - An older save that finishes late must not replace a newer one.
 
 **Undo**
@@ -192,7 +192,7 @@ Bin: [AA6](../screens/html/aa6-bin.html), [AA7](../screens/html/aa7-empty-the-bi
 - Quick view shows the picture large over the list. Open it with Space, the eye on a row or picture under the pointer, or the picture in the details. Touch screens have the eye in the details only.
 - Arrow keys go to the previous and next canvas, in the list and in quick view. Swipe on touch screens. Space or Escape closes quick view and leaves the same canvas chosen.
 - Double-click, Enter or Open opens the canvas.
-- Move to bin takes a canvas out of the gallery, its album and its tags. The heading row says so, such as “Mug, scanned” moved to bin, with Undo for ten seconds. Delete or Backspace does the same.
+- Move to bin takes a canvas out of the gallery, its album and its tags. A notice says so, such as “Mug, scanned” moved to bin, with Undo for ten seconds. Delete or Backspace does the same.
 - The bin holds canvases and elements. It shows when each went in and how many days are left. Restore puts one back in its album or collection, with its tags. Delete for good asks first.
 - Things leave the bin after 30 days. Settings, Storage takes any whole number of days from 1. **Proposed:** if a lower number would clear something at once, ask first and say how many.
 - Empty bin asks first and says how many canvases and elements go for good. Afterwards the page says “Nothing in the bin”.
