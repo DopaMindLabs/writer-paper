@@ -45,7 +45,7 @@ These change what gets built. Each has a proposal, so work can start.
 | Shared React UI, `src/workspace` | The editor and the Drawing app stories use the same controls, bars, panels, windows and gallery tiles |
 | Editor, `src/editor` | Connects the controls to pen and touch input, the active layer and the current frame. Preferences and the last starter stay on the device |
 | Parts to build, `src/screens/parts` | HTML references for parts still to build |
-| Screens, `src/screens/html` | All 128 screens as HTML |
+| Screens, `src/screens/html` | All 149 screens as HTML |
 | Standalone app, `src/app` | First open starts with an editable butterfly. Drawing and handwriting documents share one local library. Existing handwriting stays editable in its original format |
 
 ### Running workflows
@@ -452,7 +452,6 @@ Screens: [O2](../screens/html/o2-settings-buttons.html), [O3](../screens/html/o3
 - Layouts is a page under Buttons in Settings. The More menu goes straight to it.
 - Arrange buttons does the same by dragging on the drawing screen. Phones use a list.
 - Settings can always be reached from the More menu. It can't be removed.
-- **Proposed:** a button that the layout leaves out shows as an icon at the top of the More menu, so nothing is lost.
 - Drawing hand mirrors any layout: the tools, zoom and side panels swap sides. The top row stays.
 - Ready-made layouts can't be overwritten. Changing one makes a copy when it is saved.
 
@@ -461,9 +460,25 @@ Screens: [O2](../screens/html/o2-settings-buttons.html), [O3](../screens/html/o3
 | Standard | Tools at the bottom, zoom bottom right |
 | Tracing | As Standard, ready for picture options above the tools |
 | Minimal | The page fills the window. One short bar at the bottom: Pen, Eraser, Colour, Undo. Back and More sit in the top corners |
-| Sketching | Tools in a column on the left, short top bar |
-| Painting | Brush, Smudge, Eraser, Fill, Pick colour, Select, Undo and Redo on the right, colour strip at the bottom |
-| Diagrams | Tools in a row under the top bar, colour strip at the bottom, zoom bottom right |
+| Sketching | Brush, Smudge, Eraser, Select, Colour, Size and opacity, Undo and Redo in a column on the left. Guides, Layers, Export and More at the top |
+| Painting | Brush, Smudge, Eraser, Fill, Pick colour, Select, Size and opacity, Undo and Redo on the right, colour strip at the bottom. Adjust, Layers, Export and More at the top |
+| Diagrams | Select, Shapes, Text, Elements, Fill, Brush, Eraser, Size and opacity, Undo and Redo in a row under the top bar, colour strip at the bottom, zoom bottom right |
+
+On a tablet the tools always sit in the left column.
+
+**Menu levels.** **Proposed.** [O11](../screens/html/o11-menu-levels-computer-and-tablet.html) lists every button for computers and tablets, [O12](../screens/html/o12-menu-levels-phone.html) for phones.
+
+1. **On screen.** The layout chooses these buttons.
+2. **Press a button.** It opens the same panel or options in every layout, beside wherever that button sits: [O18](../screens/html/o18-sketching-size-and-opacity-open.html), [O17](../screens/html/o17-diagrams-layout-in-use.html).
+3. **More.** Buttons the layout leaves out come first, as icons in their usual order. The rows below them never change: [O13](../screens/html/o13-minimal-more-menu.html), [O15](../screens/html/o15-sketching-more-menu.html), [O16](../screens/html/o16-painting-more-menu.html), [R35](../screens/html/r35-tablet-sketching-more-menu.html), [R36](../screens/html/r36-tablet-painting-more-menu.html), [S26](../screens/html/s26-phone-minimal-more-menu.html), [S28](../screens/html/s28-phone-sketching-more-menu.html), [S30](../screens/html/s30-phone-painting-more-menu.html).
+
+- A layout that leaves nothing out has no icons in More: Standard, Tracing and Diagrams on computers and tablets.
+- A tool picked from More joins the bar until another tool is chosen: [O19](../screens/html/o19-minimal-shapes-picked-from-more.html).
+- Without the zoom bar, More has Fit canvas on computers. Tablets and phones zoom with two fingers.
+- Smudge is also in Brushes and Pick colour in Colour, so they are never repeated as icons in More. Annotate appears once the canvas has a picture.
+- With a colour strip there is no Colour button. The last button on the strip opens Colour.
+- Phones have one step more. In Standard, Tracing and Diagrams, More tools on the bar holds the other drawing tools: [S32](../screens/html/s32-phone-diagrams-more-tools-open.html). Sketching and Painting put them in More: [S27](../screens/html/s27-phone-sketching-layout.html), [S29](../screens/html/s29-phone-painting-layout.html), [S31](../screens/html/s31-phone-diagrams-layout.html). Tablet Diagrams is [R37](../screens/html/r37-tablet-diagrams-layout-in-use.html).
+- Inside Writer, Minimal has the same four buttons: [Q2](../screens/html/q2-inside-writer-minimal.html). The page menu starts with Select, Redo, Fit writing, Choose photos, Take photo and Blank page as icons. Layouts and Open in Paper are rows below: [Q3](../screens/html/q3-inside-writer-minimal-more-menu.html).
 
 **Minimal**
 

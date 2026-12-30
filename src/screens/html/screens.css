@@ -372,3 +372,30 @@ a:hover {
 .pg [aria-haspopup='listbox'] {
   font-size: 14px !important;
 }
+/* Tables on the Menu levels screens. */
+.lv {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: clip;
+  width: 100%;
+  table-layout: fixed;
+}
+.lv th,
+.lv td {
+  padding: 0;
+  font-weight: 400;
+  text-align: center;
+  border-bottom: 1px solid var(--rule-s);
+  height: 34px;
+  vertical-align: middle;
+}
+.lv thead th {
+  padding-top: 1px;
+  vertical-align: bottom;
+  border-bottom-color: var(--rule);
+  padding-bottom: 8px;
+}
+.lv tbody tr:last-child th,
+.lv tbody tr:last-child td {
+  border-bottom: 0;
+}
