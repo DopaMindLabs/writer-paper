@@ -8,6 +8,6 @@ export type SettingSliderProps = Pick<SliderProps, 'label' | 'value' | 'onChange
 export const SettingSlider = (props: SettingSliderProps) => (
   <SettingRow label={props.label} disabled={props.disabled}>
     <span className="caption tabular-nums" aria-hidden="true">{props.format(props.value)}</span>
-    <Slider bare {...props} className="setting-slider" />
+    <Slider hideLabel {...props} className="setting-slider" />
   </SettingRow>
 );

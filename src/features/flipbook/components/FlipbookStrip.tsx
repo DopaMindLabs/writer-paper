@@ -60,7 +60,7 @@ export const FlipbookStrip = ({ drawing, frame, onFrame, onPreview, onEdit, onio
             <ButtonBase aria-label={`Frame ${index + 1}`} aria-current={index === frame || undefined}
               onClick={() => { play(null); onFrame(index); }} className="caption block w-full text-center">
               <span className={index === frame ? 'font-medium text-ink' : ''}>{index + 1}</span>
-              <span className={cn('mt-1 block outline', index === frame ? 'outline-2 outline-ink' : 'outline-rule')}>
+              <span className={cn('mt-1 block outline', index === frame ? 'outline-ink' : 'outline-rule')}>
                 <DrawingImage drawing={drawing} width={72} frame={index} className="h-12 object-contain" />
               </span>
             </ButtonBase>

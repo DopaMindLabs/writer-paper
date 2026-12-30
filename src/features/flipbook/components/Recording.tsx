@@ -5,7 +5,7 @@ import { Window } from '@/shared/components/controls/Window';
 import { SwitchRow } from '@dopamindlabs/writer-ui/SwitchRow';
 import { Action } from '@/shared/components/controls/Action';
 import { Chips } from '@/shared/components/controls/Chips';
-import { Notice } from '@/shared/components/controls/Notice';
+import { WindowNotice } from '@/shared/components/controls/WindowNotice';
 import { DrawingImage } from '@/shared/components/DrawingImage';
 import type { Workspace } from '@/editor/useWorkspace';
 
@@ -30,7 +30,7 @@ export const Recording = ({w}:{readonly w:Workspace}) => {
     finally { start(undefined); }
   };
   return <Window title="Time-lapse" onClose={w.close} footer={<>
-    {failed && <Notice message="Could not export video"/>}
+    {failed && <WindowNotice message="Could not export video"/>}
     {pending ? <Action onClick={()=>pending.abort()}>Stop export</Action> :
       <Action kind="primary" disabled={w.captures.length<2} onClick={run}>{failed?'Try again':'Export video'}</Action>}
   </>}>

@@ -19,7 +19,7 @@ export const BrushTile = ({ preset, selected, onSelect, onEdit, row }: BrushTile
   <div className={cn(
     'relative flex',
     row ? 'items-center border-b border-rule last:border-b-0' : 'items-end',
-    selected && (row ? 'chosen-row' : 'outline-2 outline-ink'),
+    selected && (row ? 'chosen-row' : 'outline outline-ink'),
   )}>
     <ButtonBase
       aria-pressed={selected}

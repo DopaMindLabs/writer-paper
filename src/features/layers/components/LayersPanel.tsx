@@ -82,7 +82,7 @@ export const LayersPanel = (props:LayersPanelProps) => {
           <IconButton variant="tool" icon={Lock} label="Lock layer" active={layer.locked}
             onClick={() => { change({ locked: !layer.locked }); }} />
         </div>
-        <Slider label="Opacity" disabled={layer.locked} value={Math.round(layer.opacity * 100)} format={(n) => `${n}%`}
+        <Slider label="Opacity" track="opacity" colour="#111111" disabled={layer.locked} value={Math.round(layer.opacity * 100)} format={(n) => `${n}%`}
           onChange={(value) => { change({ opacity: value / 100 }); }} />
       </div>
       {refused && <p role="alert" className="px-4 pt-3 text-ink">{refused}</p>}

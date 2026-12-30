@@ -7,7 +7,7 @@ import { Action } from '@/shared/components/controls/Action';
 import { Chips } from '@/shared/components/controls/Chips';
 import { SwitchRow } from '@dopamindlabs/writer-ui/SwitchRow';
 import { Checkbox } from '@dopamindlabs/writer-ui/Checkbox';
-import { Notice } from '@/shared/components/controls/Notice';
+import { WindowNotice } from '@/shared/components/controls/WindowNotice';
 import { Window } from '@/shared/components/controls/Window';
 import { DrawingImage } from '@/shared/components/DrawingImage';
 
@@ -58,7 +58,7 @@ function useExport({drawing,layer,frame=0,selection=[],onExport,onShare}:ExportW
     } finally { busy(false); }
   };
   const footer=<>
-    {error && <Notice message={error}/>}
+    {error && <WindowNotice message={error}/>}
     {onShare && <Action disabled={working} onClick={()=>send(onShare)}>Share</Action>}
     <Action kind="primary" disabled={working} onClick={()=>send(onExport)}>{working?'Exporting…':error?'Try again':'Export'}</Action>
   </>;

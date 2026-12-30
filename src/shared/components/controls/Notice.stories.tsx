@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
-import { about, onSurface, touch } from '@/app/storybook/story.fixture';
+import { about, dark, onSurface, touch } from '@/app/storybook/story.fixture';
 import { Notice } from './Notice';
 
 const meta = {
@@ -25,4 +25,4 @@ export const Deleted: Story = {
   args: {message:'“Mug, scanned” deleted', undo:true, action:{label:'Undo',run:fn()}},
   play: async ({canvas}) => { await expect(canvas.getByRole('status')).toBeVisible(); },
 };
-export const ExportFailed: Story = { args: {message:'Not enough space to export', action:undefined} };
+export const Dark: Story = { parameters: dark };

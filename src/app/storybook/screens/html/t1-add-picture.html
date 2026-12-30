@@ -45,29 +45,17 @@
                 box-shadow: inset 1px 0 var(--ink);
               "
             >
-              <svg width="16" height="16" aria-hidden="true">
-                <use href="#i-folder-open"></use></svg
-              >Files</button
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-folder-open"></use></svg>Files</button
             ><button class="r t" style="width: 100%; height: 36px; padding: 0 20px; gap: 10px; text-align: left">
-              <svg width="16" height="16" aria-hidden="true">
-                <use href="#i-images"></use></svg
-              >Photos</button
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-images"></use></svg>Photos</button
             ><button class="r t" style="width: 100%; height: 36px; padding: 0 20px; gap: 10px; text-align: left">
-              <svg width="16" height="16" aria-hidden="true">
-                <use href="#i-camera"></use></svg
-              >Camera</button
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-camera"></use></svg>Camera</button
             ><button class="r t" style="width: 100%; height: 36px; padding: 0 20px; gap: 10px; text-align: left">
-              <svg width="16" height="16" aria-hidden="true">
-                <use href="#i-scan-line"></use></svg
-              >Scan a sketch</button
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-scan-line"></use></svg>Scan a sketch</button
             ><button class="r t" style="width: 100%; height: 36px; padding: 0 20px; gap: 10px; text-align: left">
-              <svg width="16" height="16" aria-hidden="true">
-                <use href="#i-clipboard"></use></svg
-              >Clipboard</button
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-clipboard"></use></svg>Clipboard</button
             ><button class="r t" style="width: 100%; height: 36px; padding: 0 20px; gap: 10px; text-align: left">
-              <svg width="16" height="16" aria-hidden="true">
-                <use href="#i-brush"></use></svg
-              >Another canvas
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-brush"></use></svg>Another canvas
             </button>
           </nav>
           <div class="c" style="flex: 1; min-width: 0; padding: 20px 28px; gap: 16px; box-sizing: border-box">
@@ -107,12 +95,33 @@
                 aria-valuemax="100"
                 aria-valuenow="36"
                 aria-valuetext="36%"
+                style="position: relative; height: 24px"
               >
-                <svg width="568" height="24" aria-hidden="true" style="display: block">
-                  <rect x="0" y="11.5" width="568" height="1" fill="var(--ink-3)"></rect>
-                  <rect x="0" y="10.5" width="204" height="3" fill="var(--ink)"></rect>
-                  <rect x="199.5" y="2.5" width="9" height="19" fill="var(--paper)" stroke="var(--ink)"></rect>
-                </svg>
+                <span
+                  style="
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    top: 5px;
+                    height: 14px;
+                    box-shadow: inset 0 0 0 1px rgb(0 0 0/0.25);
+                    background:
+                      linear-gradient(90deg, transparent, #111),
+                      repeating-conic-gradient(#d9d9d9 0 25%, #fff 0 50%) 0 0/8px 8px;
+                  "
+                ></span
+                ><span
+                  style="
+                    position: absolute;
+                    left: 199px;
+                    top: 2px;
+                    width: 10px;
+                    height: 20px;
+                    box-sizing: border-box;
+                    background: var(--paper);
+                    border: 1px solid var(--ink);
+                  "
+                ></span>
               </div>
             </div>
             <div>
@@ -136,7 +145,6 @@
         </div>
       </div>
     </div>
-    <!-- Lucide icons used above -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
         <symbol

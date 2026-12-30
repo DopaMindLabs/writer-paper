@@ -122,8 +122,7 @@ a:hover {
 }
 .g.on,
 .tk a.g.on {
-  background: var(--ink);
-  color: var(--paper);
+  color: var(--ink);
 }
 /* Thin line between groups on a bar. */
 .vr {
@@ -143,14 +142,29 @@ a:hover {
   background: var(--paper);
   border: 1px solid var(--rule);
 }
+/* The tools and the menu of the chosen tool, joined as one box. */
+.tm {
+  position: absolute;
+  display: flex;
+  background: var(--paper);
+  box-shadow: 0 2px 14px rgb(17 17 17/0.13);
+}
+.tm .bar {
+  position: static;
+  transform: none;
+  border-color: transparent;
+  justify-content: flex-start;
+}
 /* Panel or menu that floats over the canvas. */
 .pop {
   background: var(--paper);
   border: 1px solid var(--rule);
-  box-shadow:
-    0 8px 28px rgb(17 17 17/0.09),
-    0 1px 3px rgb(17 17 17/0.05);
   box-sizing: border-box;
+}
+/* A panel opened from a tool. */
+.pop.tp {
+  border-color: transparent;
+  box-shadow: 0 2px 14px rgb(17 17 17/0.13);
 }
 /* Small caption. */
 .cap {
@@ -210,14 +224,34 @@ a:hover {
 .sec {
   background: var(--paper);
 }
+/* A word button that stands alone: underlined, no box. */
+.lnk {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 4px;
+}
+.lg .lnk,
+.lnk.big {
+  height: 44px;
+  font-size: 14px;
+}
 /* Switch. Bigger on touch screens. */
 .sw {
   position: relative;
   width: 28px;
   height: 16px;
   border-radius: 99px;
-  border: 1px solid var(--ink-3);
-  background: var(--paper);
+  border: 1px solid var(--rule);
+  background: var(--rule);
   flex-shrink: 0;
 }
 .sw span {
@@ -228,7 +262,6 @@ a:hover {
   height: 12px;
   border-radius: 99px;
   background: var(--paper);
-  box-shadow: 0 0 0 1px var(--ink-3);
 }
 .sw.on {
   border-color: var(--ink);
@@ -236,7 +269,6 @@ a:hover {
 }
 .sw.on span {
   left: 13px;
-  box-shadow: none;
 }
 .touch .sw {
   width: 44px;
@@ -335,7 +367,7 @@ a:hover {
   margin-bottom: 6px;
 }
 .pk.on .th {
-  outline: 2px solid var(--ink);
+  outline: 1px solid var(--ink);
 }
 .pk.on .cap {
   color: var(--ink);
@@ -355,7 +387,7 @@ a:hover {
   margin-bottom: 6px;
 }
 .st.on .th {
-  outline: 2px solid var(--ink);
+  outline: 1px solid var(--ink);
 }
 .st.on .cap {
   color: var(--ink);
@@ -371,4 +403,295 @@ a:hover {
 }
 .pg [aria-haspopup='listbox'] {
   font-size: 14px !important;
+}
+/* Tables on the Menu levels screens. */
+.lv {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: clip;
+  width: 100%;
+  table-layout: fixed;
+}
+.lv th,
+.lv td {
+  padding: 0;
+  font-weight: 400;
+  text-align: center;
+  border-bottom: 1px solid var(--rule-s);
+  height: 34px;
+  vertical-align: middle;
+}
+.lv thead th {
+  padding-top: 1px;
+  vertical-align: bottom;
+  border-bottom-color: var(--rule);
+  padding-bottom: 8px;
+}
+.lv tbody tr:last-child th,
+.lv tbody tr:last-child td {
+  border-bottom: 0;
+}
+/* Rows, picture tiles and details on the Gallery details and bin screens. */
+.lr {
+  display: grid;
+  align-items: center;
+  column-gap: 16px;
+  margin: 0 -16px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--rule-s);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+  cursor: default;
+}
+.lr.on {
+  background: var(--rule-s);
+  box-shadow: inset 1px 0 var(--ink);
+}
+.lr .n {
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lr.on .n {
+  font-weight: 500;
+}
+.lr .q,
+.tl .q {
+  opacity: 0;
+}
+.lr:hover .q,
+.lr.hov .q,
+.tl:hover .q,
+.lr:focus-within .q,
+.tl:focus-within .q {
+  opacity: 1;
+}
+.lr .q .g {
+  color: var(--ink);
+}
+.lr:focus,
+.tl:focus,
+.gdk:focus {
+  outline: none;
+}
+.lr:focus-visible,
+.tl:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.tl {
+  display: block;
+  cursor: default;
+  position: relative;
+}
+.tl.on .p {
+  outline: 1px solid var(--ink);
+}
+.tl.on .nm {
+  font-weight: 500;
+}
+.tl.gone,
+.lr.gone {
+  display: none;
+}
+.sc {
+  overflow: auto;
+  scrollbar-width: none;
+}
+.sc::-webkit-scrollbar {
+  display: none;
+}
+.mt {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  row-gap: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  margin: 0;
+}
+.mt dt {
+  color: var(--ink-3);
+}
+.mt dd {
+  margin: 0;
+  color: var(--ink);
+}
+.touch .mt,
+.touch .lr {
+  font-size: 14px;
+  line-height: 20px;
+}
+.phone .mt {
+  font-size: 16px;
+  line-height: 22px;
+  grid-template-columns: 120px 1fr;
+}
+.phone .lr {
+  font-size: 16px;
+  line-height: 22px;
+}
+.eyeb {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: var(--paper);
+  display: flex;
+}
+.eyeb .g {
+  color: var(--ink);
+}
+.phone .sc [aria-haspopup='listbox'],
+.phone .sc .t {
+  font-size: 16px !important;
+}
+.lw {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding-left: var(--pl);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  color: var(--ink-2);
+  background: var(--paper);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lw.gone,
+.lw .cp,
+.lw .lkd,
+.lw .dt,
+.lw .gp,
+.lw .e2,
+.lw .f2,
+.lw input,
+.lw.edit .nb {
+  display: none;
+}
+.lw.clip .cp,
+.lw.lock .lkd,
+.lw.one .dt,
+.lw.one .gp,
+.lw.hid .e2,
+.lw.fold .f2,
+.lw.edit input {
+  display: flex;
+}
+.lw.hid .e1,
+.lw.fold .f1 {
+  display: none;
+}
+.lw.on {
+  background: var(--rule-s);
+  box-shadow: inset 1px 0 var(--ink);
+}
+.lw.on .nb {
+  font-weight: 500;
+  color: var(--ink);
+}
+.lw.dim .nb,
+.lw.dim .thb {
+  color: var(--ink-3);
+}
+.lw.dim .thb {
+  opacity: 0.5;
+}
+.lw .nb {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lw input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  font-size: inherit;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.lw input:focus {
+  outline: none;
+}
+.lw.in {
+  padding-left: calc(var(--pl) + 20px);
+}
+.lw .cb {
+  position: absolute;
+  left: 1px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+}
+.lw.lift {
+  z-index: 5;
+  left: -10px;
+  right: 10px;
+  border: 1px solid var(--rule);
+  box-shadow:
+    0 8px 28px rgb(17 17 17/0.09),
+    0 1px 3px rgb(17 17 17/0.05);
+  cursor: grabbing;
+}
+.lw.ghost {
+  opacity: 0.35;
+}
+.lw button:focus-visible,
+.lm button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.lm .mr {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  text-align: left;
+  box-sizing: border-box;
+}
+.lm .mr:hover {
+  background: var(--rule-s);
+}
+.lm .no {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.lm .out {
+  display: none;
+}
+.touch .lm .mr {
+  height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.phone .lm .mr {
+  font-size: 16px;
+  gap: 14px;
+  padding: 0 16px;
+}
+.lsw {
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgb(0 0 0/0.12);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.touch .lsw {
+  width: 32px;
+  height: 32px;
+}
+.touch .lw .nb,
+.touch .lw input {
+  font-size: 14px;
+}
+.phone .lw .nb,
+.phone .lw input {
+  font-size: 16px;
 }

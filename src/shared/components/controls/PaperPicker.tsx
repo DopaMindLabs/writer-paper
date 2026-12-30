@@ -24,7 +24,7 @@ export const PaperPicker = ({ value, onChange, className }: PaperPickerProps) =>
           style={paperPattern(style, 10)}
           className={cn(
             'mb-1.5 block h-12 bg-white outline',
-            style === value ? 'outline-2 outline-ink' : 'outline-rule',
+            style === value ? 'outline-ink' : 'outline-rule',
           )}
         />
         {label}

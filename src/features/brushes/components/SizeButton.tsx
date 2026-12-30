@@ -17,6 +17,6 @@ export const SizeButton = ({ width, open, onClick, disabled }: SizeButtonProps) 
     aria-expanded={open}
     disabled={disabled}
     onClick={onClick}
-    className="size-button text-ink aria-expanded:bg-ink aria-expanded:text-paper disabled:opacity-40"
+    className="size-button aria-expanded:text-ink disabled:opacity-40"
   />
 );

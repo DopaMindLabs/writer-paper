@@ -1,5 +1,5 @@
 import { cn } from '@dopamindlabs/writer-ui/cn';
-import { Swatch } from '@/shared/components/controls/Swatch';
+import { Swatch } from '@dopamindlabs/writer-ui/Swatch';
 
 export interface ColourStripProps {
   name: string;

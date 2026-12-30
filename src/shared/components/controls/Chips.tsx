@@ -24,7 +24,7 @@ export const Chips = <T extends string>({ label, options, value, onChange, icons
           key={option}
           active={on}
           onClick={() => { onChange(option); }}
-          className="h-[max(28px,var(--hit))] gap-2 px-3 py-0 text-xs font-normal tracking-normal whitespace-nowrap"
+          className="h-[max(28px,var(--hit))] gap-2 px-3 py-0 text-xs tracking-normal whitespace-nowrap"
         >
           {icon && <Icon icon={icon} />}
           {swatches?.[option] && <span aria-hidden="true" className="size-3.5 border border-current/20" style={{ background: swatches[option] }} />}

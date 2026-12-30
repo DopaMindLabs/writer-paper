@@ -38,7 +38,7 @@ export const Matrix: Story = {
         <tr>
           <th />
           {sizes.map((s) => (
-            <th key={s} className="font-mono text-[10px] uppercase text-ink-3">
+            <th key={s} className="writer-caption font-normal text-ink-3">
               {s}
             </th>
           ))}
@@ -47,7 +47,7 @@ export const Matrix: Story = {
       <tbody>
         {kinds.map((k) => (
           <tr key={k}>
-            <th className="text-left font-mono text-[10px] uppercase text-ink-3">
+            <th className="writer-caption text-left font-normal text-ink-3">
               {k}
             </th>
             {sizes.map((s) => (

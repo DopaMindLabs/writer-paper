@@ -56,7 +56,7 @@ function inkControls({ hideColour, size, minimal, colour, colourOpen, onColour }
         title={`Colour, ${colour}`}
         aria-expanded={colourOpen}
         onClick={onColour}
-        className="grid size-[var(--hit)] flex-none place-items-center aria-expanded:bg-ink aria-expanded:text-paper"
+        className="grid size-[var(--hit)] flex-none place-items-center"
       >
         <span className="size-[var(--glyph)] border border-current/20" style={{ background: colour }} />
       </ButtonBase>

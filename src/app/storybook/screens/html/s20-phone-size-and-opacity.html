@@ -25,8 +25,8 @@
         <span style="flex: 1"></span
         ><a class="g" href="./s19-phone-paper.html" aria-label="Guides" title="Guides"
           ><svg aria-hidden="true"><use href="#i-ruler"></use></svg></a
-        ><button class="g" aria-label="Layers" title="Layers">
-          <svg aria-hidden="true"><use href="#i-layers"></use></svg></button
+        ><a class="g" href="./s43-phone-layers.html" aria-label="Layers" title="Layers"
+          ><svg aria-hidden="true"><use href="#i-layers"></use></svg></a
         ><a class="g" href="./s11-phone-more-menu.html" aria-label="More" title="More"
           ><svg aria-hidden="true"><use href="#i-ellipsis"></use></svg
         ></a>
@@ -65,20 +65,20 @@
           right: 0;
           bottom: 71px;
           background: var(--paper);
-          border-top: 1px solid var(--rule);
-          box-shadow: 0 -8px 28px rgb(17 17 17/0.07);
+          box-shadow: 0 -8px 28px rgb(17 17 17/0.1);
         "
       >
-        <section class="pop lg" style="width: 392px; padding: 16px; border: 0; box-shadow: none; width: auto">
+        <div style="padding: 14px 16px 6px; font-size: 16px; line-height: 20px; font-weight: 500">Size and opacity</div>
+        <div style="padding: 4px 16px 0">
           <svg
-            width="358"
+            width="356"
             height="72"
             role="img"
             aria-label="Stroke at this size and opacity"
             style="display: block; margin-bottom: 4px"
           >
             <path
-              d="M10 48C72 6 122 6 179 36S286 66 348 24"
+              d="M10 48C71 6 121 6 178 36S285 66 346 24"
               fill="none"
               stroke="#a85c44"
               stroke-opacity="0.8"
@@ -86,6 +86,8 @@
               stroke-linecap="round"
             ></path>
           </svg>
+        </div>
+        <div style="padding: 2px 16px 14px">
           <div style="width: 358px">
             <div class="r" style="justify-content: space-between; margin-bottom: 0px">
               <span class="cap" style="color: var(--ink-2)">Size</span
@@ -107,7 +109,7 @@
               </svg>
             </div>
           </div>
-          <div style="height: 4px"></div>
+          <div style="height: 2px"></div>
           <div style="width: 358px">
             <div class="r" style="justify-content: space-between; margin-bottom: 0px">
               <span class="cap" style="color: var(--ink-2)">Opacity</span
@@ -121,15 +123,36 @@
               aria-valuemax="100"
               aria-valuenow="80"
               aria-valuetext="80%"
+              style="position: relative; height: 44px"
             >
-              <svg width="358" height="44" aria-hidden="true" style="display: block">
-                <rect x="0" y="21.5" width="358" height="1" fill="var(--ink-3)"></rect>
-                <rect x="0" y="20.5" width="286" height="3" fill="var(--ink)"></rect>
-                <rect x="279.5" y="7.5" width="13" height="29" fill="var(--paper)" stroke="var(--ink)"></rect>
-              </svg>
+              <span
+                style="
+                  position: absolute;
+                  left: 0;
+                  right: 0;
+                  top: 12px;
+                  height: 20px;
+                  box-shadow: inset 0 0 0 1px rgb(0 0 0/0.25);
+                  background:
+                    linear-gradient(90deg, transparent, #a85c44),
+                    repeating-conic-gradient(#d9d9d9 0 25%, #fff 0 50%) 0 0/8px 8px;
+                "
+              ></span
+              ><span
+                style="
+                  position: absolute;
+                  left: 279px;
+                  top: 9px;
+                  width: 14px;
+                  height: 26px;
+                  box-sizing: border-box;
+                  background: var(--paper);
+                  border: 1px solid var(--ink);
+                "
+              ></span>
             </div>
           </div>
-        </section>
+        </div>
       </section>
       <div
         role="toolbar"
@@ -144,7 +167,7 @@
           padding: 0 10px 14px;
           justify-content: space-between;
           background: var(--paper);
-          border-top: 1px solid var(--rule);
+          border-top: 1px solid transparent;
           box-sizing: border-box;
         "
       >
@@ -153,9 +176,7 @@
         ><button class="g" aria-label="Eraser" title="Eraser">
           <svg aria-hidden="true"><use href="#i-eraser"></use></svg></button
         ><button class="g" aria-label="More tools" title="More tools">
-          <svg aria-hidden="true">
-            <use href="#i-pencil-ruler"></use>
-          </svg></button
+          <svg aria-hidden="true"><use href="#i-pencil-ruler"></use></svg></button
         ><a class="g" href="./s8-phone-colour-palettes.html" aria-label="Colour"
           ><span
             style="
@@ -191,7 +212,6 @@
         </button>
       </div>
     </div>
-    <!-- Lucide icons used above -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
         <symbol

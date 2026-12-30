@@ -1,5 +1,5 @@
 import { Chips } from '@/shared/components/controls/Chips';
-import { Swatch } from '@/shared/components/controls/Swatch';
+import { Swatch } from '@dopamindlabs/writer-ui/Swatch';
 
 const whens = ['Any time', 'This week', 'This month'] as const;
 const kinds = ['Any', 'Drawing', 'Flipbook', 'Scan', 'Traced'] as const;

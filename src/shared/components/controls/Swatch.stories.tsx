@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { about, dark, Held, onSurface } from '@/app/storybook/story.fixture';
-import { Swatch } from './Swatch';
+import { Swatch } from '@dopamindlabs/writer-ui/Swatch';
 
 const meta = {
   title: 'Drawing app/Controls/Swatch',

@@ -6,7 +6,7 @@ import { ColourStrip } from './ColourStrip';
 import { Chips } from '@/shared/components/controls/Chips';
 import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { Sections } from '@/shared/components/controls/Sections';
-import { Swatch } from '@/shared/components/controls/Swatch';
+import { Swatch } from '@dopamindlabs/writer-ui/Swatch';
 import { optionNames } from '@/shared/utils/options';
 import { ColourSliders } from './ColourSliders';
 import { ColourWheel, type HarmonyKind } from './ColourWheel';
