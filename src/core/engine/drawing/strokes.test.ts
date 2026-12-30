@@ -84,3 +84,13 @@ it('drags ink with the smudge brush', () => {
   expect(ctx.getImageData(42, 50, 1, 1).data[3]).toBeGreaterThan(0);
   expect(ctx.getImageData(42, 70, 1, 1).data[3]).toBe(0);
 });
+
+it('keeps the core of a curved pen stroke opaque between samples', () => {
+  const loop = Array.from({ length: 81 }, (_, i) => {
+    const t = i * Math.PI / 40;
+    return { x: 60 + 44 * Math.cos(t), y: 47 + 32 * Math.sin(t) + 7 * Math.sin(3*t) };
+  });
+  const alpha = draw(loop, brush('pen', { width: 9 }));
+  for (let y = 43; y <= 51; y++)
+    for (let x = 15; x <= 17; x++) expect(alpha(x, y)).toBe(255);
+});

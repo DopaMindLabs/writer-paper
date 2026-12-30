@@ -205,10 +205,10 @@ Engine: ready. `newCanvas`, `paperSize` and `snapToPaper`.
 
 Screens: [A](../screens/html/a-drawing.html), [A3](../screens/html/a3-a-change-could-not-be-saved.html), [R23](../screens/html/r23-tablet-a-change-could-not-be-saved.html), [S22](../screens/html/s22-phone-a-change-could-not-be-saved.html), [P](../screens/html/p-full-screen-dark.html), [R1](../screens/html/r1-tablet-drawing.html), [R10](../screens/html/r10-tablet-upright.html), [S2](../screens/html/s2-phone-drawing.html)
 
-- Two fingers move, zoom and turn the canvas. On a computer, Space and drag moves it, and Ctrl or ⌘ with the wheel zooms.
+- Two fingers move, zoom and turn the canvas. On a computer, Space and drag moves it. Scroll over the paper to zoom around the pointer. Ctrl or ⌘ with the wheel also works on the surrounding desk.
 - During a pinch, the page and tracing guide resize together. Paper redraws the visible marks at the new size before displaying each frame. The same behaviour applies to the welcome illustration and new drawings.
 - The preview accounts for screen density and browser magnification within a six megapixel budget. Flood fills retain the full page so a fill that starts offscreen still reaches the viewport. Imported pictures keep their original detail.
-- Zoom goes from 10% to 800%. Tapping the number goes back to 100%. Fit canvas shows all of it.
+- Zoom goes from 10% to 800%. The **+** and **−** keys zoom around the centre of the desk. Tapping the number goes back to 100%. Fit canvas shows all of it.
 - Full screen hides the bars and frame strip. Its own button or Escape brings it back.
 - Flip view mirrors the screen to check a drawing. It never changes the drawing.
 - Opening a canvas goes back to the last view.
@@ -233,6 +233,7 @@ Screens: [M](../screens/html/m-options-for-each-tool.html), [A](../screens/html/
 | Annotate | See 6.14 |
 
 - Tapping the tool in use opens its panel: Brush opens Brushes, Colour opens Colour.
+- Fill follows the connected area up to the smooth edge of the ink. Look at all layers samples the layers underneath and paints on the active layer.
 - Each tool remembers its last size, opacity and options.
 - Size and opacity is one button beside Colour. It shows a short stroke as thick as the tool in use.
 - Its panel shows a real stroke, then Size and Opacity as flat sliders. The stroke changes while a slider moves. The next stroke on the canvas uses the new values.

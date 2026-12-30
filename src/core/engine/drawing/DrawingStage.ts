@@ -5,7 +5,7 @@ import { hex } from './colour.js';
 import { LayerCache } from './LayerCache.js';
 import { markNode } from './markNode.js';
 import { marksSchema, type Coord, type DrawingDocument, type Mark } from './model.js';
-import { renderScene, viewOf, type RenderOptions } from './render.js';
+import { renderScene, type RenderOptions } from './render.js';
 import { showView, type View } from './surface.js';
 
 const outline = { stroke: '#4677ad', strokeWidth: 2, strokeScaleEnabled: false, dash: [6, 4] };
@@ -36,13 +36,13 @@ export class DrawingStage {
     drawing: DrawingDocument,
     { inProgress = false, ...options }: RenderOptions & { inProgress?: boolean } = {},
   ) {
-    const image = renderScene(
+    const { image, view } = renderScene(
       drawing,
       { ...options, preview: true },
       { cache: this.cache, keep: !inProgress },
     );
-    this.view = viewOf(drawing, options);
-    this.resize(this.view);
+    this.view = view;
+    this.resize(view);
     this.page.destroyChildren();
     this.page.add(new Konva.Image({ image }));
     this.page.draw();

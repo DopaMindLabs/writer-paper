@@ -3,7 +3,8 @@ import { actions, topActions } from '@/editor/topActions';
 import { MoreMenu, moreGroups } from './MoreMenu';
 import { allTools, standardTools } from '@/editor/tools';
 import { copyTitle, page } from '@/core/storage/pages';
-import { fit, type Workspace } from '@/editor/useWorkspace';
+import { fit } from '@/editor/view';
+import type { Workspace } from '@/editor/useWorkspace';
 
 function shortcuts(w:Workspace) {
   const tools = standardTools.filter(id => w.minimal ? id!=='brush' && id!=='eraser' :

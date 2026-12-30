@@ -86,3 +86,13 @@ it('repaints the saved drawing after an unfinished gesture or a cleared cache', 
   stage.show(doc);
   expect(stage.pickColour(middle)).toBe('#ff0000');
 });
+
+it('releases temporary Konva shapes after zooming, previewing and closing', () => {
+  const before = Object.keys(Konva.shapes).length;
+  const { stage, doc } = setup();
+  stage.show(doc);
+  stage.show(doc, { scale: 2, inProgress: true });
+  stage.show(doc, { scale: 0.5 });
+  stage.destroy();
+  expect(Object.keys(Konva.shapes)).toHaveLength(before);
+});

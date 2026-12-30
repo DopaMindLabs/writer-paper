@@ -84,7 +84,7 @@ const channel = (ctx: Context, layer?: Layer) => ({
 });
 export const layered = async (doc: DrawingDocument, o: DrawingExport) => {
   const children: ReturnType<typeof channel>[] = [];
-  const canvas = renderScene(doc, o, { collect: (ctx, layer) => {
+  const { image: canvas } = renderScene(doc, o, { collect: (ctx, layer) => {
     check(
       ctx.canvas.width * ctx.canvas.height * (children.length + 1) <= 33554432,
       'EXPORT_FAILED',

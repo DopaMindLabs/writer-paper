@@ -1,15 +1,13 @@
 import Konva from 'konva';
-import { context, fromBitmap, type Context } from './canvas.js';
+import { context, fromBitmap } from './canvas.js';
 import { atPressure } from './dabs.js';
 import { adjustImage } from './effects.js';
 import { floodFill } from './floodFill.js';
 import type { BrushPreset, Mark, Paint, Picture, Shape, StrokeMark, TextMark } from './model.js';
 import { distance } from './precision.js';
-import { smoothPath } from './smoothPath.js';
+import { smoothPath, tracePath } from './smoothPath.js';
 import { smudgeStroke, stampStroke } from './stampStroke.js';
 import { sweepNib } from './sweepNib.js';
-
-const nativeContext = (ctx: Konva.Context): Context => context(ctx.canvas._canvas);
 
 const fillAttributes = (paint?: Paint) => {
   if (paint === undefined || typeof paint === 'string') return { fill: paint };
@@ -105,44 +103,54 @@ const isSolid = (brush: BrushPreset) =>
   [brush.flow, ...brush.pressure.opacity, ...brush.pressure.flow].every((v) => v === 1) &&
   Object.values(brush.variation).every((v) => v === 0);
 
-const traceStroke = (ctx: Konva.Context, { brush, points }: StrokeMark) => {
-  const { angle, roundness, width, pressure } = brush;
-  const turn = (angle * Math.PI) / 180;
-  const cos = Math.cos(turn),
-    sin = Math.sin(turn);
-  // Turned and stretched this way, an oval nib is a circle.
-  const path = smoothPath(points).map((p) => ({
-    x: p.x * cos + p.y * sin,
-    y: (p.y * cos - p.x * sin) / roundness,
-    radius: (width / 2) * atPressure(pressure.size, p.pressure),
-  }));
-  ctx.rotate(turn);
-  ctx.scale(1, roundness);
-  sweepNib(ctx, path, brush.tip === 'flat' ? 'square' : 'round');
-};
-
 const strokeBlend = (tip: BrushPreset['tip']) => {
   if (tip === 'erase') return 'destination-out';
   return tip === 'glow' ? 'lighter' : 'source-over';
 };
 
 const strokeNode = (stroke: StrokeMark) => {
-  const { brush } = stroke;
-  const solid = isSolid(brush);
+  const { brush, points } = stroke;
+  const { angle, roundness, width, pressure, tip, colour, opacity } = brush;
+  const style = { opacity, globalCompositeOperation: strokeBlend(tip) } as const;
+  if (!isSolid(brush)) {
+    const paint = tip === 'smudge' ? smudgeStroke : stampStroke;
+    return new Konva.Shape({ ...style, sceneFunc: (ctx) => paint(ctx._context, stroke) });
+  }
+
+  const turn = (angle * Math.PI) / 180;
+  const first = points[0];
+  const force = first.pressure ?? 0.5;
+  const moves = points.some((p) => p.x !== first.x || p.y !== first.y);
+  if (tip !== 'flat' && moves && points.every((p) => (p.pressure ?? 0.5) === force))
+    return new Konva.Shape({
+      ...style, stroke: colour, strokeWidth: width * atPressure(pressure.size, force),
+      lineCap: 'round', lineJoin: 'round',
+      sceneFunc: (ctx, node) => {
+        tracePath(ctx, points);
+        // Transform the nib after tracing so the centre line stays put.
+        ctx.rotate(turn);
+        ctx.scale(1, roundness);
+        ctx.strokeShape(node);
+      },
+    });
+
   return new Konva.Shape({
-    fill: solid ? brush.colour : undefined,
-    opacity: brush.opacity,
-    globalCompositeOperation: strokeBlend(brush.tip),
+    ...style, fill: colour, rotation: angle, scaleY: roundness,
     sceneFunc: (ctx, node) => {
-      if (solid) {
-        traceStroke(ctx, stroke);
-        ctx.fillShape(node);
-      } else (brush.tip === 'smudge' ? smudgeStroke : stampStroke)(nativeContext(ctx), stroke);
+      // In the nib's local coordinates an oval tip is a circle.
+      const cos = Math.cos(turn), sin = Math.sin(turn);
+      const path = smoothPath(points).map((p) => ({
+        x: p.x * cos + p.y * sin,
+        y: (p.y * cos - p.x * sin) / roundness,
+        radius: (width / 2) * atPressure(pressure.size, p.pressure),
+      }));
+      sweepNib(ctx, path, tip === 'flat' ? 'square' : 'round');
+      ctx.fillShape(node);
     },
   });
 };
 
-const createNode = (mark: Mark, backdrop: HTMLCanvasElement) => {
+const shapeFor = (mark: Mark, backdrop: HTMLCanvasElement) => {
   switch (mark.kind) {
     case 'stroke':
       return strokeNode(mark);
@@ -152,9 +160,7 @@ const createNode = (mark: Mark, backdrop: HTMLCanvasElement) => {
       return pictureNode(mark);
     case 'fill':
       return new Konva.Shape({
-        sceneFunc: (ctx) => {
-          floodFill(nativeContext(ctx), mark, backdrop);
-        },
+        sceneFunc: (ctx) => floodFill(ctx._context, mark, backdrop),
       });
     default:
       return shapeNode(mark);
@@ -163,12 +169,12 @@ const createNode = (mark: Mark, backdrop: HTMLCanvasElement) => {
 
 /** Builds the Konva node for a mark. Fills can sample the layers below through the backdrop. */
 export const markNode = (mark: Mark, backdrop: HTMLCanvasElement) => {
-  const node = createNode(mark, backdrop);
+  const node = shapeFor(mark, backdrop);
   if (mark.preserveAlpha) {
     node.globalCompositeOperation('source-atop');
     if (mark.kind === 'stroke' && mark.brush.tip === 'erase') node.visible(false);
   }
-  const group = new Konva.Group({ listening: false });
-  if (mark.matrix) group.setAttrs(new Konva.Transform([...mark.matrix]).decompose());
-  return group.add(node);
+  if (!mark.matrix) return node;
+  const transform = new Konva.Transform([...mark.matrix]);
+  return new Konva.Group(transform.decompose()).add(node);
 };

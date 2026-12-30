@@ -1,3 +1,4 @@
+import type Konva from 'konva';
 import type { Sample } from './model.js';
 import { distance } from './precision.js';
 
@@ -19,6 +20,22 @@ const isCorner = (a: Sample, b: Sample, c: Sample) => {
   const dot = (b.x - a.x) * (c.x - b.x) + (b.y - a.y) * (c.y - b.y);
   return dot < cornerCosine * before * after;
 };
+
+// A constant-width pen can draw the curves directly. Variable nibs need samples.
+export function tracePath(ctx: Konva.Context, points: readonly Sample[]) {
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, points[0].y);
+  for (let i = 1; i < points.length - 1; i++) {
+    const prev = points[i - 1], p = points[i], next = points[i + 1];
+    if (isCorner(prev, p, next)) ctx.lineTo(p.x, p.y);
+    else {
+      ctx.lineTo((prev.x + p.x) / 2, (prev.y + p.y) / 2);
+      ctx.quadraticCurveTo(p.x, p.y, (p.x + next.x) / 2, (p.y + next.y) / 2);
+    }
+  }
+  const last = points[points.length - 1];
+  ctx.lineTo(last.x, last.y);
+}
 
 export const smoothPath = (points: readonly Sample[]): readonly Sample[] => {
   if (points.length < 3) return points;

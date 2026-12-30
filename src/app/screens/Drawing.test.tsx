@@ -341,6 +341,51 @@ it('keeps pinch moves that arrive before the previous animation frame has commit
   expect(surface.parentElement?.style.left).toBe('780px');
 });
 
+it('zooms in and out at the pointer over the paper without editing it', () => {
+  const {surface, save} = mount();
+  const page = surface.parentElement;
+  if (!page) throw new Error('Missing drawing page');
+  const wheel = {clientX:250, clientY:170, cancelable:true};
+  expect(fireEvent.wheel(surface,{...wheel,deltaY:-100})).toBe(false);
+  expect(page).toHaveStyle({left:'60px',top:'30px'});
+  expect(page.style.getPropertyValue('--zoom')).toBe('1.25');
+  expect(fireEvent.wheel(surface,{...wheel,deltaY:0})).toBe(true);
+  page.getBoundingClientRect = () => new DOMRect(-50,-17.5,1200,675);
+  fireEvent.wheel(surface,{...wheel,deltaY:100,ctrlKey:true});
+  expect(page).toHaveStyle({left:'0px',top:'0px'});
+  expect(page.style.getPropertyValue('--zoom')).toBe('1');
+  expect(save).not.toHaveBeenCalled();
+});
+
+it('zooms with the keyboard outside text fields and leaves browser shortcuts alone', () => {
+  const { surface } = mount();
+  const zoom = () => surface.parentElement?.style.getPropertyValue('--zoom');
+  fireEvent.keyDown(screen.getByLabelText('Canvas title'), { key:'-' });
+  fireEvent.keyDown(window, { key:'+', ctrlKey:true });
+  expect(zoom()).toBe('1');
+  fireEvent.keyDown(window, { key:'+' });
+  expect(zoom()).toBe('1.25');
+  fireEvent.keyDown(window, { key:'-' });
+  expect(zoom()).toBe('1');
+});
+
+it('ignores plain scrolling on the desk and keeps the canvas steady at the zoom limits', () => {
+  const { surface } = mount();
+  const page = surface.parentElement;
+  const desk = surface.closest('.artboard');
+  if (!desk || !page) throw new Error('Missing drawing page');
+  expect(fireEvent.wheel(desk,{deltaY:-100,cancelable:true})).toBe(true);
+  expect(page.style.getPropertyValue('--zoom')).toBe('1');
+  for (const [deltaY, limit] of [[100, '0.1'], [-100, '8']] as const) {
+    act(() => {
+      for (let i=0; i<21; i++) fireEvent.wheel(desk,{deltaY,metaKey:true});
+    });
+    expect(page.style.getPropertyValue('--zoom')).toBe(limit);
+    fireEvent.wheel(surface,{deltaY,clientX:20,clientY:100});
+    expect(page).toHaveStyle({left:'0px',top:'0px'});
+  }
+});
+
 it('applies each zoom step in a burst of trackpad events',()=>{
   const {surface}=mount();
   act(()=>{

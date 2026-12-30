@@ -22,12 +22,14 @@ const samplesBackdrop = (mark: Mark) => mark.kind === 'fill' && mark.allLayers;
 
 /** Keeps the pixels of each layer, so that a new stroke only paints itself. */
 export class LayerCache {
-  private rasters: Raster[] = [];
-  private used = new Set<Raster>();
+  private readonly rasters = new Set<Raster>();
+  private readonly used = new Set<Raster>();
   private view?: View;
 
   begin(view: View) {
     const previous = this.view;
+    this.view = view;
+    this.used.clear();
     if (
       previous?.x !== view.x ||
       previous.y !== view.y ||
@@ -35,9 +37,7 @@ export class LayerCache {
       previous.width !== view.width ||
       previous.height !== view.height
     )
-      this.clear();
-    this.view = view;
-    this.used.clear();
+      this.trim();
   }
 
   paint(marks: readonly Mark[], { view, backdrop, keep }: PaintOptions) {
@@ -46,7 +46,9 @@ export class LayerCache {
       this.used.add(raster);
       return raster.surface.getNativeCanvasElement();
     }
-    const surface = raster && keep && !this.used.has(raster) ? this.take(raster) : this.copy(view, raster);
+    const reuse = raster && keep && !this.used.has(raster);
+    const surface = reuse ? raster.surface : this.copy(view, raster);
+    if (reuse) this.rasters.delete(raster);
     const added = marks.slice(raster?.marks.length ?? 0);
     paintSurface(
       surface,
@@ -58,20 +60,28 @@ export class LayerCache {
 
   /** Releases the layers that the last frame did not show. */
   trim() {
-    for (const raster of this.rasters) if (!this.used.has(raster)) raster.surface.destroy();
-    this.rasters = this.rasters.filter((raster) => this.used.has(raster));
+    for (const raster of this.rasters) {
+      if (this.used.has(raster)) continue;
+      raster.surface.destroy();
+      this.rasters.delete(raster);
+    }
   }
 
   clear() {
-    for (const { surface } of this.rasters) surface.destroy();
-    this.rasters = [];
+    this.used.clear();
+    this.trim();
   }
 
   private find(marks: readonly Mark[]) {
-    return this.rasters
-      .filter((r) => r.marks.length <= marks.length && r.marks.every((m, i) => m === marks[i]))
-      .sort((a, b) => b.marks.length - a.marks.length)
-      .at(0);
+    let best: Raster | undefined;
+    for (const raster of this.rasters) {
+      const prefix = raster.marks;
+      if (prefix.length > marks.length || (best && prefix.length <= best.marks.length)) continue;
+      if (!prefix.every((mark, i) => mark === marks[i])) continue;
+      if (prefix.length === marks.length) return raster;
+      best = raster;
+    }
+    return best;
   }
 
   private copy(view: View, raster?: Raster) {
@@ -84,15 +94,10 @@ export class LayerCache {
     return showView(surface, view);
   }
 
-  private take(raster: Raster) {
-    this.rasters = this.rasters.filter((r) => r !== raster);
-    return raster.surface;
-  }
-
   private store(raster: Raster) {
     const { width, height } = raster.surface.getCanvas();
-    if ((this.rasters.length + 1) * width * height > maxPixels) return;
-    this.rasters.push(raster);
+    if ((this.rasters.size + 1) * width * height > maxPixels) return;
+    this.rasters.add(raster);
     this.used.add(raster);
   }
 }

@@ -5,7 +5,8 @@ import { ColourStrip } from '@/features/colour';
 import { Toolbar } from './Toolbar';
 import { ZoomBar } from './ZoomBar';
 import { allTools, type ToolId } from '@/editor/tools';
-import { fit, type Workspace } from '@/editor/useWorkspace';
+import { fit } from '@/editor/view';
+import type { Workspace } from '@/editor/useWorkspace';
 
 const tools = (w:Workspace):readonly ToolId[] => {
   if (w.focus) return (['brush','eraser','select'] as const).filter(key => w.focus?.tools.includes(allTools[key].label));

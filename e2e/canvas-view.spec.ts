@@ -1,4 +1,4 @@
-import { makeShape, newCanvas, serializeDrawing } from '@dopamindlabs/writer-paper/drawing';
+import { brush, drawStroke, makeShape, newCanvas, serializeDrawing } from '@dopamindlabs/writer-paper/drawing';
 import { expect, test } from './test';
 import { workspace } from './workspace';
 
@@ -185,4 +185,52 @@ test.describe('High density drawing',()=>{
       return ctx?.getImageData(el.width*0.55,el.height/2,1,1).data[0];
     })).toBeLessThan(245);
   });
+});
+
+test('keeps a bucket fill against black ink when zooming at the pointer', async ({page}) => {
+  const {click, button, canvas, pixels, saved} = await workspace(page);
+  const doc = newCanvas({width:960,height:640});
+  doc.frames[0].layers[0].marks.push(drawStroke(
+    [{x:480,y:-10},{x:480,y:650}], brush('pen',{colour:'#000000',width:10.5}),
+  ));
+  await click('Gallery');
+  await page.getByLabel('Import JSON').setInputFiles({
+    name:'Ink.json',mimeType:'application/json',buffer:Buffer.from(serializeDrawing(doc)),
+  });
+  await expect(page.getByLabel('Canvas title')).toHaveValue('Ink');
+  await click('Colour');
+  await page.getByLabel('Hex').fill('#0000ff');
+  await page.getByLabel('Hex').press('Enter');
+  await click('Close','Fill');
+  const paper = canvas.locator('..');
+  const start = await paper.boundingBox();
+  if (!start) throw new Error('Missing drawing page');
+  const x = Math.round(start.x + start.width / 4);
+  await page.mouse.click(x, start.y + start.height / 2);
+  await saved();
+  const row = () => pixels.evaluate((el:HTMLCanvasElement) => {
+    const data = el.getContext('2d')?.getImageData(0,el.height/2,el.width,1).data;
+    if (!data) throw new Error('Missing canvas');
+    const left = data.slice(0,Math.floor(el.width/2)*4);
+    return {
+      blue:data[2], black:data[4*Math.floor(el.width/2)+2], white:data.at(-4),
+      fringe:Math.max(...left.filter((_,i)=>i%4===0)),
+    };
+  });
+  const clean = {blue:255,black:0,white:255,fringe:0};
+  await expect.poll(row).toEqual(clean);
+  for (const [delta, percent] of [[-100,125],[100,100]]) {
+    await page.mouse.wheel(0,delta);
+    await expect(button(percent+'%, back to 100%')).toBeVisible();
+    const box = await paper.boundingBox();
+    if (!box) throw new Error('Missing drawing page');
+    expect((x-box.x)/box.width).toBeCloseTo((x-start.x)/start.width,3);
+    await expect.poll(row).toEqual(clean);
+  }
+  await page.keyboard.press('+');
+  await expect(button('125%, back to 100%')).toBeVisible();
+  await page.keyboard.press('-');
+  await expect(button('100%, back to 100%')).toBeVisible();
+  await click('Undo');
+  await expect(button('Undo')).toBeDisabled();
 });

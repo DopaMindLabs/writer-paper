@@ -119,7 +119,7 @@ const paintOnions = (scene: Scene, { frames }: DrawingDocument, index: number) =
     if (i !== index) paintLayers(scene, frames[i].layers, o.opacity / Math.abs(i - index));
 };
 
-export const viewOf = (doc: DrawingDocument, options: RenderOptions): View => {
+const viewOf = (doc: DrawingDocument, options: RenderOptions): View => {
   const area = options.view ?? { x: 0, y: 0, width: doc.width, height: doc.height };
   const scale = options.scale ?? 1;
   const width = Math.ceil(area.width * scale),
@@ -181,7 +181,7 @@ export const renderScene = (
   if (hasPaper) collect?.(context(sheet.getNativeCanvasElement()));
   paintLayers({ ...scene, collect }, doc.frames[index].layers, 1);
   if (keep) cache.trim();
-  return sheet.getNativeCanvasElement();
+  return { image: sheet.getNativeCanvasElement(), view };
 };
 export const renderDrawing = (drawing: DrawingDocument, options: RenderOptions = {}) =>
-  renderScene(drawing, options);
+  renderScene(drawing, options).image;

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fireEvent, waitFor, within } from 'storybook/test';
-import { makeLayer, newCanvas, transform } from '@dopamindlabs/writer-paper/drawing';
+import { brush, drawStroke, makeFill, makeLayer, newCanvas, transform } from '@dopamindlabs/writer-paper/drawing';
 import { DeviceContext } from '@/editor/useWorkspace';
 import { firstCanvas, paintedWings } from '@/features/templates/data';
 import { bird, cell, hills } from '@/app/storybook/samples.fixture';
@@ -141,9 +141,9 @@ export const TabletZoomed:Story={
     const surface=canvas.getByLabelText('Drawing surface');
     const paper=surface.parentElement;
     if (!paper) throw new Error('Missing drawing page');
-    const width=paper.getBoundingClientRect().width;
+    const {left,top,width,height}=paper.getBoundingClientRect();
     for (let i=0;i<10;i++) {
-      await fireEvent.wheel(surface,{ctrlKey:true,deltaY:-1});
+      await fireEvent.wheel(surface,{ctrlKey:true,deltaY:-1,clientX:left+width/2,clientY:top+height/2});
       await new Promise(resolve=>requestAnimationFrame(resolve));
     }
     await waitFor(()=>expect(paper.getBoundingClientRect().width).toBeCloseTo(width*8,0));
@@ -248,6 +248,31 @@ export const Zoomed:Story={
     const zoom=canvas.getByRole('button',{name:'Zoom in'});
     for (let i=0;i<6;i++) await userEvent.click(zoom);
     await expect(canvas.getByRole('button',{name:'381%, back to 100%'})).toBeVisible();
+  },
+};
+
+export const FilledInk: Story = {
+  render: () => {
+    const paper = newCanvas({ width: 720, height: 480 });
+    const loop = Array.from({ length: 81 }, (_, i) => {
+      const t = i * Math.PI / 40;
+      return { x: 360 + 194 * Math.cos(t), y: 240 + 140 * Math.sin(t) + 32 * Math.sin(3*t) };
+    });
+    paper.frames[0].layers[0].marks.push(
+      drawStroke(loop, brush('pen', { width: 14, colour: '#000000' })),
+      makeFill({ x: 360, y: 240 }, '#2288dd'),
+    );
+    return <StoryPages initial={[{ ...notes, title: 'Filled ink', paper }]}/>;
+  },
+  play: async ({ canvas }) => {
+    const surface = canvas.getByLabelText('Drawing surface');
+    const { left, top, width, height } = surface.getBoundingClientRect();
+    const pointer = { clientX: left + width / 4, clientY: top + height / 2 };
+    await fireEvent.wheel(surface, { ...pointer, deltaY: -100 });
+    const size = () => surface.getBoundingClientRect().width;
+    await waitFor(() => expect(size()).toBeCloseTo(width * 1.25, 0));
+    await fireEvent.wheel(surface, { ...pointer, deltaY: 100 });
+    await waitFor(() => expect(size()).toBeCloseTo(width, 0));
   },
 };
 
