@@ -427,6 +427,7 @@ Screens: [O2](../screens/html/o2-settings-buttons.html), [O3](../screens/html/o3
 - Settings can always be reached from the More menu. It can't be removed.
 - **Proposed:** a button that the layout leaves out shows as an icon at the top of the More menu, so nothing is lost.
 - Drawing hand mirrors any layout: the tools, zoom and side panels swap sides. The top row stays.
+- On a computer, the pickers for **Brushes**, **Colour** and **Size and opacity** follow the toolbar. They open towards the canvas, beside a column, below a top row or above a bottom row. Tool options follow the same rule.
 - Ready-made layouts can't be overwritten. Changing one makes a copy when it is saved.
 
 | Layout | Where things sit |

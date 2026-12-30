@@ -214,8 +214,8 @@ An empty list says what it will hold and gives one button to start. An empty can
 | Tools | One bar centred at the bottom | One column opposite the drawing hand | One bar at the bottom |
 | Size and opacity | Button beside Colour, panel above it | Button under Colour, panel beside it | Button beside Colour, panel above the bar |
 | Minimal layout | [O10](../screens/html/o10-minimal-layout-in-use.html) | [R20](../screens/html/r20-tablet-minimal-layout.html) | [S21](../screens/html/s21-phone-minimal-layout.html) |
-| Panels | Top controls share one side panel. Tool pickers open above the tools | The side panel meets the top row. Tool pickers open beside the column | Two kinds, below |
-| Options for the tool | Bar above the tools | Bar at the bottom | Row above the tools |
+| Panels | Top controls share one side panel. Tool pickers open on the canvas side of the toolbar | The side panel meets the top row. Tool pickers open beside the column | Two kinds, below |
+| Options for the tool | Beside a tool column, below a top row or above a bottom row | Bar at the bottom | Row above the tools |
 | Settings, with Layouts inside | Page | Page | List, then one page for each row |
 | New canvas, Export, brush editor, palette library, Templates | Window | Page | Page, or a sheet where that is what is drawn |
 

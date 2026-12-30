@@ -103,12 +103,14 @@ function useInstruments(minimal:boolean) {
 
 function layoutFor(device:ReturnType<typeof viewport>,layout:PaperPreferences['layout'],prefs:PaperPreferences) {
   const minimal=layout==='Minimal';
-  const upright=device==='tablet' || (device==='desktop' && ['Painting','Sketching'].includes(layout));
+  const painting=device==='desktop' && layout==='Painting';
+  const upright=device==='tablet' || painting || (device==='desktop' && layout==='Sketching');
+  const onRight = painting ? prefs.hand === 'Right' : prefs.hand === 'Left';
+  const rail = upright ? (onRight ? 'right' : 'left') : undefined;
   const top:readonly TopAction[]=minimal ? ['more'] :
-    device==='desktop' && layout==='Painting' ? ['adjust','layers','export','more'] : topActions[device];
-  const barTools:PaperPreferences['tools']=layout==='Painting' && device==='desktop'
-    ? ['brush','eraser','fill','select'] : prefs.tools;
-  return {layout,minimal,upright,top,barTools};
+    painting ? ['adjust','layers','export','more'] : topActions[device];
+  const barTools:PaperPreferences['tools']=painting ? ['brush','eraser','fill','select'] : prefs.tools;
+  return {layout,minimal,upright,rail,top,barTools};
 }
 
 export function useWorkspace(props:DrawingProps) {

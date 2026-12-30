@@ -106,6 +106,19 @@ export const ColourWheel: Story = {
   },
 };
 
+export const SketchingColour: Story = {
+  render: Canvas.render,
+  play: async ({ canvas, userEvent }) => {
+    const click = (name: string) => userEvent.click(canvas.getByRole('button', { name }));
+    await click('More');
+    await userEvent.click(canvas.getByRole('menuitem', { name: 'Layouts' }));
+    await click('Sketching');
+    await click('Use Sketching');
+    await click('Colour');
+    await expect(canvas.getByRole('slider', { name: 'Hue' })).toBeVisible();
+  },
+};
+
 export const Settings: Story = {
   render:Canvas.render,
   play:async ({canvas,userEvent})=>{
