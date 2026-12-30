@@ -100,12 +100,12 @@ it('remembers paper, custom controls and the last starter, even when changing ca
   expect(storePreferences(prefs)).toBe(true);
   expect(preferences()).toEqual(prefs);
   rememberStarter('Squiggle');
-  const doc = openCanvas(newCanvas(),prefs);
+  const doc = openCanvas(newCanvas());
   expect(doc.frames[0].layers[1]).toEqual(makeLayer('Ink'));
   addStarter(doc,'Blank');
   expect(doc.frames[0].layers).toHaveLength(2);
-  prefs.opensWith='Nothing';
-  expect(openCanvas(newCanvas(),prefs).frames[0].layers).toHaveLength(1);
+  rememberStarter('Blank');
+  expect(openCanvas(newCanvas()).frames[0].layers).toHaveLength(1);
   localStorage.setItem('paper.preferences','bad');
   expect(preferences().hand).toBe('Right');
   localStorage.clear();

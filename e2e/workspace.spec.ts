@@ -69,7 +69,7 @@ test('applies settings to new canvases and remembers them on a tablet', async ({
   await track(page);
   const {click,toggle,slide,menu,button,saved} = await workspace(page);
   await menu('Settings');
-  await click('Ruled','Green lines','Blot');
+  await click('Ruled','Green lines');
   await slide('Spacing','Strength');
   await toggle('Scale with the canvas','Snap to the lines','Show in exports');
   await click('Buttons','Left','Move Text earlier','Remove Fill','Add Fill');
@@ -91,7 +91,7 @@ test('applies settings to new canvases and remembers them on a tablet', async ({
   await reload(page);
   await expect(page.getByRole('main')).toHaveAttribute('data-hand','Left');
   await click('Layers');
-  await expect(page.getByRole('listitem').filter({has:page.getByRole('button',{name:/ options$/})})).toHaveCount(2);
+  await expect(page.getByRole('listitem').filter({has:page.getByRole('button',{name:/ options$/})})).toHaveCount(1);
   await flush(page);
   await page.close();
 });

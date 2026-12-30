@@ -691,7 +691,7 @@ it('samples palettes, edits colour channels and adjusts a chosen layer', () => {
 it('stores drawing settings and applies custom dimensions without altering existing pages', async () => {
   const {save}=mount();
   menu('Settings');
-  click('Grid','Green lines','Squiggle');
+  click('Grid','Green lines');
   slide('Spacing',39);
   slide('Strength',32);
   for (const name of ['Scale with the canvas','Snap to the lines','Show in exports']) toggle(name);
