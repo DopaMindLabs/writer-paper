@@ -126,7 +126,7 @@ Pressing a tool opens its menu. All six are on [M](../screens/html/m-menu-of-eac
 - **Third level.** Settings that belong to one choice open under its row and close when another is chosen. They line up with its name, sit on `--paper-2`, and the black line runs down beside them. Settings that several choices share stay below the list. [O22](../screens/html/o22-settings-of-each-shape.html) shows it for each shape. It follows the nested row in the Design System, one level deep and no deeper.
 - A choice with nothing of its own opens nothing. Minimal never shows this level.
 - Beside the tools it is 240 px wide with a mouse and 288 px on a tablet. Above or below them it is as wide as the tools, and at least 240 px. Rows are 32 px high with a mouse and 44 px on touch.
-- Opacity fades from see-through, shown as small checks, to the colour in use.
+- Opacity fades from see-through, shown as small checks, to the colour in use. Every opacity bar looks like this, also for a layer and for the strength of a picture being traced. Those two have no single colour, so they fade to black.
 - Actions on something already selected, and the controls of a traced picture, stay a row of icons, because they are needed while drawing.
 
 ### Size and opacity
