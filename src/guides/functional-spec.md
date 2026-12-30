@@ -45,7 +45,7 @@ These change what gets built. Each has a proposal, so work can start.
 | Shared React UI, `src/workspace` | The editor and the Drawing app stories use the same controls, bars, panels, windows and gallery tiles |
 | Editor, `src/editor` | Connects the controls to pen and touch input, the active layer and the current frame. Preferences and the last starter stay on the device |
 | Parts to build, `src/screens/parts` | HTML references for parts still to build |
-| Screens, `src/screens/html` | All 176 screens as HTML |
+| Screens, `src/screens/html` | All 177 screens as HTML |
 | Standalone app, `src/app` | First open starts with an editable butterfly. Drawing and handwriting documents share one local library. Existing handwriting stays editable in its original format |
 
 ### Running workflows
@@ -263,18 +263,35 @@ Handwriting uses `src/browser`. The layered editor uses the same gesture convent
 
 ### 6.6 Tools and their options
 
-Screens: [M](../screens/html/m-menu-of-each-tool.html), [A](../screens/html/a-drawing.html), [A2](../screens/html/a2-size-and-opacity.html), [R19](../screens/html/r19-tablet-size-and-opacity.html), [S20](../screens/html/s20-phone-size-and-opacity.html), [O17](../screens/html/o17-diagrams-shapes-open.html), [O18](../screens/html/o18-sketching-brush-open.html), [O20](../screens/html/o20-painting-brush-open.html), [O21](../screens/html/o21-minimal-pen-open.html), [R37](../screens/html/r37-tablet-diagrams-shapes-open.html), [S42](../screens/html/s42-phone-diagrams-shapes-open.html)
+Screens: [M](../screens/html/m-menu-of-each-tool.html), [A](../screens/html/a-drawing.html), [A2](../screens/html/a2-size-and-opacity.html), [R19](../screens/html/r19-tablet-size-and-opacity.html), [S20](../screens/html/s20-phone-size-and-opacity.html), [O17](../screens/html/o17-diagrams-shapes-open.html), [O18](../screens/html/o18-sketching-brush-open.html), [O20](../screens/html/o20-painting-brush-open.html), [O21](../screens/html/o21-minimal-pen-open.html), [R37](../screens/html/r37-tablet-diagrams-shapes-open.html), [S42](../screens/html/s42-phone-diagrams-shapes-open.html), [O22](../screens/html/o22-settings-of-each-shape.html)
 
 | Tool | In its menu |
 | --- | --- |
 | Brush | Ink pen, Pencil, Watercolour, All brushes, size, opacity |
 | Pen, in Minimal | Size, opacity |
-| Eraser | Hard edge, Soft edge, Whole strokes, strength, size |
+| Eraser | Hard edge, Soft edge, Whole strokes, size. Strength for the two edges |
 | Select | See 6.11 |
-| Shapes | Line, Rectangle, Ellipse, Line by points, Outline, Fill, Keep square, size, opacity |
+| Shapes | Line, Rectangle, Ellipse, Line by points, size, opacity. Outline and Fill for Rectangle and Ellipse |
 | Fill | Flat colour, Straight gradient, Round gradient, Fill a drawn area, Look at all layers |
 | Text | Font, size, Bold, Italic, Underline, Turn into drawing |
 | Annotate | See 6.14 |
+
+Some choices have settings of their own. They open under the choice and close when another is chosen. Each choice remembers its own. **Proposed:** which settings each one has.
+
+| Choice | Its own settings | Engine |
+| --- | --- | --- |
+| Shapes, Line | Arrow at the start, Arrow at the end | One arrow is ready, both ends are missing |
+| Shapes, Rectangle | Keep square, Round corners | Keep square is ready, Round corners is missing |
+| Shapes, Ellipse | Keep round | Ready |
+| Shapes, Line by points | Curved, Join the ends | Joining is ready, Curved is missing |
+| Eraser, Soft edge | Softness | Missing |
+| Fill, Flat colour | Match similar colours | Ready |
+| Fill, Straight or Round gradient | The colours of the gradient | Ready |
+| Select, Similar colour | How similar | Ready |
+| Annotate, Arrow | Arrow at the start, Arrow at the end | As Line |
+| Annotate, Number | Next number | Belongs to the app |
+| Annotate, Box | Round corners | Missing |
+| Annotate, Scale bar | Real length | Belongs to the app |
 
 - Pressing a tool chooses it and opens its menu. Pressing it again closes the menu, and so does starting to draw.
 - All brushes opens Brushes (6.7). Colour opens Colour.
@@ -489,7 +506,7 @@ On a tablet the tools always sit in the left column.
 **Menu levels.** **Proposed.** [O11](../screens/html/o11-menu-levels-computer-and-tablet.html) lists every button for computers and tablets, [O12](../screens/html/o12-menu-levels-phone.html) for phones.
 
 1. **On screen.** The layout chooses these buttons, such as [O14](../screens/html/o14-sketching-layout-in-use.html).
-2. **Press a button.** Its menu opens from the tools towards the drawing, so the layout decides where. The menu is the same in every layout but Minimal, which shows fewer settings: [O18](../screens/html/o18-sketching-brush-open.html), [O17](../screens/html/o17-diagrams-shapes-open.html), [O20](../screens/html/o20-painting-brush-open.html), [O21](../screens/html/o21-minimal-pen-open.html).
+2. **Press a button.** Its menu opens from the tools towards the drawing, so the layout decides where. Settings of one choice, such as Round corners for Rectangle, open under it ([O22](../screens/html/o22-settings-of-each-shape.html)). The menu is the same in every layout but Minimal, which shows fewer settings: [O18](../screens/html/o18-sketching-brush-open.html), [O17](../screens/html/o17-diagrams-shapes-open.html), [O20](../screens/html/o20-painting-brush-open.html), [O21](../screens/html/o21-minimal-pen-open.html).
 3. **More.** Buttons the layout leaves out come first, as icons with their names, in their usual order. The rows below them never change: [O13](../screens/html/o13-minimal-more-menu.html), [O15](../screens/html/o15-sketching-more-menu.html), [O16](../screens/html/o16-painting-more-menu.html), [R35](../screens/html/r35-tablet-sketching-more-menu.html), [R36](../screens/html/r36-tablet-painting-more-menu.html), [S26](../screens/html/s26-phone-minimal-more-menu.html), [S28](../screens/html/s28-phone-sketching-more-menu.html), [S30](../screens/html/s30-phone-painting-more-menu.html).
 
 - A layout that leaves nothing out has no icons in More: Standard, Tracing and Diagrams on computers and tablets.

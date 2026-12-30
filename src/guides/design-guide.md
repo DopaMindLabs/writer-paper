@@ -2,7 +2,7 @@
 
 How the standalone Paper app looks and behaves, in numbers you can build from. What each feature does is in the [functional spec](./functional-spec.md).
 
-The 176 screens in `src/screens/html` are the visual reference.
+The 177 screens in `src/screens/html` are the visual reference.
 Compare them with **Drawing app** in Storybook to check individual React
 controls in `src/workspace`. **Sketchbook → Drawing** uses the same controls
 with the editor and an in-memory gallery. Make changes to the shared React
@@ -121,8 +121,10 @@ Pressing a tool opens its menu. All six are on [M](../screens/html/m-menu-of-eac
 - The menu and the tools are one box with their outer edges in line. There is no gap and no line between them.
 - It opens from the tools towards the drawing: below ([O17](../screens/html/o17-diagrams-shapes-open.html)), to the right ([O18](../screens/html/o18-sketching-brush-open.html)), to the left ([O20](../screens/html/o20-painting-brush-open.html)) or above ([O21](../screens/html/o21-minimal-pen-open.html)). On a tablet it opens to the right ([R37](../screens/html/r37-tablet-diagrams-shapes-open.html)), on a phone above ([S42](../screens/html/s42-phone-diagrams-shapes-open.html)).
 - The tools never move when it opens.
-- Its name is at the top. Choices come first, each an icon with its name, then switches, then sliders. 14 px of space separates the groups, not a line.
+- Its name is at the top. Choices come first, in one column, each an icon with its name. Then switches, then sliders. 14 px of space separates the groups, not a line.
 - Black marks only the tool in use. A chosen row has a 1 px black line on its left edge, weight 500 and a `#f3f3f3` fill.
+- **Third level.** Settings that belong to one choice open under its row and close when another is chosen. They line up with its name, sit on `--paper-2`, and the black line runs down beside them. Settings that several choices share stay below the list. [O22](../screens/html/o22-settings-of-each-shape.html) shows it for each shape. It follows the nested row in the Design System, one level deep and no deeper.
+- A choice with nothing of its own opens nothing. Minimal never shows this level.
 - Beside the tools it is 240 px wide with a mouse and 288 px on a tablet. Above or below them it is as wide as the tools, and at least 240 px. Rows are 32 px high with a mouse and 44 px on touch.
 - Opacity fades from see-through, shown as small checks, to the colour in use.
 - Actions on something already selected, and the controls of a traced picture, stay a row of icons, because they are needed while drawing.

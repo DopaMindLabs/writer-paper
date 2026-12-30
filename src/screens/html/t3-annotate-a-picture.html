@@ -230,141 +230,139 @@
         >
           <section role="dialog" aria-label="Annotate" style="flex-shrink: 0">
             <div style="padding: 12px 16px 6px; font-size: 14px; line-height: 20px; font-weight: 500">Annotate</div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr">
-              <a
-                href="./t4-annotate-by-hand.html"
-                class="r"
+            <a
+              href="./t4-annotate-by-hand.html"
+              class="r"
+              style="
+                width: 100%;
+                box-sizing: border-box;
+                height: 32px;
+                gap: 12px;
+                padding: 0 16px;
+                font-size: 14px;
+                color: var(--ink);
+                text-align: left;
+              "
+              ><svg width="16" height="16" aria-hidden="true"><use href="#i-signature"></use></svg
+              ><span style="white-space: nowrap">Freehand</span></a
+            ><button
+              role="menuitemradio"
+              aria-checked="true"
+              class="r"
+              style="
+                width: 100%;
+                box-sizing: border-box;
+                height: 32px;
+                gap: 12px;
+                padding: 0 16px;
+                font-size: 14px;
+                color: var(--ink);
+                text-align: left;
+                font-weight: 500;
+                background: #f3f3f3;
+                box-shadow: inset 1px 0 var(--ink);
+              "
+            >
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-tag"></use></svg
+              ><span style="white-space: nowrap">Label</span></button
+            ><button
+              role="menuitemradio"
+              aria-checked="false"
+              class="r"
+              style="
+                width: 100%;
+                box-sizing: border-box;
+                height: 32px;
+                gap: 12px;
+                padding: 0 16px;
+                font-size: 14px;
+                color: var(--ink);
+                text-align: left;
+              "
+            >
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-move-up-right"></use></svg
+              ><span style="white-space: nowrap">Arrow</span></button
+            ><button
+              role="menuitemradio"
+              aria-checked="false"
+              class="r"
+              style="
+                width: 100%;
+                box-sizing: border-box;
+                height: 32px;
+                gap: 12px;
+                padding: 0 16px;
+                font-size: 14px;
+                color: var(--ink);
+                text-align: left;
+              "
+            >
+              <span
                 style="
-                  width: 100%;
+                  width: 16px;
+                  height: 16px;
+                  border-radius: 50%;
+                  border: 1.5px solid currentColor;
                   box-sizing: border-box;
-                  height: 32px;
-                  gap: 12px;
-                  padding: 0 16px;
-                  font-size: 14px;
-                  color: var(--ink);
-                  text-align: left;
+                  font-size: 10px;
+                  line-height: 13px;
+                  font-weight: 600;
+                  text-align: center;
                 "
-                ><svg width="16" height="16" aria-hidden="true"><use href="#i-signature"></use></svg
-                ><span style="white-space: nowrap">Freehand</span></a
-              ><button
-                role="menuitemradio"
-                aria-checked="true"
-                class="r"
-                style="
-                  width: 100%;
-                  box-sizing: border-box;
-                  height: 32px;
-                  gap: 12px;
-                  padding: 0 16px;
-                  font-size: 14px;
-                  color: var(--ink);
-                  text-align: left;
-                  font-weight: 500;
-                  background: #f3f3f3;
-                  box-shadow: inset 1px 0 var(--ink);
-                "
-              >
-                <svg width="16" height="16" aria-hidden="true"><use href="#i-tag"></use></svg
-                ><span style="white-space: nowrap">Label</span></button
-              ><button
-                role="menuitemradio"
-                aria-checked="false"
-                class="r"
-                style="
-                  width: 100%;
-                  box-sizing: border-box;
-                  height: 32px;
-                  gap: 12px;
-                  padding: 0 16px;
-                  font-size: 14px;
-                  color: var(--ink);
-                  text-align: left;
-                "
-              >
-                <svg width="16" height="16" aria-hidden="true"><use href="#i-move-up-right"></use></svg
-                ><span style="white-space: nowrap">Arrow</span></button
-              ><button
-                role="menuitemradio"
-                aria-checked="false"
-                class="r"
-                style="
-                  width: 100%;
-                  box-sizing: border-box;
-                  height: 32px;
-                  gap: 12px;
-                  padding: 0 16px;
-                  font-size: 14px;
-                  color: var(--ink);
-                  text-align: left;
-                "
-              >
-                <span
-                  style="
-                    width: 16px;
-                    height: 16px;
-                    border-radius: 50%;
-                    border: 1.5px solid currentColor;
-                    box-sizing: border-box;
-                    font-size: 10px;
-                    line-height: 13px;
-                    font-weight: 600;
-                    text-align: center;
-                  "
-                  >1</span
-                ><span style="white-space: nowrap">Number</span></button
-              ><button
-                role="menuitemradio"
-                aria-checked="false"
-                class="r"
-                style="
-                  width: 100%;
-                  box-sizing: border-box;
-                  height: 32px;
-                  gap: 12px;
-                  padding: 0 16px;
-                  font-size: 14px;
-                  color: var(--ink);
-                  text-align: left;
-                "
-              >
-                <svg width="16" height="16" aria-hidden="true"><use href="#i-square"></use></svg
-                ><span style="white-space: nowrap">Box</span></button
-              ><button
-                role="menuitemradio"
-                aria-checked="false"
-                class="r"
-                style="
-                  width: 100%;
-                  box-sizing: border-box;
-                  height: 32px;
-                  gap: 12px;
-                  padding: 0 16px;
-                  font-size: 14px;
-                  color: var(--ink);
-                  text-align: left;
-                "
-              >
-                <svg width="16" height="16" aria-hidden="true"><use href="#i-highlighter"></use></svg
-                ><span style="white-space: nowrap">Highlight</span></button
-              ><button
-                role="menuitemradio"
-                aria-checked="false"
-                class="r"
-                style="
-                  width: 100%;
-                  box-sizing: border-box;
-                  height: 32px;
-                  gap: 12px;
-                  padding: 0 16px;
-                  font-size: 14px;
-                  color: var(--ink);
-                  text-align: left;
-                "
-              >
-                <svg width="16" height="16" aria-hidden="true"><use href="#i-ruler-dimension-line"></use></svg
-                ><span style="white-space: nowrap">Scale bar</span>
-              </button>
-            </div>
+                >1</span
+              ><span style="white-space: nowrap">Number</span></button
+            ><button
+              role="menuitemradio"
+              aria-checked="false"
+              class="r"
+              style="
+                width: 100%;
+                box-sizing: border-box;
+                height: 32px;
+                gap: 12px;
+                padding: 0 16px;
+                font-size: 14px;
+                color: var(--ink);
+                text-align: left;
+              "
+            >
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-square"></use></svg
+              ><span style="white-space: nowrap">Box</span></button
+            ><button
+              role="menuitemradio"
+              aria-checked="false"
+              class="r"
+              style="
+                width: 100%;
+                box-sizing: border-box;
+                height: 32px;
+                gap: 12px;
+                padding: 0 16px;
+                font-size: 14px;
+                color: var(--ink);
+                text-align: left;
+              "
+            >
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-highlighter"></use></svg
+              ><span style="white-space: nowrap">Highlight</span></button
+            ><button
+              role="menuitemradio"
+              aria-checked="false"
+              class="r"
+              style="
+                width: 100%;
+                box-sizing: border-box;
+                height: 32px;
+                gap: 12px;
+                padding: 0 16px;
+                font-size: 14px;
+                color: var(--ink);
+                text-align: left;
+              "
+            >
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-ruler-dimension-line"></use></svg
+              ><span style="white-space: nowrap">Scale bar</span>
+            </button>
             <div style="height: 14px"></div>
             <div class="" style="padding: 0 16px">
               <div class="r" style="justify-content: space-between; gap: 12px; min-height: 32px">

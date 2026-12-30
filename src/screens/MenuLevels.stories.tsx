@@ -18,6 +18,7 @@ export const PaintingMore: Story = { name: 'O16 · Painting, More menu', args: {
 export const Diagrams: Story = { name: 'O17 · Diagrams, Shapes open', args: { screen: 'o17-diagrams-shapes-open' } };
 export const SketchingSize: Story = { name: 'O18 · Sketching, Brush open', args: { screen: 'o18-sketching-brush-open' } };
 export const MinimalPicked: Story = { name: 'O19 · Minimal, Shapes picked from More', args: { screen: 'o19-minimal-shapes-picked-from-more' } };
+export const ShapeSettings: Story = { name: 'O22 · Settings of each shape', args: { screen: 'o22-settings-of-each-shape' } };
 export const PaintingBrush: Story = { name: 'O20 · Painting, Brush open', args: { screen: 'o20-painting-brush-open' } };
 export const MinimalPen: Story = { name: 'O21 · Minimal, Pen open', args: { screen: 'o21-minimal-pen-open' } };
 export const TabletSketchingMore: Story = { name: 'R35 · Tablet, Sketching, More menu', args: { screen: 'r35-tablet-sketching-more-menu' } };
