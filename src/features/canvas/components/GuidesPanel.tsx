@@ -5,7 +5,7 @@ import type { Paper } from '@dopamindlabs/writer-paper/drawing';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { Menu } from '@/shared/components/controls/Menu';
 import { PaperPicker } from '@/shared/components/controls/PaperPicker';
-import { Swatch } from '@dopamindlabs/writer-ui/Swatch';
+import { Swatch } from '@/shared/components/controls/Swatch';
 import { Slider } from '@/shared/components/controls/Slider';
 import { SwitchRow } from '@dopamindlabs/writer-ui/SwitchRow';
 

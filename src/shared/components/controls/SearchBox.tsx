@@ -12,8 +12,8 @@ interface Props {
 }
 
 export const SearchBox = ({value,onChange,menu,className}:Props) => (
-  <div className={cn('paper-search flex shrink-0 items-center gap-2 border-rule',
-    menu ? 'border-b px-3.5 py-1.5' : 'h-[var(--control)] border-b', className)}>
+  <div className={cn('paper-search writer-field-line flex shrink-0 items-center gap-2',
+    menu ? 'px-3.5 py-1.5' : 'h-[var(--control)]', className)}>
     <Icon icon={Search} className={cn('text-ink-3', menu && 'size-[var(--glyph)]')} />
     <TextField variant="bare" type={menu ? 'search' : 'text'} aria-label={menu ? 'Find a tool' : 'Search'} placeholder="Search"
       className="h-[var(--hit)] min-w-0 flex-1 appearance-none" value={value} onValueChange={onChange} />

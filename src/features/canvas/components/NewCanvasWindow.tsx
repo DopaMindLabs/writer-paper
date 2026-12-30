@@ -8,7 +8,7 @@ import { Choice } from '@/shared/components/controls/Choice';
 import { Field } from '@/shared/components/controls/Field';
 import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { PaperPicker } from '@/shared/components/controls/PaperPicker';
-import { Swatch } from '@dopamindlabs/writer-ui/Swatch';
+import { Swatch } from '@/shared/components/controls/Swatch';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { Window } from '@/shared/components/controls/Window';
 import { paperPattern } from '@/shared/utils/paperPattern';

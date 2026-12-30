@@ -62,6 +62,8 @@ export const Phone: Story = {
     await expect(canvas.queryByRole('button', { name: 'Edit Watercolour' })).not.toBeInTheDocument();
     await userEvent.click(canvas.getByRole('button', { name: 'Edit Soft pencil' }));
     await expect(args.onEdit).toHaveBeenCalledOnce();
+    await userEvent.click(canvas.getByRole('button', { name: 'Smudge' }));
+    await expect(canvas.getByRole('button', { name: 'Edit Smudge' })).toBeVisible();
   },
 };
 export const Saved: Story = {

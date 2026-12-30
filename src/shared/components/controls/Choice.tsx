@@ -22,6 +22,6 @@ export const Choice = <T extends string>({ label, options, value, onChange, plai
     onChange={({ currentTarget }) => {
       if (currentTarget.selectedIndex >= 0) onChange(options[currentTarget.selectedIndex]);
     }}
-    className={cn('[&_select]:h-[var(--hit)] [&_select]:py-0', plain && 'border-0', className)}
+    className={cn('[&_select]:h-[var(--hit)] [&_select]:py-0', plain && 'border-transparent', className)}
   />
 );

@@ -1,6 +1,51 @@
 import { expect, test } from './test';
 import { workspace } from './workspace';
 
+test('marks the selected canvas and palette colours with one outline', async ({page}) => {
+  const {button,click,menu}=await workspace(page);
+  await menu('New canvas');
+  const white=button('White');
+  await expect(white).toHaveCSS('border-top-width','0px');
+  await expect(white).toHaveCSS('outline','rgb(17, 17, 17) solid 2px');
+  await expect(white).toHaveCSS('outline-offset','0px');
+  await page.emulateMedia({colorScheme:'dark'});
+  await button('Black').click();
+  await expect(button('Black')).toHaveCSS('outline','rgb(245, 245, 245) solid 2px');
+  await expect(white).toHaveCSS('outline-style','none');
+  await page.keyboard.press('Escape');
+  await click('Colour','Palettes','#e69f00');
+  await expect(button('#e69f00')).toHaveCSS('outline-width','2px');
+  await expect(button('#e69f00')).toHaveCSS('border-width','0px');
+});
+
+test('focuses text options with one underline', async ({page}) => {
+  const {click}=await workspace(page);
+  await click('Text');
+  await page.getByLabel('Text to place').click();
+  for (const name of ['Text to place','Typeface','Font size']) {
+    const field=page.getByLabel(name,{exact:true});
+    await expect(field).toBeFocused();
+    await expect(field).toHaveCSS('outline-style','none');
+    await expect(field).toHaveCSS('border-bottom-color','rgb(17, 17, 17)');
+    await field.press('Tab');
+  }
+  await page.emulateMedia({forcedColors:'active'});
+  await page.getByLabel('Text to place').focus();
+  await expect(page.getByLabel('Text to place')).toHaveCSS('outline-width','2px');
+});
+
+test('uses one divider between adjacent rows on phones', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  const {button,click}=await workspace(page);
+  await expect(page.getByRole('group',{name:'Drawing tools'})).toHaveCSS('border-top-width','1px');
+  await expect(page.locator('.desk > .starters')).toHaveCSS('border-bottom-width','0px');
+  await click('Eraser');
+  await expect(page.getByRole('group',{name:'Tool options'})).toHaveCSS('border-bottom-width','0px');
+  await click('Brush','Brush');
+  await expect(button('Smudge').locator('..')).toHaveCSS('border-bottom-width','0px');
+  await expect(page.getByRole('group',{name:'Stroke options'})).toHaveCSS('border-top-width','1px');
+});
+
 test('keeps native tool titles on hover', async ({page}) => {
   const {button}=await workspace(page);
   for (const name of ['Brush','Undo','Zoom in']) {

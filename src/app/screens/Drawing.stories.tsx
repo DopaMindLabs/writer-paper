@@ -240,6 +240,7 @@ export const PhoneEraser:Story={
   play:async ({canvas,userEvent}) => {
     await userEvent.click(canvas.getByRole('button',{name:'Eraser'}));
     await expect(canvas.getByRole('button',{name:'Whole strokes'})).toBeVisible();
+    await expect(canvas.getByRole('group',{name:'Drawing tools'})).toBeVisible();
   },
 };
 

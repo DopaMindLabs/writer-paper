@@ -109,6 +109,7 @@ The first drawing people see is a butterfly in pastel pink, white and blue, like
 - The last icon in a heading lines up with the right edge of what is below it.
 - A search box is a line with a `search` icon and the words, not a box.
 - A phone sheet starts with a grab handle, 36 × 4 in `#d4d4d4`.
+- On phones the drawing toolbar and stroke controls each draw a single divider at the top. The row touching that divider leaves its bottom edge open.
 - A white button has a 1 px outline in `--ink`. A black button is filled with it.
 - Corners are square. Only switches, slider knobs and colour dots are round, and the top of a phone sheet has a 16 px corner.
 - Sliders lie flat, with their name on the left and their value on the right. On touch screens the slider is 44 px tall with a 14 × 30 handle.
@@ -168,10 +169,10 @@ for toggle buttons and `aria-expanded` for buttons that open panels. Use
 | Normal | Grey icon, no box |
 | Pointer over | Icon turns black |
 | Chosen tool or choice | Black fill, white icon or text |
-| Chosen picture tile | 2 px black outline |
+| Chosen picture tile or colour swatch | One 2 px outline in `--ink` replaces the thin edge |
 | Chosen row in a list | A 1 px black bar on the left edge, weight 500, and a fill: `--rule-s` on white, `--paper` on a grey side list |
 | Chosen tab | Main text, weight 500, and a 1 px black line that sits on the line of the panel. Tabs look the same in Layers, Colour and Brushes |
-| Keyboard focus | 2 px outline in `--ink`, 2 px away from the edge |
+| Keyboard focus | 2 px outline in `--ink`, 2 px away from the edge. Underlined fields use a single 2 px line in `--ink` across the full field, including the unit. Forced colours keep the outline |
 | Can't be used | Lighter, and its name still reads out |
 | Busy | The button keeps its size. Its words change, such as Saving… |
 | Failed | A notice, below |
@@ -301,7 +302,7 @@ Each file in `src/app/storybook/screens/html` is one screen. They share `screens
 | `.g`, chosen `.g.on` | Writer UI’s `IconButton` with the tool variant |
 | `.pri`, `.sec` | `Action`, built with Writer UI’s `Button` |
 | Canvas and brush previews | Writer UI’s `ButtonBase` with a Paper preview |
-| Colour strip and quick menu colour | Writer UI’s `Swatch` |
+| Colour choices | Paper’s `Swatch` gives Writer UI’s `Swatch` one selection outline. The quick menu shows the current colour directly with Writer UI’s `Swatch` |
 | Text fields and choices | Writer UI’s `TextField`, `Select` and `NativeSelect` |
 | Import and Choose picture | Writer UI’s `FileInputTrigger` |
 | `.chip` in a group | `Chips`, built with Writer UI’s `Chip` |

@@ -16,7 +16,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Number: Story = { args: { type: 'number', unit: 'dpi', label: 'Resolution', value: '300' } };
+export const Number: Story = {
+  args: { type: 'number', unit: 'dpi', label: 'Resolution', value: '300' },
+  play: async ({ canvas, userEvent }) => {
+    const field = canvas.getByRole('spinbutton', { name: /Resolution/ });
+    await userEvent.click(field);
+    await expect(field).toHaveFocus();
+  },
+};
 export const Text: Story = {
   play: async ({ canvas, userEvent }) => {
     const field = canvas.getByRole('textbox', { name: 'One thing to draw' });

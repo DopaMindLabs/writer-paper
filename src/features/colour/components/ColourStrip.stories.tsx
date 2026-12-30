@@ -23,6 +23,7 @@ export const Default: Story = {
     await expect(swatch).toHaveAttribute('title', '#e69f00');
     await userEvent.click(swatch);
     await expect(swatch).toHaveAttribute('aria-pressed', 'true');
+    await expect(swatch).toHaveFocus();
     await expect(canvas.getByRole('button', { name: '#0072b2' })).toHaveAttribute('aria-pressed', 'false');
   },
 };

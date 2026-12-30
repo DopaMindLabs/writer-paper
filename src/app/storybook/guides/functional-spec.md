@@ -62,7 +62,7 @@ These change what gets built. Each has a proposal, so work can start.
 | Saving | A failed write shows [Try again](../screens/html/a3-a-change-could-not-be-saved.html). Successful writes stay silent. |
 | Drawing | [Size and opacity](../screens/html/r19-tablet-size-and-opacity.html) beside Colour opens a live stroke sample and two sliders. [Phone tools](../screens/html/s2-phone-drawing.html) use the pencil and ruler icon. |
 | Tablet | [Icon tools](../screens/html/r1-tablet-drawing.html) sit opposite the drawing hand. [Layers](../screens/html/r3-tablet-layers.html) opens on the right. [Guides](../screens/html/r17-tablet-paper.html) and [More](../screens/html/r18-tablet-more-menu.html) open below the top bar. |
-| Gallery | [Search](../screens/html/r12-tablet-search.html) has one focus outline. [Select several](../screens/html/r2-tablet-gallery.html) enables tags, albums, duplicate, export and delete. Undo lasts ten seconds in the gallery. |
+| Gallery | [Search](../screens/html/r12-tablet-search.html) shows focus with a single underline. [Select several](../screens/html/r2-tablet-gallery.html) enables tags, albums, duplicate, export and delete. Undo lasts ten seconds in the gallery. |
 | [More](../screens/html/o6-more-menu.html) | Change canvas dimensions, save the active layer as an element, export a time-lapse, choose a layout or arrange buttons. Minimal moves additional tools to More. |
 | Export | Select several layers and preview them together. Share appears on browsers that provide the system share sheet. |
 

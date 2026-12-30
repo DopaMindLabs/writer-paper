@@ -18,7 +18,7 @@ export interface BrushTileProps {
 export const BrushTile = ({ preset, selected, onSelect, onEdit, row }: BrushTileProps) => (
   <div className={cn(
     'relative flex',
-    row ? 'items-center border-b border-rule' : 'items-end',
+    row ? 'items-center border-b border-rule last:border-b-0' : 'items-end',
     selected && (row ? 'chosen-row' : 'outline-2 outline-ink'),
   )}>
     <ButtonBase

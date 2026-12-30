@@ -84,7 +84,7 @@
 .drawing :is(.tool-list,.tool-options) { overflow:auto; }
 .drawing :is(.tool-options,.desk>.starters) { bottom:var(--dock); }
 .drawing .tool-options > * { flex:none; }
-.drawing .tool-options :is(input,select) { height:var(--hit); padding:0 8px; border-bottom:1px solid var(--rule); }
+.drawing .tool-options :is(input,select) { height:var(--hit); padding:0 8px; }
 .drawing .zoom-tools { right:16px; bottom:16px; font-variant-numeric:tabular-nums; }
 .drawing[data-device=desktop] .desk:has(>.starters) .artboard { bottom:calc(var(--dock) + 120px); }
 .drawing[data-device=desktop]:not([data-rail],[data-layout=Diagrams]) .desk:has(.tool-options) .artboard { bottom:calc(var(--dock) + 48px); }
@@ -139,6 +139,7 @@
   justify-content:safe space-between; gap:0; padding-inline:10px; border:0; border-top:1px solid var(--rule);
 }
 .drawing[data-device=phone] .tool-list .divider { display:none; }
+.drawing[data-device=phone]:not([data-layout=Minimal]) .desk > :is(.tool-options,.starters) { border-bottom:0; }
 .drawing[data-device=phone] .tool-list .size-button { margin-right:auto; }
 .drawing[data-device=phone] .tool-list:not([data-minimal]) button { flex:1 0 44px; }
 .drawing[data-device=phone] .artboard { top:0; bottom:calc(var(--dock) + min(30px,4dvh)); }

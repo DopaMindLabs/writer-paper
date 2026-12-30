@@ -11,7 +11,7 @@ export interface FieldProps extends Omit<TextFieldProps, 'variant' | 'onChange' 
 export const Field = ({ label, unit, onChange, className, ...props }: FieldProps) => (
   <label className={cn('block', className)}>
     <span className="caption mb-0.5 block">{label}</span>
-    <span className="flex items-center border-b border-rule">
+    <span className="writer-field-line flex items-center">
       <TextField
         variant="bare"
         className="h-[var(--hit)] min-w-0"

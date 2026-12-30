@@ -6,7 +6,7 @@ import { ColourStrip } from './ColourStrip';
 import { Chips } from '@/shared/components/controls/Chips';
 import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { Sections } from '@/shared/components/controls/Sections';
-import { Swatch } from '@dopamindlabs/writer-ui/Swatch';
+import { Swatch } from '@/shared/components/controls/Swatch';
 import { optionNames } from '@/shared/utils/options';
 import { ColourSliders } from './ColourSliders';
 import { ColourWheel, type HarmonyKind } from './ColourWheel';
@@ -44,7 +44,7 @@ export const ColourPanel = (props: ColourPanelProps) => {
         <Sections across label="Colour views" items={colourViews} value={view} onChange={open} className="min-w-0 flex-1" />
         {props.onClose && <IconButton variant="tool" label="Close" icon={X} onClick={props.onClose}/>}
       </div>
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto">
+      <div className="-m-1 flex min-h-0 flex-1 flex-col gap-4 overflow-auto p-1">
         {view === 'Wheel' && <>
           <ColourWheel colour={colour} onChange={onChange} />
           <div role="group" aria-label="Recent colours" className="flex flex-wrap gap-2 p-1">

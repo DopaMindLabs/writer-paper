@@ -41,7 +41,7 @@ export const CanvasOptions = ({w}: {readonly w:Workspace}) => {
       aria-label="Text to place" placeholder="Type here" value={s.text} maxLength={8192}
       onValueChange={text => w.set({ text })} />}
     {tool === 'text' && <>
-      <NativeSelect aria-label="Typeface" options={typefaces} value={s.font} onValueChange={font => w.set({ font })} />
+      <NativeSelect className="writer-field-line" aria-label="Typeface" options={typefaces} value={s.font} onValueChange={font => w.set({ font })} />
       <TextField type="number" aria-label="Font size" min={1} max={512} value={s.size} className="w-14"
         onValueChange={value => w.set({ size: Math.min(512, Math.max(1, Number(value))) })} />
     </>}

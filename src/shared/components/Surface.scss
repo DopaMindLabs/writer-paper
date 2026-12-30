@@ -47,10 +47,18 @@
 .paper-ui svg.lucide:not(.lucide-stroke-sample) { stroke-width:1.5; }
 .paper-ui :is(button, select, a, summary):not(:disabled) { cursor: pointer; }
 .paper-ui .writer-tool-button:disabled { pointer-events: auto; }
-.paper-ui :is(button, select, a, input:not([type='range'])):focus-visible {
+.paper-ui :where(button, select, a, input:not([type='range'])):focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
   box-shadow: none;
+}
+/* Keep the standard focus outline in forced colours, where shadows disappear. */
+@media (forced-colors: none) {
+  .paper-ui .writer-field-line:focus-within {
+    border-color: var(--ink);
+    box-shadow: 0 1px var(--ink);
+  }
+  .paper-ui :is(.writer-field-line, .writer-field-line > .writer-field):focus-visible { outline: none; }
 }
 .paper-ui .title { font-family: var(--serif); font-weight: 400; letter-spacing: -0.2px; }
 .paper-ui :where(.caption) { font-size: 12px; line-height: 16px; color: var(--ink-3); }
@@ -128,9 +136,6 @@
 }
 .paper-ui[data-touch] header:has(.layer-tab) { padding-block:4px; }
 .paper-ui[data-touch] .layer-tab[aria-current]::after { bottom:-5px; }
-.paper-ui .paper-search:focus-within { border-color:var(--ink); }
-.paper-ui .paper-search:has(input:focus-visible) { box-shadow:0 1px var(--ink); }
-.paper-ui .paper-search input:focus-visible { outline:none; }
 .paper-ui .paper-search input::-webkit-search-cancel-button { display:none; }
 .paper-ui .notice { font:13px/18px Geist,system-ui,sans-serif; }
 .paper-ui[data-touch] .notice { font-size:14px; }

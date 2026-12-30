@@ -1,5 +1,5 @@
 import { PaperPicker } from '@/shared/components/controls/PaperPicker';
-import { Swatch } from '@dopamindlabs/writer-ui/Swatch';
+import { Swatch } from '@/shared/components/controls/Swatch';
 import { SwitchRow } from '@dopamindlabs/writer-ui/SwitchRow';
 import type { PreferenceSectionProps } from '@/features/settings/data/preferences';
 import { SettingGroup } from './SettingGroup';
