@@ -19,8 +19,11 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Zoom in' }));
-    await expect(canvas.getByText('125%')).toBeVisible();
-    await userEvent.click(canvas.getByText('125%'));
+    const reset = canvas.getByRole('button', { name: '125%, back to 100%' });
+    await expect(reset).toHaveAttribute('title', 'Back to 100%');
+    reset.focus();
+    await userEvent.keyboard('{Enter}');
+    await expect(canvas.getByText('100%')).toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: 'Zoom out' }));
     await expect(canvas.getByText('80%')).toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: 'Fit canvas' }));

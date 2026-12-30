@@ -1,7 +1,7 @@
 @import 'tailwindcss' source('../../');
 @import '@dopamindlabs/writer-ui/tailwind.css';
 
-/* Keep handwriting and form examples legible outside the drawing surface. */
+/* Keep form examples legible outside the drawing surface. */
 :root {
   --ink-3: #666;
   --ink-4: #666;

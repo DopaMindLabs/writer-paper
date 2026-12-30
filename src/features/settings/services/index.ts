@@ -1,4 +1,4 @@
 export {
-  addStarter, openCanvas, preferences, rememberStarter, SettingsStorage, storePreferences,
+  preferences, SettingsStorage, storePreferences,
   type PaperPreferences, type SettingsStore,
 } from './preferences';

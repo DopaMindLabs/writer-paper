@@ -1,4 +1,4 @@
-import { check } from '../core/document.js';
+import { check } from './PaperError.js';
 import { paletteSchema, type Palette } from './model.js';
 export const palettes: Palette[] = [
   {

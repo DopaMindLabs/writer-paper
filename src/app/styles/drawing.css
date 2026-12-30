@@ -1,5 +1,3 @@
-.studio .actions { flex-wrap:wrap; }
-
 /* Geometry for the live drawing surface. The shared controls own their appearance. */
 .drawing {
   --rail:0px;
@@ -39,7 +37,7 @@
   user-select:none;
   -webkit-touch-callout:none;
 }
-.drawing .drawing-page canvas {
+.drawing .drawing-page > div {
   position:absolute; inset:0; width:100%; height:100%; max-width:none; touch-action:none;
 }
 .drawing .artboard > :is(.drawing-page,svg) {
@@ -86,36 +84,35 @@
 .drawing :is(.tool-list,.tool-options) { overflow:auto; }
 .drawing :is(.tool-options,.desk>.starters) { bottom:var(--dock); }
 .drawing .tool-options > * { flex:none; }
-.drawing .tool-options :is(input,select) { height:var(--hit); padding:0 8px; border-bottom:1px solid var(--rule); }
+.drawing .tool-options :is(input,select) { height:var(--hit); padding:0 8px; }
 .drawing .zoom-tools { right:16px; bottom:16px; font-variant-numeric:tabular-nums; }
 .drawing[data-device=desktop] .desk:has(>.starters) .artboard { bottom:calc(var(--dock) + 120px); }
-.drawing[data-device=desktop] .desk:has(.tool-options) .artboard { bottom:calc(var(--dock) + 48px); }
+.drawing[data-device=desktop]:not([data-rail],[data-layout=Diagrams]) .desk:has(.tool-options) .artboard { bottom:calc(var(--dock) + 48px); }
 @container desk (max-width:800px) {
-  .drawing .zoom-tools { bottom:var(--dock); }
-  .drawing .desk:has(:is(.tool-options,.starters)) .zoom-tools { top:8px; bottom:auto; }
+  .drawing:not([data-layout=Diagrams]) .zoom-tools { bottom:var(--dock); }
+  .drawing:not([data-layout=Diagrams]) .desk:has(:is(.tool-options,.starters)) .zoom-tools { top:8px; bottom:auto; }
 }
 
 /* R1. The tool column is 54px wide, 12px from the edge. */
 .drawing[data-device=tablet] { --rail:66px; --side:328px; --dock:0px; --welcome-space:clamp(128px,22dvh,186px);
   --inset:clamp(16px,calc(40vw - 395px),82px); }
-.drawing[data-upright=true] .artboard { top:0; bottom:0; }
-.drawing[data-upright=true][data-hand=Left][data-example=false][data-full=false] .artboard { left:0; right:var(--rail); }
-.drawing[data-upright=true] .instruments-dock {
+.drawing[data-rail] .artboard { top:0; bottom:0; }
+.drawing[data-rail=right][data-example=false][data-full=false] .artboard { left:0; right:var(--rail); }
+.drawing[data-rail] .instruments-dock {
   position:absolute; inset:0 auto 0 0; width:var(--rail); display:flex; align-items:center;
   flex-direction:column; padding:clamp(8px,calc(50dvh - 299px),118px) 0 4px; gap:8px; overflow-y:auto; overscroll-behavior:contain;
 }
-.drawing[data-upright=true][data-hand=Left] .instruments-dock { right:0; left:auto; }
-.drawing[data-upright=true] .tool-list { position:static; flex:none; transform:none; max-width:none; }
+.drawing[data-rail=right] .instruments-dock { right:0; left:auto; }
+.drawing[data-rail] .tool-list { position:static; flex:none; transform:none; max-width:none; }
 .drawing[data-device=tablet] .instruments-dock { width:54px; margin-inline:12px; scrollbar-width:none; }
 .drawing[data-device=tablet] .tool-list .divider { width:16px; }
-.drawing[data-upright=true] .tool-options { bottom:12px; max-width:calc(100% - 160px); }
+.drawing[data-device=tablet] .tool-options { bottom:12px; max-width:calc(100% - 160px); }
 .drawing[data-device=tablet] .instruments-dock > button { width:100%; border:1px solid var(--rule); background:var(--paper); }
-.drawing[data-device=desktop][data-upright=true] { --rail:54px; --dock:0px; }
-.drawing[data-layout=Painting][data-device=desktop][data-hand=Right] .instruments-dock { left:auto; right:0; }
-.drawing[data-layout=Painting][data-device=desktop][data-hand=Left] .instruments-dock { left:0; right:auto; }
-.drawing[data-layout=Painting][data-device=desktop][data-hand=Right][data-full=false] .artboard { left:0; right:var(--rail); }
-.drawing[data-layout=Painting][data-device=desktop][data-hand=Left][data-full=false] .artboard { left:var(--rail); right:0; }
+.drawing[data-device=desktop][data-rail] { --rail:54px; --dock:0px; }
+.drawing[data-layout=Diagrams][data-device=desktop] { --tools-end:62px; }
 .drawing[data-layout=Diagrams][data-device=desktop] .tool-list { top:12px; bottom:auto; }
+.drawing[data-layout=Diagrams][data-device=desktop][data-full=false] .artboard { top:var(--tools-end); }
+.drawing[data-layout=Diagrams][data-device=desktop] .desk:has(.tool-options) .artboard { top:calc(var(--tools-end) + 48px); }
 .drawing .palette-strip { position:absolute; bottom:16px; left:50%; transform:translateX(-50%); width:min(45%,400px); }
 .drawing .desk:has(.tool-options) .palette-strip { display:none; }
 .drawing[data-device=phone] .palette-strip { bottom:var(--dock); width:100%; }
@@ -142,6 +139,7 @@
   justify-content:safe space-between; gap:0; padding-inline:10px; border:0; border-top:1px solid var(--rule);
 }
 .drawing[data-device=phone] .tool-list .divider { display:none; }
+.drawing[data-device=phone]:not([data-layout=Minimal]) .desk > :is(.tool-options,.starters) { border-bottom:0; }
 .drawing[data-device=phone] .tool-list .size-button { margin-right:auto; }
 .drawing[data-device=phone] .tool-list:not([data-minimal]) button { flex:1 0 44px; }
 .drawing[data-device=phone] .artboard { top:0; bottom:calc(var(--dock) + min(30px,4dvh)); }
@@ -157,8 +155,8 @@
   .drawing[data-device=phone] .tool-list { padding-inline:0; }
 }
 @media(max-height:520px) {
-  .drawing { --dock:52px; --welcome-space:96px; }
-  .drawing .tool-list,.drawing .zoom-tools { bottom:6px; }
+  .drawing { --dock:56px; --welcome-space:96px; }
+  .drawing[data-device=desktop] .tool-list,.drawing .zoom-tools { bottom:6px; }
   .drawing .welcome header { margin-bottom:8px; }
   .drawing .welcome h1 { font-size:26px; }
   .drawing .welcome { padding:0; }
@@ -197,9 +195,43 @@
 .drawing dialog[aria-label=colour] > div { height:100%; }
 .drawing dialog[aria-label=brushes] { width:720px; height:458px; }
 .drawing dialog[aria-label=brushes] > div { height:100%; }
-.drawing[data-device=desktop] dialog:is([aria-label=brushes],[aria-label=colour],[aria-label=size]) {
-  top:auto; bottom:calc(var(--dock) + env(safe-area-inset-bottom)); max-height:calc(100dvh - var(--panel-top) - var(--dock));
-  left:50%; right:auto; transform:translateX(-50%);
+/* Keep tool pickers on the canvas side of the active button. */
+.drawing[data-device=desktop] { anchor-scope:--tools, --tool; }
+.drawing[data-device=desktop] .tool-list { anchor-name:--tools; }
+.drawing[data-device=desktop] .tool-list button:is([aria-expanded=true],[aria-pressed=true]) { anchor-name:--tool; }
+/* Options are inside the desk, so they already clear the header. */
+.drawing[data-device=desktop] .tool-options { --panel-top:0px; }
+:is(.tool-options,dialog[aria-label=brushes],dialog[aria-label=colour],dialog[aria-label=size]) {
+  .drawing[data-device=desktop]:not([data-rail]) & {
+    inset:auto auto calc(var(--dock) + env(safe-area-inset-bottom)) 50%;
+    max-height:calc(100% - var(--panel-top) - var(--dock));
+    transform:translateX(-50%);
+    @supports (justify-self:anchor-center) {
+      inset-inline:12px;
+      bottom:calc(anchor(--tools top) + 12px);
+      transform:none;
+      position-anchor:--tool;
+      justify-self:anchor-center;
+    }
+  }
+  .drawing[data-device=desktop][data-layout=Diagrams] & {
+    top:calc(var(--panel-top) + var(--tools-end));
+    top:calc(anchor(--tools bottom) + 12px);
+    bottom:auto;
+    max-height:calc(100% - var(--panel-top) - var(--tools-end) - 12px);
+  }
+  .drawing[data-device=desktop][data-rail] & {
+    inset:var(--panel-top) auto 12px calc(var(--rail) + 4px);
+    max-width:calc(100% - var(--rail) - 16px);
+    max-height:calc(100% - var(--panel-top) - 12px);
+    transform:none;
+    align-self:center;
+    position-anchor:--tool;
+    align-self:anchor-center;
+  }
+  .drawing[data-device=desktop][data-rail=right] & {
+    left:auto; right:calc(var(--rail) + 4px);
+  }
 }
 .drawing[data-device=tablet] dialog[data-dock] { width:328px; }
 /* Header panels take up their own column. Nothing overlaps the page or its controls. */
@@ -239,7 +271,7 @@
   inset:max(var(--panel-top),min(100dvh - 562px,50dvh - 247px)) auto auto calc(var(--rail) + 10px + env(safe-area-inset-left));
   width:328px; max-width:calc(100% - var(--rail) - 16px);
 }
-.drawing[data-device=tablet][data-hand=Left] dialog:is([aria-label=brushes],[aria-label=colour],[aria-label=size],[aria-label=starters]) { left:auto; right:calc(var(--rail) + 10px + env(safe-area-inset-right)); }
+.drawing[data-device=tablet][data-rail=right] dialog:is([aria-label=brushes],[aria-label=colour],[aria-label=size],[aria-label=starters]) { left:auto; right:calc(var(--rail) + 10px + env(safe-area-inset-right)); }
 .drawing[data-device=tablet] dialog[aria-label=brushes] { width:760px; height:546px; }
 .drawing[data-device=tablet] dialog[aria-label=colour] { width:400px; height:522px; }
 .drawing[data-device=tablet] dialog[aria-label=size] { top:clamp(60px,calc(50dvh + 86px),calc(100dvh - 250px)); }

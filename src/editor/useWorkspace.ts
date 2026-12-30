@@ -5,6 +5,7 @@ import { readElements } from '@/features/layers/services';
 import { topActions, type TopAction } from './topActions';
 import type { Page, Batch } from '@/core/storage/pages';
 import { defaults, type Settings } from './gestures';
+import { fit, zoomAt } from './view';
 import type { ToolId } from './tools';
 import type { FocusPlan } from '@/features/focus';
 import type { StarterName } from '@/features/templates/data';
@@ -37,8 +38,6 @@ function listen(fn: () => void) {
   window.addEventListener('resize',fn);
   return () => window.removeEventListener('resize',fn);
 }
-export const fit = {zoom:1,x:0,y:0,flipped:false};
-export const clampZoom = (value:number) => Math.min(8,Math.max(0.1,value));
 
 function useDrawing(props:DrawingProps) {
   const {initial, save, frame:current = 0, item} = props;
@@ -104,12 +103,14 @@ function useInstruments(minimal:boolean) {
 
 function layoutFor(device:ReturnType<typeof viewport>,layout:PaperPreferences['layout'],prefs:PaperPreferences) {
   const minimal=layout==='Minimal';
-  const upright=device==='tablet' || (device==='desktop' && ['Painting','Sketching'].includes(layout));
+  const painting=device==='desktop' && layout==='Painting';
+  const upright=device==='tablet' || painting || (device==='desktop' && layout==='Sketching');
+  const onRight = painting ? prefs.hand === 'Right' : prefs.hand === 'Left';
+  const rail = upright ? (onRight ? 'right' : 'left') : undefined;
   const top:readonly TopAction[]=minimal ? ['more'] :
-    device==='desktop' && layout==='Painting' ? ['adjust','layers','export','more'] : topActions[device];
-  const barTools:PaperPreferences['tools']=layout==='Painting' && device==='desktop'
-    ? ['brush','eraser','fill','select'] : prefs.tools;
-  return {layout,minimal,upright,top,barTools};
+    painting ? ['adjust','layers','export','more'] : topActions[device];
+  const barTools:PaperPreferences['tools']=painting ? ['brush','eraser','fill','select'] : prefs.tools;
+  return {layout,minimal,upright,rail,top,barTools};
 }
 
 export function useWorkspace(props:DrawingProps) {
@@ -161,7 +162,7 @@ export function useWorkspace(props:DrawingProps) {
     if (id === 'brush' && tools.settings.tool === 'brush') open(bars.minimal ? 'size' : 'brushes');
     else { tools.set({tool:id}); close(); }
   }
-  const zoom = (amount:number) => move(old => ({...old,zoom:clampZoom(amount)}));
+  const zoom = (amount:number) => move(old => zoomAt(old,amount));
   function settings(changes:Partial<PaperPreferences>) {
     const next = {...prefs,...changes};
     setPrefs(next);

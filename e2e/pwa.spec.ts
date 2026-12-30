@@ -1,12 +1,13 @@
 import { chromium, type Page } from '@playwright/test';
-import { handwriting, expect, flush, reload, test, track } from './test';
+import { expect, flush, reload, test, track } from './test';
+import { controls, workspace } from './workspace';
 
 async function openReady(page: Page) {
-  await handwriting(page);
-  await page.getByRole('button', {name: 'Pages', exact: true}).click();
-  await expect(page.getByText('Ready to use offline')).toBeVisible();
-  await page.getByRole('button', {name: 'Close'}).click();
+  const tools = await workspace(page);
+  await expect((await tools.openOffline()).getByText('Ready to use offline')).toBeVisible();
+  await tools.click('Close');
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  return tools;
 }
 
 test('Chromium finds the app installable outside private browsing', async ({baseURL}) => {
@@ -70,67 +71,55 @@ test('opens Storybook alongside the installed app without caching the stories', 
   await expect(preview.getByRole('heading', {name:'Writer Paper'})).toBeVisible();
   await preview.getByRole('link', {name:'Sketchbook', exact:true}).click();
   await expect(page).toHaveURL(/\/storybook\/\?path=\/story\/sketchbook-app--desktop$/);
-  await expect(preview.getByLabel('Page title')).toHaveValue('Alpine study');
-  const mark = preview.locator('img[src$="icon.svg"]');
-  await expect(mark).toHaveJSProperty('src', new URL('/storybook/icon.svg', page.url()).href);
-  await expect.poll(() => mark.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(preview.getByLabel('Canvas title')).toHaveValue('Alpine study');
 });
 
 test('draws offline, restores local ink on a cold launch and exports it', async ({page, context}) => {
-  await openReady(page);
+  const {draw,saved} = await openReady(page);
   await context.setOffline(true);
   await reload(page);
-  await page.getByRole('button', {name:'New page'}).click();
-  await page.getByLabel('Page title').fill('Offline ink');
-  await page.mouse.move(350, 280);
-  await page.mouse.down();
-  await page.mouse.move(500, 360, {steps: 10});
-  await page.mouse.up();
-  await expect(page.getByRole('main')).toHaveAttribute('aria-busy','false');
+  await page.getByLabel('Canvas title').fill('Offline ink');
+  await draw();
+  await saved();
   await flush(page);
   await page.close();
   const next = await track(await context.newPage());
   const response = await next.goto('/');
   expect(response?.fromServiceWorker()).toBe(true);
-  await expect(next.getByLabel('Page title')).toHaveValue('Offline ink');
-  await next.getByRole('button', {name:'Export'}).click();
-  const file = next.waitForEvent('download');
-  await next.getByText('JSON', {exact:true}).click();
-  const bytes = await (await (await file).createReadStream()).toArray();
-  expect(JSON.parse(Buffer.concat(bytes).toString()).strokes).toHaveLength(1);
+  await expect(next.getByLabel('Canvas title')).toHaveValue('Offline ink');
+  const {drawing} = await controls(next).exportPaper();
+  expect(drawing.frames[0].layers[0].marks).toHaveLength(1);
   await flush(next);
 });
 
 test('an update waits while either drawing window stays open', async ({page, context}) => {
-  await openReady(page);
+  const {draw,button,saved} = await openReady(page);
   const peer = await track(await context.newPage());
-  await openReady(peer);
-  await page.getByRole('button', {name:'New page'}).click();
-  await page.getByLabel('Page title').fill('Keep this page');
-  await page.getByRole('button', {name:'Grid'}).click();
-  const history = page.getByRole('button', {name:'Undo'});
-  await expect(history).toBeEnabled();
+  await peer.goto('/');
+  const offline = await controls(peer).openOffline();
+  await expect(offline.getByText('Ready to use offline')).toBeVisible();
+  await page.getByLabel('Canvas title').fill('Keep this canvas');
+  await draw();
+  await saved();
   // A distinct script URL forces a real update without rewriting the build under test.
   await page.evaluate(async () => { await navigator.serviceWorker.register('/sw.js?next'); });
-  await peer.getByRole('button', {name:'Pages', exact:true}).click();
-  await expect(peer.getByText('Update ready')).toBeVisible();
+  await expect(offline.getByText('Update ready')).toBeVisible();
   await flush(peer);
   await peer.close();
-  await expect(history).toBeEnabled();
-  await expect(page.getByLabel('Page title')).toHaveValue('Keep this page');
+  await expect(button('Undo')).toBeEnabled();
+  await expect(page.getByLabel('Canvas title')).toHaveValue('Keep this canvas');
   expect(await page.evaluate(async () => (await navigator.serviceWorker.ready).waiting?.scriptURL)).toContain('?next');
   await flush(page);
   await page.close();
   const reopened = await track(await context.newPage());
   await reopened.goto('/');
-  await expect(reopened.getByLabel('Page title')).toHaveValue('Keep this page');
-  await expect(reopened.getByRole('button', {name:'Grid'})).toHaveAttribute('aria-pressed', 'true');
+  await expect(reopened.getByLabel('Canvas title')).toHaveValue('Keep this canvas');
   await flush(reopened);
 });
 
 test('offers manual installation after prompt failure and recognises installation', async ({page}) => {
-  await openReady(page);
-  await page.getByRole('button', {name:'Pages', exact:true}).click();
+  const {openOffline} = await openReady(page);
+  await openOffline();
   const install = page.getByRole('button', {name:'Install Writer Paper'});
   await page.evaluate(() => {
     window.dispatchEvent(new Event('beforeinstallprompt'));
@@ -153,14 +142,10 @@ test('allows an editable backup when the browser blocks service workers', async 
   await page.addInitScript(() => {
     navigator.serviceWorker.register = async () => { throw new Error('Service worker disabled'); };
   });
-  await handwriting(page);
-  await page.getByRole('button', {name:'Pages', exact:true}).click();
-  await expect(page.getByText('Offline access unavailable')).toBeVisible();
-  await page.getByRole('button', {name:'Close'}).click();
-  await page.getByRole('button', {name:'Export'}).click();
-  const pending = page.waitForEvent('download');
-  await page.getByText('JSON', {exact:true}).click();
-  expect((await pending).suggestedFilename()).toBe('Alpine study.json');
+  const {click,exportPaper,openOffline} = await workspace(page);
+  await expect((await openOffline()).getByText('Offline access unavailable')).toBeVisible();
+  await click('Close');
+  expect((await exportPaper()).name).toBe('Untitled.json');
 });
 
 test('recognises iOS standalone mode even without an active offline worker', async ({page}) => {
@@ -170,8 +155,8 @@ test('recognises iOS standalone mode even without an active offline worker', asy
       value: async () => new EventTarget(),
     });
   });
-  await handwriting(page);
-  await page.getByRole('button', {name:'Pages', exact:true}).click();
+  const {openOffline} = await workspace(page);
+  await openOffline();
   await expect(page.getByText('Offline access unavailable')).toBeVisible();
   await expect(page.getByText('How to install')).toHaveCount(0);
   await expect(page.getByRole('button', {name:'Install Writer Paper'})).toHaveCount(0);

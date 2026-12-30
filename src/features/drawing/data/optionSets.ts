@@ -1,13 +1,14 @@
+import type { IconSource } from '@dopamindlabs/writer-ui/Icon';
 import {
   Brush, CaretsToAxisDashedHorizontal, CaretsToAxisDashedVertical, Check, Circle, CircleDashed, CircleDot,
   Copy, Crop, Ellipse, Highlighter, ImagePlus, Italic, Lasso, Layers, LetterB, MoveRight, MoveUpRight,
   NumberMark, PaintBucket, PenLine, Proportions, RulerDimensionLine, Scaling, Scissors, Signature, Slash,
   Square, SquareDashed, SquaresIntersect, SquaresSubtract, SquaresUnite, Tag, Trash, Underline,
-  WandSparkles, type LucideIcon,
+  WandSparkles,
 } from '@dopamindlabs/writer-ui/icons';
 
 export interface Option {
-  icon: LucideIcon;
+  icon: IconSource;
   label: string;
   /** Runs once and never stays pressed. */
   once?: boolean;

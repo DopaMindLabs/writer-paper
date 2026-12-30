@@ -1,11 +1,15 @@
 import { addMarks, select } from '@dopamindlabs/writer-paper/drawing';
 import { ClipboardPaste, SquaresUnite, SquaresSubtract } from '@dopamindlabs/writer-ui/icons';
 import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
+import { NativeSelect } from '@dopamindlabs/writer-ui/NativeSelect';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { OptionBar } from './OptionBar';
 import { hasOption } from '@/shared/utils/options';
 import { modes, type OptionSet } from '@/editor/tools';
 import { changeOption, revise } from '@/editor/gestures';
 import type { Workspace } from '@/editor/useWorkspace';
+
+const typefaces = ['Geist', 'Source Serif 4', 'Caveat'].map(font => ({ label: font, value: font }));
 
 const option = (w: Workspace, set: OptionSet, name: string) => {
   const {settings, frame, active, ids} = w;
@@ -33,15 +37,13 @@ export const CanvasOptions = ({w}: {readonly w:Workspace}) => {
   const set = tool === 'select' && w.ids.length && s.mode.select.length === 1 ? 'transform' : tool;
   return <OptionBar label="Tool options" className="tool-options" set={set} pressed={s.mode[set]}
     onOption={name => option(w,set,name)}>
-    {(tool === 'text' || tool === 'annotate') && <input className="w-36 border-b border-rule px-2"
+    {(tool === 'text' || tool === 'annotate') && <TextField className="w-36 px-2"
       aria-label="Text to place" placeholder="Type here" value={s.text} maxLength={8192}
-      onChange={event => w.set({text:event.target.value})}/>}
+      onValueChange={text => w.set({ text })} />}
     {tool === 'text' && <>
-      <select aria-label="Typeface" value={s.font} onChange={e => w.set({font:e.target.value})}>
-        <option>Geist</option><option>Source Serif 4</option><option>Caveat</option>
-      </select>
-      <input type="number" aria-label="Font size" min={1} max={512} value={s.size} className="w-14"
-        onChange={event => w.set({size:Math.min(512,Math.max(1,Number(event.target.value)))})}/>
+      <NativeSelect className="writer-field-line" aria-label="Typeface" options={typefaces} value={s.font} onValueChange={font => w.set({ font })} />
+      <TextField type="number" aria-label="Font size" min={1} max={512} value={s.size} className="w-14"
+        onValueChange={value => w.set({ size: Math.min(512, Math.max(1, Number(value))) })} />
     </>}
     {tool === 'fill' && s.mode.fill[0] !== 'Flat colour' &&
       <input aria-label="End colour" type="color" value={s.secondary} onChange={event => w.set({secondary:event.target.value})}/>}

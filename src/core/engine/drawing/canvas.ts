@@ -1,11 +1,11 @@
-import { check } from '../core/document.js';
+import Konva from 'konva';
+import { check } from './PaperError.js';
 import type { Bitmap, Coord, Paint } from './model.js';
 import { pixels } from './pictures.js';
-import { hex } from './colour.js';
-export type CanvasFactory = (width: number, height: number) => HTMLCanvasElement;
+
 export type Context = CanvasRenderingContext2D;
-export const browserCanvas: CanvasFactory = (width, height) => {
-  const canvas = document.createElement('canvas');
+export const createCanvas = (width: number, height: number) => {
+  const canvas = Konva.Util.createCanvasElement();
   canvas.width = width;
   canvas.height = height;
   return canvas;
@@ -15,7 +15,7 @@ export const context = (canvas: HTMLCanvasElement) => {
   check(ctx, 'RENDER_FAILED', 'A 2D context is required');
   return ctx;
 };
-export const readPicture = async (source: Blob, factory: CanvasFactory = browserCanvas) => {
+export const readPicture = async (source: Blob) => {
   const image = await createImageBitmap(source);
   try {
     const { width, height } = image;
@@ -24,15 +24,15 @@ export const readPicture = async (source: Blob, factory: CanvasFactory = browser
       'INVALID_OPTION',
       'Picture too large',
     );
-    const ctx = context(factory(width, height));
+    const ctx = context(createCanvas(width, height));
     ctx.drawImage(image, 0, 0);
     return ctx.getImageData(0, 0, width, height);
   } finally {
     image.close();
   }
 };
-export const fromBitmap = (b: Bitmap, factory: CanvasFactory) => {
-  const ctx = context(factory(b.width, b.height));
+export const fromBitmap = (b: Bitmap) => {
+  const ctx = context(createCanvas(b.width, b.height));
   const image = ctx.createImageData(b.width, b.height);
   image.data.set(pixels(b).data);
   ctx.putImageData(image, 0, 0);
@@ -49,10 +49,6 @@ export const paintStyle = (ctx: Context, paint: Paint) => {
     gradient.addColorStop(i / (paint.colours.length - 1), v);
   });
   return gradient;
-};
-export const pickColour = (ctx: Context, p: Coord) => {
-  const [r, g, b] = ctx.getImageData(p.x, p.y, 1, 1).data;
-  return hex([r, g, b]);
 };
 export const inPixels = (ctx: Context, p: Coord) => {
   const { a, b, c, d, e, f } = ctx.getTransform();

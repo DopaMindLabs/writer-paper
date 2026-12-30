@@ -1,4 +1,4 @@
-import { check } from '../core/document.js';
+import { check } from './PaperError.js';
 import type { Pixels } from './pictures.js';
 
 export const bmp = (image: Pixels) => {

@@ -1,6 +1,6 @@
 import { rgb } from './colour.js';
-import { bounds, inLasso, touches } from '../core/geometry.js';
-import { check } from '../core/document.js';
+import { bounds, inLasso, touches } from './geometry.js';
+import { check } from './PaperError.js';
 import type { Coord, Layer, Mark, Matrix, Frame, DrawingDocument } from './model.js';
 
 const identity: Matrix = [1, 0, 0, 1, 0, 0];

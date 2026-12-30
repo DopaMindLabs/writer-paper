@@ -1,8 +1,9 @@
+import type { IconSource } from '@dopamindlabs/writer-ui/Icon';
 import {
-  Brush, Eraser, Hand, Layers, Lasso, MessageSquareText, PaintBucket, Shapes, Type, type LucideIcon,
+  Brush, Eraser, Hand, Layers, Lasso, MessageSquareText, PaintBucket, Shapes, Type,
 } from '@dopamindlabs/writer-ui/icons';
 
-export interface ToolEntry { icon: LucideIcon; label: string }
+export interface ToolEntry { icon: IconSource; label: string }
 
 export const allTools = {
   brush: { icon: Brush, label: 'Brush' },

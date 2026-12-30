@@ -17,7 +17,9 @@ export const Default: Story = {
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Eraser' }));
     await expect(args.onSelect).toHaveBeenCalledWith('Eraser');
-    await userEvent.click(canvas.getByRole('button', { name: 'Colour' }));
+    const colour = canvas.getByRole('button', { name: 'Colour' });
+    await expect(colour).toHaveAttribute('title', 'Colour');
+    await userEvent.click(colour);
     await expect(args.onSelect).toHaveBeenLastCalledWith('Colour');
   },
 };

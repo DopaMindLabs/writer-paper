@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { preferences } from './preferences';
+import { preferences, storePreferences } from './preferences';
 
 const load = (fields: Record<string, unknown>) => {
   const defaults = preferences({getItem: () => null, setItem: vi.fn()});
@@ -21,4 +21,21 @@ it('preserves the chosen order of the configurable tools', () => {
 it('rejects paper settings that would prevent a new drawing from opening', () => {
   const {paper} = load({});
   expect(load({paper:{...paper, spacing:50000}}).hand).toBe('Right');
+});
+
+it('keeps saved paper and controls when discarding the old starter setting', () => {
+  const {paper} = load({});
+  const prefs = load({paper:{...paper, style:'dots'}, opensWith:'Blot'});
+  expect(prefs).toMatchObject({hand:'Left', paper:{style:'dots'}});
+  expect(prefs).not.toHaveProperty('opensWith');
+  const store = {getItem: () => null, setItem: vi.fn()};
+  expect(storePreferences(prefs,store)).toBe(true);
+  expect(store.setItem).toHaveBeenCalledWith('paper.preferences',JSON.stringify(prefs));
+});
+
+it('falls back to defaults for corrupt settings and reports a failed write', () => {
+  const store = {getItem: () => 'bad', setItem: () => { throw new Error('full'); }};
+  const prefs = preferences(store);
+  expect(prefs.hand).toBe('Right');
+  expect(storePreferences(prefs,store)).toBe(false);
 });

@@ -28,8 +28,7 @@
         ><a class="g" href="./x6-paper-switched-while-drawing.html" aria-label="Guides" title="Guides"
           ><svg aria-hidden="true"><use href="#i-ruler"></use></svg></a
         ><a class="g" href="./h-adjust-colour.html" aria-label="Adjust" title="Adjust"
-          ><svg aria-hidden="true">
-            <use href="#i-sliders-horizontal"></use></svg></a
+          ><svg aria-hidden="true"><use href="#i-sliders-horizontal"></use></svg></a
         ><a class="g" href="./g-layers.html" aria-label="Layers" title="Layers"
           ><svg aria-hidden="true"><use href="#i-layers"></use></svg></a
         ><span aria-hidden="true" class="vr"></span
@@ -63,35 +62,122 @@
           ><span class="hand" style="left: 652px; top: 374px; font-size: 32px; color: #2b2b2b">soma</span>
         </div>
         <div
-          role="toolbar"
-          aria-label="Drawing tools"
-          class="bar"
-          style="left: 50%; transform: translateX(-50%); bottom: 16px"
+          class="tm"
+          style="flex-direction: column; align-items: stretch; left: 50%; transform: translateX(-50%); bottom: 16px"
         >
-          <a class="g" href="./d-brushes.html" aria-label="Brush" title="Brush"
-            ><svg aria-hidden="true"><use href="#i-brush"></use></svg></a
-          ><button class="g" aria-label="Eraser" title="Eraser">
-            <svg aria-hidden="true"><use href="#i-eraser"></use></svg></button
-          ><a class="g" href="./i-select-and-transform.html" aria-label="Select" title="Select"
-            ><svg aria-hidden="true"><use href="#i-lasso"></use></svg></a
-          ><a class="g" href="./m-options-for-each-tool.html" aria-label="Shapes" title="Shapes"
-            ><svg aria-hidden="true"><use href="#i-shapes"></use></svg></a
-          ><a class="g" href="./m-options-for-each-tool.html" aria-label="Fill" title="Fill"
-            ><svg aria-hidden="true"><use href="#i-paint-bucket"></use></svg></a
-          ><a class="g" href="./m-options-for-each-tool.html" aria-label="Text" title="Text"
-            ><svg aria-hidden="true"><use href="#i-type"></use></svg></a
-          ><span aria-hidden="true" class="vr"></span
-          ><a class="g" href="./f1-colour-wheel.html" aria-label="Colour" title="Colour"
-            ><span
-              style="
-                width: 16px;
-                height: 16px;
-                background: #a85c44;
-                border: 1px solid rgb(0 0 0/0.15);
-                box-sizing: border-box;
-              "
-            ></span></a
-          ><span style="position: relative; display: flex"
+          <section role="dialog" aria-label="Size and opacity" style="flex-shrink: 0">
+            <div style="padding: 12px 16px 6px; font-size: 14px; line-height: 20px; font-weight: 500">
+              Size and opacity
+            </div>
+            <div style="padding: 4px 16px 0">
+              <svg
+                width="302"
+                height="60"
+                role="img"
+                aria-label="Stroke at this size and opacity"
+                style="display: block; margin-bottom: 12px"
+              >
+                <path
+                  d="M10 40C60 5 103 5 151 30S242 55 292 20"
+                  fill="none"
+                  stroke="#a85c44"
+                  stroke-opacity="0.8"
+                  stroke-width="12"
+                  stroke-linecap="round"
+                ></path>
+              </svg>
+            </div>
+            <div style="padding: 2px 16px 14px">
+              <div style="width: 304px">
+                <div class="r" style="justify-content: space-between; margin-bottom: 4px">
+                  <span class="cap" style="color: var(--ink-2)">Size</span
+                  ><span class="cap" style="color: var(--ink)">12 px</span>
+                </div>
+                <div
+                  role="slider"
+                  tabindex="0"
+                  aria-label="Size"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="46"
+                  aria-valuetext="12 px"
+                >
+                  <svg width="304" height="24" aria-hidden="true" style="display: block">
+                    <path d="M0 11.0L304 3.0V21.0L0 13.0Z" fill="var(--rule)"></path>
+                    <path d="M0 11.0L140 7.3V16.7L0 13.0Z" fill="var(--ink)"></path>
+                    <rect x="135.5" y="2.5" width="9" height="19" fill="var(--paper)" stroke="var(--ink)"></rect>
+                  </svg>
+                </div>
+              </div>
+              <div style="height: 8px"></div>
+              <div style="width: 304px">
+                <div class="r" style="justify-content: space-between; margin-bottom: 4px">
+                  <span class="cap" style="color: var(--ink-2)">Opacity</span
+                  ><span class="cap" style="color: var(--ink)">80%</span>
+                </div>
+                <div
+                  role="slider"
+                  tabindex="0"
+                  aria-label="Opacity"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="80"
+                  aria-valuetext="80%"
+                  style="position: relative; height: 24px"
+                >
+                  <span
+                    style="
+                      position: absolute;
+                      left: 0;
+                      right: 0;
+                      top: 5px;
+                      height: 14px;
+                      box-shadow: inset 0 0 0 1px rgb(0 0 0/0.25);
+                      background:
+                        linear-gradient(90deg, transparent, #a85c44),
+                        repeating-conic-gradient(#d9d9d9 0 25%, #fff 0 50%) 0 0/8px 8px;
+                    "
+                  ></span
+                  ><span
+                    style="
+                      position: absolute;
+                      left: 238px;
+                      top: 2px;
+                      width: 10px;
+                      height: 20px;
+                      box-sizing: border-box;
+                      background: var(--paper);
+                      border: 1px solid var(--ink);
+                    "
+                  ></span>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div role="toolbar" aria-label="Drawing tools" class="bar" style="justify-content: center">
+            <a class="g" href="./d-brushes.html" aria-label="Brush" title="Brush"
+              ><svg aria-hidden="true"><use href="#i-brush"></use></svg></a
+            ><button class="g" aria-label="Eraser" title="Eraser">
+              <svg aria-hidden="true"><use href="#i-eraser"></use></svg></button
+            ><a class="g" href="./i-select-and-transform.html" aria-label="Select" title="Select"
+              ><svg aria-hidden="true"><use href="#i-lasso"></use></svg></a
+            ><a class="g" href="./m-menu-of-each-tool.html" aria-label="Shapes" title="Shapes"
+              ><svg aria-hidden="true"><use href="#i-shapes"></use></svg></a
+            ><a class="g" href="./m-menu-of-each-tool.html" aria-label="Fill" title="Fill"
+              ><svg aria-hidden="true"><use href="#i-paint-bucket"></use></svg></a
+            ><a class="g" href="./m-menu-of-each-tool.html" aria-label="Text" title="Text"
+              ><svg aria-hidden="true"><use href="#i-type"></use></svg></a
+            ><span aria-hidden="true" class="vr"></span
+            ><a class="g" href="./f1-colour-wheel.html" aria-label="Colour" title="Colour"
+              ><span
+                style="
+                  width: 16px;
+                  height: 16px;
+                  background: #a85c44;
+                  border: 1px solid rgb(0 0 0/0.15);
+                  box-sizing: border-box;
+                "
+              ></span></a
             ><a
               class="g on"
               href="./a2-size-and-opacity.html"
@@ -109,86 +195,14 @@
                 stroke-linecap="round"
                 stroke-width="4.7"
               >
-                <path d="M4 16C6 6 10 6 12 12S18 18 20 8"></path></svg
-            ></a>
-            <section
-              role="dialog"
-              aria-label="Size and opacity"
-              class="pop"
-              style="
-                width: 288px;
-                padding: 16px;
-                position: absolute;
-                left: 50%;
-                bottom: 43px;
-                transform: translateX(-50%);
-              "
-            >
-              <svg
-                width="254"
-                height="60"
-                role="img"
-                aria-label="Stroke at this size and opacity"
-                style="display: block; margin-bottom: 12px"
-              >
-                <path
-                  d="M10 40C51 5 86 5 127 30S203 55 244 20"
-                  fill="none"
-                  stroke="#a85c44"
-                  stroke-opacity="0.8"
-                  stroke-width="12"
-                  stroke-linecap="round"
-                ></path>
-              </svg>
-              <div style="width: 254px">
-                <div class="r" style="justify-content: space-between; margin-bottom: 4px">
-                  <span class="cap" style="color: var(--ink-2)">Size</span
-                  ><span class="cap" style="color: var(--ink)">12 px</span>
-                </div>
-                <div
-                  role="slider"
-                  tabindex="0"
-                  aria-label="Size"
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                  aria-valuenow="46"
-                  aria-valuetext="12 px"
-                >
-                  <svg width="254" height="24" aria-hidden="true" style="display: block">
-                    <path d="M0 11.0L254 3.0V21.0L0 13.0Z" fill="var(--rule)"></path>
-                    <path d="M0 11.0L117 7.3V16.7L0 13.0Z" fill="var(--ink)"></path>
-                    <rect x="112.5" y="2.5" width="9" height="19" fill="var(--paper)" stroke="var(--ink)"></rect>
-                  </svg>
-                </div>
-              </div>
-              <div style="height: 12px"></div>
-              <div style="width: 254px">
-                <div class="r" style="justify-content: space-between; margin-bottom: 4px">
-                  <span class="cap" style="color: var(--ink-2)">Opacity</span
-                  ><span class="cap" style="color: var(--ink)">80%</span>
-                </div>
-                <div
-                  role="slider"
-                  tabindex="0"
-                  aria-label="Opacity"
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                  aria-valuenow="80"
-                  aria-valuetext="80%"
-                >
-                  <svg width="254" height="24" aria-hidden="true" style="display: block">
-                    <rect x="0" y="11.5" width="254" height="1" fill="var(--ink-3)"></rect>
-                    <rect x="0" y="10.5" width="203" height="3" fill="var(--ink)"></rect>
-                    <rect x="198.5" y="2.5" width="9" height="19" fill="var(--paper)" stroke="var(--ink)"></rect>
-                  </svg>
-                </div>
-              </div></section></span
-          ><span aria-hidden="true" class="vr"></span
-          ><button class="g" aria-label="Undo" title="Undo">
-            <svg aria-hidden="true"><use href="#i-undo-2"></use></svg></button
-          ><button class="g" aria-label="Redo" title="Redo">
-            <svg aria-hidden="true"><use href="#i-redo-2"></use></svg>
-          </button>
+                <path d="M4 16C6 6 10 6 12 12S18 18 20 8"></path></svg></a
+            ><span aria-hidden="true" class="vr"></span
+            ><button class="g" aria-label="Undo" title="Undo">
+              <svg aria-hidden="true"><use href="#i-undo-2"></use></svg></button
+            ><button class="g" aria-label="Redo" title="Redo">
+              <svg aria-hidden="true"><use href="#i-redo-2"></use></svg>
+            </button>
+          </div>
         </div>
         <div role="group" aria-label="Zoom" class="bar" style="right: 16px; bottom: 16px">
           <button class="g" aria-label="Zoom out" title="Zoom out">
@@ -204,7 +218,6 @@
         </div>
       </main>
     </div>
-    <!-- Lucide icons used above -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
         <symbol

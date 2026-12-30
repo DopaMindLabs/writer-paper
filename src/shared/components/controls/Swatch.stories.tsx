@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
-import { about, Held, onSurface } from '@/app/storybook/story.fixture';
-import { Swatch } from '@dopamindlabs/writer-ui/Swatch';
+import { about, dark, Held, onSurface } from '@/app/storybook/story.fixture';
+import { Swatch } from './Swatch';
 
 const meta = {
   title: 'Drawing app/Controls/Swatch',
@@ -29,3 +29,5 @@ export const Row: Story = {
   },
 };
 export const Disabled: Story = { args: { disabled: true } };
+export const White: Story = { args: { colour: '#ffffff', label: 'White', selected: true } };
+export const Black: Story = { args: { colour: '#111111', label: 'Black', selected: true }, parameters: dark };

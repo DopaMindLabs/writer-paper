@@ -1,6 +1,6 @@
 import { useLayoutEffect, useEffectEvent, useRef, useState, type PointerEvent } from 'react';
 import type { Sample } from '@dopamindlabs/writer-paper/drawing';
-import { pickColour } from '@dopamindlabs/writer-paper/drawing/export';
+import { DrawingStage } from '@dopamindlabs/writer-paper/drawing/stage';
 import { selection, type Stroke } from '@/editor/gestures';
 import type { Workspace } from '@/editor/useWorkspace';
 import { useNavigation } from '@/editor/useNavigation';
@@ -8,8 +8,9 @@ import { loadDrawingFonts } from '@/shared/utils/loadDrawingFonts';
 import { RulerOverlay } from './RulerOverlay';
 import { WingGuide } from '@/features/templates';
 import { apply, paperBounds, previewFrame } from './canvasPreview';
+import { useResize } from './useResize';
 
-type Input = PointerEvent<HTMLCanvasElement>;
+type Input = PointerEvent<HTMLDivElement>;
 type Gesture = Stroke & {id:number};
 
 function point(e: Input | globalThis.PointerEvent, w:Workspace, rect:DOMRect): Sample {
@@ -43,13 +44,15 @@ function usePreview(w:Workspace) {
   const placement = useRef(w.view);
   const {doc,active,frame,ids,settings,onion,flipbook,adjust,focus} = w;
   const selecting = settings.tool === 'select';
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const surface = useRef<HTMLDivElement>(null);
+  const stage = useRef<DrawingStage | null>(null);
   const gesture = useRef<Gesture | null>(null);
   const [error, report] = useState(false);
   const refresh = (preview?:Gesture) => {
     try {
-      if (!canvas.current) return;
-      view.current ??= previewFrame(w,canvas.current);
+      if (!surface.current) return;
+      stage.current ??= new DrawingStage(surface.current);
+      view.current ??= previewFrame(w,{surface:surface.current,stage:stage.current});
       view.current(w,preview);
       report(false);
     } catch { report(true); }
@@ -70,36 +73,29 @@ function usePreview(w:Workspace) {
       view.current = null;
       redraw();
     } else paint();
-    loadDrawingFonts(doc,frame,onion)?.then(paint, paint);
+    const repaint = () => {
+      stage.current?.clearCache();
+      paint();
+    };
+    loadDrawingFonts(doc,frame,onion)?.then(repaint, repaint);
     return () => { live = false; cancelAnimationFrame(pending.current); };
   },[doc,active,frame,ids,selecting,onion,flipbook,adjust,focus,w.view]);
-  useLayoutEffect(() => {
-    const desk = canvas.current?.closest('.artboard');
-    if (!desk) return;
-    const resize = () => { view.current = null; redraw(); };
-    const observer = new ResizeObserver(resize);
-    observer.observe(desk);
-    const viewport = window.visualViewport;
-    viewport?.addEventListener('resize',resize);
-    viewport?.addEventListener('scroll',resize);
-    window.addEventListener('resize',resize);
-    return () => {
-      observer.disconnect();
-      viewport?.removeEventListener('resize',resize);
-      viewport?.removeEventListener('scroll',resize);
-      window.removeEventListener('resize',resize);
-    };
+  useResize(surface,() => { view.current = null; refresh(gesture.current ?? undefined); });
+  useLayoutEffect(() => () => {
+    stage.current?.destroy();
+    stage.current = null;
+    view.current = null;
   },[]);
   const stop = () => cancelAnimationFrame(pending.current);
   function schedule(stroke:Gesture) {
     stop();
     pending.current = requestAnimationFrame(() => refresh(stroke));
   }
-  return {canvas,gestureRef:gesture,error,report,refresh,schedule,stop};
+  return {surface,stage,gestureRef:gesture,error,report,refresh,schedule,stop};
 }
 
 function useStroke(w:Workspace) {
-  const {canvas,gestureRef,error,report,refresh,schedule,stop} = usePreview(w);
+  const {surface,stage,gestureRef,error,report,refresh,schedule,stop} = usePreview(w);
   function begin(e:Input) {
     if (gestureRef.current || w.playing !== null || e.button !== 0 || !w.layer.visible || w.layer.locked) return;
     stop();
@@ -134,13 +130,10 @@ function useStroke(w:Workspace) {
       if (previous === w.editor.getDocument()) refresh();
     } catch { refresh(); report(true); }
   }
-  return {canvas,error,begin,move,finish,cancel};
-}
-
-function sample(e:Input, w:Workspace) {
-  const ctx = e.currentTarget.getContext('2d');
-  const p = point(e,w,e.currentTarget.getBoundingClientRect());
-  if (ctx) w.colour(pickColour(ctx,{x:p.x*ctx.canvas.width/w.doc.width,y:p.y*ctx.canvas.height/w.doc.height}));
+  function pick(e:Input) {
+    if (stage.current) w.colour(stage.current.pickColour(point(e,w,paperBounds(e.currentTarget))));
+  }
+  return {surface,error,begin,move,finish,cancel,pick};
 }
 
 function outline(w:Workspace,e:Input,node:HTMLSpanElement|null) {
@@ -154,7 +147,7 @@ function outline(w:Workspace,e:Input,node:HTMLSpanElement|null) {
 
 export function DrawingCanvas({w}:{w:Workspace}) {
   const ring = useRef<HTMLSpanElement>(null);
-  const {canvas,cancel,begin,move,finish,error} = useStroke(w);
+  const {surface,cancel,begin,move,finish,pick,error} = useStroke(w);
   const nav = useNavigation(w,cancel);
   const {zoom,x,y,flipped} = w.view;
   const ratio = w.doc.width/w.doc.height;
@@ -167,10 +160,10 @@ export function DrawingCanvas({w}:{w:Workspace}) {
   };
   return <div className="artboard" {...nav.bind}>
     <div className="drawing-page" style={fit}>
-      <canvas aria-label="Drawing surface" ref={canvas} style={{
+      <div role="img" aria-label="Drawing surface" ref={surface} style={{
         cursor:w.settings.tool === 'hand' ? 'grab' : 'crosshair'}}
         onPointerDown={e => {
-          if (w.picking) sample(e,w);
+          if (w.picking) pick(e);
           else if (!nav.moving(e)) begin(e);
         }}
         onPointerMove={e => {outline(w,e,ring.current);move(e);}} onPointerUp={finish}

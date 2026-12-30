@@ -1,14 +1,15 @@
 import { composeStories } from '@storybook/react-vite';
 import { clearAllMocks, userEvent, within } from 'storybook/test';
 import { afterAll, beforeAll, beforeEach, it, vi } from 'vitest';
-import { setupSurface } from '@/core/engine/browser/surface.fixture';
+import { setupCanvas } from '@/app/canvas.fixture';
 
 // jsdom has no rasteriser. The engine's own tests cover painting, and these check behaviour.
+vi.mock('@dopamindlabs/writer-paper/drawing/stage', () => import('@/editor/canvas/stage.fixture'));
 vi.mock('@dopamindlabs/writer-paper/drawing/export', () => ({
   renderDrawing: vi.fn(() => document.createElement('canvas')),
 }));
 
-Object.assign(setupSurface(), { drawImage: vi.fn() });
+setupCanvas();
 beforeAll(() => {
   Object.assign(HTMLDialogElement.prototype, {
     show(this: HTMLDialogElement) { this.open = true; },

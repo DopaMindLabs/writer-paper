@@ -19,6 +19,7 @@ export const Off: Story = {
   args: { active: false },
   play: async ({ canvas, userEvent, args }) => {
     const tool = canvas.getByRole('button', { name: 'Brush', pressed: false });
+    await userEvent.hover(tool);
     await expect(tool).toHaveAttribute('title', 'Brush');
     tool.focus();
     await userEvent.keyboard('{Enter}');

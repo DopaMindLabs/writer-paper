@@ -25,7 +25,7 @@ export const Keyboard: Story = {
   play: async ({ canvas, userEvent, args }) => {
     canvas.getByRole('menuitem', { name: /Rename/ }).focus();
     await userEvent.keyboard('{ArrowDown}');
-    await expect(canvas.getByRole('menuitem', { name: /Duplicate/ })).toHaveFocus();
+    await expect(canvas.getByRole('menuitem', { name: 'Duplicate' })).toHaveFocus();
     await userEvent.keyboard('{End}{ArrowDown}{ArrowUp}a');
     await expect(canvas.getByRole('menuitem', { name: 'Delete' })).toHaveFocus();
     await userEvent.keyboard('{Home}{Enter}');

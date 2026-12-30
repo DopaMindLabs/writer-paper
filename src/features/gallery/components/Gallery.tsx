@@ -15,11 +15,9 @@ import type { Workspace } from '@/editor/useWorkspace';
 
 const includes = (item: Page, query:string) => {
   const values = [item.title,item.album,...item.tags ?? []];
-  if (item.paper.version === 2) {
-    for (const frame of item.paper.frames) for (const layer of frame.layers) {
-      values.push(layer.name);
-      for (const mark of layer.marks) if (mark.kind === 'text') values.push(mark.body);
-    }
+  for (const frame of item.paper.frames) for (const layer of frame.layers) {
+    values.push(layer.name);
+    for (const mark of layer.marks) if (mark.kind === 'text') values.push(mark.body);
   }
   return values.some(value => value?.toLowerCase().includes(query.trim().toLowerCase()));
 };
@@ -43,16 +41,9 @@ function modified(timestamp:number) {
 }
 
 const tile = (item:Page, query:string, {open,selected,phone}:{open:()=>void;selected?:boolean;phone:boolean}) => {
-  const title = item.title || 'Untitled';
-  if (item.paper.version === 1) return <button className="w-full text-left aria-pressed:outline-2" aria-pressed={selected} onClick={open}>
-    <span className="mb-2 grid aspect-4/3 place-items-center border border-rule bg-paper-2">
-      <span aria-hidden="true" className="caption">Handwriting</span>
-    </span>
-    <span className="title block truncate text-base">{title}</span>
-  </button>;
   const {width,height} = item.paper;
   const description=item.paper.frames.length>1?item.paper.frames.length+' frames':width+' × '+height;
-  return <CanvasTile drawing={item.paper} frame={item.frame} title={title} selected={selected} match={query.trim()}
+  return <CanvasTile drawing={item.paper} frame={item.frame} title={item.title || 'Untitled'} selected={selected} match={query.trim()}
     detail={modified(item.modified)+(phone?'':' · '+description)} onOpen={open}/>;
 };
 
@@ -118,7 +109,6 @@ export const Gallery = ({w}:{readonly w:Workspace}) => {
       </div>
     </div>
     {extras && <div className="gallery-options float absolute bottom-16 left-3 z-1 flex flex-col gap-2 p-3">
-      <Action kind="bare" onClick={()=>open(page())}>New handwriting page</Action>
       <Action kind="bare" onClick={()=>open(page('Alpine study',landscape()))}>See a sample</Action>
       {children}
     </div>}

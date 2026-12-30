@@ -1,16 +1,17 @@
 import { newCanvas, starter, type DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
 
-export const starterNames = ['Blank', 'Squiggle', 'Blot', 'Other half', 'Circles'] as const;
+const starterNames = ['Blank', 'Squiggle', 'Blot', 'Other half', 'Circles'] as const;
 export type StarterName = (typeof starterNames)[number];
 const kinds = { Squiggle: 'squiggle', Blot: 'blot', 'Other half': 'half', Circles: 'circles' } as const;
 
-export const canvasSize = { width: 1040, height: 700 };
+export const starterLayer = (name: Exclude<StarterName, 'Blank'>, { width, height }: DrawingDocument, seed: number) =>
+  starter(kinds[name], { x: width, y: height }, seed);
 
 /** Starters are ordinary marks on their own layer, so they can be hidden or erased. */
-export const starterDrawing = (name: StarterName, seed = 1): DrawingDocument => {
-  const doc = newCanvas(canvasSize);
+const starterDrawing = (name: StarterName): DrawingDocument => {
+  const doc = newCanvas({ width: 1040, height: 700 });
   if (name === 'Blank') return doc;
-  const layer = starter(kinds[name], { x: canvasSize.width, y: canvasSize.height }, seed);
+  const layer = starterLayer(name, doc, 1);
   const colour = name === 'Circles' ? '#b4bcc6' : '#7f93ab';
   layer.marks = layer.marks.map((mark) => {
     if (mark.kind === 'polygon') return { ...mark, colour, fill: colour };

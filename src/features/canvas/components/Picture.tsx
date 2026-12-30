@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { addPicture, makeLayer, scanSketch, type Pixels } from '@dopamindlabs/writer-paper/drawing';
 import { readPicture } from '@dopamindlabs/writer-paper/drawing/export';
+import { FileInputTrigger } from '@dopamindlabs/writer-ui/FileInputTrigger';
+import { Action } from '@/shared/components/controls/Action';
 import { Chips } from '@/shared/components/controls/Chips';
 import type { Workspace } from '@/editor/useWorkspace';
 
@@ -33,11 +35,11 @@ export function Picture({w,initial}:{w:Workspace; initial:Mode}) {
   return (
     <div className="space-y-4 p-5">
       <Chips label="Use picture to" value={mode} options={modes} onChange={choose}/>
-      <input type="file" accept="image/*" aria-label="Choose picture" className="max-w-full" onChange={e => {
-        const file = e.target.files?.[0];
-        e.target.value = '';
-        if (file) readPicture(file).then(image => place(w,image,mode)).catch(() => report(true));
-      }}/>
+      <FileInputTrigger accept="image/*" aria-label="Choose picture" onPick={([file]) => {
+        readPicture(file).then(image => place(w, image, mode)).catch(() => report(true));
+      }}>
+        {(open) => <Action onClick={open}>Choose picture</Action>}
+      </FileInputTrigger>
       {error && <p role="alert">Could not add that picture. Try a smaller image.</p>}
     </div>
   );

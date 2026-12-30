@@ -19,7 +19,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: '#e69f00' }));
-    await expect(canvas.getByRole('button', { name: '#e69f00' })).toHaveAttribute('aria-pressed', 'true');
+    const swatch = canvas.getByRole('button', { name: '#e69f00', pressed: false });
+    await expect(swatch).toHaveAttribute('title', '#e69f00');
+    await userEvent.click(swatch);
+    await expect(swatch).toHaveAttribute('aria-pressed', 'true');
+    await expect(swatch).toHaveFocus();
+    await expect(canvas.getByRole('button', { name: '#0072b2' })).toHaveAttribute('aria-pressed', 'false');
   },
 };

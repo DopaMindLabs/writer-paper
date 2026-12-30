@@ -1,4 +1,4 @@
-import { check } from '../core/document.js';
+import { check } from './PaperError.js';
 import type { BrushPreset, Coord, Fill, Layer, Mark, Paint, Sample, Shape } from './model.js';
 import { strokePaths, drawStroke, type StrokeOptions } from './brushes.js';
 import { tidyStroke } from './objects.js';

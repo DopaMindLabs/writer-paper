@@ -30,7 +30,7 @@ export const HandAnnotations: Story = {
   parameters: { docs: { description: { story: 'Handwriting stays as drawn. Nothing is recognised or tidied.' } } },
 };
 export const AnnotateOptions: Story = {
-  name: 'Annotate options', args: { screen: 't4-annotate-by-hand', part: '[aria-label="Annotate options"]' },
+  name: 'Annotate menu', args: { screen: 't3-annotate-a-picture', part: 'section[aria-label="Annotate"]' },
   parameters: { docs: { description: { story: 'Number shows the next number it will place.' } } },
 };
 export const ScanSketch: Story = {

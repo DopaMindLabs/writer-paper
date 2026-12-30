@@ -114,12 +114,33 @@
                 aria-valuemax="100"
                 aria-valuenow="36"
                 aria-valuetext="36%"
+                style="position: relative; height: 44px"
               >
-                <svg width="150" height="44" aria-hidden="true" style="display: block">
-                  <rect x="0" y="21.5" width="150" height="1" fill="var(--ink-3)"></rect>
-                  <rect x="0" y="20.5" width="54" height="3" fill="var(--ink)"></rect>
-                  <rect x="47.5" y="7.5" width="13" height="29" fill="var(--paper)" stroke="var(--ink)"></rect>
-                </svg>
+                <span
+                  style="
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    top: 12px;
+                    height: 20px;
+                    box-shadow: inset 0 0 0 1px rgb(0 0 0/0.25);
+                    background:
+                      linear-gradient(90deg, transparent, #111),
+                      repeating-conic-gradient(#d9d9d9 0 25%, #fff 0 50%) 0 0/8px 8px;
+                  "
+                ></span
+                ><span
+                  style="
+                    position: absolute;
+                    left: 47px;
+                    top: 9px;
+                    width: 14px;
+                    height: 26px;
+                    box-sizing: border-box;
+                    background: var(--paper);
+                    border: 1px solid var(--ink);
+                  "
+                ></span>
               </div></div></span
           ><button class="g on" aria-label="Lock the picture" title="Lock the picture" aria-pressed="true">
             <svg aria-hidden="true"><use href="#i-lock"></use></svg></button
@@ -152,12 +173,9 @@
         ><button class="g" aria-label="Eraser" title="Eraser">
           <svg aria-hidden="true"><use href="#i-eraser"></use></svg></button
         ><button class="g" aria-label="More tools" title="More tools">
-          <svg aria-hidden="true">
-            <use href="#i-pencil-ruler"></use>
-          </svg></button
+          <svg aria-hidden="true"><use href="#i-pencil-ruler"></use></svg></button
         ><a class="g" href="./s10-phone-annotate.html" aria-label="Annotate" title="Annotate"
-          ><svg aria-hidden="true">
-            <use href="#i-message-square-text"></use></svg></a
+          ><svg aria-hidden="true"><use href="#i-message-square-text"></use></svg></a
         ><a class="g" href="./s8-phone-colour-palettes.html" aria-label="Colour"
           ><span
             style="
@@ -174,7 +192,7 @@
           aria-label="Size and opacity"
           title="Size and opacity"
           aria-expanded="false"
-          style="color: var(--ink)"
+          style=""
           ><svg
             width="24"
             height="24"
@@ -193,7 +211,6 @@
         </button>
       </div>
     </div>
-    <!-- Lucide icons used above -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
         <symbol

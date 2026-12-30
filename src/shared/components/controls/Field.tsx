@@ -1,8 +1,7 @@
-import type { InputHTMLAttributes } from 'react';
-import { Input } from '@dopamindlabs/writer-ui/Input';
+import { TextField, type TextFieldProps } from '@dopamindlabs/writer-ui/TextField';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 
-export interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
+export interface FieldProps extends Omit<TextFieldProps, 'variant' | 'onChange' | 'onValueChange'> {
   label: string;
   unit?: string;
   onChange: (value: string) => void;
@@ -12,10 +11,11 @@ export interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 export const Field = ({ label, unit, onChange, className, ...props }: FieldProps) => (
   <label className={cn('block', className)}>
     <span className="caption mb-0.5 block">{label}</span>
-    <span className="flex items-center border-b border-rule">
-      <Input
-        className="h-[var(--hit)] min-w-0 border-0 bg-transparent px-0"
-        onChange={(event) => { onChange(event.currentTarget.value); }}
+    <span className="writer-field-line flex items-center">
+      <TextField
+        variant="bare"
+        className="h-[var(--hit)] min-w-0"
+        onValueChange={onChange}
         {...props}
       />
       {unit && <span className="caption">{unit}</span>}

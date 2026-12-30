@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ArrowLeft } from '@dopamindlabs/writer-ui/icons';
 import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { actions, topActions, type TopAction } from '@/editor/topActions';
 
 export interface TopBarProps {
@@ -18,8 +19,8 @@ export const TopBar = ({ title, onTitle, notice, minimal, show = topActions.desk
   <header className="paper-header" data-minimal={minimal || undefined}>
     <IconButton variant="tool" icon={ArrowLeft} label="Gallery" onClick={onBack} />
     {!minimal && (onTitle
-      ? <input className="title ml-1.5 min-w-0 truncate text-[15px] [field-sizing:content] min-h-[var(--hit)]" aria-label="Canvas title" value={title}
-          maxLength={80} placeholder="Untitled" onChange={event => onTitle(event.target.value)} />
+      ? <TextField variant="bare" className="title ml-1.5 min-h-[var(--hit)] w-auto min-w-0 truncate text-[15px] [field-sizing:content]"
+          aria-label="Canvas title" value={title} maxLength={80} placeholder="Untitled" onValueChange={onTitle} />
       : <h1 className="title ml-1.5 truncate text-[15px]">{title}</h1>)}
     <span className="grow" />
     {notice}

@@ -2,22 +2,22 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import { expect, it, vi } from 'vitest';
 import { newCanvas, type DrawingDocument } from '@dopamindlabs/writer-paper/drawing';
-import { renderDrawing, readPicture, exportDrawing, exportVideo } from '@dopamindlabs/writer-paper/drawing/export';
-import { setupSurface, frame } from '@/core/engine/browser/surface.fixture';
+import { readPicture, exportDrawing, exportVideo } from '@dopamindlabs/writer-paper/drawing/export';
+import { setupCanvas, frame } from '@/app/canvas.fixture';
+import { show } from '@/editor/canvas/stage.fixture';
 import { Drawing } from './Drawing';
 import { page,initialPages,library } from '@/core/storage/pages';
-import { download,exportCanvas } from '@/core/storage/files';
+import { exportCanvas } from '@/core/storage/files';
 import { type DrawingProps } from '@/editor/useWorkspace';
 
+vi.mock('@dopamindlabs/writer-paper/drawing/stage', () => import('@/editor/canvas/stage.fixture'));
 vi.mock('@dopamindlabs/writer-paper/drawing/export', () => ({
   exportVideo:vi.fn(async () => new Blob(['video'])),
-  pickColour:() => '#4499ff',
   readPicture:vi.fn(),
   exportDrawing:vi.fn(async () => new Blob(['drawing'])),
-  renderOverlay:vi.fn(),
   renderDrawing:vi.fn(() => document.createElement('canvas')),
 }));
-const ctx = setupSurface();
+const ctx = setupCanvas();
 const host = {item:page('Study',newCanvas()),select:vi.fn(),batch:vi.fn(),status:'Saved'} as const;
 const pixels:ImageData = {colorSpace:'srgb',width:8,height:8,data:new Uint8ClampedArray(256)};
 beforeEach(() => {
@@ -25,7 +25,7 @@ beforeEach(() => {
   host.select.mockClear();
   host.batch.mockResolvedValue(undefined);
   vi.mocked(readPicture).mockResolvedValue(pixels);
-  Object.assign(ctx, {drawImage:vi.fn(),getImageData:() => pixels});
+  Object.assign(ctx, {getImageData:() => pixels});
   Object.assign(HTMLDialogElement.prototype,{
     show(this:HTMLDialogElement) { this.open=true; },
     showModal(this: HTMLDialogElement) { this.open=true; },
@@ -46,7 +46,7 @@ function mount(options:Partial<DrawingProps> = {}) {
   const save = vi.fn<(drawing:DrawingDocument) => void>();
   function Host() {
     const [doc, update] = useState(() => newCanvas());
-    return <Drawing {...host} pages={[host.item,page('Notes')]} initial={doc}
+    return <Drawing {...host} pages={[host.item,page('Notes',newCanvas())]} initial={doc}
       save={next => { save(next); update(next); }} {...options}/>;
   }
   render(<Host/>);
@@ -111,7 +111,7 @@ it('blocks hidden and locked ink, cancels interrupted gestures and reports faile
   fireEvent.pointerDown(surface);
   fireEvent.lostPointerCapture(surface);
   expect(save).not.toHaveBeenCalled();
-  vi.mocked(renderDrawing).mockImplementationOnce(() => {throw new Error('render');});
+  show.mockImplementationOnce(() => {throw new Error('render');});
   fireEvent.pointerDown(surface);
   expect(screen.getByRole('alert')).toBeVisible();
   fireEvent.pointerCancel(surface);
@@ -137,7 +137,7 @@ function stroke(node:HTMLElement) {
   fireEvent.pointerUp(node,{pointerId:1,clientX:210,clientY:190});
 }
 
-it('opens an unsaved example and lets the user choose a blank or handwriting page', async () => {
+it('opens an unsaved example and lets the user choose a blank page or a sample', async () => {
   const [item] = await initialPages({...library(),read:async () => []});
   expect(item).toMatchObject({welcome:true,paper:{frames:[{layers:[{name:'Butterfly'},{name:'Ink'}]}]}});
   mount({item});
@@ -253,13 +253,10 @@ it('repaints the visible part of the drawing when the desk changes size',async (
   const desk=surface.closest('.artboard');
   if (!desk) throw new Error('Missing artboard');
   desk.getBoundingClientRect=()=>new DOMRect(10,20,464,254);
-  const preview=Object.assign(document.createElement('canvas'),{width:960,height:540});
-  vi.mocked(renderDrawing).mockReturnValueOnce(preview);
   fireEvent(window,new Event('resize'));
-  expect(renderDrawing).toHaveBeenLastCalledWith(expect.anything(),expect.objectContaining({
+  expect(show).toHaveBeenLastCalledWith(expect.anything(),expect.objectContaining({
     view:{x:0,y:0,width:960,height:540},scale:1,
   }));
-  expect(surface).toMatchObject({width:960,height:540});
   expect(surface.style.width).toBe('50%');
   expect(surface.style.height).toBe('50%');
   expect(save).not.toHaveBeenCalled();
@@ -274,7 +271,7 @@ it('follows the visible part of a magnified browser window as it scrolls',async 
   if (!desk) throw new Error('Missing artboard');
   desk.getBoundingClientRect=surface.getBoundingClientRect;
   await act(frame);
-  const region=()=>vi.mocked(renderDrawing).mock.calls.at(-1)?.[1];
+  const region=()=>show.mock.calls.at(-1)?.[1];
   expect(region()).toMatchObject({scale:2,view:{x:0,y:0,width:992,height:572}});
   viewport.offsetLeft=490;
   viewport.offsetTop=290;
@@ -320,7 +317,7 @@ it('fades other layers during focus without changing their saved opacity', async
   toggle('Fade the other layers');
   click('Start');
   await act(frame);
-  expect(vi.mocked(renderDrawing).mock.calls.at(-1)?.[0].frames[0].layers.map(layer=>layer.opacity)).toEqual([0.25,1]);
+  expect(show.mock.calls.at(-1)?.[0].frames[0].layers.map(layer=>layer.opacity)).toEqual([0.25,1]);
   expect(save.mock.calls.at(-1)?.[0].frames[0].layers[0].opacity).toBe(1);
 });
 
@@ -342,6 +339,51 @@ it('keeps pinch moves that arrive before the previous animation frame has commit
   fireEvent.pointerUp(surface,touch(1,100));
   expect(surface.parentElement?.style.getPropertyValue('--zoom')).toBe('3');
   expect(surface.parentElement?.style.left).toBe('780px');
+});
+
+it('zooms in and out at the pointer over the paper without editing it', () => {
+  const {surface, save} = mount();
+  const page = surface.parentElement;
+  if (!page) throw new Error('Missing drawing page');
+  const wheel = {clientX:250, clientY:170, cancelable:true};
+  expect(fireEvent.wheel(surface,{...wheel,deltaY:-100})).toBe(false);
+  expect(page).toHaveStyle({left:'60px',top:'30px'});
+  expect(page.style.getPropertyValue('--zoom')).toBe('1.25');
+  expect(fireEvent.wheel(surface,{...wheel,deltaY:0})).toBe(true);
+  page.getBoundingClientRect = () => new DOMRect(-50,-17.5,1200,675);
+  fireEvent.wheel(surface,{...wheel,deltaY:100,ctrlKey:true});
+  expect(page).toHaveStyle({left:'0px',top:'0px'});
+  expect(page.style.getPropertyValue('--zoom')).toBe('1');
+  expect(save).not.toHaveBeenCalled();
+});
+
+it('zooms with the keyboard outside text fields and leaves browser shortcuts alone', () => {
+  const { surface } = mount();
+  const zoom = () => surface.parentElement?.style.getPropertyValue('--zoom');
+  fireEvent.keyDown(screen.getByLabelText('Canvas title'), { key:'-' });
+  fireEvent.keyDown(window, { key:'+', ctrlKey:true });
+  expect(zoom()).toBe('1');
+  fireEvent.keyDown(window, { key:'+' });
+  expect(zoom()).toBe('1.25');
+  fireEvent.keyDown(window, { key:'-' });
+  expect(zoom()).toBe('1');
+});
+
+it('ignores plain scrolling on the desk and keeps the canvas steady at the zoom limits', () => {
+  const { surface } = mount();
+  const page = surface.parentElement;
+  const desk = surface.closest('.artboard');
+  if (!desk || !page) throw new Error('Missing drawing page');
+  expect(fireEvent.wheel(desk,{deltaY:-100,cancelable:true})).toBe(true);
+  expect(page.style.getPropertyValue('--zoom')).toBe('1');
+  for (const [deltaY, limit] of [[100, '0.1'], [-100, '8']] as const) {
+    act(() => {
+      for (let i=0; i<21; i++) fireEvent.wheel(desk,{deltaY,metaKey:true});
+    });
+    expect(page.style.getPropertyValue('--zoom')).toBe(limit);
+    fireEvent.wheel(surface,{deltaY,clientX:20,clientY:100});
+    expect(page).toHaveStyle({left:'0px',top:'0px'});
+  }
 });
 
 it('applies each zoom step in a burst of trackpad events',()=>{
@@ -415,7 +457,7 @@ it('searches and organises the gallery and handles deletion and import errors', 
   click('Sort');
   change('Search','empty');
   expect(screen.getByText(/No matching/)).toBeVisible();
-  click('Clear search',/^All canvases/,'Select several',/^Study /,'Stop selecting','Select several','Notes');
+  click('Clear search',/^All canvases/,'Select several',/^Study /,'Stop selecting','Select several',/^Notes /);
   host.batch.mockRejectedValueOnce(new Error('disk'));
   await act(async () => click('Delete'));
   expect(screen.getByText(/Could not delete/)).toBeVisible();
@@ -429,7 +471,7 @@ it('searches and organises the gallery and handles deletion and import errors', 
   click('Select several',/^Study /);
   await act(async ()=>click('Duplicate'));
   click('Close');
-  click('Gallery','Notes','Gallery',/^Study/,'Gallery','Gallery options','See a sample','Gallery','Gallery options','New handwriting page');
+  click('Gallery',/^Notes /,'Gallery',/^Study/,'Gallery','Gallery options','See a sample');
   click('Gallery','New canvas','Create');
   expect(host.select).toHaveBeenCalledWith(expect.objectContaining({flipbook:false}));
   expect(surface).toBeInTheDocument();
@@ -501,8 +543,7 @@ it('recovers unsaved work and sends drawing and layer backups to the download ta
   click(/^Paper file/);
   await act(async () => click('Export'));
   await exportCanvas(host.item,{format:'paper',layers:[0]});
-  await download(host.item,'svg');
-  await expect(exportCanvas(page(),{format:'png'})).rejects.toThrow('Choose a drawing');
+  await exportCanvas(host.item,{format:'svg'});
   expect(link.mock.instances.map(node => node instanceof HTMLAnchorElement && node.download)).toEqual(['Study.png','Study.json','Study.json','Study.svg']);
 });
 
@@ -559,12 +600,9 @@ it('changes brush size and opacity with keys and duplicates the active layer', (
 it('builds the editable butterfly without decoding a picture or requiring a canvas context', async () => {
   vi.spyOn(HTMLCanvasElement.prototype,'getContext').mockReturnValueOnce(null);
   const [item] = await initialPages({...library(),read:async () => []});
-  expect(item.paper.version).toBe(2);
-  if (item.paper.version===2) {
-    const [wing,ink] = item.paper.frames[0].layers;
-    expect(wing.marks.every(mark => mark.kind==='polygon' || mark.kind==='line' || mark.kind==='ellipse')).toBe(true);
-    expect(ink.marks).toHaveLength(0);
-  }
+  const [wing,ink] = item.paper.frames[0].layers;
+  expect(wing.marks.every(mark => mark.kind==='polygon' || mark.kind==='line' || mark.kind==='ellipse')).toBe(true);
+  expect(ink.marks).toHaveLength(0);
 });
 
 it('keeps a gallery shortcut pending while the latest edit is saving', () => {
@@ -688,10 +726,20 @@ it('samples palettes, edits colour channels and adjusts a chosen layer', () => {
   });
 });
 
+it('starts with empty ink even after choosing a blot on the previous canvas', () => {
+  const {save} = mount();
+  click('Blot');
+  expect(save.mock.lastCall?.[0].frames[0].layers[0].name).toBe('blot');
+  menu('New canvas');
+  click('Create');
+  expect(host.select.mock.lastCall?.[0].paper.frames).toEqual(newCanvas().frames);
+});
+
 it('stores drawing settings and applies custom dimensions without altering existing pages', async () => {
   const {save}=mount();
   menu('Settings');
-  click('Grid','Green lines','Squiggle');
+  expect(screen.queryByText('New canvas opens with')).toBeNull();
+  click('Grid','Green lines');
   slide('Spacing',39);
   slide('Strength',32);
   for (const name of ['Scale with the canvas','Snap to the lines','Show in exports']) toggle(name);

@@ -7,7 +7,7 @@ import { about, Held, onSurface, phonePage, tabletPage } from '@/app/storybook/s
 import { SettingsPage } from './SettingsPage';
 
 const standard: PaperPreferences = {
-  paper: newCanvas().paper, opensWith: 'Last one used', layout: 'Standard', penOnly: true, brushOutline: true, hand: 'Right',
+  paper: newCanvas().paper, layout: 'Standard', penOnly: true, brushOutline: true, hand: 'Right',
   tools: standardTools, hideWhileDrawing: true,
   gestures: {
     'Two-finger tap': 'Undo', 'Three-finger tap': 'Redo', 'Touch and hold': 'Pick colour',
@@ -38,7 +38,7 @@ export const Canvas: Story = {
     await fireEvent.change(canvas.getByRole('slider', { name: 'Strength' }), { target: { value: '60' } });
     await userEvent.click(canvas.getByRole('button', { name: 'Blue lines' }));
     for (const control of canvas.getAllByRole('switch')) await userEvent.click(control);
-    await userEvent.click(canvas.getByRole('button', { name: 'Nothing' }));
+    await expect(canvas.getByRole('button', { name: 'Grid' })).toHaveAttribute('aria-pressed', 'true');
     await expect(canvas.getByRole('slider', { name: 'Spacing' })).toHaveAttribute('aria-valuetext', '5 mm');
     await expect(canvas.getByRole('switch', { name: 'Snap to the lines' })).toBeChecked();
   },

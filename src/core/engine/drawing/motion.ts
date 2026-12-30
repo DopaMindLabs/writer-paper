@@ -1,6 +1,6 @@
 import type { DrawingController } from './document.js';
 import type { DrawingDocument } from './model.js';
-import { check } from '../core/document.js';
+import { check } from './PaperError.js';
 import { renderDrawing, type RenderOptions } from './render.js';
 import { context } from './canvas.js';
 export interface Capture {

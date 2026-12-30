@@ -1,3 +1,4 @@
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import { Check } from '@dopamindlabs/writer-ui/icons';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { layouts, type Layout, type PreferenceSectionProps } from '@/features/settings/data/preferences';
@@ -35,13 +36,13 @@ export const LayoutSettings = ({ value, onChange, chosenLayout, onChoose }: Layo
       {layouts.map((name) => {
         const inUse = name === value.layout;
         return (
-          <button key={name} type="button" aria-pressed={chosenLayout === name} aria-current={inUse || undefined}
+          <ButtonBase key={name} aria-pressed={chosenLayout === name} aria-current={inUse || undefined}
             className="text-left text-ink-2 aria-pressed:font-medium aria-pressed:text-ink aria-pressed:[&>svg]:outline-2 aria-pressed:[&>svg]:outline-ink"
             onClick={() => { onChoose(name); }}>
             {picture(name)}
             <span className="flex items-center justify-between">{name}
               {inUse && <Check aria-hidden="true" strokeWidth={1.5} className="size-4 text-ink-3" />}</span>
-          </button>
+          </ButtonBase>
         );
       })}
     </div>

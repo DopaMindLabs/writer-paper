@@ -18,15 +18,15 @@ export const LayerMenu: Story = {
   parameters: { docs: { description: { story: 'Opens from the dots on the chosen layer. O4 lets people reorder it or take items out.' } } },
 };
 export const SeveralLayers: Story = {
-  name: 'Several layers chosen', args: { screen: 'y1-save-layers-as-an-element', part: 'aside' },
-  parameters: { docs: { description: { story: 'Choosing more than one layer brings up Export and Save as element at the foot.' } } },
+  name: 'Several layers chosen', args: { screen: 'g3-layers-several-chosen', part: 'aside' },
+  parameters: { docs: { description: { story: 'Choosing more than one layer brings up Group, Export and Save as element at the foot.' } } },
 };
 export const LayersPanelTouch: Story = {
   name: 'Layers panel, touch', args: { screen: 'r3-tablet-layers', part: 'aside' },
   parameters: { docs: { description: { story: 'The same panel with 44 px targets. Phones have no layers screen drawn yet. Use this panel in a sheet.' } } },
 };
 export const SaveElement: Story = {
-  name: 'Save as element', args: { screen: 'y1-save-layers-as-an-element', part: '[role=dialog]' },
+  name: 'Save as element', args: { screen: 'y1-save-layers-as-an-element', part: 'aside' },
   parameters: { docs: { description: { story: 'Keep its layers is on, so an element can be split again later.' } } },
 };
 export const ExportLayers: Story = {

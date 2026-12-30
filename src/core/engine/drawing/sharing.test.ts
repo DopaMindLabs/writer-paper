@@ -1,3 +1,5 @@
+import 'konva/napi-backend';
+import Konva from 'konva';
 import { createCanvas } from '@napi-rs/canvas';
 import { it, expect, vi, afterEach } from 'vitest';
 import { readPsd } from 'ag-psd';
@@ -17,7 +19,6 @@ import {
   exportLayers,
 } from '@dopamindlabs/writer-paper/drawing/export';
 
-const canvas = (w: number, h: number) => createCanvas(w, h) as unknown as HTMLCanvasElement;
 const shape = makeShape(
   'rectangle',
   [
@@ -43,6 +44,7 @@ const art = () => {
 };
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 it('keeps reference pixels private by default across file types while preserving local originals', async () => {
   const doc = art();
@@ -66,7 +68,7 @@ it('keeps reference pixels private by default across file types while preserving
 });
 it('preserves background and compositing controls in PSD layers, including clipped ink', async () => {
   const doc = art();
-  const psd = await exportDrawing(doc, { format: 'psd', canvas });
+  const psd = await exportDrawing(doc, { format: 'psd' });
   const decoded = readPsd(await psd.arrayBuffer(), {
     useImageData: true,
     skipLayerImageData: true,
@@ -78,7 +80,7 @@ it('preserves background and compositing controls in PSD layers, including clipp
   expect(decoded.children?.[2].clipping).toBe(true);
   for (const blend of ['hard-light', 'color-burn', 'color-dodge', 'multiply'] as const) {
     doc.frames[0].layers[1].blend = blend;
-    const encoded = await exportDrawing(doc, { format: 'psd', canvas });
+    const encoded = await exportDrawing(doc, { format: 'psd' });
     const result = readPsd(await encoded.arrayBuffer(), {
       useImageData: true,
       skipLayerImageData: true,
@@ -91,7 +93,6 @@ it('exports separate pictures with trimmed edges in drawing order', async () => 
   const doc = art();
   const results = await exportLayers(doc, {
     format: 'png',
-    canvas,
     layers: [1, 0, 2],
     transparent: true,
     trim: true,
@@ -101,21 +102,20 @@ it('exports separate pictures with trimmed edges in drawing order', async () => 
     const view = new DataView(await blob.arrayBuffer());
     expect(view.getUint32(16)).toEqual(8);
   }
-  const psd = await exportLayers(doc, { format: 'psd', canvas, trim: true, transparent: true });
+  const psd = await exportLayers(doc, { format: 'psd', trim: true, transparent: true });
   expect(new DataView(await psd[0].blob.arrayBuffer()).getUint32(18)).toBe(8);
-  await expect(exportLayers(doc, { format: 'png', canvas, frame: 2 })).rejects.toThrow();
+  await expect(exportLayers(doc, { format: 'png', frame: 2 })).rejects.toThrow();
 });
 it('imports picture pixels and releases the decoded image even on failure', async () => {
   const close = vi.fn();
-  const image = Object.assign(canvas(10, 8), { close });
+  const image = Object.assign(createCanvas(10, 8), { close });
   vi.stubGlobal('createImageBitmap', async () => image);
-  expect((await readPicture(new Blob(), canvas)).data.length).toBe(320);
+  expect((await readPicture(new Blob())).data.length).toBe(320);
   expect(close).toHaveBeenCalledOnce();
-  await expect(
-    readPicture(new Blob(), () => {
-      throw new Error('Memory');
-    }),
-  ).rejects.toThrow('Memory');
+  vi.spyOn(Konva.Util, 'createCanvasElement').mockImplementationOnce(() => {
+    throw new Error('Memory');
+  });
+  await expect(readPicture(new Blob())).rejects.toThrow('Memory');
   expect(close).toHaveBeenCalledTimes(2);
 });
 it('makes a clipped layer usable alone and keeps manually constructed references private', async () => {
@@ -124,18 +124,19 @@ it('makes a clipped layer usable alone and keeps manually constructed references
   delete trace.exclude;
   const full = await exportDrawing(doc, { format: 'paper' });
   expect(await full.text()).not.toContain('ChQe/w==');
-  const options = { selection: { layer: 1, indices: [0] }, transparent: true, canvas };
+  const options = { selection: { layer: 1, indices: [0] }, transparent: true };
   const encoded = await exportDrawing(doc, { ...options, format: 'paper' });
   const selected = parseDrawing(await encoded.text());
   expect(selected.frames[0].layers[0].clip).toBe(false);
   const image = await exportDrawing(doc, { ...options, format: 'png', trim: true });
   expect(new DataView(await image.arrayBuffer()).getUint32(16)).toBe(8);
 });
-it('uses a browser canvas by default and rejects a failed video recorder with track cleanup', async () => {
-  const page = canvas(24, 24);
+it('rejects a failed video recorder with track cleanup', async () => {
   const trackStop = vi.fn();
-  Object.assign(page, { captureStream: () => ({ getTracks: () => [{ stop: trackStop }] }) });
-  vi.stubGlobal('document', { createElement: () => page });
+  const captureStream = () => ({ getTracks: () => [{ stop: trackStop }] });
+  vi.spyOn(Konva.Util, 'createCanvasElement').mockImplementation(
+    () => Object.assign(createCanvas(1, 1), { captureStream }) as unknown as HTMLCanvasElement,
+  );
   vi.stubGlobal(
     'MediaRecorder',
     class {
