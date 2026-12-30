@@ -1,5 +1,6 @@
+import type { Locator } from '@playwright/test';
 import { brush, drawStroke, makeShape, newCanvas, serializeDrawing } from '@dopamindlabs/writer-paper/drawing';
-import { expect, test } from './test';
+import { expect, reload, test } from './test';
 import { workspace } from './workspace';
 
 for (const tablet of [false,true]) {
@@ -187,19 +188,45 @@ test.describe('High density drawing',()=>{
   });
 });
 
+async function expectSolid(pixels: Locator, grey: number) {
+  await expect.poll(() => pixels.evaluate((el: HTMLCanvasElement, value) => {
+    const data = el.getContext('2d')?.getImageData(0, 0, el.width, el.height).data;
+    return data?.every((byte, i) => byte === (i % 4 === 3 ? 255 : value));
+  }, grey)).toBe(true);
+}
+
 test.describe('Bucket fill at fractional scale', () => {
   test.use({viewport:{width:1250,height:804}, deviceScaleFactor:2});
+  test('recolours black ink and a matching fill without leaving dark specks', async ({page}) => {
+    const {draw,click,canvas,pixels,saved}=await workspace(page);
+    await draw(0.17,0.65);
+    await draw(0.76,0.87);
+    await click('Fill');
+    const position={x:50,y:50};
+    await canvas.click({position});
+    await saved();
+    await click('Colour');
+    await page.getByLabel('Hex').fill('#ffffff');
+    await page.getByLabel('Hex').press('Enter');
+    await click('Close');
+    await canvas.click({position});
+    await saved();
+    await expectSolid(pixels, 255);
+    await click('Undo');
+    await expectSolid(pixels, 22);
+    await click('Redo');
+    await saved();
+    await reload(page);
+    await expectSolid(pixels, 255);
+  });
+
   test('fills a fresh canvas solid black even when canvas reads contain noise', async ({page}) => {
     const {click, canvas, pixels, saved} = await workspace(page);
     await click('Blot');
     await saved();
     await click('Gallery', 'New canvas', 'Create');
     await saved();
-    const solid = (colour: number) => pixels.evaluate((el: HTMLCanvasElement, value) => {
-      const data = el.getContext('2d')?.getImageData(0, 0, el.width, el.height).data;
-      return data?.every((byte, i) => byte === (i % 4 === 3 ? 255 : value));
-    }, colour);
-    await expect.poll(() => solid(255)).toBe(true);
+    await expectSolid(pixels, 255);
     await click('Colour');
     await page.getByLabel('Hex').fill('#000000');
     await page.getByLabel('Hex').press('Enter');
@@ -217,11 +244,11 @@ test.describe('Bucket fill at fractional scale', () => {
     });
     await canvas.click();
     await saved();
-    await expect.poll(() => solid(0)).toBe(true);
+    await expectSolid(pixels, 0);
     await click('Undo');
-    await expect.poll(() => solid(255)).toBe(true);
+    await expectSolid(pixels, 255);
     await click('Redo');
-    await expect.poll(() => solid(0)).toBe(true);
+    await expectSolid(pixels, 0);
 
     // Re-run the flood on a layer with a mark but no visible ink.
     await click('Undo', 'Eraser');
@@ -229,7 +256,7 @@ test.describe('Bucket fill at fractional scale', () => {
     await click('Fill');
     await canvas.click();
     await saved();
-    await expect.poll(() => solid(0)).toBe(true);
+    await expectSolid(pixels, 0);
   });
 });
 

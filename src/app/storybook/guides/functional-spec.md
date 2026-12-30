@@ -234,6 +234,7 @@ Screens: [M](../screens/html/m-options-for-each-tool.html), [A](../screens/html/
 
 - Tapping the tool in use opens its panel: Brush opens Brushes, Colour opens Colour.
 - Fill covers empty paper evenly and follows the connected area up to the smooth edge of the ink. Look at all layers samples visible ink on the current and lower layers of the same frame. Paper guides and neighbouring frames do not stop the fill.
+- When ink and a fill share a colour, filling that area again recolours both, including the edges of the strokes. Enclosed gaps keep their original transparency.
 - Each tool remembers its last size, opacity and options.
 - Size and opacity is one button beside Colour. It shows a short stroke as thick as the tool in use.
 - Its panel shows a real stroke, then Size and Opacity as flat sliders. The stroke changes while a slider moves. The next stroke on the canvas uses the new values.

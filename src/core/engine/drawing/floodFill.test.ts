@@ -10,6 +10,51 @@ const line = drawStroke(
   brush('pen', { width: 4.5, colour: '#000000' }),
 );
 
+it.each([1, 1.1875, 2])('replaces ink and a matching fill without specks at scale %s', (scale) => {
+  const doc = newCanvas({ width: 96, height: 64 });
+  const { marks } = doc.frames[0].layers[0];
+  const pen = brush('fountain');
+  marks.push(drawStroke([{ x: 12, y: 15 }, { x: 50, y: 56 }, { x: 84, y: 12 }], pen));
+  for (const colour of [pen.colour, '#ffffff']) {
+    marks.push(makeFill(at, colour));
+    const image = renderDrawing(doc, { scale, transparent: true });
+    const { data } = context(image).getImageData(0, 0, image.width, image.height);
+    const grey = parseInt(colour.slice(1, 3), 16);
+    expect(data.every((byte, i) => byte === (i % 4 === 3 ? 255 : grey))).toBe(true);
+  }
+});
+
+it('recolours the joins of intersecting strokes without painting past a different line', () => {
+  const doc = newCanvas({ width: 440, height: 300 });
+  const pen = brush('fountain');
+  const { marks } = doc.frames[0].layers[0];
+  marks.push(
+    drawStroke([{ x: 33, y: 30 }, { x: 360, y: 272 }], pen),
+    drawStroke([{ x: 33, y: 260 }, { x: 360, y: 42 }], pen),
+    drawStroke([{ x: 400, y: 0 }, { x: 400, y: 300 }], brush('pen', { width: 12, colour: '#151515' })),
+    makeFill(at, pen.colour),
+    makeFill(at, '#ffffff'),
+  );
+  const ctx = context(renderDrawing(doc, { transparent: true }));
+  expect(ctx.getImageData(0, 0, 380, 300).data.every(byte => byte === 255)).toBe(true);
+  expect([...ctx.getImageData(400, 40, 1, 1).data]).toEqual([21, 21, 21, 255]);
+  expect(ctx.getImageData(420, 40, 1, 1).data[3]).toBe(0);
+});
+
+it('recolours the inner edge of a matching outline and leaves the hole transparent', () => {
+  const doc = newCanvas({ width: 96, height: 96 });
+  const loop = Array.from({ length: 65 }, (_, i) => ({
+    x: 48 + 32 * Math.cos(i * Math.PI / 32), y: 48 + 32 * Math.sin(i * Math.PI / 32),
+  }));
+  doc.frames[0].layers[0].marks.push(
+    drawStroke(loop, brush('pen', { width: 10, colour: '#000000' })),
+    makeFill(at, '#000000'), makeFill(at, '#ffffff'),
+  );
+  const ctx = context(renderDrawing(doc, { transparent: true }));
+  expect(ctx.getImageData(48, 48, 1, 1).data[3]).toBe(0);
+  expect(context(renderDrawing(doc)).getImageData(0, 0, 96, 96).data.every(byte => byte === 255)).toBe(true);
+});
+
 it.each(['blank', 'dots', 'grid', 'ruled'] as const)('fills every pixel on empty paper with style %s', (style) => {
   const doc = newCanvas({ width: 24, height: 24, paper: { style, spacing: 8 } });
   doc.frames[0].layers[0].marks.push(makeFill(at, '#000000', { allLayers: true }));

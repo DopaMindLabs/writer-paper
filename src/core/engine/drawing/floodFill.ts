@@ -56,6 +56,23 @@ function seedShare(data: Uint8ClampedArray, seed: number, [edge, ink]: [number, 
   return share;
 }
 
+// A stroke can fade into transparency on the far side of the filled area.
+// At joins, two rounded colour values can also leave an opaque speck.
+function matchesInk(image: ImageData, region: Uint8Array, seed: number) {
+  const { data, width } = image;
+  return (i: number) => {
+    const alpha = data[i * 4 + 3];
+    if (!alpha || data[seed * 4 + 3] !== 255) return false;
+    // Only correct opaque pixels surrounded by the flood, never cross a boundary.
+    if (alpha === 255 && !(region[i] === border && region[i - 1] && region[i + 1] &&
+      region[i - width] && region[i + width])) return false;
+    for (let c = 0; c < 3; c++) {
+      if (Math.abs(data[i * 4 + c] - data[seed * 4 + c]) * alpha > 2 * 255) return false;
+    }
+    return true;
+  };
+}
+
 // Curves can span two antialiased pixels. Blend towards the ink once past
 // the border, without ever letting an edge pixel propagate the flood.
 function edgeCoverage({ data, width }: ImageData, region: Uint8Array, seed: number) {
@@ -88,7 +105,8 @@ function edgeCoverage({ data, width }: ImageData, region: Uint8Array, seed: numb
 }
 
 function nearBorder(region: Uint8Array, i: number, width: number) {
-  return region[i] === border || region[i - 1] === border || region[i + 1] === border ||
+  return region[i] === border || (i % width > 0 && region[i - 1] === border) ||
+    (i % width < width - 1 && region[i + 1] === border) ||
     region[i - width] === border || region[i + width] === border;
 }
 
@@ -133,24 +151,42 @@ export const floodFill = (ctx: Context, fill: Fill, source: FillSource) => {
   const sample = backdrop ? sampleLayers(ctx, backdrop, layer) : layer;
   const region = flood(sample, seed, fill.tolerance);
   const coverage = edgeCoverage(sample, region, seed);
+  const matching = matchesInk(sample, region, seed);
   cover(ctx, fill);
   const output = ctx.getImageData(0, 0, width, height);
   const original = new Uint32Array(layer.data.buffer);
   const pixels = new Uint32Array(output.data.buffer);
   const { data } = sample;
+  const blend = (offset: number, share: number) => {
+    const alpha = data[offset + 3] / 255;
+    for (let c = 0; c < 3; c++) {
+      const ink = data[offset + c];
+      const paint = output.data[offset + c];
+      if (alpha < 1) {
+        // Premultiplied canvas channels can round by one level. Keep matching
+        // paint exact so the next flood sees a single connected colour.
+        const difference = Math.round((ink - paint) * alpha);
+        if (Math.abs(difference) > 1) output.data[offset + c] = paint + difference;
+      } else {
+        // Replace only the old background's share of a flattened edge.
+        output.data[offset + c] = ink + share * (paint - data[seed * 4 + c]);
+      }
+    }
+  };
   for (let i = 0; i < pixels.length; i++) {
     if (region[i] === inside) continue;
-    const share = !fill.preserveAlpha && nearBorder(region, i, width) ? coverage(i) : 0;
-    if (!share) {
+    if (fill.preserveAlpha || !nearBorder(region, i, width)) {
       pixels[i] = original[i];
       continue;
     }
-    // Subtract the old background contribution and add the same share of the new paint.
     const offset = i * 4;
-    for (let c = 0; c < 3; c++) {
-      const ink = data[offset + c] * data[offset + 3] / 255;
-      output.data[offset + c] = ink + share * (output.data[offset + c] - data[seed * 4 + c]);
+    if (matching(i)) {
+      output.data[offset + 3] = data[offset + 3];
+      continue;
     }
+    const share = coverage(i);
+    if (share) blend(offset, share);
+    else pixels[i] = original[i];
   }
   ctx.putImageData(output, 0, 0);
 };
