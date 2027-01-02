@@ -155,7 +155,7 @@ for toggle buttons and `aria-expanded` for buttons that open panels. Use
 
 | Where | Icons |
 | --- | --- |
-| Tools | Brush `brush`, Eraser `eraser`, Select `lasso`, Shapes `shapes`, Fill `paint-bucket`, Text `type`, Annotate `message-square-text`, Undo `undo-2`, Redo `redo-2`, Pick colour `pipette` |
+| Tools | Brush `brush`, Eraser `eraser`, Select `lasso`, Shapes `shapes`, Fill `paint-bucket`, Text `type`, Annotate `message-square-text`, Undo `undo-2`, Redo `redo-2`, Pick colour `pipette`, Move canvas `hand-stop` (Tabler) |
 | Top bar, in this order | Back `arrow-left`, Guides `ruler`, Adjust `sliders-horizontal`, Layers `layers`, Full screen `maximize-2`, Export `share`, More `ellipsis` |
 | Full screen | Leave `minimize-2` |
 | Zoom | Out `minus`, In `plus`, Fit canvas `scan` |
@@ -169,6 +169,7 @@ for toggle buttons and `aria-expanded` for buttons that open panels. Use
 | Minimal | Pen `pen-tool`, Pencil `pencil`, Marker `highlighter` |
 | Notices | Failed `x`, Undo `info`, failed in a window `triangle-exclamation-point` |
 
+- Move canvas is the one icon not from Lucide: `hand-stop` from [Tabler](https://tabler.io/icons/icon/hand-stop) (MIT licence), drawn at 1.5 px like the rest. Writer UI exports it as `Hand`.
 - Size and opacity uses `StrokeSample` from the same icons entry point. Exclude it from the fixed Lucide stroke width so the preview follows the brush size from 1.5 to 8.5 on a 24 unit grid.
 - No words or letters in icons. The only ones left are Text, Bold, Italic, Underline and the 1 of Number, because the letter is what they do. The 1 is `NumberMark` in Writer UI.
 - An obvious icon beats a unique one. Two related things can share an icon: Shapes and Tidy shapes, Layers and Look at all layers. Two unrelated things on screen at once can't.
